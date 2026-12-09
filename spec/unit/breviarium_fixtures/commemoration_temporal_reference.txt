@@ -1,0 +1,20 @@
+15	2	2020	Sancti/02-15.txt	1.1	Tempora/Quadp1-6	Sancti/02-15
+8	3	2020		0	Tempora/Quad2-0	Sancti/03-08
+1	6	2020		0	Tempora/Pasc7-1	Sancti/06-01
+15	6	2020	Sancti/06-15.txt	1.1	Tempora/Pent02-1	Sancti/06-15
+1	8	2020	Sancti/08-01r.txt	1.1	Tempora/Pent08-6	Sancti/08-01r
+1	9	2020	Sancti/09-01.txt	1.1	Tempora/Pent13-2	Sancti/09-01
+1	10	2020	Sancti/10-01.txt	1.1	Tempora/Pent17-4	Sancti/10-01
+8	11	2020		0	Tempora/Pent23-0	Sancti/11-08r
+15	11	2020		0	Tempora/Epi6-0	Sancti/11-15
+22	11	2020		0	Tempora/Pent24-0	Sancti/11-22
+15	2	2024	Sancti/02-15.txt	1.1	Tempora/Quadp3-4	Sancti/02-15
+8	3	2024	Sancti/03-08.txt	3	Tempora/Quad3-5	Sancti/03-08
+8	5	2024	Sancti/05-08.txt	1.2	Tempora/Pasc5-3	Sancti/05-08
+15	6	2024	Sancti/06-15.txt	1.1	Tempora/Pent03-6	Sancti/06-15
+1	8	2024	Sancti/08-01r.txt	1.1	Tempora/Pent10-4	Sancti/08-01r
+1	9	2024		0	Tempora/Pent15-0	Sancti/09-01
+8	9	2024	Sancti/09-08.txt	5	Tempora/Pent16-0	Sancti/09-08
+22	9	2024		0	Tempora/Pent18-0	Sancti/09-22
+1	10	2024	Sancti/10-01.txt	1.1	Tempora/Pent19-2	Sancti/10-01
+8	11	2024	Sancti/11-08r.txt	1.1	Tempora/Epi4-5	Sancti/11-08r

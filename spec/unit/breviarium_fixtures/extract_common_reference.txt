@@ -1,0 +1,2182 @@
+01	01	1960	ex Sancti/12-25	6	0	1	ex	Sancti/12-25.txt
+02	01	1960	vide C10b	5	0	0	vide	Commune/C10b.txt
+03	01	1960		5	0	0		
+04	01	1960	vide Sancti/01-01	1.2	0	0	vide	Sancti/01-01.txt
+05	01	1960	vide Sancti/01-01	6.5	0	0	vide	Sancti/01-01.txt
+06	01	1960		6.5	0	1		
+07	01	1960	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+08	01	1960	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+09	01	1960	vide C10b	5	0	0	vide	Commune/C10b.txt
+10	01	1960		5	0	0		
+11	01	1960	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+12	01	1960	vide Sancti/01-06	1.8	0	1	vide	Sancti/01-06.txt
+13	01	1960	ex Sancti/01-06	5	0	1	ex	Sancti/01-06.txt
+14	01	1960	vide C4a	3	0	1	vide	Commune/C4a.txt
+15	01	1960	vide C5	3	0	1	vide	Commune/C5.txt
+16	01	1960	vide C2b	5	0	1	vide	Commune/C2b.txt
+17	01	1960		5	0	0		
+18	01	1960		6	0	0		
+19	01	1960	ex C4	6	0	1	ex	Commune/C4.txt
+20	01	1960	vide C3	3	0	1	vide	Commune/C3.txt
+21	01	1960	vide C6-1	3	0	1	vide	Commune/C6-1.txt
+22	01	1960	vide C3	2.2	0	1	vide	Commune/C3.txt
+23	01	1960	vide C5	5	0	1	vide	Commune/C5.txt
+24	01	1960		5	0	0		
+25	01	1960	ex Sancti/01-25	4	0	1	ex	Sancti/01-25.txt
+26	01	1960	vide C2-1	3	0	1	vide	Commune/C2-1.txt
+27	01	1960	vide C4a	3	0	1	vide	Commune/C4a.txt
+28	01	1960	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+29	01	1960	vide C4a	3	0	1	vide	Commune/C4a.txt
+30	01	1960	vide C6	5	0	1	vide	Commune/C6.txt
+31	01	1960		5	0	0		
+01	02	1960	vide C2	3	0	1	vide	Commune/C2.txt
+02	02	1960	ex C11	5.1	0	1	ex	Commune/C11.txt
+03	02	1960		1	0	0		
+04	02	1960	vide C4	3	0	1	vide	Commune/C4.txt
+05	02	1960	vide C6	3	0	1	vide	Commune/C6.txt
+06	02	1960	vide C4	5	0	1	vide	Commune/C4.txt
+07	02	1960		5	0	0		
+08	02	1960	vide C5	3	0	1	vide	Commune/C5.txt
+09	02	1960	vide C4a	3	0	1	vide	Commune/C4a.txt
+10	02	1960	vide C6a	3	0	1	vide	Commune/C6a.txt
+11	02	1960	ex C11	3	0	1	ex	Commune/C11.txt
+12	02	1960	vide C5c	3	0	1	vide	Commune/C5c.txt
+13	02	1960	vide C10c	5	0	0	vide	Commune/C10c.txt
+14	02	1960		5	0	0		
+15	02	1960		1	0	0		
+16	02	1960		1	0	0		
+17	02	1960		1	0	0		
+18	02	1960		1	0	0		
+19	02	1960		1	0	0		
+20	02	1960	vide C10c	5	0	0	vide	Commune/C10c.txt
+21	02	1960		5	0	0		
+22	02	1960	ex C4	5	0	1	ex	Commune/C4.txt
+23	02	1960	vide C4a	3	0	1	vide	Commune/C4a.txt
+24	02	1960		1	0	0		
+25	02	1960	ex C1	5	0	1	ex	Commune/C1.txt
+26	02	1960		1	0	0		
+27	02	1960	vide C10c	5	0	0	vide	Commune/C10c.txt
+28	02	1960		5	0	0		
+29	02	1960		1	0	0		
+01	03	1960		1	0	0		
+02	03	1960		7	0	0		
+03	03	1960		3.9	0	0		
+04	03	1960		3.9	0	0		
+05	03	1960		6.9	0	0		
+06	03	1960		6.9	0	0		
+07	03	1960		3.9	0	0		
+08	03	1960		3.9	0	0		
+09	03	1960		4.9	0	0		
+10	03	1960		3.9	0	0		
+11	03	1960		4.9	0	0		
+12	03	1960		6.9	0	0		
+13	03	1960		6.9	0	0		
+14	03	1960		3.9	0	0		
+15	03	1960		3.9	0	0		
+16	03	1960		3.9	0	0		
+17	03	1960		3.9	0	0		
+18	03	1960		6	0	0		
+19	03	1960		6.9	0	1		
+20	03	1960		6.9	0	0		
+21	03	1960		3.9	0	0		
+22	03	1960		3.9	0	0		
+23	03	1960		3.9	0	0		
+24	03	1960		6	0	0		
+25	03	1960	ex C11	6	0	1	ex	Commune/C11.txt
+26	03	1960		6.9	0	0		
+27	03	1960		6.9	0	0		
+28	03	1960		3.9	0	0		
+29	03	1960		3.9	0	0		
+30	03	1960		3.9	0	0		
+31	03	1960		3.9	0	0		
+01	04	1960		3.9	0	0		
+02	04	1960		6	0	0		
+03	04	1960		6	0	0		
+04	04	1960		3.9	0	0		
+05	04	1960		3.9	0	0		
+06	04	1960		3.9	0	0		
+07	04	1960		6	0	0		
+08	04	1960		6	0	0		
+09	04	1960		6	0	0		
+10	04	1960		6	0	0		
+11	04	1960		7	0	0		
+12	04	1960		7	0	0		
+13	04	1960		7	0	0		
+14	04	1960		7	0	0		
+15	04	1960		7	0	0		
+16	04	1960		7	0	0		
+17	04	1960		7	1	0		
+18	04	1960	ex Pasc0-0	7	1	0	ex	Tempora/Pasc0-0.txt
+19	04	1960	ex Pasc0-0	7	1	0	ex	Tempora/Pasc0-0.txt
+20	04	1960	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+21	04	1960	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+22	04	1960	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+23	04	1960	ex Pasc0-0	6	1	0	ex	Tempora/Pasc0-0.txt
+24	04	1960		6	1	0		
+25	04	1960	ex C1a	5	1	1	ex	Commune/C1ap.txt
+26	04	1960	vide C3b	2.5	1	1	vide	Commune/C3bp.txt
+27	04	1960	vide C5a	3	1	1	vide	Commune/C5a.txt
+28	04	1960	vide C5	3	1	1	vide	Commune/C5.txt
+29	04	1960	vide C2a-1	3	1	1	vide	Commune/C2a-1p.txt
+30	04	1960	vide C6a	6	1	1	vide	Commune/C6a.txt
+01	05	1960		6	1	1		
+02	05	1960	vide C4a	3	1	1	vide	Commune/C4a.txt
+03	05	1960		1	1	0		
+04	05	1960	vide C7a	3	1	1	vide	Commune/C7a.txt
+07	05	1960	vide C2-1	5	1	1	vide	Commune/C2-1p.txt
+08	05	1960		5	1	0		
+09	05	1960	vide C4a	3	1	1	vide	Commune/C4a.txt
+10	05	1960	vide C4	3	1	1	vide	Commune/C4.txt
+11	05	1960	ex C1	5	1	1	ex	Commune/C1p.txt
+12	05	1960	vide C3a-1	2.2	1	1	vide	Commune/C3a-1p.txt
+13	05	1960	vide C4a	3	1	1	vide	Commune/C4a.txt
+14	05	1960	vide C10Pasc	5	1	0	vide	Commune/C10Pasc.txt
+15	05	1960		5	1	0		
+16	05	1960	vide C4	2.2	1	1	vide	Commune/C4.txt
+17	05	1960	vide C5	3	1	1	vide	Commune/C5.txt
+18	05	1960	vide C2a	3	1	1	vide	Commune/C2ap.txt
+19	05	1960	vide C4b	3	1	1	vide	Commune/C4b.txt
+20	05	1960	vide C5	2.2	1	1	vide	Commune/C5.txt
+21	05	1960	vide C10Pasc	5	1	0	vide	Commune/C10Pasc.txt
+22	05	1960		5	1	0		
+23	05	1960		1	1	0		
+24	05	1960		1	1	0		
+25	05	1960		7	1	0		
+26	05	1960		7	1	0		
+27	05	1960	vide C5a	3	1	1	vide	Commune/C5a.txt
+28	05	1960	vide C4-1	5	1	1	vide	Commune/C4-1.txt
+29	05	1960	vide Tempora/Pasc5-4	5	1	0	vide	Tempora/Pasc5-4.txt
+30	05	1960	vide Tempora/Pasc5-4	1	1	0	vide	Tempora/Pasc5-4.txt
+31	05	1960	ex C11	5	1	1	ex	Commune/C11.txt
+01	06	1960	vide C6a	3	1	1	vide	Commune/C6a.txt
+02	06	1960	vide Tempora/Pasc5-4	1	1	0	vide	Tempora/Pasc5-4.txt
+03	06	1960	vide Tempora/Pasc5-4	1	1	0	vide	Tempora/Pasc5-4.txt
+04	06	1960	vide Tempora/Pasc5-4	7	1	0	vide	Tempora/Pasc5-4.txt
+05	06	1960		7	1	0		
+06	06	1960	ex Pasc7-0	7	1	0	ex	Tempora/Pasc7-0.txt
+07	06	1960	ex Pasc7-0	7	1	0	ex	Tempora/Pasc7-0.txt
+08	06	1960	ex Pasc7-0	6	1	0	ex	Tempora/Pasc7-0.txt
+09	06	1960	ex Pasc7-0	6	1	0	ex	Tempora/Pasc7-0.txt
+10	06	1960	ex Pasc7-0	6.9	1	0	ex	Tempora/Pasc7-0.txt
+11	06	1960	ex Pasc7-0	7	0	0	ex	Tempora/Pasc7-0.txt
+12	06	1960		7	0	0		
+13	06	1960	vide C5a	3	0	1	vide	Commune/C5a.txt
+14	06	1960	vide C4a	3	0	1	vide	Commune/C4a.txt
+15	06	1960		7	0	0		
+16	06	1960		7	0	0		
+17	06	1960	vide C4	3	0	1	vide	Commune/C4.txt
+18	06	1960	vide C5a	5	0	1	vide	Commune/C5a.txt
+19	06	1960		5	0	0		
+20	06	1960		1	0	0		
+21	06	1960	vide C5	3	0	1	vide	Commune/C5.txt
+22	06	1960	vide C4	3	0	1	vide	Commune/C4.txt
+23	06	1960		6	0	0		
+24	06	1960		6	0	0		
+25	06	1960		6	0	1		
+26	06	1960		5	0	0		
+27	06	1960		1	0	0		
+28	06	1960		6	0	0		
+29	06	1960	ex C1	6	0	1	ex	Commune/C1.txt
+30	06	1960	vide C1	6	0	1	vide	Commune/C1.txt
+01	07	1960		6	0	1		
+02	07	1960	ex C11	5	0	1	ex	Commune/C11.txt
+03	07	1960		5	0	0		
+04	07	1960		1	0	0		
+05	07	1960	vide C5	3	0	1	vide	Commune/C5.txt
+06	07	1960		1	0	0		
+07	07	1960	vide C4-1	3	0	1	vide	Commune/C4-1.txt
+08	07	1960	vide C7a	2.2	0	1	vide	Commune/C7a.txt
+09	07	1960	vide C10	5	0	0	vide	Commune/C10.txt
+10	07	1960		5	0	0		
+11	07	1960		1	0	0		
+12	07	1960	vide C5b	3	0	1	vide	Commune/C5b.txt
+13	07	1960		1	0	0		
+14	07	1960	vide C4a	3	0	1	vide	Commune/C4a.txt
+15	07	1960	vide C5	2.2	0	1	vide	Commune/C5.txt
+16	07	1960	vide C10	5	0	0	vide	Commune/C10.txt
+17	07	1960		5	0	0		
+18	07	1960	vide C5	3	0	1	vide	Commune/C5.txt
+19	07	1960	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+20	07	1960	vide C5	3	0	1	vide	Commune/C5.txt
+21	07	1960	vide C5a	3	0	1	vide	Commune/C5a.txt
+22	07	1960	vide C7a	3	0	1	vide	Commune/C7a.txt
+23	07	1960	vide C2-1	5	0	1	vide	Commune/C2-1.txt
+24	07	1960		5	0	0		
+25	07	1960	ex C1	5	0	1	ex	Commune/C1.txt
+26	07	1960	ex C7a	5	0	1	ex	Commune/C7a.txt
+27	07	1960		1	0	0		
+28	07	1960	vide C3	3	0	1	vide	Commune/C3.txt
+29	07	1960	vide C6a	3	0	1	vide	Commune/C6a.txt
+30	07	1960	vide C10	5	0	0	vide	Commune/C10.txt
+31	07	1960		5	0	0		
+01	08	1960		1	0	0		
+02	08	1960	vide C4a	3	0	1	vide	Commune/C4a.txt
+03	08	1960		1	0	0		
+04	08	1960	vide C5	4	0	1	vide	Commune/C5.txt
+05	08	1960	vide C11	3	0	1	vide	Commune/C11.txt
+06	08	1960		5	0	1		
+07	08	1960		5	0	0		
+08	08	1960	vide C5	3	0	1	vide	Commune/C5.txt
+09	08	1960		3	0	1		
+10	08	1960	ex C2a	5	0	1	ex	Commune/C2a.txt
+11	08	1960		1	0	0		
+12	08	1960	vide C6a	3	0	1	vide	Commune/C6a.txt
+13	08	1960	vide C10	5	0	0	vide	Commune/C10.txt
+14	08	1960		6.5	0	0		
+15	08	1960	ex C11	6.5	0	1	ex	Commune/C11.txt
+16	08	1960	ex C5	5	0	1	ex	Commune/C5.txt
+17	08	1960	vide C5	3	0	1	vide	Commune/C5.txt
+18	08	1960		1	0	0		
+19	08	1960	vide C5	3	0	1	vide	Commune/C5.txt
+20	08	1960	vide C5a	5	0	1	vide	Commune/C5a.txt
+21	08	1960		5	0	0		
+22	08	1960	ex C11	5	0	1	ex	Commune/C11.txt
+23	08	1960	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+24	08	1960	ex C1	5	0	1	ex	Commune/C1.txt
+25	08	1960	vide C5	3	0	1	vide	Commune/C5.txt
+26	08	1960		1	0	0		
+27	08	1960	vide C5	5	0	1	vide	Commune/C5.txt
+28	08	1960		5	0	0		
+29	08	1960	vide C2a	3	0	1	vide	Commune/C2a.txt
+30	08	1960	vide C6a	3	0	1	vide	Commune/C6a.txt
+31	08	1960	vide C5	3	0	1	vide	Commune/C5.txt
+01	09	1960		1	0	0		
+02	09	1960	vide C5	6	0	1	vide	Commune/C5.txt
+03	09	1960	ex C4	6	0	1	ex	Commune/C4.txt
+04	09	1960		5	0	0		
+05	09	1960	vide C4	2.2	0	1	vide	Commune/C4.txt
+06	09	1960		1	0	0		
+07	09	1960		1	0	0		
+08	09	1960	ex C11	5	0	1	ex	Commune/C11.txt
+09	09	1960		1	0	0		
+10	09	1960	vide C5-1	5	0	1	vide	Commune/C5-1.txt
+11	09	1960		5	0	0		
+12	09	1960	vide C11	3	0	1	vide	Commune/C11.txt
+13	09	1960		1	0	0		
+14	09	1960	ex Sancti/05-03	6	0	1	ex	Sancti/05-03.txt
+15	09	1960	ex C11	6	0	1	ex	Commune/C11.txt
+16	09	1960	vide C3	2.2	0	1	vide	Commune/C3.txt
+17	09	1960	vide C10	5	0	0	vide	Commune/C10.txt
+18	09	1960		5	0	0		
+19	09	1960	vide C3a-1	3	0	1	vide	Commune/C3a-1.txt
+20	09	1960		1	0	0		
+21	09	1960	ex C1a	5	0	1	ex	Commune/C1a.txt
+22	09	1960	vide C4	3	0	1	vide	Commune/C4.txt
+23	09	1960		4.9	0	0		
+24	09	1960		5	0	0		
+25	09	1960		5	0	0		
+26	09	1960		1	0	0		
+27	09	1960	vide C3a	2.2	0	1	vide	Commune/C3a.txt
+28	09	1960	vide C2a	6	0	1	vide	Commune/C2a.txt
+29	09	1960	ex Sancti/05-08	6	0	1	ex	Sancti/05-08.txt
+30	09	1960	vide C5a	3	0	1	vide	Commune/C5a.txt
+01	10	1960	vide C10	5	0	0	vide	Commune/C10.txt
+02	10	1960		5	0	0		
+03	10	1960	vide C6a	3	0	1	vide	Commune/C6a.txt
+04	10	1960	vide C5	4	0	1	vide	Commune/C5.txt
+05	10	1960		1	0	0		
+06	10	1960	vide C5	3	0	1	vide	Commune/C5.txt
+07	10	1960	ex C11	5	0	1	ex	Commune/C11.txt
+08	10	1960	vide C7a	5	0	1	vide	Commune/C7a.txt
+09	10	1960		5	0	0		
+10	10	1960	vide C5	2.2	0	1	vide	Commune/C5.txt
+11	10	1960	ex C11	5	0	1	ex	Commune/C11.txt
+12	10	1960		1	0	0		
+13	10	1960	vide C5	2.2	0	1	vide	Commune/C5.txt
+14	10	1960	vide C2b	3	0	1	vide	Commune/C2b.txt
+15	10	1960	vide C6a	5	0	1	vide	Commune/C6a.txt
+16	10	1960		5	0	0		
+17	10	1960	vide C6a	3	0	1	vide	Commune/C6a.txt
+18	10	1960	ex C1a	5	0	1	ex	Commune/C1a.txt
+19	10	1960	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+20	10	1960	vide C5	3	0	1	vide	Commune/C5.txt
+21	10	1960		1	0	0		
+22	10	1960	vide C10	5	0	0	vide	Commune/C10.txt
+23	10	1960		5	0	0		
+24	10	1960	ex Sancti/05-08	4	0	1	ex	Sancti/05-08.txt
+25	10	1960		1	0	0		
+26	10	1960		1	0	0		
+27	10	1960		1	0	0		
+28	10	1960	ex C1	5	0	1	ex	Commune/C1.txt
+29	10	1960	vide C10	6.5	0	0	vide	Commune/C10.txt
+30	10	1960		6.5	0	1		
+31	10	1960		6.4	0	0		
+01	11	1960	vide C3	6.4	0	1	vide	Commune/C3.txt
+02	11	1960	ex C9	6	0	1	ex	Commune/C9.txt
+03	11	1960		1	0	0		
+04	11	1960	vide C4	3	0	1	vide	Commune/C4.txt
+05	11	1960	vide C10	5	0	0	vide	Commune/C10.txt
+06	11	1960		5	0	0		
+07	11	1960		1	0	0		
+08	11	1960		1	0	0		
+09	11	1960	ex C8	5	0	1	ex	Commune/C8.txt
+10	11	1960	vide C5	3	0	1	vide	Commune/C5.txt
+11	11	1960	vide C4	3	0	1	vide	Commune/C4.txt
+12	11	1960	vide C2b-1	5	0	1	vide	Commune/C2b-1.txt
+13	11	1960		5	0	0		
+14	11	1960	vide C2	3	0	1	vide	Commune/C2.txt
+15	11	1960	vide C4a	3	0	1	vide	Commune/C4a.txt
+16	11	1960	vide C6a	3	0	1	vide	Commune/C6a.txt
+17	11	1960	vide C4	3	0	1	vide	Commune/C4.txt
+18	11	1960	vide C8	3	0	1	vide	Commune/C8.txt
+19	11	1960	vide C7a	5	0	1	vide	Commune/C7a.txt
+20	11	1960		5	0	0		
+21	11	1960	vide C11	3	0	1	vide	Commune/C11.txt
+22	11	1960	vide C6	3	0	1	vide	Commune/C6.txt
+23	11	1960	vide C2b	3	0	1	vide	Commune/C2b.txt
+24	11	1960	vide C5a	3	0	1	vide	Commune/C5a.txt
+25	11	1960	vide C6	3	0	1	vide	Commune/C6.txt
+26	11	1960	vide C5b	6.9	0	1	vide	Commune/C5b.txt
+27	11	1960		6.9	0	0		
+28	11	1960		2.1	0	0		
+29	11	1960		2.1	0	0		
+30	11	1960	ex C1	5	0	1	ex	Commune/C1.txt
+01	12	1960		2.1	0	0		
+02	12	1960	vide C6-1	2.2	0	1	vide	Commune/C6-1.txt
+03	12	1960	vide C5-1	6.01	0	1	vide	Commune/C5-1.txt
+04	12	1960		6.01	0	0		
+05	12	1960		2.1	0	0		
+06	12	1960	vide C4	3	0	1	vide	Commune/C4.txt
+07	12	1960	vide C4a	6.01	0	1	vide	Commune/C4a.txt
+08	12	1960	ex C11	6.01	0	1	ex	Commune/C11.txt
+09	12	1960		2.1	0	0		
+10	12	1960		6.01	0	0		
+11	12	1960		6.01	0	0		
+12	12	1960		2.1	0	0		
+13	12	1960	vide C6	3	0	1	vide	Commune/C6.txt
+14	12	1960		4.9	0	0		
+15	12	1960		2.1	0	0		
+16	12	1960		4.9	0	0		
+17	12	1960		6.01	0	0		
+18	12	1960		6.01	0	0		
+19	12	1960		4.9	0	0		
+20	12	1960		4.9	0	0		
+21	12	1960	ex C1	5	0	1	ex	Commune/C1.txt
+22	12	1960		4.9	0	0		
+23	12	1960		4.9	0	0		
+24	12	1960		6.01	0	0		
+25	12	1960		7	0	1		
+26	12	1960	ex C2a	5.4	0	1	ex	Commune/C2a.txt
+27	12	1960	ex C1	5.4	0	1	ex	Commune/C1.txt
+28	12	1960	ex C3	5.4	0	1	ex	Commune/C3.txt
+29	12	1960	ex Sancti/12-25	5.4	0	0	ex	Sancti/12-25.txt
+30	12	1960	ex Sancti/12-25	5.4	0	0	ex	Sancti/12-25.txt
+31	12	1960	ex Sancti/12-25	6	0	0	ex	Sancti/12-25.txt
+01	01	1962	ex Sancti/12-25	6	0	1	ex	Sancti/12-25.txt
+02	01	1962		5	0	0		
+03	01	1962	vide Sancti/01-01	1.2	0	0	vide	Sancti/01-01.txt
+04	01	1962	vide Sancti/01-01	1.2	0	0	vide	Sancti/01-01.txt
+05	01	1962	vide Sancti/01-01	6.5	0	0	vide	Sancti/01-01.txt
+06	01	1962		5	0	1		
+07	01	1962		5	0	0		
+08	01	1962	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+09	01	1962	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+10	01	1962	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+11	01	1962	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+12	01	1962	vide Sancti/01-06	1.8	0	1	vide	Sancti/01-06.txt
+13	01	1962	ex Sancti/01-06	5	0	1	ex	Sancti/01-06.txt
+14	01	1962		5	0	0		
+15	01	1962	vide C5	3	0	1	vide	Commune/C5.txt
+16	01	1962	vide C2b	2.2	0	1	vide	Commune/C2b.txt
+17	01	1962	vide C5b	3	0	1	vide	Commune/C5b.txt
+18	01	1962		6	0	0		
+19	01	1962	ex C4	6	0	1	ex	Commune/C4.txt
+20	01	1962	vide C3	5	0	1	vide	Commune/C3.txt
+21	01	1962		5	0	0		
+22	01	1962	vide C3	2.2	0	1	vide	Commune/C3.txt
+23	01	1962	vide C5	2.2	0	1	vide	Commune/C5.txt
+24	01	1962	vide C2	3	0	1	vide	Commune/C2.txt
+25	01	1962	ex Sancti/01-25	4	0	1	ex	Sancti/01-25.txt
+26	01	1962	vide C2-1	3	0	1	vide	Commune/C2-1.txt
+27	01	1962	vide C4a	5	0	1	vide	Commune/C4a.txt
+28	01	1962		5	0	0		
+29	01	1962	vide C4a	3	0	1	vide	Commune/C4a.txt
+30	01	1962	vide C6	2.2	0	1	vide	Commune/C6.txt
+31	01	1962	vide C5	3	0	1	vide	Commune/C5.txt
+01	02	1962	vide C2	3	0	1	vide	Commune/C2.txt
+02	02	1962	ex C11	5.1	0	1	ex	Commune/C11.txt
+03	02	1962	vide C10c	5	0	0	vide	Commune/C10c.txt
+04	02	1962		5	0	0		
+05	02	1962	vide C6	3	0	1	vide	Commune/C6.txt
+06	02	1962	vide C4	3	0	1	vide	Commune/C4.txt
+07	02	1962	vide C5b	3	0	1	vide	Commune/C5b.txt
+08	02	1962	vide C5	3	0	1	vide	Commune/C5.txt
+09	02	1962	vide C4a	3	0	1	vide	Commune/C4a.txt
+10	02	1962	vide C6a	5	0	1	vide	Commune/C6a.txt
+11	02	1962		5	0	0		
+12	02	1962	vide C5c	3	0	1	vide	Commune/C5c.txt
+13	02	1962		1	0	0		
+14	02	1962		1	0	0		
+15	02	1962		1	0	0		
+16	02	1962		1	0	0		
+17	02	1962	vide C10c	5	0	0	vide	Commune/C10c.txt
+18	02	1962		5	0	0		
+19	02	1962		1	0	0		
+20	02	1962		1	0	0		
+21	02	1962		1	0	0		
+22	02	1962	ex C4	5	0	1	ex	Commune/C4.txt
+23	02	1962	vide C4a	3	0	1	vide	Commune/C4a.txt
+24	02	1962	ex C1	5	0	1	ex	Commune/C1.txt
+25	02	1962		5	0	0		
+26	02	1962		1	0	0		
+27	02	1962	vide C5	3	0	1	vide	Commune/C5.txt
+28	02	1962		1	0	0		
+01	03	1962		1	0	0		
+02	03	1962		1	0	0		
+03	03	1962	vide C10c	5	0	0	vide	Commune/C10c.txt
+04	03	1962		5	0	0		
+05	03	1962		1	0	0		
+06	03	1962	vide C7b	3	0	1	vide	Commune/C7b.txt
+07	03	1962		7	0	0		
+08	03	1962		3.9	0	0		
+09	03	1962		3.9	0	0		
+10	03	1962		6.9	0	0		
+11	03	1962		6.9	0	0		
+12	03	1962		3.9	0	0		
+13	03	1962		3.9	0	0		
+14	03	1962		4.9	0	0		
+15	03	1962		3.9	0	0		
+16	03	1962		4.9	0	0		
+17	03	1962		6.9	0	0		
+18	03	1962		6.9	0	0		
+19	03	1962		6	0	1		
+20	03	1962		3.9	0	0		
+21	03	1962		3.9	0	0		
+22	03	1962		3.9	0	0		
+23	03	1962		3.9	0	0		
+24	03	1962		6.9	0	0		
+25	03	1962		6.9	0	0		
+26	03	1962	ex C11	6	0	1	ex	Commune/C11.txt
+27	03	1962		3.9	0	0		
+28	03	1962		3.9	0	0		
+29	03	1962		3.9	0	0		
+30	03	1962		3.9	0	0		
+31	03	1962		6.9	0	0		
+01	04	1962		6.9	0	0		
+02	04	1962		3.9	0	0		
+03	04	1962		3.9	0	0		
+04	04	1962		3.9	0	0		
+05	04	1962		3.9	0	0		
+06	04	1962		3.9	0	0		
+07	04	1962		6	0	0		
+08	04	1962		6	0	0		
+09	04	1962		3.9	0	0		
+10	04	1962		3.9	0	0		
+11	04	1962		3.9	0	0		
+12	04	1962		6	0	0		
+13	04	1962		6	0	0		
+14	04	1962		6	0	0		
+15	04	1962		6	0	0		
+16	04	1962		7	0	0		
+17	04	1962		7	0	0		
+18	04	1962		7	0	0		
+19	04	1962		7	0	0		
+20	04	1962		7	0	0		
+21	04	1962		7	0	0		
+22	04	1962		7	1	0		
+23	04	1962	ex Pasc0-0	7	1	0	ex	Tempora/Pasc0-0.txt
+24	04	1962	ex Pasc0-0	7	1	0	ex	Tempora/Pasc0-0.txt
+25	04	1962	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+26	04	1962	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+27	04	1962	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+28	04	1962	ex Pasc0-0	6	1	0	ex	Tempora/Pasc0-0.txt
+29	04	1962		6	1	0		
+30	04	1962	vide C6a	6	1	1	vide	Commune/C6a.txt
+01	05	1962		6	1	1		
+02	05	1962	vide C4a	3	1	1	vide	Commune/C4a.txt
+03	05	1962		1	1	0		
+04	05	1962	vide C7a	3	1	1	vide	Commune/C7a.txt
+07	05	1962	vide C2-1	3	1	1	vide	Commune/C2-1p.txt
+08	05	1962		1	1	0		
+09	05	1962	vide C4a	3	1	1	vide	Commune/C4a.txt
+10	05	1962	vide C4	3	1	1	vide	Commune/C4.txt
+11	05	1962	ex C1	5	1	1	ex	Commune/C1p.txt
+12	05	1962	vide C3a-1	5	1	1	vide	Commune/C3a-1p.txt
+13	05	1962		5	1	0		
+14	05	1962		1	1	0		
+15	05	1962	vide C5	3	1	1	vide	Commune/C5.txt
+16	05	1962	vide C4	2.2	1	1	vide	Commune/C4.txt
+17	05	1962	vide C5	3	1	1	vide	Commune/C5.txt
+18	05	1962	vide C2a	3	1	1	vide	Commune/C2ap.txt
+19	05	1962	vide C4b	5	1	1	vide	Commune/C4b.txt
+20	05	1962		5	1	0		
+21	05	1962		1	1	0		
+22	05	1962		1	1	0		
+23	05	1962		1	1	0		
+24	05	1962		1	1	0		
+25	05	1962	vide C4b	3	1	1	vide	Commune/C4b.txt
+26	05	1962	vide C5	5	1	1	vide	Commune/C5.txt
+27	05	1962		5	1	0		
+28	05	1962	vide C4-1	3	1	1	vide	Commune/C4-1.txt
+29	05	1962	vide C6a	2.2	1	1	vide	Commune/C6a.txt
+30	05	1962		7	1	0		
+31	05	1962		7	1	0		
+01	06	1962	vide C6a	3	1	1	vide	Commune/C6a.txt
+02	06	1962	vide C10Pasc	5	1	0	vide	Commune/C10Pasc.txt
+03	06	1962	vide Tempora/Pasc5-4	5	1	0	vide	Tempora/Pasc5-4.txt
+04	06	1962	vide C5	3	1	1	vide	Commune/C5.txt
+05	06	1962	vide C2	3	1	1	vide	Commune/C2p.txt
+06	06	1962	vide C4	3	1	1	vide	Commune/C4.txt
+07	06	1962	vide Tempora/Pasc5-4	1	1	0	vide	Tempora/Pasc5-4.txt
+08	06	1962	vide Tempora/Pasc5-4	1	1	0	vide	Tempora/Pasc5-4.txt
+09	06	1962	vide Tempora/Pasc5-4	7	1	0	vide	Tempora/Pasc5-4.txt
+10	06	1962		7	1	0		
+11	06	1962	ex Pasc7-0	7	1	0	ex	Tempora/Pasc7-0.txt
+12	06	1962	ex Pasc7-0	7	1	0	ex	Tempora/Pasc7-0.txt
+13	06	1962	ex Pasc7-0	6	1	0	ex	Tempora/Pasc7-0.txt
+14	06	1962	ex Pasc7-0	6	1	0	ex	Tempora/Pasc7-0.txt
+15	06	1962	ex Pasc7-0	6.9	1	0	ex	Tempora/Pasc7-0.txt
+16	06	1962	ex Pasc7-0	7	0	0	ex	Tempora/Pasc7-0.txt
+17	06	1962		7	0	0		
+18	06	1962	vide C5a	3	0	1	vide	Commune/C5a.txt
+19	06	1962	vide C6a	3	0	1	vide	Commune/C6a.txt
+20	06	1962		7	0	0		
+21	06	1962		7	0	0		
+22	06	1962	vide C4	3	0	1	vide	Commune/C4.txt
+23	06	1962	vide C10	6	0	0	vide	Commune/C10.txt
+24	06	1962		6	0	1		
+25	06	1962	vide C5b	3	0	1	vide	Commune/C5b.txt
+26	06	1962	vide C3	3	0	1	vide	Commune/C3.txt
+27	06	1962		1	0	0		
+28	06	1962		6	0	0		
+29	06	1962		6	0	0		
+30	06	1962	vide C1	6	0	1	vide	Commune/C1.txt
+01	07	1962		6	0	1		
+02	07	1962	ex C11	5	0	1	ex	Commune/C11.txt
+03	07	1962	vide C2	3	0	1	vide	Commune/C2.txt
+04	07	1962		1	0	0		
+05	07	1962	vide C5	3	0	1	vide	Commune/C5.txt
+06	07	1962		1	0	0		
+07	07	1962	vide C4-1	5	0	1	vide	Commune/C4-1.txt
+08	07	1962		5	0	0		
+09	07	1962		1	0	0		
+10	07	1962	vide C3	2.2	0	1	vide	Commune/C3.txt
+11	07	1962		1	0	0		
+12	07	1962	vide C5b	3	0	1	vide	Commune/C5b.txt
+13	07	1962		1	0	0		
+14	07	1962	vide C4a	5	0	1	vide	Commune/C4a.txt
+15	07	1962		5	0	0		
+16	07	1962		1	0	0		
+17	07	1962		1	0	0		
+18	07	1962	vide C5	3	0	1	vide	Commune/C5.txt
+19	07	1962	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+20	07	1962	vide C5	3	0	1	vide	Commune/C5.txt
+21	07	1962	vide C5a	5	0	1	vide	Commune/C5a.txt
+22	07	1962		5	0	0		
+23	07	1962	vide C2-1	3	0	1	vide	Commune/C2-1.txt
+24	07	1962		1	0	0		
+25	07	1962	ex C1	5	0	1	ex	Commune/C1.txt
+26	07	1962	ex C7a	5	0	1	ex	Commune/C7a.txt
+27	07	1962		1	0	0		
+28	07	1962	vide C3	5	0	1	vide	Commune/C3.txt
+29	07	1962		5	0	0		
+30	07	1962		1	0	0		
+31	07	1962	vide C5	4	0	1	vide	Commune/C5.txt
+01	08	1962		1	0	0		
+02	08	1962	vide C4a	3	0	1	vide	Commune/C4a.txt
+03	08	1962		1	0	0		
+04	08	1962	vide C5	5	0	1	vide	Commune/C5.txt
+05	08	1962		5	0	0		
+06	08	1962		5	0	1		
+07	08	1962	vide C5	3	0	1	vide	Commune/C5.txt
+08	08	1962	vide C5	3	0	1	vide	Commune/C5.txt
+09	08	1962		3	0	1		
+10	08	1962	ex C2a	5	0	1	ex	Commune/C2a.txt
+11	08	1962	vide C10	5	0	0	vide	Commune/C10.txt
+12	08	1962		5	0	0		
+13	08	1962		1	0	0		
+14	08	1962		6.5	0	0		
+15	08	1962	ex C11	6.5	0	1	ex	Commune/C11.txt
+16	08	1962	ex C5	5	0	1	ex	Commune/C5.txt
+17	08	1962	vide C5	3	0	1	vide	Commune/C5.txt
+18	08	1962	vide C10	5	0	0	vide	Commune/C10.txt
+19	08	1962		5	0	0		
+20	08	1962	vide C5a	3	0	1	vide	Commune/C5a.txt
+21	08	1962	vide C7a	3	0	1	vide	Commune/C7a.txt
+22	08	1962	ex C11	5	0	1	ex	Commune/C11.txt
+23	08	1962	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+24	08	1962	ex C1	5	0	1	ex	Commune/C1.txt
+25	08	1962	vide C5	5	0	1	vide	Commune/C5.txt
+26	08	1962		5	0	0		
+27	08	1962	vide C5	3	0	1	vide	Commune/C5.txt
+28	08	1962	vide C4a	3	0	1	vide	Commune/C4a.txt
+29	08	1962	vide C2a	3	0	1	vide	Commune/C2a.txt
+30	08	1962	vide C6a	3	0	1	vide	Commune/C6a.txt
+31	08	1962	vide C5	3	0	1	vide	Commune/C5.txt
+01	09	1962	vide C10	5	0	0	vide	Commune/C10.txt
+02	09	1962		6	0	0		
+03	09	1962	ex C4	6	0	1	ex	Commune/C4.txt
+04	09	1962		1	0	0		
+05	09	1962	vide C4	2.2	0	1	vide	Commune/C4.txt
+06	09	1962		1	0	0		
+07	09	1962		1	0	0		
+08	09	1962	ex C11	5	0	1	ex	Commune/C11.txt
+09	09	1962		5	0	0		
+10	09	1962	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+11	09	1962		1	0	0		
+12	09	1962	vide C11	3	0	1	vide	Commune/C11.txt
+13	09	1962		1	0	0		
+14	09	1962	ex Sancti/05-03	6	0	1	ex	Sancti/05-03.txt
+15	09	1962	ex C11	6	0	1	ex	Commune/C11.txt
+16	09	1962		5	0	0		
+17	09	1962		1	0	0		
+18	09	1962	vide C5	3	0	1	vide	Commune/C5.txt
+19	09	1962		4.9	0	0		
+20	09	1962		1	0	0		
+21	09	1962	ex C1a	5	0	1	ex	Commune/C1a.txt
+22	09	1962		5	0	0		
+23	09	1962		5	0	0		
+24	09	1962		1	0	0		
+25	09	1962		1	0	0		
+26	09	1962		1	0	0		
+27	09	1962	vide C3a	2.2	0	1	vide	Commune/C3a.txt
+28	09	1962	vide C2a	6	0	1	vide	Commune/C2a.txt
+29	09	1962	ex Sancti/05-08	6	0	1	ex	Sancti/05-08.txt
+30	09	1962		5	0	0		
+01	10	1962		1	0	0		
+02	10	1962	vide C4	4	0	1	vide	Commune/C4.txt
+03	10	1962	vide C6a	3	0	1	vide	Commune/C6a.txt
+04	10	1962	vide C5	4	0	1	vide	Commune/C5.txt
+05	10	1962		1	0	0		
+06	10	1962	vide C5	5	0	1	vide	Commune/C5.txt
+07	10	1962		5	0	0		
+08	10	1962	vide C7a	3	0	1	vide	Commune/C7a.txt
+09	10	1962	vide C5	3	0	1	vide	Commune/C5.txt
+10	10	1962	vide C5	2.2	0	1	vide	Commune/C5.txt
+11	10	1962	ex C11	5	0	1	ex	Commune/C11.txt
+12	10	1962		1	0	0		
+13	10	1962	vide C5	5	0	1	vide	Commune/C5.txt
+14	10	1962		5	0	0		
+15	10	1962	vide C6a	3	0	1	vide	Commune/C6a.txt
+16	10	1962	vide C7a	2.2	0	1	vide	Commune/C7a.txt
+17	10	1962	vide C6a	3	0	1	vide	Commune/C6a.txt
+18	10	1962	ex C1a	5	0	1	ex	Commune/C1a.txt
+19	10	1962	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+20	10	1962	vide C5	5	0	1	vide	Commune/C5.txt
+21	10	1962		5	0	0		
+22	10	1962		1	0	0		
+23	10	1962	vide C4-1	3	0	1	vide	Commune/C4-1.txt
+24	10	1962	ex Sancti/05-08	4	0	1	ex	Sancti/05-08.txt
+25	10	1962		1	0	0		
+26	10	1962		1	0	0		
+27	10	1962	vide C10	6.5	0	0	vide	Commune/C10.txt
+28	10	1962		6.5	0	1		
+29	10	1962		1	0	0		
+30	10	1962		1	0	0		
+31	10	1962		6.4	0	0		
+01	11	1962	vide C3	6.4	0	1	vide	Commune/C3.txt
+02	11	1962	ex C9	6	0	1	ex	Commune/C9.txt
+03	11	1962	vide C10	5	0	0	vide	Commune/C10.txt
+04	11	1962		5	0	0		
+05	11	1962		1	0	0		
+06	11	1962		1	0	0		
+07	11	1962		1	0	0		
+08	11	1962		1	0	0		
+09	11	1962	ex C8	5	0	1	ex	Commune/C8.txt
+10	11	1962	vide C5	5	0	1	vide	Commune/C5.txt
+11	11	1962		5	0	0		
+12	11	1962	vide C2b-1	2.2	0	1	vide	Commune/C2b-1.txt
+13	11	1962	vide C5-1	2.2	0	1	vide	Commune/C5-1.txt
+14	11	1962	vide C2	3	0	1	vide	Commune/C2.txt
+15	11	1962	vide C4a	3	0	1	vide	Commune/C4a.txt
+16	11	1962	vide C6a	3	0	1	vide	Commune/C6a.txt
+17	11	1962	vide C4	5	0	1	vide	Commune/C4.txt
+18	11	1962		5	0	0		
+19	11	1962	vide C7a	3	0	1	vide	Commune/C7a.txt
+20	11	1962	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+21	11	1962	vide C11	3	0	1	vide	Commune/C11.txt
+22	11	1962	vide C6	3	0	1	vide	Commune/C6.txt
+23	11	1962	vide C2b	3	0	1	vide	Commune/C2b.txt
+24	11	1962	vide C5a	5	0	1	vide	Commune/C5a.txt
+25	11	1962		5	0	0		
+26	11	1962	vide C5b	3	0	1	vide	Commune/C5b.txt
+27	11	1962		1	0	0		
+28	11	1962		1	0	0		
+29	11	1962		1	0	0		
+30	11	1962	ex C1	5	0	1	ex	Commune/C1.txt
+01	12	1962	vide C10	6.9	0	0	vide	Commune/C10.txt
+02	12	1962		6.9	0	0		
+03	12	1962	vide C5-1	4	0	1	vide	Commune/C5-1.txt
+04	12	1962	vide C4a	3	0	1	vide	Commune/C4a.txt
+05	12	1962		2.1	0	0		
+06	12	1962	vide C4	3	0	1	vide	Commune/C4.txt
+07	12	1962	vide C4a	6.01	0	1	vide	Commune/C4a.txt
+08	12	1962	ex C11	6.01	0	1	ex	Commune/C11.txt
+09	12	1962		6.01	0	0		
+10	12	1962		2.1	0	0		
+11	12	1962	vide C4b	3	0	1	vide	Commune/C4b.txt
+12	12	1962		2.1	0	0		
+13	12	1962	vide C6	3	0	1	vide	Commune/C6.txt
+14	12	1962		2.1	0	0		
+15	12	1962		6.01	0	0		
+16	12	1962		6.01	0	0		
+17	12	1962		4.9	0	0		
+18	12	1962		4.9	0	0		
+19	12	1962		4.9	0	0		
+20	12	1962		4.9	0	0		
+21	12	1962	ex C1	5	0	1	ex	Commune/C1.txt
+22	12	1962		6.01	0	0		
+23	12	1962		6.01	0	0		
+24	12	1962		6.01	0	0		
+25	12	1962		7	0	1		
+26	12	1962	ex C2a	5.4	0	1	ex	Commune/C2a.txt
+27	12	1962	ex C1	5.4	0	1	ex	Commune/C1.txt
+28	12	1962	ex C3	5.4	0	1	ex	Commune/C3.txt
+29	12	1962	ex Sancti/12-25	5.4	0	0	ex	Sancti/12-25.txt
+30	12	1962	ex Sancti/12-25	5.4	0	0	ex	Sancti/12-25.txt
+31	12	1962	ex Sancti/12-25	6	0	0	ex	Sancti/12-25.txt
+01	01	1990	ex Sancti/12-25	6	0	1	ex	Sancti/12-25.txt
+02	01	1990		5	0	0		
+03	01	1990	vide Sancti/01-01	1.2	0	0	vide	Sancti/01-01.txt
+04	01	1990	vide Sancti/01-01	1.2	0	0	vide	Sancti/01-01.txt
+05	01	1990	vide Sancti/01-01	6.5	0	0	vide	Sancti/01-01.txt
+06	01	1990		5	0	1		
+07	01	1990		5	0	0		
+08	01	1990	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+09	01	1990	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+10	01	1990	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+11	01	1990	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+12	01	1990	vide Sancti/01-06	1.8	0	1	vide	Sancti/01-06.txt
+13	01	1990	ex Sancti/01-06	5	0	1	ex	Sancti/01-06.txt
+14	01	1990		5	0	0		
+15	01	1990	vide C5	3	0	1	vide	Commune/C5.txt
+16	01	1990	vide C2b	2.2	0	1	vide	Commune/C2b.txt
+17	01	1990	vide C5b	3	0	1	vide	Commune/C5b.txt
+18	01	1990		6	0	0		
+19	01	1990	ex C4	6	0	1	ex	Commune/C4.txt
+20	01	1990	vide C3	5	0	1	vide	Commune/C3.txt
+21	01	1990		5	0	0		
+22	01	1990	vide C3	2.2	0	1	vide	Commune/C3.txt
+23	01	1990	vide C5	2.2	0	1	vide	Commune/C5.txt
+24	01	1990	vide C2	3	0	1	vide	Commune/C2.txt
+25	01	1990	ex Sancti/01-25	4	0	1	ex	Sancti/01-25.txt
+26	01	1990	vide C2-1	3	0	1	vide	Commune/C2-1.txt
+27	01	1990	vide C4a	5	0	1	vide	Commune/C4a.txt
+28	01	1990		5	0	0		
+29	01	1990	vide C4a	3	0	1	vide	Commune/C4a.txt
+30	01	1990	vide C6	2.2	0	1	vide	Commune/C6.txt
+31	01	1990	vide C5	3	0	1	vide	Commune/C5.txt
+01	02	1990	vide C2	3	0	1	vide	Commune/C2.txt
+02	02	1990	ex C11	5.1	0	1	ex	Commune/C11.txt
+03	02	1990	vide C10c	5	0	0	vide	Commune/C10c.txt
+04	02	1990		5	0	0		
+05	02	1990	vide C6	3	0	1	vide	Commune/C6.txt
+06	02	1990	vide C4	3	0	1	vide	Commune/C4.txt
+07	02	1990	vide C5b	3	0	1	vide	Commune/C5b.txt
+08	02	1990	vide C5	3	0	1	vide	Commune/C5.txt
+09	02	1990	vide C4a	3	0	1	vide	Commune/C4a.txt
+10	02	1990	vide C6a	5	0	1	vide	Commune/C6a.txt
+11	02	1990		5	0	0		
+12	02	1990	vide C5c	3	0	1	vide	Commune/C5c.txt
+13	02	1990		1	0	0		
+14	02	1990		1	0	0		
+15	02	1990		1	0	0		
+16	02	1990		1	0	0		
+17	02	1990	vide C10c	5	0	0	vide	Commune/C10c.txt
+18	02	1990		5	0	0		
+19	02	1990		1	0	0		
+20	02	1990		1	0	0		
+21	02	1990		1	0	0		
+22	02	1990	ex C4	5	0	1	ex	Commune/C4.txt
+23	02	1990	vide C4a	3	0	1	vide	Commune/C4a.txt
+24	02	1990	ex C1	5	0	1	ex	Commune/C1.txt
+25	02	1990		5	0	0		
+26	02	1990		1	0	0		
+27	02	1990	vide C5	3	0	1	vide	Commune/C5.txt
+28	02	1990		7	0	0		
+01	03	1990		3.9	0	0		
+02	03	1990		3.9	0	0		
+03	03	1990		6.9	0	0		
+04	03	1990		6.9	0	0		
+05	03	1990		3.9	0	0		
+06	03	1990		3.9	0	0		
+07	03	1990		4.9	0	0		
+08	03	1990		3.9	0	0		
+09	03	1990		4.9	0	0		
+10	03	1990		6.9	0	0		
+11	03	1990		6.9	0	0		
+12	03	1990		3.9	0	0		
+13	03	1990		3.9	0	0		
+14	03	1990		3.9	0	0		
+15	03	1990		3.9	0	0		
+16	03	1990		3.9	0	0		
+17	03	1990		6.9	0	0		
+18	03	1990		6.9	0	0		
+19	03	1990		6	0	1		
+20	03	1990		3.9	0	0		
+21	03	1990		3.9	0	0		
+22	03	1990		3.9	0	0		
+23	03	1990		3.9	0	0		
+24	03	1990		6.9	0	0		
+25	03	1990		6.9	0	0		
+26	03	1990	ex C11	6	0	1	ex	Commune/C11.txt
+27	03	1990		3.9	0	0		
+28	03	1990		3.9	0	0		
+29	03	1990		3.9	0	0		
+30	03	1990		3.9	0	0		
+31	03	1990		6	0	0		
+01	04	1990		6	0	0		
+02	04	1990		3.9	0	0		
+03	04	1990		3.9	0	0		
+04	04	1990		3.9	0	0		
+05	04	1990		6	0	0		
+06	04	1990		6	0	0		
+07	04	1990		6	0	0		
+08	04	1990		6	0	0		
+09	04	1990		7	0	0		
+10	04	1990		7	0	0		
+11	04	1990		7	0	0		
+12	04	1990		7	0	0		
+13	04	1990		7	0	0		
+14	04	1990		7	0	0		
+15	04	1990		7	1	0		
+16	04	1990	ex Pasc0-0	7	1	0	ex	Tempora/Pasc0-0.txt
+17	04	1990	ex Pasc0-0	7	1	0	ex	Tempora/Pasc0-0.txt
+18	04	1990	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+19	04	1990	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+20	04	1990	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+21	04	1990	ex Pasc0-0	6	1	0	ex	Tempora/Pasc0-0.txt
+22	04	1990		6	1	0		
+23	04	1990		1	1	0		
+24	04	1990	vide C2a	3	1	1	vide	Commune/C2ap.txt
+25	04	1990	ex C1a	5	1	1	ex	Commune/C1ap.txt
+26	04	1990	vide C3b	2.5	1	1	vide	Commune/C3bp.txt
+27	04	1990	vide C5a	3	1	1	vide	Commune/C5a.txt
+28	04	1990	vide C5	5	1	1	vide	Commune/C5.txt
+29	04	1990		5	1	0		
+30	04	1990	vide C6a	6	1	1	vide	Commune/C6a.txt
+01	05	1990		6	1	1		
+02	05	1990	vide C4a	3	1	1	vide	Commune/C4a.txt
+03	05	1990		1	1	0		
+04	05	1990	vide C7a	3	1	1	vide	Commune/C7a.txt
+07	05	1990	vide C2-1	3	1	1	vide	Commune/C2-1p.txt
+08	05	1990		1	1	0		
+09	05	1990	vide C4a	3	1	1	vide	Commune/C4a.txt
+10	05	1990	vide C4	3	1	1	vide	Commune/C4.txt
+11	05	1990	ex C1	5	1	1	ex	Commune/C1p.txt
+12	05	1990	vide C3a-1	5	1	1	vide	Commune/C3a-1p.txt
+13	05	1990		5	1	0		
+14	05	1990		1	1	0		
+15	05	1990	vide C5	3	1	1	vide	Commune/C5.txt
+16	05	1990	vide C4	2.2	1	1	vide	Commune/C4.txt
+17	05	1990	vide C5	3	1	1	vide	Commune/C5.txt
+18	05	1990	vide C2a	3	1	1	vide	Commune/C2ap.txt
+19	05	1990	vide C4b	5	1	1	vide	Commune/C4b.txt
+20	05	1990		5	1	0		
+21	05	1990		1	1	0		
+22	05	1990		1	1	0		
+23	05	1990		7	1	0		
+24	05	1990		7	1	0		
+25	05	1990	vide C4b	3	1	1	vide	Commune/C4b.txt
+26	05	1990	vide C5	5	1	1	vide	Commune/C5.txt
+27	05	1990	vide Tempora/Pasc5-4	5	1	0	vide	Tempora/Pasc5-4.txt
+28	05	1990	vide C4-1	3	1	1	vide	Commune/C4-1.txt
+29	05	1990	vide C6a	2.2	1	1	vide	Commune/C6a.txt
+30	05	1990	vide Tempora/Pasc5-4	1	1	0	vide	Tempora/Pasc5-4.txt
+31	05	1990	ex C11	5	1	1	ex	Commune/C11.txt
+01	06	1990	vide C6a	3	1	1	vide	Commune/C6a.txt
+02	06	1990	vide Tempora/Pasc5-4	7	1	0	vide	Tempora/Pasc5-4.txt
+03	06	1990		7	1	0		
+04	06	1990	ex Pasc7-0	7	1	0	ex	Tempora/Pasc7-0.txt
+05	06	1990	ex Pasc7-0	7	1	0	ex	Tempora/Pasc7-0.txt
+06	06	1990	ex Pasc7-0	6	1	0	ex	Tempora/Pasc7-0.txt
+07	06	1990	ex Pasc7-0	6	1	0	ex	Tempora/Pasc7-0.txt
+08	06	1990	ex Pasc7-0	6.9	1	0	ex	Tempora/Pasc7-0.txt
+09	06	1990	ex Pasc7-0	7	0	0	ex	Tempora/Pasc7-0.txt
+10	06	1990		7	0	0		
+11	06	1990	vide C1	3	0	1	vide	Commune/C1.txt
+12	06	1990	vide C5	3	0	1	vide	Commune/C5.txt
+13	06	1990	vide C5a	7	0	1	vide	Commune/C5a.txt
+14	06	1990		7	0	0		
+15	06	1990		1	0	0		
+16	06	1990	vide C10	5	0	0	vide	Commune/C10.txt
+17	06	1990		5	0	0		
+18	06	1990	vide C5a	3	0	1	vide	Commune/C5a.txt
+19	06	1990	vide C6a	3	0	1	vide	Commune/C6a.txt
+20	06	1990		1	0	0		
+21	06	1990	vide C5	6	0	1	vide	Commune/C5.txt
+22	06	1990		6	0	0		
+23	06	1990	vide C10	6	0	0	vide	Commune/C10.txt
+24	06	1990		6	0	1		
+25	06	1990	vide C5b	3	0	1	vide	Commune/C5b.txt
+26	06	1990	vide C3	3	0	1	vide	Commune/C3.txt
+27	06	1990		1	0	0		
+28	06	1990		6	0	0		
+29	06	1990	ex C1	6	0	1	ex	Commune/C1.txt
+30	06	1990	vide C1	6	0	1	vide	Commune/C1.txt
+01	07	1990		6	0	1		
+02	07	1990	ex C11	5	0	1	ex	Commune/C11.txt
+03	07	1990	vide C2	3	0	1	vide	Commune/C2.txt
+04	07	1990		1	0	0		
+05	07	1990	vide C5	3	0	1	vide	Commune/C5.txt
+06	07	1990		1	0	0		
+07	07	1990	vide C4-1	5	0	1	vide	Commune/C4-1.txt
+08	07	1990		5	0	0		
+09	07	1990		1	0	0		
+10	07	1990	vide C3	2.2	0	1	vide	Commune/C3.txt
+11	07	1990		1	0	0		
+12	07	1990	vide C5b	3	0	1	vide	Commune/C5b.txt
+13	07	1990		1	0	0		
+14	07	1990	vide C4a	5	0	1	vide	Commune/C4a.txt
+15	07	1990		5	0	0		
+16	07	1990		1	0	0		
+17	07	1990		1	0	0		
+18	07	1990	vide C5	3	0	1	vide	Commune/C5.txt
+19	07	1990	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+20	07	1990	vide C5	3	0	1	vide	Commune/C5.txt
+21	07	1990	vide C5a	5	0	1	vide	Commune/C5a.txt
+22	07	1990		5	0	0		
+23	07	1990	vide C2-1	3	0	1	vide	Commune/C2-1.txt
+24	07	1990		1	0	0		
+25	07	1990	ex C1	5	0	1	ex	Commune/C1.txt
+26	07	1990	ex C7a	5	0	1	ex	Commune/C7a.txt
+27	07	1990		1	0	0		
+28	07	1990	vide C3	5	0	1	vide	Commune/C3.txt
+29	07	1990		5	0	0		
+30	07	1990		1	0	0		
+31	07	1990	vide C5	4	0	1	vide	Commune/C5.txt
+01	08	1990		1	0	0		
+02	08	1990	vide C4a	3	0	1	vide	Commune/C4a.txt
+03	08	1990		1	0	0		
+04	08	1990	vide C5	5	0	1	vide	Commune/C5.txt
+05	08	1990		5	0	0		
+06	08	1990		5	0	1		
+07	08	1990	vide C5	3	0	1	vide	Commune/C5.txt
+08	08	1990	vide C5	3	0	1	vide	Commune/C5.txt
+09	08	1990		3	0	1		
+10	08	1990	ex C2a	5	0	1	ex	Commune/C2a.txt
+11	08	1990	vide C10	5	0	0	vide	Commune/C10.txt
+12	08	1990		5	0	0		
+13	08	1990		1	0	0		
+14	08	1990		6.5	0	0		
+15	08	1990	ex C11	6.5	0	1	ex	Commune/C11.txt
+16	08	1990	ex C5	5	0	1	ex	Commune/C5.txt
+17	08	1990	vide C5	3	0	1	vide	Commune/C5.txt
+18	08	1990	vide C10	5	0	0	vide	Commune/C10.txt
+19	08	1990		5	0	0		
+20	08	1990	vide C5a	3	0	1	vide	Commune/C5a.txt
+21	08	1990	vide C7a	3	0	1	vide	Commune/C7a.txt
+22	08	1990	ex C11	5	0	1	ex	Commune/C11.txt
+23	08	1990	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+24	08	1990	ex C1	5	0	1	ex	Commune/C1.txt
+25	08	1990	vide C5	5	0	1	vide	Commune/C5.txt
+26	08	1990		5	0	0		
+27	08	1990	vide C5	3	0	1	vide	Commune/C5.txt
+28	08	1990	vide C4a	3	0	1	vide	Commune/C4a.txt
+29	08	1990	vide C2a	3	0	1	vide	Commune/C2a.txt
+30	08	1990	vide C6a	3	0	1	vide	Commune/C6a.txt
+31	08	1990	vide C5	3	0	1	vide	Commune/C5.txt
+01	09	1990	vide C10	5	0	0	vide	Commune/C10.txt
+02	09	1990		6	0	0		
+03	09	1990	ex C4	6	0	1	ex	Commune/C4.txt
+04	09	1990		1	0	0		
+05	09	1990	vide C4	2.2	0	1	vide	Commune/C4.txt
+06	09	1990		1	0	0		
+07	09	1990		1	0	0		
+08	09	1990	ex C11	5	0	1	ex	Commune/C11.txt
+09	09	1990		5	0	0		
+10	09	1990	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+11	09	1990		1	0	0		
+12	09	1990	vide C11	3	0	1	vide	Commune/C11.txt
+13	09	1990		1	0	0		
+14	09	1990	ex Sancti/05-03	6	0	1	ex	Sancti/05-03.txt
+15	09	1990	ex C11	6	0	1	ex	Commune/C11.txt
+16	09	1990		5	0	0		
+17	09	1990		1	0	0		
+18	09	1990	vide C5	3	0	1	vide	Commune/C5.txt
+19	09	1990		4.9	0	0		
+20	09	1990		1	0	0		
+21	09	1990	ex C1a	5	0	1	ex	Commune/C1a.txt
+22	09	1990		5	0	0		
+23	09	1990		5	0	0		
+24	09	1990		1	0	0		
+25	09	1990		1	0	0		
+26	09	1990		1	0	0		
+27	09	1990	vide C3a	2.2	0	1	vide	Commune/C3a.txt
+28	09	1990	vide C2a	6	0	1	vide	Commune/C2a.txt
+29	09	1990	ex Sancti/05-08	6	0	1	ex	Sancti/05-08.txt
+30	09	1990		5	0	0		
+01	10	1990		1	0	0		
+02	10	1990	vide C4	4	0	1	vide	Commune/C4.txt
+03	10	1990	vide C6a	3	0	1	vide	Commune/C6a.txt
+04	10	1990	vide C5	4	0	1	vide	Commune/C5.txt
+05	10	1990		1	0	0		
+06	10	1990	vide C5	5	0	1	vide	Commune/C5.txt
+07	10	1990		5	0	0		
+08	10	1990	vide C7a	3	0	1	vide	Commune/C7a.txt
+09	10	1990	vide C5	3	0	1	vide	Commune/C5.txt
+10	10	1990	vide C5	2.2	0	1	vide	Commune/C5.txt
+11	10	1990	ex C11	5	0	1	ex	Commune/C11.txt
+12	10	1990		1	0	0		
+13	10	1990	vide C5	5	0	1	vide	Commune/C5.txt
+14	10	1990		5	0	0		
+15	10	1990	vide C6a	3	0	1	vide	Commune/C6a.txt
+16	10	1990	vide C7a	2.2	0	1	vide	Commune/C7a.txt
+17	10	1990	vide C6a	3	0	1	vide	Commune/C6a.txt
+18	10	1990	ex C1a	5	0	1	ex	Commune/C1a.txt
+19	10	1990	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+20	10	1990	vide C5	5	0	1	vide	Commune/C5.txt
+21	10	1990		5	0	0		
+22	10	1990		1	0	0		
+23	10	1990	vide C4-1	3	0	1	vide	Commune/C4-1.txt
+24	10	1990	ex Sancti/05-08	4	0	1	ex	Sancti/05-08.txt
+25	10	1990		1	0	0		
+26	10	1990		1	0	0		
+27	10	1990	vide C10	6.5	0	0	vide	Commune/C10.txt
+28	10	1990		6.5	0	1		
+29	10	1990		1	0	0		
+30	10	1990		1	0	0		
+31	10	1990		6.4	0	0		
+01	11	1990	vide C3	6.4	0	1	vide	Commune/C3.txt
+02	11	1990	ex C9	6	0	1	ex	Commune/C9.txt
+03	11	1990	vide C10	5	0	0	vide	Commune/C10.txt
+04	11	1990		5	0	0		
+05	11	1990		1	0	0		
+06	11	1990		1	0	0		
+07	11	1990		1	0	0		
+08	11	1990		1	0	0		
+09	11	1990	ex C8	5	0	1	ex	Commune/C8.txt
+10	11	1990	vide C5	5	0	1	vide	Commune/C5.txt
+11	11	1990		5	0	0		
+12	11	1990	vide C2b-1	2.2	0	1	vide	Commune/C2b-1.txt
+13	11	1990	vide C5-1	2.2	0	1	vide	Commune/C5-1.txt
+14	11	1990	vide C2	3	0	1	vide	Commune/C2.txt
+15	11	1990	vide C4a	3	0	1	vide	Commune/C4a.txt
+16	11	1990	vide C6a	3	0	1	vide	Commune/C6a.txt
+17	11	1990	vide C4	5	0	1	vide	Commune/C4.txt
+18	11	1990		5	0	0		
+19	11	1990	vide C7a	3	0	1	vide	Commune/C7a.txt
+20	11	1990	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+21	11	1990	vide C11	3	0	1	vide	Commune/C11.txt
+22	11	1990	vide C6	3	0	1	vide	Commune/C6.txt
+23	11	1990	vide C2b	3	0	1	vide	Commune/C2b.txt
+24	11	1990	vide C5a	5	0	1	vide	Commune/C5a.txt
+25	11	1990		5	0	0		
+26	11	1990	vide C5b	3	0	1	vide	Commune/C5b.txt
+27	11	1990		1	0	0		
+28	11	1990		1	0	0		
+29	11	1990		1	0	0		
+30	11	1990	ex C1	5	0	1	ex	Commune/C1.txt
+01	12	1990	vide C10	6.9	0	0	vide	Commune/C10.txt
+02	12	1990		6.9	0	0		
+03	12	1990	vide C5-1	4	0	1	vide	Commune/C5-1.txt
+04	12	1990	vide C4a	3	0	1	vide	Commune/C4a.txt
+05	12	1990		2.1	0	0		
+06	12	1990	vide C4	3	0	1	vide	Commune/C4.txt
+07	12	1990	vide C4a	6.01	0	1	vide	Commune/C4a.txt
+08	12	1990	ex C11	6.01	0	1	ex	Commune/C11.txt
+09	12	1990		6.01	0	0		
+10	12	1990		2.1	0	0		
+11	12	1990	vide C4b	3	0	1	vide	Commune/C4b.txt
+12	12	1990		2.1	0	0		
+13	12	1990	vide C6	3	0	1	vide	Commune/C6.txt
+14	12	1990		2.1	0	0		
+15	12	1990		6.01	0	0		
+16	12	1990		6.01	0	0		
+17	12	1990		4.9	0	0		
+18	12	1990		4.9	0	0		
+19	12	1990		4.9	0	0		
+20	12	1990		4.9	0	0		
+21	12	1990	ex C1	5	0	1	ex	Commune/C1.txt
+22	12	1990		6.01	0	0		
+23	12	1990		6.01	0	0		
+24	12	1990		6.01	0	0		
+25	12	1990		7	0	1		
+26	12	1990	ex C2a	5.4	0	1	ex	Commune/C2a.txt
+27	12	1990	ex C1	5.4	0	1	ex	Commune/C1.txt
+28	12	1990	ex C3	5.4	0	1	ex	Commune/C3.txt
+29	12	1990	ex Sancti/12-25	5.4	0	0	ex	Sancti/12-25.txt
+30	12	1990	ex Sancti/12-25	5.4	0	0	ex	Sancti/12-25.txt
+31	12	1990	ex Sancti/12-25	6	0	0	ex	Sancti/12-25.txt
+01	01	2000	ex Sancti/12-25	6	0	1	ex	Sancti/12-25.txt
+02	01	2000		5	0	0		
+03	01	2000	vide Sancti/01-01	1.2	0	0	vide	Sancti/01-01.txt
+04	01	2000	vide Sancti/01-01	1.2	0	0	vide	Sancti/01-01.txt
+05	01	2000	vide Sancti/01-01	6.5	0	0	vide	Sancti/01-01.txt
+06	01	2000		6.5	0	1		
+07	01	2000	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+08	01	2000	vide C10b	5	0	0	vide	Commune/C10b.txt
+09	01	2000		5	0	0		
+10	01	2000	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+11	01	2000	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+12	01	2000	vide Sancti/01-06	1.8	0	1	vide	Sancti/01-06.txt
+13	01	2000	ex Sancti/01-06	5	0	1	ex	Sancti/01-06.txt
+14	01	2000	vide C4a	3	0	1	vide	Commune/C4a.txt
+15	01	2000	vide C5	5	0	1	vide	Commune/C5.txt
+16	01	2000		5	0	0		
+17	01	2000	vide C5b	3	0	1	vide	Commune/C5b.txt
+18	01	2000		6	0	0		
+19	01	2000	ex C4	6	0	1	ex	Commune/C4.txt
+20	01	2000	vide C3	3	0	1	vide	Commune/C3.txt
+21	01	2000	vide C6-1	3	0	1	vide	Commune/C6-1.txt
+22	01	2000	vide C3	5	0	1	vide	Commune/C3.txt
+23	01	2000		5	0	0		
+24	01	2000	vide C2	3	0	1	vide	Commune/C2.txt
+25	01	2000	ex Sancti/01-25	4	0	1	ex	Sancti/01-25.txt
+26	01	2000	vide C2-1	3	0	1	vide	Commune/C2-1.txt
+27	01	2000	vide C4a	3	0	1	vide	Commune/C4a.txt
+28	01	2000	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+29	01	2000	vide C4a	5	0	1	vide	Commune/C4a.txt
+30	01	2000		5	0	0		
+31	01	2000	vide C5	3	0	1	vide	Commune/C5.txt
+01	02	2000	vide C2	3	0	1	vide	Commune/C2.txt
+02	02	2000	ex C11	5.1	0	1	ex	Commune/C11.txt
+03	02	2000		1	0	0		
+04	02	2000	vide C4	3	0	1	vide	Commune/C4.txt
+05	02	2000	vide C6	5	0	1	vide	Commune/C6.txt
+06	02	2000		5	0	0		
+07	02	2000	vide C5b	3	0	1	vide	Commune/C5b.txt
+08	02	2000	vide C5	3	0	1	vide	Commune/C5.txt
+09	02	2000	vide C4a	3	0	1	vide	Commune/C4a.txt
+10	02	2000	vide C6a	3	0	1	vide	Commune/C6a.txt
+11	02	2000	ex C11	3	0	1	ex	Commune/C11.txt
+12	02	2000	vide C5c	5	0	1	vide	Commune/C5c.txt
+13	02	2000		5	0	0		
+14	02	2000		1	0	0		
+15	02	2000		1	0	0		
+16	02	2000		1	0	0		
+17	02	2000		1	0	0		
+18	02	2000		1	0	0		
+19	02	2000	vide C10c	5	0	0	vide	Commune/C10c.txt
+20	02	2000		5	0	0		
+21	02	2000		1	0	0		
+22	02	2000	ex C4	5	0	1	ex	Commune/C4.txt
+23	02	2000	vide C4a	3	0	1	vide	Commune/C4a.txt
+24	02	2000		1	0	0		
+25	02	2000	ex C1	5	0	1	ex	Commune/C1.txt
+26	02	2000	vide C10c	5	0	0	vide	Commune/C10c.txt
+27	02	2000		5	0	0		
+28	02	2000	vide C5	3	0	1	vide	Commune/C5.txt
+29	02	2000		1	0	0		
+01	03	2000		1	0	0		
+02	03	2000		1	0	0		
+03	03	2000		1	0	0		
+04	03	2000	vide C5	5	0	1	vide	Commune/C5.txt
+05	03	2000		5	0	0		
+06	03	2000	vide C7b	3	0	1	vide	Commune/C7b.txt
+07	03	2000	vide C5a	3	0	1	vide	Commune/C5a.txt
+08	03	2000		7	0	0		
+09	03	2000		3.9	0	0		
+10	03	2000		3.9	0	0		
+11	03	2000		6.9	0	0		
+12	03	2000		6.9	0	0		
+13	03	2000		3.9	0	0		
+14	03	2000		3.9	0	0		
+15	03	2000		4.9	0	0		
+16	03	2000		3.9	0	0		
+17	03	2000		4.9	0	0		
+18	03	2000		6.9	0	0		
+19	03	2000		6.9	0	0		
+20	03	2000		6	0	1		
+21	03	2000		3.9	0	0		
+22	03	2000		3.9	0	0		
+23	03	2000		3.9	0	0		
+24	03	2000		6	0	0		
+25	03	2000	ex C11	6.9	0	1	ex	Commune/C11.txt
+26	03	2000		6.9	0	0		
+27	03	2000		3.9	0	0		
+28	03	2000		3.9	0	0		
+29	03	2000		3.9	0	0		
+30	03	2000		3.9	0	0		
+31	03	2000		3.9	0	0		
+01	04	2000		6.9	0	0		
+02	04	2000		6.9	0	0		
+03	04	2000		3.9	0	0		
+04	04	2000		3.9	0	0		
+05	04	2000		3.9	0	0		
+06	04	2000		3.9	0	0		
+07	04	2000		3.9	0	0		
+08	04	2000		6	0	0		
+09	04	2000		6	0	0		
+10	04	2000		3.9	0	0		
+11	04	2000		3.9	0	0		
+12	04	2000		3.9	0	0		
+13	04	2000		6	0	0		
+14	04	2000		6	0	0		
+15	04	2000		6	0	0		
+16	04	2000		6	0	0		
+17	04	2000		7	0	0		
+18	04	2000		7	0	0		
+19	04	2000		7	0	0		
+20	04	2000		7	0	0		
+21	04	2000		7	0	0		
+22	04	2000		7	0	0		
+23	04	2000		7	1	0		
+24	04	2000	ex Pasc0-0	7	1	0	ex	Tempora/Pasc0-0.txt
+25	04	2000	ex Pasc0-0	7	1	0	ex	Tempora/Pasc0-0.txt
+26	04	2000	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+27	04	2000	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+28	04	2000	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+29	04	2000	ex Pasc0-0	6	1	0	ex	Tempora/Pasc0-0.txt
+30	04	2000		6	1	0		
+01	05	2000		6	1	1		
+02	05	2000	vide C4a	3	1	1	vide	Commune/C4a.txt
+03	05	2000		1	1	0		
+04	05	2000	vide C7a	3	1	1	vide	Commune/C7a.txt
+07	05	2000		5	1	0		
+08	05	2000		1	1	0		
+09	05	2000	vide C4a	3	1	1	vide	Commune/C4a.txt
+10	05	2000	vide C4	3	1	1	vide	Commune/C4.txt
+11	05	2000	ex C1	5	1	1	ex	Commune/C1p.txt
+12	05	2000	vide C3a-1	2.2	1	1	vide	Commune/C3a-1p.txt
+13	05	2000	vide C4a	5	1	1	vide	Commune/C4a.txt
+14	05	2000		5	1	0		
+15	05	2000	vide C5	3	1	1	vide	Commune/C5.txt
+16	05	2000	vide C4	2.2	1	1	vide	Commune/C4.txt
+17	05	2000	vide C5	3	1	1	vide	Commune/C5.txt
+18	05	2000	vide C2a	3	1	1	vide	Commune/C2ap.txt
+19	05	2000	vide C4b	3	1	1	vide	Commune/C4b.txt
+20	05	2000	vide C5	5	1	1	vide	Commune/C5.txt
+21	05	2000		5	1	0		
+22	05	2000		1	1	0		
+23	05	2000		1	1	0		
+24	05	2000		1	1	0		
+25	05	2000	vide C4b	3	1	1	vide	Commune/C4b.txt
+26	05	2000	vide C5	3	1	1	vide	Commune/C5.txt
+27	05	2000	vide C5a	5	1	1	vide	Commune/C5a.txt
+28	05	2000		5	1	0		
+29	05	2000	vide C6a	2.2	1	1	vide	Commune/C6a.txt
+30	05	2000		1	1	0		
+31	05	2000		7	1	0		
+01	06	2000		7	1	0		
+02	06	2000	vide Tempora/Pasc5-4	1	1	0	vide	Tempora/Pasc5-4.txt
+03	06	2000	vide C10Pasc	5	1	0	vide	Commune/C10Pasc.txt
+04	06	2000	vide Tempora/Pasc5-4	5	1	0	vide	Tempora/Pasc5-4.txt
+05	06	2000	vide C2	3	1	1	vide	Commune/C2p.txt
+06	06	2000	vide C4	3	1	1	vide	Commune/C4.txt
+07	06	2000	vide Tempora/Pasc5-4	1	1	0	vide	Tempora/Pasc5-4.txt
+08	06	2000	vide Tempora/Pasc5-4	1	1	0	vide	Tempora/Pasc5-4.txt
+09	06	2000	vide Tempora/Pasc5-4	1	1	0	vide	Tempora/Pasc5-4.txt
+10	06	2000	vide Tempora/Pasc5-4	7	1	0	vide	Tempora/Pasc5-4.txt
+11	06	2000		7	1	0		
+12	06	2000	ex Pasc7-0	7	1	0	ex	Tempora/Pasc7-0.txt
+13	06	2000	ex Pasc7-0	7	1	0	ex	Tempora/Pasc7-0.txt
+14	06	2000	ex Pasc7-0	6	1	0	ex	Tempora/Pasc7-0.txt
+15	06	2000	ex Pasc7-0	6	1	0	ex	Tempora/Pasc7-0.txt
+16	06	2000	ex Pasc7-0	6.9	1	0	ex	Tempora/Pasc7-0.txt
+17	06	2000	ex Pasc7-0	7	0	0	ex	Tempora/Pasc7-0.txt
+18	06	2000		7	0	0		
+19	06	2000	vide C6a	3	0	1	vide	Commune/C6a.txt
+20	06	2000		1	0	0		
+21	06	2000	vide C5	7	0	1	vide	Commune/C5.txt
+22	06	2000		7	0	0		
+23	06	2000		6	0	0		
+24	06	2000		6	0	1		
+25	06	2000		5	0	0		
+26	06	2000	vide C3	3	0	1	vide	Commune/C3.txt
+27	06	2000		1	0	0		
+28	06	2000		6	0	0		
+29	06	2000	ex C1	6	0	1	ex	Commune/C1.txt
+30	06	2000		6	0	0		
+01	07	2000		6	0	1		
+02	07	2000		5	0	0		
+03	07	2000	vide C2	3	0	1	vide	Commune/C2.txt
+04	07	2000		1	0	0		
+05	07	2000	vide C5	3	0	1	vide	Commune/C5.txt
+06	07	2000		1	0	0		
+07	07	2000	vide C4-1	3	0	1	vide	Commune/C4-1.txt
+08	07	2000	vide C7a	5	0	1	vide	Commune/C7a.txt
+09	07	2000		5	0	0		
+10	07	2000	vide C3	2.2	0	1	vide	Commune/C3.txt
+11	07	2000		1	0	0		
+12	07	2000	vide C5b	3	0	1	vide	Commune/C5b.txt
+13	07	2000		1	0	0		
+14	07	2000	vide C4a	3	0	1	vide	Commune/C4a.txt
+15	07	2000	vide C5	5	0	1	vide	Commune/C5.txt
+16	07	2000		5	0	0		
+17	07	2000		1	0	0		
+18	07	2000	vide C5	3	0	1	vide	Commune/C5.txt
+19	07	2000	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+20	07	2000	vide C5	3	0	1	vide	Commune/C5.txt
+21	07	2000	vide C5a	3	0	1	vide	Commune/C5a.txt
+22	07	2000	vide C7a	5	0	1	vide	Commune/C7a.txt
+23	07	2000		5	0	0		
+24	07	2000		1	0	0		
+25	07	2000	ex C1	5	0	1	ex	Commune/C1.txt
+26	07	2000	ex C7a	5	0	1	ex	Commune/C7a.txt
+27	07	2000		1	0	0		
+28	07	2000	vide C3	3	0	1	vide	Commune/C3.txt
+29	07	2000	vide C6a	5	0	1	vide	Commune/C6a.txt
+30	07	2000		5	0	0		
+31	07	2000	vide C5	4	0	1	vide	Commune/C5.txt
+01	08	2000		1	0	0		
+02	08	2000	vide C4a	3	0	1	vide	Commune/C4a.txt
+03	08	2000		1	0	0		
+04	08	2000	vide C5	4	0	1	vide	Commune/C5.txt
+05	08	2000	vide C11	5	0	1	vide	Commune/C11.txt
+06	08	2000		5	0	1		
+07	08	2000	vide C5	3	0	1	vide	Commune/C5.txt
+08	08	2000	vide C5	3	0	1	vide	Commune/C5.txt
+09	08	2000		3	0	1		
+10	08	2000	ex C2a	5	0	1	ex	Commune/C2a.txt
+11	08	2000		1	0	0		
+12	08	2000	vide C6a	5	0	1	vide	Commune/C6a.txt
+13	08	2000		5	0	0		
+14	08	2000		6.5	0	0		
+15	08	2000	ex C11	6.5	0	1	ex	Commune/C11.txt
+16	08	2000	ex C5	5	0	1	ex	Commune/C5.txt
+17	08	2000	vide C5	3	0	1	vide	Commune/C5.txt
+18	08	2000		1	0	0		
+19	08	2000	vide C5	5	0	1	vide	Commune/C5.txt
+20	08	2000		5	0	0		
+21	08	2000	vide C7a	3	0	1	vide	Commune/C7a.txt
+22	08	2000	ex C11	5	0	1	ex	Commune/C11.txt
+23	08	2000	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+24	08	2000	ex C1	5	0	1	ex	Commune/C1.txt
+25	08	2000	vide C5	3	0	1	vide	Commune/C5.txt
+26	08	2000	vide C10	5	0	0	vide	Commune/C10.txt
+27	08	2000		5	0	0		
+28	08	2000	vide C4a	3	0	1	vide	Commune/C4a.txt
+29	08	2000	vide C2a	3	0	1	vide	Commune/C2a.txt
+30	08	2000	vide C6a	3	0	1	vide	Commune/C6a.txt
+31	08	2000	vide C5	3	0	1	vide	Commune/C5.txt
+01	09	2000		1	0	0		
+02	09	2000	vide C5	6	0	1	vide	Commune/C5.txt
+03	09	2000	ex C4	6	0	1	ex	Commune/C4.txt
+04	09	2000		1	0	0		
+05	09	2000	vide C4	2.2	0	1	vide	Commune/C4.txt
+06	09	2000		1	0	0		
+07	09	2000		1	0	0		
+08	09	2000	ex C11	5	0	1	ex	Commune/C11.txt
+09	09	2000	vide C10	5	0	0	vide	Commune/C10.txt
+10	09	2000		5	0	0		
+11	09	2000		1	0	0		
+12	09	2000	vide C11	3	0	1	vide	Commune/C11.txt
+13	09	2000		1	0	0		
+14	09	2000	ex Sancti/05-03	6	0	1	ex	Sancti/05-03.txt
+15	09	2000	ex C11	6	0	1	ex	Commune/C11.txt
+16	09	2000	vide C3	5	0	1	vide	Commune/C3.txt
+17	09	2000		5	0	0		
+18	09	2000	vide C5	3	0	1	vide	Commune/C5.txt
+19	09	2000	vide C3a-1	3	0	1	vide	Commune/C3a-1.txt
+20	09	2000		4.9	0	0		
+21	09	2000	ex C1a	5	0	1	ex	Commune/C1a.txt
+22	09	2000		4.9	0	0		
+23	09	2000		5	0	0		
+24	09	2000		5	0	0		
+25	09	2000		1	0	0		
+26	09	2000		1	0	0		
+27	09	2000	vide C3a	2.2	0	1	vide	Commune/C3a.txt
+28	09	2000	vide C2a	6	0	1	vide	Commune/C2a.txt
+29	09	2000	ex Sancti/05-08	6	0	1	ex	Sancti/05-08.txt
+30	09	2000	vide C5a	5	0	1	vide	Commune/C5a.txt
+01	10	2000		5	0	0		
+02	10	2000	vide C4	4	0	1	vide	Commune/C4.txt
+03	10	2000	vide C6a	3	0	1	vide	Commune/C6a.txt
+04	10	2000	vide C5	4	0	1	vide	Commune/C5.txt
+05	10	2000		1	0	0		
+06	10	2000	vide C5	3	0	1	vide	Commune/C5.txt
+07	10	2000	ex C11	5	0	1	ex	Commune/C11.txt
+08	10	2000		5	0	0		
+09	10	2000	vide C5	3	0	1	vide	Commune/C5.txt
+10	10	2000	vide C5	2.2	0	1	vide	Commune/C5.txt
+11	10	2000	ex C11	5	0	1	ex	Commune/C11.txt
+12	10	2000		1	0	0		
+13	10	2000	vide C5	2.2	0	1	vide	Commune/C5.txt
+14	10	2000	vide C2b	5	0	1	vide	Commune/C2b.txt
+15	10	2000		5	0	0		
+16	10	2000	vide C7a	2.2	0	1	vide	Commune/C7a.txt
+17	10	2000	vide C6a	3	0	1	vide	Commune/C6a.txt
+18	10	2000	ex C1a	5	0	1	ex	Commune/C1a.txt
+19	10	2000	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+20	10	2000	vide C5	3	0	1	vide	Commune/C5.txt
+21	10	2000	vide C10	5	0	0	vide	Commune/C10.txt
+22	10	2000		5	0	0		
+23	10	2000	vide C4-1	3	0	1	vide	Commune/C4-1.txt
+24	10	2000	ex Sancti/05-08	4	0	1	ex	Sancti/05-08.txt
+25	10	2000		1	0	0		
+26	10	2000		1	0	0		
+27	10	2000		1	0	0		
+28	10	2000	ex C1	6.5	0	1	ex	Commune/C1.txt
+29	10	2000		6.5	0	1		
+30	10	2000		1	0	0		
+31	10	2000		6.4	0	0		
+01	11	2000	vide C3	6.4	0	1	vide	Commune/C3.txt
+02	11	2000	ex C9	6	0	1	ex	Commune/C9.txt
+03	11	2000		1	0	0		
+04	11	2000	vide C4	5	0	1	vide	Commune/C4.txt
+05	11	2000		5	0	0		
+06	11	2000		1	0	0		
+07	11	2000		1	0	0		
+08	11	2000		1	0	0		
+09	11	2000	ex C8	5	0	1	ex	Commune/C8.txt
+10	11	2000	vide C5	3	0	1	vide	Commune/C5.txt
+11	11	2000	vide C4	5	0	1	vide	Commune/C4.txt
+12	11	2000		5	0	0		
+13	11	2000	vide C5-1	2.2	0	1	vide	Commune/C5-1.txt
+14	11	2000	vide C2	3	0	1	vide	Commune/C2.txt
+15	11	2000	vide C4a	3	0	1	vide	Commune/C4a.txt
+16	11	2000	vide C6a	3	0	1	vide	Commune/C6a.txt
+17	11	2000	vide C4	3	0	1	vide	Commune/C4.txt
+18	11	2000	vide C8	5	0	1	vide	Commune/C8.txt
+19	11	2000		5	0	0		
+20	11	2000	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+21	11	2000	vide C11	3	0	1	vide	Commune/C11.txt
+22	11	2000	vide C6	3	0	1	vide	Commune/C6.txt
+23	11	2000	vide C2b	3	0	1	vide	Commune/C2b.txt
+24	11	2000	vide C5a	3	0	1	vide	Commune/C5a.txt
+25	11	2000	vide C6	5	0	1	vide	Commune/C6.txt
+26	11	2000		5	0	0		
+27	11	2000		1	0	0		
+28	11	2000		1	0	0		
+29	11	2000		1	0	0		
+30	11	2000	ex C1	5	0	1	ex	Commune/C1.txt
+01	12	2000		1	0	0		
+02	12	2000	vide C6-1	6.9	0	1	vide	Commune/C6-1.txt
+03	12	2000		6.9	0	0		
+04	12	2000	vide C4a	3	0	1	vide	Commune/C4a.txt
+05	12	2000		2.1	0	0		
+06	12	2000	vide C4	3	0	1	vide	Commune/C4.txt
+07	12	2000	vide C4a	6.01	0	1	vide	Commune/C4a.txt
+08	12	2000	ex C11	6.01	0	1	ex	Commune/C11.txt
+09	12	2000		6.01	0	0		
+10	12	2000		6.01	0	0		
+11	12	2000	vide C4b	3	0	1	vide	Commune/C4b.txt
+12	12	2000		2.1	0	0		
+13	12	2000	vide C6	3	0	1	vide	Commune/C6.txt
+14	12	2000		2.1	0	0		
+15	12	2000		2.1	0	0		
+16	12	2000	vide C2-1	6.01	0	1	vide	Commune/C2-1.txt
+17	12	2000		6.01	0	0		
+18	12	2000		4.9	0	0		
+19	12	2000		4.9	0	0		
+20	12	2000		4.9	0	0		
+21	12	2000	ex C1	5	0	1	ex	Commune/C1.txt
+22	12	2000		4.9	0	0		
+23	12	2000		6.01	0	0		
+24	12	2000		6.01	0	0		
+25	12	2000		7	0	1		
+26	12	2000	ex C2a	5.4	0	1	ex	Commune/C2a.txt
+27	12	2000	ex C1	5.4	0	1	ex	Commune/C1.txt
+28	12	2000	ex C3	5.4	0	1	ex	Commune/C3.txt
+29	12	2000	ex Sancti/12-25	5	0	0	ex	Sancti/12-25.txt
+30	12	2000	ex Sancti/12-25	5.4	0	0	ex	Sancti/12-25.txt
+31	12	2000	ex Sancti/12-25	6	0	0	ex	Sancti/12-25.txt
+01	01	2020	ex Sancti/12-25	6	0	1	ex	Sancti/12-25.txt
+02	01	2020	vide Sancti/01-01	1.2	0	0	vide	Sancti/01-01.txt
+03	01	2020	vide Sancti/01-01	1.2	0	0	vide	Sancti/01-01.txt
+04	01	2020	vide C10b	5	0	0	vide	Commune/C10b.txt
+05	01	2020		6.5	0	0		
+06	01	2020		6.5	0	1		
+07	01	2020	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+08	01	2020	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+09	01	2020	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+10	01	2020	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+11	01	2020	vide C10b	5	0	0	vide	Commune/C10b.txt
+12	01	2020		5	0	0		
+13	01	2020	ex Sancti/01-06	5	0	1	ex	Sancti/01-06.txt
+14	01	2020	vide C4a	3	0	1	vide	Commune/C4a.txt
+15	01	2020	vide C5	3	0	1	vide	Commune/C5.txt
+16	01	2020	vide C2b	2.2	0	1	vide	Commune/C2b.txt
+17	01	2020	vide C5b	3	0	1	vide	Commune/C5b.txt
+18	01	2020	vide C10b	6	0	0	vide	Commune/C10b.txt
+19	01	2020	ex C4	6	0	1	ex	Commune/C4.txt
+20	01	2020	vide C3	3	0	1	vide	Commune/C3.txt
+21	01	2020	vide C6-1	3	0	1	vide	Commune/C6-1.txt
+22	01	2020	vide C3	2.2	0	1	vide	Commune/C3.txt
+23	01	2020	vide C5	2.2	0	1	vide	Commune/C5.txt
+24	01	2020	vide C2	3	0	1	vide	Commune/C2.txt
+25	01	2020	ex Sancti/01-25	5	0	1	ex	Sancti/01-25.txt
+26	01	2020		5	0	0		
+27	01	2020	vide C4a	3	0	1	vide	Commune/C4a.txt
+28	01	2020	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+29	01	2020	vide C4a	3	0	1	vide	Commune/C4a.txt
+30	01	2020	vide C6	2.2	0	1	vide	Commune/C6.txt
+31	01	2020	vide C5	3	0	1	vide	Commune/C5.txt
+01	02	2020	vide C2	5.1	0	1	vide	Commune/C2.txt
+02	02	2020	ex C11	5.1	0	1	ex	Commune/C11.txt
+03	02	2020		1	0	0		
+04	02	2020	vide C4	3	0	1	vide	Commune/C4.txt
+05	02	2020	vide C6	3	0	1	vide	Commune/C6.txt
+06	02	2020	vide C4	3	0	1	vide	Commune/C4.txt
+07	02	2020	vide C5b	3	0	1	vide	Commune/C5b.txt
+08	02	2020	vide C5	5	0	1	vide	Commune/C5.txt
+09	02	2020		5	0	0		
+10	02	2020	vide C6a	3	0	1	vide	Commune/C6a.txt
+11	02	2020	ex C11	3	0	1	ex	Commune/C11.txt
+12	02	2020	vide C5c	3	0	1	vide	Commune/C5c.txt
+13	02	2020		1	0	0		
+14	02	2020		1	0	0		
+15	02	2020	vide C10c	5	0	0	vide	Commune/C10c.txt
+16	02	2020		5	0	0		
+17	02	2020		1	0	0		
+18	02	2020		1	0	0		
+19	02	2020		1	0	0		
+20	02	2020		1	0	0		
+21	02	2020		1	0	0		
+22	02	2020	ex C4	5	0	1	ex	Commune/C4.txt
+23	02	2020		5	0	0		
+24	02	2020		1	0	0		
+25	02	2020	ex C1	5	0	1	ex	Commune/C1.txt
+26	02	2020		7	0	0		
+27	02	2020		3.9	0	0		
+28	02	2020		3.9	0	0		
+29	02	2020		6.9	0	0		
+01	03	2020		6.9	0	0		
+02	03	2020		3.9	0	0		
+03	03	2020		3.9	0	0		
+04	03	2020		4.9	0	0		
+05	03	2020		3.9	0	0		
+06	03	2020		4.9	0	0		
+07	03	2020		6.9	0	0		
+08	03	2020		6.9	0	0		
+09	03	2020		3.9	0	0		
+10	03	2020		3.9	0	0		
+11	03	2020		3.9	0	0		
+12	03	2020		3.9	0	0		
+13	03	2020		3.9	0	0		
+14	03	2020		6.9	0	0		
+15	03	2020		6.9	0	0		
+16	03	2020		3.9	0	0		
+17	03	2020		3.9	0	0		
+18	03	2020		6	0	0		
+19	03	2020		6	0	1		
+20	03	2020		3.9	0	0		
+21	03	2020		6.9	0	0		
+22	03	2020		6.9	0	0		
+23	03	2020		3.9	0	0		
+24	03	2020		6	0	0		
+25	03	2020	ex C11	6	0	1	ex	Commune/C11.txt
+26	03	2020		3.9	0	0		
+27	03	2020		3.9	0	0		
+28	03	2020		6	0	0		
+29	03	2020		6	0	0		
+30	03	2020		3.9	0	0		
+31	03	2020		3.9	0	0		
+01	04	2020		3.9	0	0		
+02	04	2020		6	0	0		
+03	04	2020		6	0	0		
+04	04	2020		6	0	0		
+05	04	2020		6	0	0		
+06	04	2020		7	0	0		
+07	04	2020		7	0	0		
+08	04	2020		7	0	0		
+09	04	2020		7	0	0		
+10	04	2020		7	0	0		
+11	04	2020		7	0	0		
+12	04	2020		7	1	0		
+13	04	2020	ex Pasc0-0	7	1	0	ex	Tempora/Pasc0-0.txt
+14	04	2020	ex Pasc0-0	7	1	0	ex	Tempora/Pasc0-0.txt
+15	04	2020	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+16	04	2020	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+17	04	2020	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+18	04	2020	ex Pasc0-0	6	1	0	ex	Tempora/Pasc0-0.txt
+19	04	2020		6	1	0		
+20	04	2020		1	1	0		
+21	04	2020	vide C4a	3	1	1	vide	Commune/C4a.txt
+22	04	2020	vide C3b	2.2	1	1	vide	Commune/C3bp.txt
+23	04	2020		1	1	0		
+24	04	2020	vide C2a	3	1	1	vide	Commune/C2ap.txt
+25	04	2020	ex C1a	5	1	1	ex	Commune/C1ap.txt
+26	04	2020		5	1	0		
+27	04	2020	vide C5a	3	1	1	vide	Commune/C5a.txt
+28	04	2020	vide C5	3	1	1	vide	Commune/C5.txt
+29	04	2020	vide C2a-1	3	1	1	vide	Commune/C2a-1p.txt
+30	04	2020	vide C6a	6	1	1	vide	Commune/C6a.txt
+01	05	2020		6	1	1		
+02	05	2020	vide C4a	5	1	1	vide	Commune/C4a.txt
+03	05	2020		5	1	0		
+04	05	2020	vide C7a	3	1	1	vide	Commune/C7a.txt
+07	05	2020	vide C2-1	3	1	1	vide	Commune/C2-1p.txt
+08	05	2020		1	1	0		
+09	05	2020	vide C4a	5	1	1	vide	Commune/C4a.txt
+10	05	2020		5	1	0		
+11	05	2020	ex C1	5	1	1	ex	Commune/C1p.txt
+12	05	2020	vide C3a-1	2.2	1	1	vide	Commune/C3a-1p.txt
+13	05	2020	vide C4a	3	1	1	vide	Commune/C4a.txt
+14	05	2020		1	1	0		
+15	05	2020	vide C5	3	1	1	vide	Commune/C5.txt
+16	05	2020	vide C4	5	1	1	vide	Commune/C4.txt
+17	05	2020		5	1	0		
+18	05	2020	vide C2a	3	1	1	vide	Commune/C2ap.txt
+19	05	2020	vide C4b	3	1	1	vide	Commune/C4b.txt
+20	05	2020		7	1	0		
+21	05	2020		7	1	0		
+22	05	2020	vide Tempora/Pasc5-4	1	1	0	vide	Tempora/Pasc5-4.txt
+23	05	2020	vide C10Pasc	5	1	0	vide	Commune/C10Pasc.txt
+24	05	2020	vide Tempora/Pasc5-4	5	1	0	vide	Tempora/Pasc5-4.txt
+25	05	2020	vide C4b	3	1	1	vide	Commune/C4b.txt
+26	05	2020	vide C5	3	1	1	vide	Commune/C5.txt
+27	05	2020	vide C5a	3	1	1	vide	Commune/C5a.txt
+28	05	2020	vide C4-1	3	1	1	vide	Commune/C4-1.txt
+29	05	2020	vide C6a	2.2	1	1	vide	Commune/C6a.txt
+30	05	2020	vide Tempora/Pasc5-4	7	1	0	vide	Tempora/Pasc5-4.txt
+31	05	2020		7	1	0		
+01	06	2020	ex Pasc7-0	7	1	0	ex	Tempora/Pasc7-0.txt
+02	06	2020	ex Pasc7-0	7	1	0	ex	Tempora/Pasc7-0.txt
+03	06	2020	ex Pasc7-0	6	1	0	ex	Tempora/Pasc7-0.txt
+04	06	2020	ex Pasc7-0	6	1	0	ex	Tempora/Pasc7-0.txt
+05	06	2020	ex Pasc7-0	6.9	1	0	ex	Tempora/Pasc7-0.txt
+06	06	2020	ex Pasc7-0	7	0	0	ex	Tempora/Pasc7-0.txt
+07	06	2020		7	0	0		
+08	06	2020		1	0	0		
+09	06	2020		1	0	0		
+10	06	2020	vide C7a	7	0	1	vide	Commune/C7a.txt
+11	06	2020		7	0	0		
+12	06	2020	vide C5	3	0	1	vide	Commune/C5.txt
+13	06	2020	vide C5a	5	0	1	vide	Commune/C5a.txt
+14	06	2020		5	0	0		
+15	06	2020		1	0	0		
+16	06	2020		1	0	0		
+17	06	2020	vide C4	3	0	1	vide	Commune/C4.txt
+18	06	2020	vide C5a	6	0	1	vide	Commune/C5a.txt
+19	06	2020		6	0	0		
+20	06	2020	vide C10	5	0	0	vide	Commune/C10.txt
+21	06	2020		5	0	0		
+22	06	2020	vide C4	3	0	1	vide	Commune/C4.txt
+23	06	2020		6	0	0		
+24	06	2020		6	0	1		
+25	06	2020	vide C5b	3	0	1	vide	Commune/C5b.txt
+26	06	2020	vide C3	3	0	1	vide	Commune/C3.txt
+27	06	2020	vide C10	5	0	0	vide	Commune/C10.txt
+28	06	2020		6	0	0		
+29	06	2020	ex C1	6	0	1	ex	Commune/C1.txt
+30	06	2020	vide C1	6	0	1	vide	Commune/C1.txt
+01	07	2020		6	0	1		
+02	07	2020	ex C11	5	0	1	ex	Commune/C11.txt
+03	07	2020	vide C2	3	0	1	vide	Commune/C2.txt
+04	07	2020	vide C10	5	0	0	vide	Commune/C10.txt
+05	07	2020		5	0	0		
+06	07	2020		1	0	0		
+07	07	2020	vide C4-1	3	0	1	vide	Commune/C4-1.txt
+08	07	2020	vide C7a	2.2	0	1	vide	Commune/C7a.txt
+09	07	2020		1	0	0		
+10	07	2020	vide C3	2.2	0	1	vide	Commune/C3.txt
+11	07	2020	vide C10	5	0	0	vide	Commune/C10.txt
+12	07	2020		5	0	0		
+13	07	2020		1	0	0		
+14	07	2020	vide C4a	3	0	1	vide	Commune/C4a.txt
+15	07	2020	vide C5	2.2	0	1	vide	Commune/C5.txt
+16	07	2020		1	0	0		
+17	07	2020		1	0	0		
+18	07	2020	vide C5	5	0	1	vide	Commune/C5.txt
+19	07	2020		5	0	0		
+20	07	2020	vide C5	3	0	1	vide	Commune/C5.txt
+21	07	2020	vide C5a	3	0	1	vide	Commune/C5a.txt
+22	07	2020	vide C7a	3	0	1	vide	Commune/C7a.txt
+23	07	2020	vide C2-1	3	0	1	vide	Commune/C2-1.txt
+24	07	2020		1	0	0		
+25	07	2020	ex C1	5	0	1	ex	Commune/C1.txt
+26	07	2020		5	0	0		
+27	07	2020		1	0	0		
+28	07	2020	vide C3	3	0	1	vide	Commune/C3.txt
+29	07	2020	vide C6a	3	0	1	vide	Commune/C6a.txt
+30	07	2020		1	0	0		
+31	07	2020	vide C5	4	0	1	vide	Commune/C5.txt
+01	08	2020	vide C10	5	0	0	vide	Commune/C10.txt
+02	08	2020		5	0	0		
+03	08	2020		1	0	0		
+04	08	2020	vide C5	4	0	1	vide	Commune/C5.txt
+05	08	2020	vide C11	3	0	1	vide	Commune/C11.txt
+06	08	2020		5	0	1		
+07	08	2020	vide C5	3	0	1	vide	Commune/C5.txt
+08	08	2020	vide C5	5	0	1	vide	Commune/C5.txt
+09	08	2020		5	0	0		
+10	08	2020	ex C2a	5	0	1	ex	Commune/C2a.txt
+11	08	2020		1	0	0		
+12	08	2020	vide C6a	3	0	1	vide	Commune/C6a.txt
+13	08	2020		1	0	0		
+14	08	2020		6.5	0	0		
+15	08	2020	ex C11	6.5	0	1	ex	Commune/C11.txt
+16	08	2020		5	0	0		
+17	08	2020	vide C5	3	0	1	vide	Commune/C5.txt
+18	08	2020		1	0	0		
+19	08	2020	vide C5	3	0	1	vide	Commune/C5.txt
+20	08	2020	vide C5a	3	0	1	vide	Commune/C5a.txt
+21	08	2020	vide C7a	3	0	1	vide	Commune/C7a.txt
+22	08	2020	ex C11	5	0	1	ex	Commune/C11.txt
+23	08	2020		5	0	0		
+24	08	2020	ex C1	5	0	1	ex	Commune/C1.txt
+25	08	2020	vide C5	3	0	1	vide	Commune/C5.txt
+26	08	2020		1	0	0		
+27	08	2020	vide C5	3	0	1	vide	Commune/C5.txt
+28	08	2020	vide C4a	3	0	1	vide	Commune/C4a.txt
+29	08	2020	vide C2a	5	0	1	vide	Commune/C2a.txt
+30	08	2020		5	0	0		
+31	08	2020	vide C5	3	0	1	vide	Commune/C5.txt
+01	09	2020		1	0	0		
+02	09	2020	vide C5	6	0	1	vide	Commune/C5.txt
+03	09	2020	ex C4	6	0	1	ex	Commune/C4.txt
+04	09	2020		1	0	0		
+05	09	2020	vide C4	5	0	1	vide	Commune/C4.txt
+06	09	2020		5	0	0		
+07	09	2020		1	0	0		
+08	09	2020	ex C11	5	0	1	ex	Commune/C11.txt
+09	09	2020		1	0	0		
+10	09	2020	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+11	09	2020		1	0	0		
+12	09	2020	vide C11	5	0	1	vide	Commune/C11.txt
+13	09	2020		5	0	0		
+14	09	2020	ex Sancti/05-03	6	0	1	ex	Sancti/05-03.txt
+15	09	2020	ex C11	6	0	1	ex	Commune/C11.txt
+16	09	2020	vide C3	2.2	0	1	vide	Commune/C3.txt
+17	09	2020		1	0	0		
+18	09	2020	vide C5	3	0	1	vide	Commune/C5.txt
+19	09	2020	vide C3a-1	5	0	1	vide	Commune/C3a-1.txt
+20	09	2020		5	0	0		
+21	09	2020	ex C1a	5	0	1	ex	Commune/C1a.txt
+22	09	2020	vide C4	3	0	1	vide	Commune/C4.txt
+23	09	2020		4.9	0	0		
+24	09	2020		1	0	0		
+25	09	2020		4.9	0	0		
+26	09	2020		5	0	0		
+27	09	2020		5	0	0		
+28	09	2020	vide C2a	6	0	1	vide	Commune/C2a.txt
+29	09	2020	ex Sancti/05-08	6	0	1	ex	Sancti/05-08.txt
+30	09	2020	vide C5a	3	0	1	vide	Commune/C5a.txt
+01	10	2020		1	0	0		
+02	10	2020	vide C4	4	0	1	vide	Commune/C4.txt
+03	10	2020	vide C6a	5	0	1	vide	Commune/C6a.txt
+04	10	2020		5	0	0		
+05	10	2020		1	0	0		
+06	10	2020	vide C5	3	0	1	vide	Commune/C5.txt
+07	10	2020	ex C11	5	0	1	ex	Commune/C11.txt
+08	10	2020	vide C7a	3	0	1	vide	Commune/C7a.txt
+09	10	2020	vide C5	3	0	1	vide	Commune/C5.txt
+10	10	2020	vide C5	5	0	1	vide	Commune/C5.txt
+11	10	2020		5	0	0		
+12	10	2020		1	0	0		
+13	10	2020	vide C5	2.2	0	1	vide	Commune/C5.txt
+14	10	2020	vide C2b	3	0	1	vide	Commune/C2b.txt
+15	10	2020	vide C6a	3	0	1	vide	Commune/C6a.txt
+16	10	2020	vide C7a	2.2	0	1	vide	Commune/C7a.txt
+17	10	2020	vide C6a	5	0	1	vide	Commune/C6a.txt
+18	10	2020		5	0	0		
+19	10	2020	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+20	10	2020	vide C5	3	0	1	vide	Commune/C5.txt
+21	10	2020		1	0	0		
+22	10	2020		1	0	0		
+23	10	2020	vide C4-1	3	0	1	vide	Commune/C4-1.txt
+24	10	2020	ex Sancti/05-08	6.5	0	1	ex	Sancti/05-08.txt
+25	10	2020		6.5	0	1		
+26	10	2020		1	0	0		
+27	10	2020		1	0	0		
+28	10	2020	ex C1	5	0	1	ex	Commune/C1.txt
+29	10	2020		1	0	0		
+30	10	2020		1	0	0		
+31	10	2020	vide C10	6.4	0	0	vide	Commune/C10.txt
+01	11	2020	vide C3	6.4	0	1	vide	Commune/C3.txt
+02	11	2020	ex C9	6	0	1	ex	Commune/C9.txt
+03	11	2020		1	0	0		
+04	11	2020	vide C4	3	0	1	vide	Commune/C4.txt
+05	11	2020		1	0	0		
+06	11	2020		1	0	0		
+07	11	2020	vide C10	5	0	0	vide	Commune/C10.txt
+08	11	2020		5	0	0		
+09	11	2020	ex C8	5	0	1	ex	Commune/C8.txt
+10	11	2020	vide C5	3	0	1	vide	Commune/C5.txt
+11	11	2020	vide C4	3	0	1	vide	Commune/C4.txt
+12	11	2020	vide C2b-1	2.2	0	1	vide	Commune/C2b-1.txt
+13	11	2020	vide C5-1	2.2	0	1	vide	Commune/C5-1.txt
+14	11	2020	vide C2	5	0	1	vide	Commune/C2.txt
+15	11	2020		5	0	0		
+16	11	2020	vide C6a	3	0	1	vide	Commune/C6a.txt
+17	11	2020	vide C4	3	0	1	vide	Commune/C4.txt
+18	11	2020	vide C8	3	0	1	vide	Commune/C8.txt
+19	11	2020	vide C7a	3	0	1	vide	Commune/C7a.txt
+20	11	2020	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+21	11	2020	vide C11	5	0	1	vide	Commune/C11.txt
+22	11	2020		5	0	0		
+23	11	2020	vide C2b	3	0	1	vide	Commune/C2b.txt
+24	11	2020	vide C5a	3	0	1	vide	Commune/C5a.txt
+25	11	2020	vide C6	3	0	1	vide	Commune/C6.txt
+26	11	2020	vide C5b	3	0	1	vide	Commune/C5b.txt
+27	11	2020		1	0	0		
+28	11	2020	vide C10	6.9	0	0	vide	Commune/C10.txt
+29	11	2020		6.9	0	0		
+30	11	2020	ex C1	5	0	1	ex	Commune/C1.txt
+01	12	2020		2.1	0	0		
+02	12	2020	vide C6-1	2.2	0	1	vide	Commune/C6-1.txt
+03	12	2020	vide C5-1	4	0	1	vide	Commune/C5-1.txt
+04	12	2020	vide C4a	3	0	1	vide	Commune/C4a.txt
+05	12	2020		6.01	0	0		
+06	12	2020		6.01	0	0		
+07	12	2020	vide C4a	6.01	0	1	vide	Commune/C4a.txt
+08	12	2020	ex C11	6.01	0	1	ex	Commune/C11.txt
+09	12	2020		2.1	0	0		
+10	12	2020		2.1	0	0		
+11	12	2020	vide C4b	3	0	1	vide	Commune/C4b.txt
+12	12	2020		6.01	0	0		
+13	12	2020		6.01	0	0		
+14	12	2020		2.1	0	0		
+15	12	2020		2.1	0	0		
+16	12	2020		4.9	0	0		
+17	12	2020		4.9	0	0		
+18	12	2020		4.9	0	0		
+19	12	2020		6.01	0	0		
+20	12	2020		6.01	0	0		
+21	12	2020	ex C1	5	0	1	ex	Commune/C1.txt
+22	12	2020		4.9	0	0		
+23	12	2020		4.9	0	0		
+24	12	2020		6.01	0	0		
+25	12	2020		7	0	1		
+26	12	2020	ex C2a	5.4	0	1	ex	Commune/C2a.txt
+27	12	2020	ex Sancti/12-25	5.4	0	0	ex	Sancti/12-25.txt
+28	12	2020	ex C3	5.4	0	1	ex	Commune/C3.txt
+29	12	2020	ex Sancti/12-25	5	0	0	ex	Sancti/12-25.txt
+30	12	2020	ex Sancti/12-25	5	0	0	ex	Sancti/12-25.txt
+31	12	2020	ex Sancti/12-25	6	0	0	ex	Sancti/12-25.txt
+01	01	2024	ex Sancti/12-25	6	0	1	ex	Sancti/12-25.txt
+02	01	2024		5	0	0		
+03	01	2024	vide Sancti/01-01	1.2	0	0	vide	Sancti/01-01.txt
+04	01	2024	vide Sancti/01-01	1.2	0	0	vide	Sancti/01-01.txt
+05	01	2024	vide Sancti/01-01	6.5	0	0	vide	Sancti/01-01.txt
+06	01	2024		5	0	1		
+07	01	2024		5	0	0		
+08	01	2024	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+09	01	2024	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+10	01	2024	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+11	01	2024	vide Sancti/01-06	1.2	0	1	vide	Sancti/01-06.txt
+12	01	2024	vide Sancti/01-06	1.8	0	1	vide	Sancti/01-06.txt
+13	01	2024	ex Sancti/01-06	5	0	1	ex	Sancti/01-06.txt
+14	01	2024		5	0	0		
+15	01	2024	vide C5	3	0	1	vide	Commune/C5.txt
+16	01	2024	vide C2b	2.2	0	1	vide	Commune/C2b.txt
+17	01	2024	vide C5b	3	0	1	vide	Commune/C5b.txt
+18	01	2024		6	0	0		
+19	01	2024	ex C4	6	0	1	ex	Commune/C4.txt
+20	01	2024	vide C3	5	0	1	vide	Commune/C3.txt
+21	01	2024		5	0	0		
+22	01	2024	vide C3	2.2	0	1	vide	Commune/C3.txt
+23	01	2024	vide C5	2.2	0	1	vide	Commune/C5.txt
+24	01	2024	vide C2	3	0	1	vide	Commune/C2.txt
+25	01	2024	ex Sancti/01-25	4	0	1	ex	Sancti/01-25.txt
+26	01	2024	vide C2-1	3	0	1	vide	Commune/C2-1.txt
+27	01	2024	vide C4a	5	0	1	vide	Commune/C4a.txt
+28	01	2024		5	0	0		
+29	01	2024	vide C4a	3	0	1	vide	Commune/C4a.txt
+30	01	2024	vide C6	2.2	0	1	vide	Commune/C6.txt
+31	01	2024	vide C5	3	0	1	vide	Commune/C5.txt
+01	02	2024	vide C2	3	0	1	vide	Commune/C2.txt
+02	02	2024	ex C11	5.1	0	1	ex	Commune/C11.txt
+03	02	2024	vide C10c	5	0	0	vide	Commune/C10c.txt
+04	02	2024		5	0	0		
+05	02	2024	vide C6	3	0	1	vide	Commune/C6.txt
+06	02	2024	vide C4	3	0	1	vide	Commune/C4.txt
+07	02	2024	vide C5b	3	0	1	vide	Commune/C5b.txt
+08	02	2024	vide C5	3	0	1	vide	Commune/C5.txt
+09	02	2024	vide C4a	3	0	1	vide	Commune/C4a.txt
+10	02	2024	vide C6a	5	0	1	vide	Commune/C6a.txt
+11	02	2024		5	0	0		
+12	02	2024	vide C5c	3	0	1	vide	Commune/C5c.txt
+13	02	2024		1	0	0		
+14	02	2024		7	0	0		
+15	02	2024		3.9	0	0		
+16	02	2024		3.9	0	0		
+17	02	2024		6.9	0	0		
+18	02	2024		6.9	0	0		
+19	02	2024		3.9	0	0		
+20	02	2024		3.9	0	0		
+21	02	2024		4.9	0	0		
+22	02	2024	ex C4	5	0	1	ex	Commune/C4.txt
+23	02	2024		4.9	0	0		
+24	02	2024		6.9	0	0		
+25	02	2024		6.9	0	0		
+26	02	2024		3.9	0	0		
+27	02	2024		3.9	0	0		
+28	02	2024		3.9	0	0		
+29	02	2024		3.9	0	0		
+01	03	2024		3.9	0	0		
+02	03	2024		6.9	0	0		
+03	03	2024		6.9	0	0		
+04	03	2024		3.9	0	0		
+05	03	2024		3.9	0	0		
+06	03	2024		3.9	0	0		
+07	03	2024		3.9	0	0		
+08	03	2024		3.9	0	0		
+09	03	2024		6.9	0	0		
+10	03	2024		6.9	0	0		
+11	03	2024		3.9	0	0		
+12	03	2024		3.9	0	0		
+13	03	2024		3.9	0	0		
+14	03	2024		3.9	0	0		
+15	03	2024		3.9	0	0		
+16	03	2024		6	0	0		
+17	03	2024		6	0	0		
+18	03	2024		6	0	0		
+19	03	2024		6	0	1		
+20	03	2024		3.9	0	0		
+21	03	2024		6	0	0		
+22	03	2024		6	0	0		
+23	03	2024		6	0	0		
+24	03	2024		6	0	0		
+25	03	2024		7	0	0		
+26	03	2024		7	0	0		
+27	03	2024		7	0	0		
+28	03	2024		7	0	0		
+29	03	2024		7	0	0		
+30	03	2024		7	0	0		
+31	03	2024		7	1	0		
+01	04	2024	ex Pasc0-0	7	1	0	ex	Tempora/Pasc0-0.txt
+02	04	2024	ex Pasc0-0	7	1	0	ex	Tempora/Pasc0-0.txt
+03	04	2024	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+04	04	2024	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+05	04	2024	ex Pasc0-0	6.9	1	0	ex	Tempora/Pasc0-0.txt
+06	04	2024	ex Pasc0-0	6	1	0	ex	Tempora/Pasc0-0.txt
+07	04	2024		6	1	0		
+08	04	2024	ex C11	6	1	1	ex	Commune/C11.txt
+09	04	2024		1	1	0		
+10	04	2024		1	1	0		
+11	04	2024	vide C4b-2	3	1	1	vide	Commune/C4b-2.txt
+12	04	2024		1	1	0		
+13	04	2024	vide C2a	5	1	1	vide	Commune/C2ap.txt
+14	04	2024		5	1	0		
+15	04	2024		1	1	0		
+16	04	2024		1	1	0		
+17	04	2024		1	1	0		
+18	04	2024		1	1	0		
+19	04	2024		1	1	0		
+20	04	2024	vide C10Pasc	5	1	0	vide	Commune/C10Pasc.txt
+21	04	2024		5	1	0		
+22	04	2024	vide C3b	2.2	1	1	vide	Commune/C3bp.txt
+23	04	2024		1	1	0		
+24	04	2024	vide C2a	3	1	1	vide	Commune/C2ap.txt
+25	04	2024	ex C1a	5	1	1	ex	Commune/C1ap.txt
+26	04	2024	vide C3b	2.5	1	1	vide	Commune/C3bp.txt
+27	04	2024	vide C5a	5	1	1	vide	Commune/C5a.txt
+28	04	2024		5	1	0		
+29	04	2024	vide C2a-1	3	1	1	vide	Commune/C2a-1p.txt
+30	04	2024	vide C6a	6	1	1	vide	Commune/C6a.txt
+01	05	2024		6	1	1		
+02	05	2024	vide C4a	3	1	1	vide	Commune/C4a.txt
+03	05	2024		1	1	0		
+04	05	2024	vide C7a	5	1	1	vide	Commune/C7a.txt
+07	05	2024	vide C2-1	3	1	1	vide	Commune/C2-1p.txt
+08	05	2024		7	1	0		
+09	05	2024		7	1	0		
+10	05	2024	vide C4	3	1	1	vide	Commune/C4.txt
+11	05	2024	ex C1	5	1	1	ex	Commune/C1p.txt
+12	05	2024	vide Tempora/Pasc5-4	5	1	0	vide	Tempora/Pasc5-4.txt
+13	05	2024	vide C4a	3	1	1	vide	Commune/C4a.txt
+14	05	2024	vide Tempora/Pasc5-4	1	1	0	vide	Tempora/Pasc5-4.txt
+15	05	2024	vide C5	3	1	1	vide	Commune/C5.txt
+16	05	2024	vide C4	2.2	1	1	vide	Commune/C4.txt
+17	05	2024	vide C5	3	1	1	vide	Commune/C5.txt
+18	05	2024	vide Tempora/Pasc5-4	7	1	0	vide	Tempora/Pasc5-4.txt
+19	05	2024		7	1	0		
+20	05	2024	ex Pasc7-0	7	1	0	ex	Tempora/Pasc7-0.txt
+21	05	2024	ex Pasc7-0	7	1	0	ex	Tempora/Pasc7-0.txt
+22	05	2024	ex Pasc7-0	6	1	0	ex	Tempora/Pasc7-0.txt
+23	05	2024	ex Pasc7-0	6	1	0	ex	Tempora/Pasc7-0.txt
+24	05	2024	ex Pasc7-0	6.9	1	0	ex	Tempora/Pasc7-0.txt
+25	05	2024	ex Pasc7-0	7	0	0	ex	Tempora/Pasc7-0.txt
+26	05	2024		7	0	0		
+27	05	2024	vide C5a	3	0	1	vide	Commune/C5a.txt
+28	05	2024	vide C4-1	3	0	1	vide	Commune/C4-1.txt
+29	05	2024	vide C6a	7	0	1	vide	Commune/C6a.txt
+30	05	2024		7	0	0		
+31	05	2024	ex C11	5	0	1	ex	Commune/C11.txt
+01	06	2024	vide C6a	5	0	1	vide	Commune/C6a.txt
+02	06	2024		5	0	0		
+03	06	2024		1	0	0		
+04	06	2024	vide C5	3	0	1	vide	Commune/C5.txt
+05	06	2024	vide C2	3	0	1	vide	Commune/C2.txt
+06	06	2024	vide C4	6	0	1	vide	Commune/C4.txt
+07	06	2024		6	0	0		
+08	06	2024	vide C10	5	0	0	vide	Commune/C10.txt
+09	06	2024		5	0	0		
+10	06	2024	vide C7a	2.2	0	1	vide	Commune/C7a.txt
+11	06	2024	vide C1	3	0	1	vide	Commune/C1.txt
+12	06	2024	vide C5	3	0	1	vide	Commune/C5.txt
+13	06	2024	vide C5a	3	0	1	vide	Commune/C5a.txt
+14	06	2024	vide C4a	3	0	1	vide	Commune/C4a.txt
+15	06	2024	vide C10	5	0	0	vide	Commune/C10.txt
+16	06	2024		5	0	0		
+17	06	2024	vide C4	3	0	1	vide	Commune/C4.txt
+18	06	2024	vide C5a	3	0	1	vide	Commune/C5a.txt
+19	06	2024	vide C6a	3	0	1	vide	Commune/C6a.txt
+20	06	2024		1	0	0		
+21	06	2024	vide C5	3	0	1	vide	Commune/C5.txt
+22	06	2024	vide C4	5	0	1	vide	Commune/C4.txt
+23	06	2024		6	0	0		
+24	06	2024		6	0	1		
+25	06	2024	vide C5b	3	0	1	vide	Commune/C5b.txt
+26	06	2024	vide C3	3	0	1	vide	Commune/C3.txt
+27	06	2024		1	0	0		
+28	06	2024		6	0	0		
+29	06	2024	ex C1	6	0	1	ex	Commune/C1.txt
+30	06	2024		6	0	0		
+01	07	2024		6	0	1		
+02	07	2024	ex C11	5	0	1	ex	Commune/C11.txt
+03	07	2024	vide C2	3	0	1	vide	Commune/C2.txt
+04	07	2024		1	0	0		
+05	07	2024	vide C5	3	0	1	vide	Commune/C5.txt
+06	07	2024	vide C10	5	0	0	vide	Commune/C10.txt
+07	07	2024		5	0	0		
+08	07	2024	vide C7a	2.2	0	1	vide	Commune/C7a.txt
+09	07	2024		1	0	0		
+10	07	2024	vide C3	2.2	0	1	vide	Commune/C3.txt
+11	07	2024		1	0	0		
+12	07	2024	vide C5b	3	0	1	vide	Commune/C5b.txt
+13	07	2024	vide C10	5	0	0	vide	Commune/C10.txt
+14	07	2024		5	0	0		
+15	07	2024	vide C5	2.2	0	1	vide	Commune/C5.txt
+16	07	2024		1	0	0		
+17	07	2024		1	0	0		
+18	07	2024	vide C5	3	0	1	vide	Commune/C5.txt
+19	07	2024	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+20	07	2024	vide C5	5	0	1	vide	Commune/C5.txt
+21	07	2024		5	0	0		
+22	07	2024	vide C7a	3	0	1	vide	Commune/C7a.txt
+23	07	2024	vide C2-1	3	0	1	vide	Commune/C2-1.txt
+24	07	2024		1	0	0		
+25	07	2024	ex C1	5	0	1	ex	Commune/C1.txt
+26	07	2024	ex C7a	5	0	1	ex	Commune/C7a.txt
+27	07	2024	vide C10	5	0	0	vide	Commune/C10.txt
+28	07	2024		5	0	0		
+29	07	2024	vide C6a	3	0	1	vide	Commune/C6a.txt
+30	07	2024		1	0	0		
+31	07	2024	vide C5	4	0	1	vide	Commune/C5.txt
+01	08	2024		1	0	0		
+02	08	2024	vide C4a	3	0	1	vide	Commune/C4a.txt
+03	08	2024	vide C10	5	0	0	vide	Commune/C10.txt
+04	08	2024		5	0	0		
+05	08	2024	vide C11	3	0	1	vide	Commune/C11.txt
+06	08	2024		5	0	1		
+07	08	2024	vide C5	3	0	1	vide	Commune/C5.txt
+08	08	2024	vide C5	3	0	1	vide	Commune/C5.txt
+09	08	2024		3	0	1		
+10	08	2024	ex C2a	5	0	1	ex	Commune/C2a.txt
+11	08	2024		5	0	0		
+12	08	2024	vide C6a	3	0	1	vide	Commune/C6a.txt
+13	08	2024		1	0	0		
+14	08	2024		6.5	0	0		
+15	08	2024	ex C11	6.5	0	1	ex	Commune/C11.txt
+16	08	2024	ex C5	5	0	1	ex	Commune/C5.txt
+17	08	2024	vide C5	5	0	1	vide	Commune/C5.txt
+18	08	2024		5	0	0		
+19	08	2024	vide C5	3	0	1	vide	Commune/C5.txt
+20	08	2024	vide C5a	3	0	1	vide	Commune/C5a.txt
+21	08	2024	vide C7a	3	0	1	vide	Commune/C7a.txt
+22	08	2024	ex C11	5	0	1	ex	Commune/C11.txt
+23	08	2024	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+24	08	2024	ex C1	5	0	1	ex	Commune/C1.txt
+25	08	2024		5	0	0		
+26	08	2024		1	0	0		
+27	08	2024	vide C5	3	0	1	vide	Commune/C5.txt
+28	08	2024	vide C4a	3	0	1	vide	Commune/C4a.txt
+29	08	2024	vide C2a	3	0	1	vide	Commune/C2a.txt
+30	08	2024	vide C6a	3	0	1	vide	Commune/C6a.txt
+31	08	2024	vide C5	5	0	1	vide	Commune/C5.txt
+01	09	2024		5	0	0		
+02	09	2024	vide C5	6	0	1	vide	Commune/C5.txt
+03	09	2024	ex C4	6	0	1	ex	Commune/C4.txt
+04	09	2024		1	0	0		
+05	09	2024	vide C4	2.2	0	1	vide	Commune/C4.txt
+06	09	2024		1	0	0		
+07	09	2024	vide C10	5	0	0	vide	Commune/C10.txt
+08	09	2024		5	0	0		
+09	09	2024		1	0	0		
+10	09	2024	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+11	09	2024		1	0	0		
+12	09	2024	vide C11	3	0	1	vide	Commune/C11.txt
+13	09	2024		1	0	0		
+14	09	2024	ex Sancti/05-03	6	0	1	ex	Sancti/05-03.txt
+15	09	2024	ex C11	6	0	1	ex	Commune/C11.txt
+16	09	2024	vide C3	2.2	0	1	vide	Commune/C3.txt
+17	09	2024		1	0	0		
+18	09	2024		4.9	0	0		
+19	09	2024	vide C3a-1	3	0	1	vide	Commune/C3a-1.txt
+20	09	2024		4.9	0	0		
+21	09	2024	ex C1a	5	0	1	ex	Commune/C1a.txt
+22	09	2024		5	0	0		
+23	09	2024	vide C2b-1	2.2	0	1	vide	Commune/C2b-1.txt
+24	09	2024		1	0	0		
+25	09	2024		1	0	0		
+26	09	2024		1	0	0		
+27	09	2024	vide C3a	2.2	0	1	vide	Commune/C3a.txt
+28	09	2024	vide C2a	6	0	1	vide	Commune/C2a.txt
+29	09	2024	ex Sancti/05-08	6	0	1	ex	Sancti/05-08.txt
+30	09	2024	vide C5a	3	0	1	vide	Commune/C5a.txt
+01	10	2024		1	0	0		
+02	10	2024	vide C4	4	0	1	vide	Commune/C4.txt
+03	10	2024	vide C6a	3	0	1	vide	Commune/C6a.txt
+04	10	2024	vide C5	4	0	1	vide	Commune/C5.txt
+05	10	2024	vide C10	5	0	0	vide	Commune/C10.txt
+06	10	2024		5	0	0		
+07	10	2024	ex C11	5	0	1	ex	Commune/C11.txt
+08	10	2024	vide C7a	3	0	1	vide	Commune/C7a.txt
+09	10	2024	vide C5	3	0	1	vide	Commune/C5.txt
+10	10	2024	vide C5	2.2	0	1	vide	Commune/C5.txt
+11	10	2024	ex C11	5	0	1	ex	Commune/C11.txt
+12	10	2024	vide C10	5	0	0	vide	Commune/C10.txt
+13	10	2024		5	0	0		
+14	10	2024	vide C2b	3	0	1	vide	Commune/C2b.txt
+15	10	2024	vide C6a	3	0	1	vide	Commune/C6a.txt
+16	10	2024	vide C7a	2.2	0	1	vide	Commune/C7a.txt
+17	10	2024	vide C6a	3	0	1	vide	Commune/C6a.txt
+18	10	2024	ex C1a	5	0	1	ex	Commune/C1a.txt
+19	10	2024	vide C5-1	5	0	1	vide	Commune/C5-1.txt
+20	10	2024		5	0	0		
+21	10	2024		1	0	0		
+22	10	2024		1	0	0		
+23	10	2024	vide C4-1	3	0	1	vide	Commune/C4-1.txt
+24	10	2024	ex Sancti/05-08	4	0	1	ex	Sancti/05-08.txt
+25	10	2024		1	0	0		
+26	10	2024	vide C10	6.5	0	0	vide	Commune/C10.txt
+27	10	2024		6.5	0	1		
+28	10	2024	ex C1	5	0	1	ex	Commune/C1.txt
+29	10	2024		1	0	0		
+30	10	2024		1	0	0		
+31	10	2024		6.4	0	0		
+01	11	2024	vide C3	6.4	0	1	vide	Commune/C3.txt
+02	11	2024	ex C9	6	0	1	ex	Commune/C9.txt
+03	11	2024		5	0	0		
+04	11	2024	vide C4	3	0	1	vide	Commune/C4.txt
+05	11	2024		1	0	0		
+06	11	2024		1	0	0		
+07	11	2024		1	0	0		
+08	11	2024		1	0	0		
+09	11	2024	ex C8	5	0	1	ex	Commune/C8.txt
+10	11	2024		5	0	0		
+11	11	2024	vide C4	3	0	1	vide	Commune/C4.txt
+12	11	2024	vide C2b-1	2.2	0	1	vide	Commune/C2b-1.txt
+13	11	2024	vide C5-1	2.2	0	1	vide	Commune/C5-1.txt
+14	11	2024	vide C2	3	0	1	vide	Commune/C2.txt
+15	11	2024	vide C4a	3	0	1	vide	Commune/C4a.txt
+16	11	2024	vide C6a	5	0	1	vide	Commune/C6a.txt
+17	11	2024		5	0	0		
+18	11	2024	vide C8	3	0	1	vide	Commune/C8.txt
+19	11	2024	vide C7a	3	0	1	vide	Commune/C7a.txt
+20	11	2024	vide C5-1	3	0	1	vide	Commune/C5-1.txt
+21	11	2024	vide C11	3	0	1	vide	Commune/C11.txt
+22	11	2024	vide C6	3	0	1	vide	Commune/C6.txt
+23	11	2024	vide C2b	5	0	1	vide	Commune/C2b.txt
+24	11	2024		5	0	0		
+25	11	2024	vide C6	3	0	1	vide	Commune/C6.txt
+26	11	2024	vide C5b	3	0	1	vide	Commune/C5b.txt
+27	11	2024		1	0	0		
+28	11	2024		1	0	0		
+29	11	2024		1	0	0		
+30	11	2024	ex C1	6.9	0	1	ex	Commune/C1.txt
+01	12	2024		6.9	0	0		
+02	12	2024	vide C6-1	2.2	0	1	vide	Commune/C6-1.txt
+03	12	2024	vide C5-1	4	0	1	vide	Commune/C5-1.txt
+04	12	2024	vide C4a	3	0	1	vide	Commune/C4a.txt
+05	12	2024		2.1	0	0		
+06	12	2024	vide C4	3	0	1	vide	Commune/C4.txt
+07	12	2024	vide C4a	6.01	0	1	vide	Commune/C4a.txt
+08	12	2024	ex C11	6.01	0	1	ex	Commune/C11.txt
+09	12	2024		2.1	0	0		
+10	12	2024		2.1	0	0		
+11	12	2024	vide C4b	3	0	1	vide	Commune/C4b.txt
+12	12	2024		2.1	0	0		
+13	12	2024	vide C6	3	0	1	vide	Commune/C6.txt
+14	12	2024		6.01	0	0		
+15	12	2024		6.01	0	0		
+16	12	2024	vide C2-1	2.5	0	1	vide	Commune/C2-1.txt
+17	12	2024		4.9	0	0		
+18	12	2024		4.9	0	0		
+19	12	2024		4.9	0	0		
+20	12	2024		4.9	0	0		
+21	12	2024	ex C1	6.01	0	1	ex	Commune/C1.txt
+22	12	2024		6.01	0	0		
+23	12	2024		4.9	0	0		
+24	12	2024		6.01	0	0		
+25	12	2024		7	0	1		
+26	12	2024	ex C2a	5.4	0	1	ex	Commune/C2a.txt
+27	12	2024	ex C1	5.4	0	1	ex	Commune/C1.txt
+28	12	2024	ex C3	5.4	0	1	ex	Commune/C3.txt
+29	12	2024	ex Sancti/12-25	5.4	0	0	ex	Sancti/12-25.txt
+30	12	2024	ex Sancti/12-25	5	0	0	ex	Sancti/12-25.txt
+31	12	2024	ex Sancti/12-25	6	0	0	ex	Sancti/12-25.txt

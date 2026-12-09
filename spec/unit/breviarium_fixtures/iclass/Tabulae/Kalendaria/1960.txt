@@ -1,0 +1,7 @@
+-- Fixture synthétique neutre pour le Codex n. 111 a : aucun saint réel, aucune
+-- date de calendrier particulier. Le 06-16 porte un office fictif de I classe
+-- avec un Simplex du même jour (commémoration ordinaire) ; le 06-17 le même
+-- montage en II classe (n. 111 c : la commémoration ordinaire reste).
+*June*
+06-16=06-16f~06-16fcc=S. Fictitii Episcopi et Martyris=6=S. Fictitii Simplicis Martyris=1=
+06-17=06-17f~06-17fcc=S. Fictitii Secundi Episcopi=5=S. Fictitii Tertii Simplicis=1=

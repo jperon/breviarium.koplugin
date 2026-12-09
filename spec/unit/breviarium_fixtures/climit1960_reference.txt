@@ -1,0 +1,8 @@
+Sancti/01-05.txt|Tempora/Epi1-0.txt|Rubrics 1960 - 1960|Laudes|4.9|2
+Sancti/03-19.txt|Tempora/Quad3-0.txt|Rubrics 1960 - 1960|Vespera|4.9|1
+Sancti/03-19.txt|Tempora/Quad3-0.txt|Rubrics 1960 - 1960|Matutinum|3|1
+Sancti/08-06.txt|Tempora/Pent10-0.txt|Rubrics 1960 - 1960|Laudes|6|1
+Sancti/01-02.txt|Tempora/Nat2-0.txt|Rubrics 1960 - 1960|Laudes|1.4|2
+Sancti/12-31.txt|Tempora/Nat31.txt|Rubrics 1960 - 1960|Laudes|2.9|2
+Sancti/01-05.txt|Sancti/01-06.txt|Rubrics 1960 - 1960|Laudes|4.9|1
+Sancti/01-05.txt|Tempora/Epi1-0.txt|Tridentine - 1570|Laudes|4.9|1

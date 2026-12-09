@@ -1,0 +1,10 @@
+# gencorpus.lua is a throwaway tool, not part of the plugin's own
+# runtime module list above -- unrelated to the .lua/.lua.sha256 cache
+# pairs below, which ARE committed on purpose (see main.lua's own doc
+# comment): they let the plugin run without recompiling ~13,000 lines
+# of MoonScript at every KOReader startup, and without needing
+# MoonScript installed at all when every hash still matches.
+/gencorpus.lua
+/tmp/
+__pycache__/
+*.sdr/

@@ -1,0 +1,30 @@
+Rubrics 1960 - 1960|Tempora|Tempora/
+Rubrics 1960 - 1960|Sancti|Sancti/
+Rubrics 1960 - 1960|Commune|Commune/
+Rubrics 1960 - 2020 USA|Tempora|Tempora/
+Rubrics 1960 - 2020 USA|Sancti|Sancti/
+Rubrics 1960 - 2020 USA|Commune|Commune/
+Monastic - 1963|Tempora|TemporaM/
+Monastic - 1963|Sancti|SanctiM/
+Monastic - 1963|Commune|CommuneM/
+Monastic - 1963 - Barroux|Tempora|TemporaM/
+Monastic - 1963 - Barroux|Sancti|SanctiM/
+Monastic - 1963 - Barroux|Commune|CommuneM/
+Monastic Tridentinum Cisterciensis 1951|Tempora|TemporaCist/
+Monastic Tridentinum Cisterciensis 1951|Sancti|SanctiCist/
+Monastic Tridentinum Cisterciensis 1951|Commune|CommuneCist/
+Monastic Tridentinum Cisterciensis Altovadensis|Tempora|TemporaCist/
+Monastic Tridentinum Cisterciensis Altovadensis|Sancti|SanctiCist/
+Monastic Tridentinum Cisterciensis Altovadensis|Commune|CommuneCist/
+Ordo Praedicatorum - 1962|Tempora|TemporaOP/
+Ordo Praedicatorum - 1962|Sancti|SanctiOP/
+Ordo Praedicatorum - 1962|Commune|CommuneOP/
+Tridentine - 1570|Tempora|Tempora/
+Tridentine - 1570|Sancti|Sancti/
+Tridentine - 1570|Commune|Commune/
+Divino Afflatu - 1954|Tempora|Tempora/
+Divino Afflatu - 1954|Sancti|Sancti/
+Divino Afflatu - 1954|Commune|Commune/
+Reduced - 1955|Tempora|Tempora/
+Reduced - 1955|Sancti|Sancti/
+Reduced - 1955|Commune|Commune/

@@ -1,0 +1,170 @@
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[rubrica tridentina]	0	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[rubrica 196]	1	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[rubrica cisterciensis]	0	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[rubrica monastica]	0	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[tempore paschali]	0	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[tempore post septuagesimam]	0	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[die doctorum]	0	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[feria prima]	1	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[feria secunda]	0	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[ad matutinum]	0	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[ad laudes]	1	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[rubrica tridentina aut rubrica 196]	1	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[rubrica tridentina et feria prima]	0	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[nisi rubrica 196]	0	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[rubrica summorum pontificum]	1	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[]	1	Adventus	
+Rubrics 1960 - 1960	1	12	2024	0	Laudes	Tempora/Adv1-0	Adv1	COND[communi 1960]	1	Adventus	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[rubrica tridentina]	0	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[rubrica 196]	1	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[rubrica cisterciensis]	0	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[rubrica monastica]	0	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[tempore paschali]	0	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[tempore post septuagesimam]	0	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[die doctorum]	0	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[feria prima]	0	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[feria secunda]	0	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[ad matutinum]	0	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[ad laudes]	0	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[rubrica tridentina aut rubrica 196]	1	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[rubrica tridentina et feria prima]	0	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[nisi rubrica 196]	0	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[rubrica summorum pontificum]	1	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[]	1	Nativitatis	
+Rubrics 1960 - 1960	25	12	2024	3	Vespera	Sancti/12-25	Nat25	COND[communi 1960]	1	Nativitatis	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[rubrica tridentina]	0	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[rubrica 196]	1	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[rubrica cisterciensis]	0	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[rubrica monastica]	0	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[tempore paschali]	0	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[tempore post septuagesimam]	0	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[die doctorum]	0	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[feria prima]	0	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[feria secunda]	0	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[ad matutinum]	1	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[ad laudes]	0	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[rubrica tridentina aut rubrica 196]	1	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[rubrica tridentina et feria prima]	0	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[nisi rubrica 196]	0	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[rubrica summorum pontificum]	1	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[]	1	post Pentecosten	
+Rubrics 1960 - 1960	1	11	2024	5	Matutinum	Sancti/11-01	Pent22	COND[communi 1960]	1	post Pentecosten	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[rubrica tridentina]	1	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[rubrica 196]	0	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[rubrica cisterciensis]	0	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[rubrica monastica]	0	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[tempore paschali]	0	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[tempore post septuagesimam]	0	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[die doctorum]	0	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[feria prima]	0	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[feria secunda]	1	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[ad matutinum]	0	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[ad laudes]	0	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[rubrica tridentina aut rubrica 196]	1	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[rubrica tridentina et feria prima]	0	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[nisi rubrica 196]	1	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[rubrica summorum pontificum]	0	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[]	1	Nativitatis	
+Tridentine - 1570	1	1	2024	1	Prima	Sancti/01-01	Nat01	COND[communi 1960]	0	Nativitatis	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[rubrica tridentina]	0	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[rubrica 196]	1	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[rubrica cisterciensis]	0	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[rubrica monastica]	1	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[tempore paschali]	0	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[tempore post septuagesimam]	1	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[die doctorum]	0	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[feria prima]	0	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[feria secunda]	0	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[ad matutinum]	0	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[ad laudes]	0	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[rubrica tridentina aut rubrica 196]	1	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[rubrica tridentina et feria prima]	0	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[nisi rubrica 196]	0	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[rubrica summorum pontificum]	1	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[]	1	Quadragesimæ	
+Monastic - 1963	15	3	2024	5	Vespera	Tempora/Quad3-5	Quad3	COND[communi 1960]	0	Quadragesimæ	
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[rubrica tridentina]	0	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[rubrica 196]	1	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[rubrica cisterciensis]	0	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[rubrica monastica]	0	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[tempore paschali]	0	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[tempore post septuagesimam]	0	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[die doctorum]	0	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[feria prima]	0	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[feria secunda]	0	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[ad matutinum]	0	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[ad laudes]	1	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[rubrica tridentina aut rubrica 196]	1	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[rubrica tridentina et feria prima]	0	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[nisi rubrica 196]	0	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[rubrica summorum pontificum]	1	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[]	1	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 2020 USA	6	1	2024	6	Laudes	Sancti/01-06	Epi0	COND[communi 1960]	1	Epiphaniæ	Epiphaniæ
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[rubrica tridentina]	0	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[rubrica 196]	1	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[rubrica cisterciensis]	0	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[rubrica monastica]	0	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[tempore paschali]	0	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[tempore post septuagesimam]	0	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[die doctorum]	0	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[feria prima]	0	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[feria secunda]	0	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[ad matutinum]	0	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[ad laudes]	0	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[rubrica tridentina aut rubrica 196]	1	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[rubrica tridentina et feria prima]	0	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[nisi rubrica 196]	0	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[rubrica summorum pontificum]	1	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[]	1	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	13	1	2024	6	Vespera	Tempora/Epi1-6	Epi1	COND[communi 1960]	1	Epiphaniæ	Baptismatis Domini
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[rubrica tridentina]	0	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[rubrica 196]	1	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[rubrica cisterciensis]	0	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[rubrica monastica]	0	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[tempore paschali]	0	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[tempore post septuagesimam]	0	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[die doctorum]	0	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[feria prima]	0	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[feria secunda]	0	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[ad matutinum]	0	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[ad laudes]	1	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[rubrica tridentina aut rubrica 196]	1	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[rubrica tridentina et feria prima]	0	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[nisi rubrica 196]	0	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[rubrica summorum pontificum]	1	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[]	1	post Epiphaniam post partum	
+Rubrics 1960 - 1960	2	2	2024	5	Laudes	Sancti/02-02	Epi3	COND[communi 1960]	1	post Epiphaniam post partum	
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[rubrica tridentina]	0	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[rubrica 196]	1	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[rubrica cisterciensis]	0	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[rubrica monastica]	0	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[tempore paschali]	0	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[tempore post septuagesimam]	0	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[die doctorum]	0	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[feria prima]	1	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[feria secunda]	0	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[ad matutinum]	0	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[ad laudes]	0	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[rubrica tridentina aut rubrica 196]	1	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[rubrica tridentina et feria prima]	0	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[nisi rubrica 196]	0	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[rubrica summorum pontificum]	1	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[]	1	post Pentecosten	Malachiae
+Rubrics 1960 - 1960	3	11	2024	0	Vespera	Sancti/11-03	Pent22	COND[communi 1960]	1	post Pentecosten	Malachiae
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[rubrica tridentina]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[rubrica 196]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[rubrica cisterciensis]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[rubrica monastica]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[tempore paschali]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[tempore post septuagesimam]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[die doctorum]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[feria prima]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[feria secunda]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[ad matutinum]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[ad laudes]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[rubrica tridentina aut rubrica 196]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[rubrica tridentina et feria prima]	0	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[nisi rubrica 196]	1	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[rubrica summorum pontificum]	1	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[]	1	Octava Corpus Christi post Pentecosten	
+Divino Afflatu - 1954	15	6	2024	6	Vespera	Tempora/Pent02-6	Pent02	COND[communi 1960]	0	Octava Corpus Christi post Pentecosten	

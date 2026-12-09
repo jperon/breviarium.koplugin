@@ -1,0 +1,10 @@
+15	3	1960	2	Quadp1	Tempora/Quadp1-2.txt	1		V. Deus, ne síleas a me, remítte mihi.	R. Quóniam íncola ego sum apud te et peregrínus.
+18	12	1960	0	Adv3	Tempora/Adv3-0.txt	1	Adv	V. Ex Sion spécies decóris ejus.	R. Deus noster maniféste véniet.
+1	1	1960	5	Nat01	Sancti/01-01.txt	1	Nat	V. Speciósus forma præ fíliis hóminum.	R. Diffúsa est grátia in lábiis tuis.
+10	1	1960	0	Epi1	Tempora/Epi1-0.txt	1	Epi	V. Omnis terra adóret te, et psallat tibi.	R. Psalmum dicat nómini tuo, Dómine.
+20	3	1960	0	Quad2	Tempora/Quad2-0.txt	1	Quad	V. Ipse liberávit me de láqueo venántium.	R. Et a verbo áspero.
+4	3	1960	5	Quadp3	Tempora/Quadp3-5.txt	2		V. Cognóscant quia nomen tibi Dóminus.	R. Tu solus Altíssimus super omnem terram.
+12	6	1960	0	Pasc7	Tempora/Pent01-0.txt	1	Pent		
+16	6	1960	4	Pent01	Tempora/Pent01-4.txt	1		V. Laudábo nomen Dei cum cántico.	R. Et magnificábo eum in laude.
+8	1	1961	0	Epi1	Tempora/Epi1-0.txt	1	Epi	V. Omnis terra adóret te, et psallat tibi.	R. Psalmum dicat nómini tuo, Dómine.
+1	2	1962	4	Epi5	Tempora/Epi5-4.txt	1		V. Laudábo nomen Dei cum cántico.	R. Et magnificábo eum in laude.

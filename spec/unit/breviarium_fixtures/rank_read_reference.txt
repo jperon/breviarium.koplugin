@@ -1,0 +1,1122 @@
+T	1	1	2020	Rubrics 1960 - 1960	Tempora/Nat01	Ad Romános, cap. 4;;Feria;;1.2;;vide Sancti/01-01
+S	1	1	2020	Rubrics 1960 - 1960	Sancti/01-01	Die Octavæ Nativitatis Domini;;Duplex I classis;;6;;ex Sancti/12-25
+T	5	1	2020	Rubrics 1960 - 1960	Tempora/Nat2-0	Sanctissimi Nominis Jesu;;Duplex 2 class;;5;;
+S	5	1	2020	Rubrics 1960 - 1960	Sancti/01-05cc	S. Telesphori Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	10	1	2020	Rubrics 1960 - 1960	Tempora/Nat10	Ad Romános, cap. 14;;Feria;;1;;vide Sancti/01-06
+S	10	1	2020	Rubrics 1960 - 1960	Sancti/01-10	Die Decima Januarii;;Feria;;1.2;;vide Sancti/01-06
+T	15	1	2020	Rubrics 1960 - 1960	Tempora/Epi1-3	Feria IV infra Hebdomadam I post Epiphaniam;;Feria;;1
+S	15	1	2020	Rubrics 1960 - 1960	Sancti/01-15	S. Pauli Primi Eremitæ et Confessoris;;Duplex;;3;;vide C5
+T	17	1	2020	Rubrics 1960 - 1960	Tempora/Epi1-5	Feria VI infra Hebdomadam I post Epiphaniam;;Feria;;1
+S	17	1	2020	Rubrics 1960 - 1960	Sancti/01-17	S. Antonii Abbatis;;Duplex;;3;;vide C5b
+T	20	1	2020	Rubrics 1960 - 1960	Tempora/Epi2-1	Feria II infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	20	1	2020	Rubrics 1960 - 1960	Sancti/01-20	Ss. Fabiani et Sebastiani Martyrum;;Duplex;;3;;vide C3
+T	22	1	2020	Rubrics 1960 - 1960	Tempora/Epi2-3	Feria IV infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	22	1	2020	Rubrics 1960 - 1960	Sancti/01-22	Ss. Vincentii et Anastasii Martyrum;;Semiduplex;;2.2;;vide C3
+T	25	1	2020	Rubrics 1960 - 1960	Tempora/Epi2-6	Sabbato infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	25	1	2020	Rubrics 1960 - 1960	Sancti/01-25r	In Conversione S. Pauli Apostoli;;Duplex majus;;4;;ex Sancti/01-25
+T	28	1	2020	Rubrics 1960 - 1960	Tempora/Epi3-2	Feria III infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	28	1	2020	Rubrics 1960 - 1960	Sancti/01-28	S. Petri Nolasci Confessoris;;Duplex;;3;;vide C5-1
+T	1	2	2020	Rubrics 1960 - 1960	Tempora/Epi3-6	Sabbato infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	1	2	2020	Rubrics 1960 - 1960	Sancti/02-01	S. Ignatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	5	2	2020	Rubrics 1960 - 1960	Tempora/Epi4-3	Feria IV infra Hebdomadam IV post Epiphaniam;;Feria;;1
+S	5	2	2020	Rubrics 1960 - 1960	Sancti/02-05	S. Agathæ Virginis et Martyris;;Duplex;;3;;vide C6
+T	10	2	2020	Rubrics 1960 - 1960	Tempora/Quadp1-1	Feria II infra Hebdomadam Septuagesimæ;;Feria;;1
+S	10	2	2020	Rubrics 1960 - 1960	Sancti/02-10	S. Scholasticæ Virginis;;Duplex;;3;;vide C6a
+T	15	2	2020	Rubrics 1960 - 1960	Tempora/Quadp1-6	Sabbato infra Hebdomadam Septuagesimæ;;Feria;;1
+S	15	2	2020	Rubrics 1960 - 1960	Sancti/02-15	SS. Faustini et Jovitæ;;Simplex;;1.1;;vide C3a-1
+T	17	2	2020	Rubrics 1960 - 1960	Tempora/Quadp2-1	Feria II infra Hebdomadam Sexagesimæ;;Feria;;1
+T	20	2	2020	Rubrics 1960 - 1960	Tempora/Quadp2-4	Feria V infra Hebdomadam Sexagesimæ;;Feria;;1
+T	22	2	2020	Rubrics 1960 - 1960	Tempora/Quadp2-6	Sabbato infra Hebdomadam Sexagesimæ;;Feria;;1
+S	22	2	2020	Rubrics 1960 - 1960	Sancti/02-22	In Cathedra S. Petri Apostoli;;Duplex II classis;;5;;ex C4
+T	25	2	2020	Rubrics 1960 - 1960	Tempora/Quadp3-2	Feria III infra Hebdomadam Quinquagesimæ;;Feria;;1
+S	25	2	2020	Rubrics 1960 - 1960	Sancti/02-24	S. Matthiæ Apostoli;;Duplex II classis;;5;;ex C1
+T	28	2	2020	Rubrics 1960 - 1960	Tempora/Quadp3-5	Feria VI post Cineres;;Feria major;;3.9
+S	28	2	2020	Rubrics 1960 - 1960	Sancti/02-27	S. Gabrielis a Virgine Perdolente Confessoris;;Duplex;;3;;vide C5
+T	1	3	2020	Rubrics 1960 - 1960	Tempora/Quad1-0	Dominica I in Quadragesima;;I classis Semiduplex;;6.9
+T	5	3	2020	Rubrics 1960 - 1960	Tempora/Quad1-4	Feria Quinta infra Hebdomadam I in Quadragesima;;Feria major;;3.9
+T	10	3	2020	Rubrics 1960 - 1960	Tempora/Quad2-2	Feria Tertia infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+S	10	3	2020	Rubrics 1960 - 1960	Sancti/03-10	Ss. Quadraginta Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	3	2020	Rubrics 1960 - 1960	Tempora/Quad3-0	Dominica III in Quadragesima;;I classis Semiduplex;;6.9
+T	17	3	2020	Rubrics 1960 - 1960	Tempora/Quad3-2	Feria Tertia infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+S	17	3	2020	Rubrics 1960 - 1960	Sancti/03-17	S. Patricii Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	3	2020	Rubrics 1960 - 1960	Tempora/Quad3-5	Feria Sexta infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+T	22	3	2020	Rubrics 1960 - 1960	Tempora/Quad4-0	Dominica IV in Quadragesima;;I classis Semiduplex;;6.9
+T	25	3	2020	Rubrics 1960 - 1960	Tempora/Quad4-3	Feria Quarta infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+S	25	3	2020	Rubrics 1960 - 1960	Sancti/03-25	In Annuntiatione Beatæ Mariæ Virginis;;Duplex I classis;;6;;ex C11
+T	28	3	2020	Rubrics 1960 - 1960	Tempora/Quad4-6	Sabbato infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+S	28	3	2020	Rubrics 1960 - 1960	Sancti/03-28	S. Joannis a Capistrano Confessoris;;Semiduplex;;2.2;;vide C5
+T	1	4	2020	Rubrics 1960 - 1960	Tempora/Quad5-3	Feria Quarta infra Hebdomadam Passionis;;Feria major;;3.9
+T	5	4	2020	Rubrics 1960 - 1960	Tempora/Quad6-0r	Dominica II Passionis seu in Palmis;;I classis Semiduplex;;6
+S	5	4	2020	Rubrics 1960 - 1960	Sancti/04-05	S. Vincentii Ferrerii Confessoris;;Duplex;;3;;vide C5
+T	10	4	2020	Rubrics 1960 - 1960	Tempora/Quad6-5r	Feria Sexta in Passione et Morte Domini;;Feria privilegiata Duplex I classis;;7
+T	15	4	2020	Rubrics 1960 - 1960	Tempora/Pasc0-3	Die IV infra octavam Paschæ;;Semiduplex I classis;;6.9;;ex Pasc0-0
+T	17	4	2020	Rubrics 1960 - 1960	Tempora/Pasc0-5	Die VI infra octavam Paschæ;;Semiduplex I class;;6.9;;ex Pasc0-0
+S	17	4	2020	Rubrics 1960 - 1960	Sancti/04-17	S. Aniceti Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	20	4	2020	Rubrics 1960 - 1960	Tempora/Pasc1-1	Feria Secunda infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+T	22	4	2020	Rubrics 1960 - 1960	Tempora/Pasc1-3	Feria Quarta infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	22	4	2020	Rubrics 1960 - 1960	Sancti/04-22	SS. Soteris et Caji Summorum Pontificum et Martyrum;;Semiduplex;;2.2;;vide C3b
+T	25	4	2020	Rubrics 1960 - 1960	Tempora/Pasc1-6	Sabbato infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	25	4	2020	Rubrics 1960 - 1960	Sancti/04-25	S. Marci Evangelistæ;;Duplex II classis;;5;;ex C1a
+T	28	4	2020	Rubrics 1960 - 1960	Tempora/Pasc2-2	Feria Tertia infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	28	4	2020	Rubrics 1960 - 1960	Sancti/04-28	S. Pauli a Cruce Confessoris;;Duplex;;3;;vide C5
+T	1	5	2020	Rubrics 1960 - 1960	Tempora/Pasc2-5Feria	Feria Sexta infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	1	5	2020	Rubrics 1960 - 1960	Sancti/05-01r	S. Joseph Opificis;;Duplex I classis;;6;;
+T	5	5	2020	Rubrics 1960 - 1960	Tempora/Pasc3-2Feria	Feria Tertia infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	5	5	2020	Rubrics 1960 - 1960	Sancti/05-05	S. Pii V Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	10	5	2020	Rubrics 1960 - 1960	Tempora/Pasc4-0	Dominica IV Post Pascha;;Semiduplex;;5;;
+S	10	5	2020	Rubrics 1960 - 1960	Sancti/05-10	S. Antonini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	15	5	2020	Rubrics 1960 - 1960	Tempora/Pasc4-5	Feria Sexta infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	15	5	2020	Rubrics 1960 - 1960	Sancti/05-15	S. Joannis Baptistæ de la Salle Confessoris;;Duplex;;3;;vide C5
+T	17	5	2020	Rubrics 1960 - 1960	Tempora/Pasc5-0	Dominica V Post Pascha;;Semiduplex;;5;;
+S	17	5	2020	Rubrics 1960 - 1960	Sancti/05-17	S. Paschalis Baylon Confessoris;;Duplex;;3;;vide C5
+T	20	5	2020	Rubrics 1960 - 1960	Tempora/Pasc5-3	In Vigilia Ascensionis;;Feria;;5
+S	20	5	2020	Rubrics 1960 - 1960	Sancti/05-20	S. Bernardini Senensis Confessoris;;Semiduplex;;2.2;;vide C5
+T	22	5	2020	Rubrics 1960 - 1960	Tempora/Pasc5-5	Feria VI post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+T	25	5	2020	Rubrics 1960 - 1960	Tempora/Pasc6-1	Feria II post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	25	5	2020	Rubrics 1960 - 1960	Sancti/05-25	S. Gregorii VII Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	28	5	2020	Rubrics 1960 - 1960	Tempora/Pasc6-4r	Feria V infra Hebdomadam post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	28	5	2020	Rubrics 1960 - 1960	Sancti/05-28	S. Augustini Episcopi et Confessoris;;Duplex;;3;;vide C4-1
+T	1	6	2020	Rubrics 1960 - 1960	Tempora/Pasc7-1	Die II infra octavam Pentecostes;;Duplex I classis;;7;;ex Pasc7-0
+S	1	6	2020	Rubrics 1960 - 1960	Sancti/06-01	S. Angelæ Mericiæ Virginis;;Duplex;;3;;vide C6a
+T	5	6	2020	Rubrics 1960 - 1960	Tempora/Pasc7-5	Feria Sexta Quattuor Temporum Pentecostes;;Semiduplex I classis;;6.9;;ex Pasc7-0
+S	5	6	2020	Rubrics 1960 - 1960	Sancti/06-05	S. Bonifatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	10	6	2020	Rubrics 1960 - 1960	Tempora/Pent01-3	Feria Quarta infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	10	6	2020	Rubrics 1960 - 1960	Sancti/06-10	S. Margaritæ Reginæ Viduæ;;Semiduplex;;2.2;;vide C7a
+T	15	6	2020	Rubrics 1960 - 1960	Tempora/Pent02-1	Feria II infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	15	6	2020	Rubrics 1960 - 1960	Sancti/06-15	Ss. Viti, Modesti atque Crescentiæ Martyrum;;Simplex;;1.1;;vide C3
+T	17	6	2020	Rubrics 1960 - 1960	Tempora/Pent02-3	Feria IV infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	17	6	2020	Rubrics 1960 - 1960	Sancti/06-17r	S. Gregorii Barbadici Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	6	2020	Rubrics 1960 - 1960	Tempora/Pent02-6Feria	Sabbato infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	20	6	2020	Rubrics 1960 - 1960	Sancti/06-20	S. Silverii Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	22	6	2020	Rubrics 1960 - 1960	Tempora/Pent03-1Feria	Feria secunda infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	22	6	2020	Rubrics 1960 - 1960	Sancti/06-22	S. Paulini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	25	6	2020	Rubrics 1960 - 1960	Tempora/Pent03-4Feria	Feria quinta infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	25	6	2020	Rubrics 1960 - 1960	Sancti/06-25	S. Gulielmi Abbatis;;Duplex;;3;;vide C5b
+T	28	6	2020	Rubrics 1960 - 1960	Tempora/Pent04-0	Dominica IV Post Pentecosten;;Semiduplex;;5
+S	28	6	2020	Rubrics 1960 - 1960	Sancti/06-28r	In Vigilia Ss. Petri et Pauli Apostolorum;;Duplex II classis;;5
+T	1	7	2020	Rubrics 1960 - 1960	Tempora/Pent04-3	Feria quarta infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	1	7	2020	Rubrics 1960 - 1960	Sancti/07-01	Pretiosissimi Sanguinis Domini Nostri Jesu Christi;;Duplex I classis;;6;;
+T	5	7	2020	Rubrics 1960 - 1960	Tempora/Pent05-0	Dominica V Post Pentecosten;;Semiduplex;;5
+S	5	7	2020	Rubrics 1960 - 1960	Sancti/07-05	S. Antonii Mariæ Zaccaria Confessoris;;Duplex;;3;;vide C5
+T	10	7	2020	Rubrics 1960 - 1960	Tempora/Pent05-5	Feria sexta infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	10	7	2020	Rubrics 1960 - 1960	Sancti/07-10	Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	7	2020	Rubrics 1960 - 1960	Tempora/Pent06-3	Feria quarta infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	15	7	2020	Rubrics 1960 - 1960	Sancti/07-15	S. Henrici Imperatoris Confessoris;;Semiduplex;;2.2;;vide C5
+T	17	7	2020	Rubrics 1960 - 1960	Tempora/Pent06-5	Feria sexta infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	17	7	2020	Rubrics 1960 - 1960	Sancti/07-17	S. Alexii Confessoris;;Simplex;;1.1;;vide C5
+T	20	7	2020	Rubrics 1960 - 1960	Tempora/Pent07-1	Feria secunda infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	20	7	2020	Rubrics 1960 - 1960	Sancti/07-20	S. Hieronymi Æmiliani Confessoris;;Duplex;;3;;vide C5
+T	22	7	2020	Rubrics 1960 - 1960	Tempora/Pent07-3	Feria quarta infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	22	7	2020	Rubrics 1960 - 1960	Sancti/07-22	S. Mariæ Magdalenæ Pœnitentis;;Duplex;;3;;vide C7a
+T	25	7	2020	Rubrics 1960 - 1960	Tempora/Pent07-6	Sabbato infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	25	7	2020	Rubrics 1960 - 1960	Sancti/07-25	S. Jacobi Apostoli;;Duplex II classis;;5;;ex C1
+T	28	7	2020	Rubrics 1960 - 1960	Tempora/Pent08-2	Feria tertia infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	28	7	2020	Rubrics 1960 - 1960	Sancti/07-28	Ss. Nazarii et Celsi Martyrum, Victoris I Papæ et Martyris ac Innocentii I Papæ et Confessoris;;Semiduplex;;3;;vide C3
+T	1	12	2020	Rubrics 1960 - 1960	Tempora/Adv1-2	Feria III infra Hebdomadam I Adventus;;Feria major;;2.1
+T	5	12	2020	Rubrics 1960 - 1960	Tempora/Adv1-6	Sabbato infra Hebdomadam I Adventus;;Feria major;;2.1
+S	5	12	2020	Rubrics 1960 - 1960	Sancti/12-05	S. Sabbæ Abbatis;;Simplex;;1.1;;vide C5b
+T	10	12	2020	Rubrics 1960 - 1960	Tempora/Adv2-4	Feria V infra Hebdomadam II Adventus;;Feria major;;2.1
+S	10	12	2020	Rubrics 1960 - 1960	Sancti/12-10o	S. Melchiadis Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	15	12	2020	Rubrics 1960 - 1960	Tempora/Adv3-2	Feria III infra Hebdomadam III Adventus;;Feria major;;2.1
+T	17	12	2020	Rubrics 1960 - 1960	Tempora/Adv3-4	Feria V infra Hebdomadam III Adventus;;Feria major;;4.9
+T	20	12	2020	Rubrics 1960 - 1960	Tempora/Adv4-0	Dominica IV Adventus;;Semiduplex;;6.01
+T	22	12	2020	Rubrics 1960 - 1960	Tempora/Adv4-2	Feria III infra Hebdomadam IV Adventus;;Feria major;;4.9
+S	25	12	2020	Rubrics 1960 - 1960	Sancti/12-25	In Nativitate Domini;;Duplex I Classis;;7
+T	28	12	2020	Rubrics 1960 - 1960	Tempora/Nat28	Die quarta post Nativitatem;;Duplex II classis;;5;;ex Sancti/12-25
+S	28	12	2020	Rubrics 1960 - 1960	Sancti/12-28r	Ss. Innocentium;;Duplex II class;;5.4;;ex C3
+T	1	1	2021	Rubrics 1960 - 1960	Tempora/Nat01	Ad Romános, cap. 4;;Feria;;1.2;;vide Sancti/01-01
+S	1	1	2021	Rubrics 1960 - 1960	Sancti/01-01	Die Octavæ Nativitatis Domini;;Duplex I classis;;6;;ex Sancti/12-25
+T	5	1	2021	Rubrics 1960 - 1960	Tempora/Nat05	Die Quinta Januarii;;Feria;;1.2;;vide Sancti/01-01
+S	5	1	2021	Rubrics 1960 - 1960	Sancti/01-05cc	S. Telesphori Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	10	1	2021	Rubrics 1960 - 1960	Tempora/Epi1-0	Sanctæ Familiæ Jesu Mariæ Joseph;;Duplex II classis;;5
+S	10	1	2021	Rubrics 1960 - 1960	Sancti/01-10	Die Decima Januarii;;Feria;;1.2;;vide Sancti/01-06
+T	15	1	2021	Rubrics 1960 - 1960	Tempora/Epi1-5	Feria VI infra Hebdomadam I post Epiphaniam;;Feria;;1
+S	15	1	2021	Rubrics 1960 - 1960	Sancti/01-15	S. Pauli Primi Eremitæ et Confessoris;;Duplex;;3;;vide C5
+T	17	1	2021	Rubrics 1960 - 1960	Tempora/Epi2-0	Dominica II post Epiphaniam;;Semiduplex;;5
+S	17	1	2021	Rubrics 1960 - 1960	Sancti/01-17	S. Antonii Abbatis;;Duplex;;3;;vide C5b
+T	20	1	2021	Rubrics 1960 - 1960	Tempora/Epi2-3	Feria IV infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	20	1	2021	Rubrics 1960 - 1960	Sancti/01-20	Ss. Fabiani et Sebastiani Martyrum;;Duplex;;3;;vide C3
+T	22	1	2021	Rubrics 1960 - 1960	Tempora/Epi2-5	Feria VI infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	22	1	2021	Rubrics 1960 - 1960	Sancti/01-22	Ss. Vincentii et Anastasii Martyrum;;Semiduplex;;2.2;;vide C3
+T	25	1	2021	Rubrics 1960 - 1960	Tempora/Epi3-1	Feria II infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	25	1	2021	Rubrics 1960 - 1960	Sancti/01-25r	In Conversione S. Pauli Apostoli;;Duplex majus;;4;;ex Sancti/01-25
+T	28	1	2021	Rubrics 1960 - 1960	Tempora/Epi3-4	Feria V infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	28	1	2021	Rubrics 1960 - 1960	Sancti/01-28	S. Petri Nolasci Confessoris;;Duplex;;3;;vide C5-1
+T	1	2	2021	Rubrics 1960 - 1960	Tempora/Quadp1-1	Feria II infra Hebdomadam Septuagesimæ;;Feria;;1
+S	1	2	2021	Rubrics 1960 - 1960	Sancti/02-01	S. Ignatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	5	2	2021	Rubrics 1960 - 1960	Tempora/Quadp1-5	Feria VI infra Hebdomadam Septuagesimæ;;Feria;;1
+S	5	2	2021	Rubrics 1960 - 1960	Sancti/02-05	S. Agathæ Virginis et Martyris;;Duplex;;3;;vide C6
+T	10	2	2021	Rubrics 1960 - 1960	Tempora/Quadp2-3	Feria IV infra Hebdomadam Sexagesimæ;;Feria;;1
+S	10	2	2021	Rubrics 1960 - 1960	Sancti/02-10	S. Scholasticæ Virginis;;Duplex;;3;;vide C6a
+T	15	2	2021	Rubrics 1960 - 1960	Tempora/Quadp3-1	Feria II infra Hebdomadam Quinquagesimæ;;Feria;;1
+S	15	2	2021	Rubrics 1960 - 1960	Sancti/02-15	SS. Faustini et Jovitæ;;Simplex;;1.1;;vide C3a-1
+T	17	2	2021	Rubrics 1960 - 1960	Tempora/Quadp3-3	Feria IV Cinerum;;Feria privilegiata;;7
+T	20	2	2021	Rubrics 1960 - 1960	Tempora/Quadp3-6	Sabbato post Cineres;;Feria major;;3.9
+T	22	2	2021	Rubrics 1960 - 1960	Tempora/Quad1-1	Feria Secunda infra Hebdomadam I in Quadragesima;;Feria major;;3.9
+S	22	2	2021	Rubrics 1960 - 1960	Sancti/02-22	In Cathedra S. Petri Apostoli;;Duplex II classis;;5;;ex C4
+T	25	2	2021	Rubrics 1960 - 1960	Tempora/Quad1-4	Feria Quinta infra Hebdomadam I in Quadragesima;;Feria major;;3.9
+T	28	2	2021	Rubrics 1960 - 1960	Tempora/Quad2-0	Dominica II in Quadragesima;;I classis Semiduplex;;6.9
+T	1	3	2021	Rubrics 1960 - 1960	Tempora/Quad2-1	Feria Secunda infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+T	5	3	2021	Rubrics 1960 - 1960	Tempora/Quad2-5	Feria Sexta infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+T	10	3	2021	Rubrics 1960 - 1960	Tempora/Quad3-3	Feria Quarta infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+S	10	3	2021	Rubrics 1960 - 1960	Sancti/03-10	Ss. Quadraginta Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	3	2021	Rubrics 1960 - 1960	Tempora/Quad4-1	Feria Secunda infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+T	17	3	2021	Rubrics 1960 - 1960	Tempora/Quad4-3	Feria Quarta infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+S	17	3	2021	Rubrics 1960 - 1960	Sancti/03-17	S. Patricii Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	3	2021	Rubrics 1960 - 1960	Tempora/Quad4-6	Sabbato infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+T	22	3	2021	Rubrics 1960 - 1960	Tempora/Quad5-1	Feria Secunda infra Hebdomadam Passionis;;Feria major;;3.9
+T	25	3	2021	Rubrics 1960 - 1960	Tempora/Quad5-4	Feria Quinta infra Hebdomadam Passionis;;Feria major;;3.9
+S	25	3	2021	Rubrics 1960 - 1960	Sancti/03-25	In Annuntiatione Beatæ Mariæ Virginis;;Duplex I classis;;6;;ex C11
+T	28	3	2021	Rubrics 1960 - 1960	Tempora/Quad6-0r	Dominica II Passionis seu in Palmis;;I classis Semiduplex;;6
+S	28	3	2021	Rubrics 1960 - 1960	Sancti/03-28	S. Joannis a Capistrano Confessoris;;Semiduplex;;2.2;;vide C5
+T	1	4	2021	Rubrics 1960 - 1960	Tempora/Quad6-4r	Feria Quinta in Cena Domini;;Feria privilegiata Duplex I classis;;7
+T	5	4	2021	Rubrics 1960 - 1960	Tempora/Pasc0-1	Die II infra octavam Paschæ;;Duplex I classis;;7;;ex Pasc0-0
+S	5	4	2021	Rubrics 1960 - 1960	Sancti/04-05	S. Vincentii Ferrerii Confessoris;;Duplex;;3;;vide C5
+T	10	4	2021	Rubrics 1960 - 1960	Tempora/Pasc0-6	Sabbato in Albis;;Semiduplex I class;;6.9;;ex Pasc0-0
+T	15	4	2021	Rubrics 1960 - 1960	Tempora/Pasc1-4	Feria Quinta infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+T	17	4	2021	Rubrics 1960 - 1960	Tempora/Pasc1-6	Sabbato infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	17	4	2021	Rubrics 1960 - 1960	Sancti/04-17	S. Aniceti Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	20	4	2021	Rubrics 1960 - 1960	Tempora/Pasc2-2	Feria Tertia infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+T	22	4	2021	Rubrics 1960 - 1960	Tempora/Pasc2-4Feria	Feria Quinta infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	22	4	2021	Rubrics 1960 - 1960	Sancti/04-22	SS. Soteris et Caji Summorum Pontificum et Martyrum;;Semiduplex;;2.2;;vide C3b
+T	25	4	2021	Rubrics 1960 - 1960	Tempora/Pasc3-0r	Dominica III Post Pascha;;Semiduplex;;5;;
+S	25	4	2021	Rubrics 1960 - 1960	Sancti/04-25	S. Marci Evangelistæ;;Duplex II classis;;5;;ex C1a
+T	28	4	2021	Rubrics 1960 - 1960	Tempora/Pasc3-3Feria	Feria Quarta infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	28	4	2021	Rubrics 1960 - 1960	Sancti/04-28	S. Pauli a Cruce Confessoris;;Duplex;;3;;vide C5
+T	1	5	2021	Rubrics 1960 - 1960	Tempora/Pasc3-6	Sabbato infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	1	5	2021	Rubrics 1960 - 1960	Sancti/05-01r	S. Joseph Opificis;;Duplex I classis;;6;;
+T	5	5	2021	Rubrics 1960 - 1960	Tempora/Pasc4-3	Feria Quarta infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	5	5	2021	Rubrics 1960 - 1960	Sancti/05-05	S. Pii V Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	10	5	2021	Rubrics 1960 - 1960	Tempora/Pasc5-1r	Feria Secunda in Rogationibus;;Feria;;1
+S	10	5	2021	Rubrics 1960 - 1960	Sancti/05-10	S. Antonini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	15	5	2021	Rubrics 1960 - 1960	Tempora/Pasc5-6	Sabbato post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	15	5	2021	Rubrics 1960 - 1960	Sancti/05-15	S. Joannis Baptistæ de la Salle Confessoris;;Duplex;;3;;vide C5
+T	17	5	2021	Rubrics 1960 - 1960	Tempora/Pasc6-1	Feria II post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	17	5	2021	Rubrics 1960 - 1960	Sancti/05-17	S. Paschalis Baylon Confessoris;;Duplex;;3;;vide C5
+T	20	5	2021	Rubrics 1960 - 1960	Tempora/Pasc6-4r	Feria V infra Hebdomadam post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	20	5	2021	Rubrics 1960 - 1960	Sancti/05-20	S. Bernardini Senensis Confessoris;;Semiduplex;;2.2;;vide C5
+T	22	5	2021	Rubrics 1960 - 1960	Tempora/Pasc6-6r	Sabbato in Vigilia Pentecostes;;I classis Semiduplex;;6;;vide Tempora/Pasc5-4
+T	25	5	2021	Rubrics 1960 - 1960	Tempora/Pasc7-2	Die III infra octavam Pentecostes;;Duplex I classis;;7;;ex Pasc7-0
+S	25	5	2021	Rubrics 1960 - 1960	Sancti/05-25	S. Gregorii VII Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	28	5	2021	Rubrics 1960 - 1960	Tempora/Pasc7-5	Feria Sexta Quattuor Temporum Pentecostes;;Semiduplex I classis;;6.9;;ex Pasc7-0
+S	28	5	2021	Rubrics 1960 - 1960	Sancti/05-28	S. Augustini Episcopi et Confessoris;;Duplex;;3;;vide C4-1
+T	1	6	2021	Rubrics 1960 - 1960	Tempora/Pent01-2	Feria Tertia infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	1	6	2021	Rubrics 1960 - 1960	Sancti/06-01	S. Angelæ Mericiæ Virginis;;Duplex;;3;;vide C6a
+T	5	6	2021	Rubrics 1960 - 1960	Tempora/Pent01-6	Sabbato infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	5	6	2021	Rubrics 1960 - 1960	Sancti/06-05	S. Bonifatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	10	6	2021	Rubrics 1960 - 1960	Tempora/Pent02-4	Feria V infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	10	6	2021	Rubrics 1960 - 1960	Sancti/06-10	S. Margaritæ Reginæ Viduæ;;Semiduplex;;2.2;;vide C7a
+T	15	6	2021	Rubrics 1960 - 1960	Tempora/Pent03-2Feria	Feria tertia infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	15	6	2021	Rubrics 1960 - 1960	Sancti/06-15	Ss. Viti, Modesti atque Crescentiæ Martyrum;;Simplex;;1.1;;vide C3
+T	17	6	2021	Rubrics 1960 - 1960	Tempora/Pent03-4Feria	Feria quinta infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	17	6	2021	Rubrics 1960 - 1960	Sancti/06-17r	S. Gregorii Barbadici Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	6	2021	Rubrics 1960 - 1960	Tempora/Pent04-0	Dominica IV Post Pentecosten;;Semiduplex;;5
+S	20	6	2021	Rubrics 1960 - 1960	Sancti/06-20	S. Silverii Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	22	6	2021	Rubrics 1960 - 1960	Tempora/Pent04-2	Feria tertia infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	22	6	2021	Rubrics 1960 - 1960	Sancti/06-22	S. Paulini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	25	6	2021	Rubrics 1960 - 1960	Tempora/Pent04-5	Feria sexta infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	25	6	2021	Rubrics 1960 - 1960	Sancti/06-25	S. Gulielmi Abbatis;;Duplex;;3;;vide C5b
+T	28	6	2021	Rubrics 1960 - 1960	Tempora/Pent05-1	Feria secunda infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	28	6	2021	Rubrics 1960 - 1960	Sancti/06-28r	In Vigilia Ss. Petri et Pauli Apostolorum;;Duplex II classis;;5
+T	1	7	2021	Rubrics 1960 - 1960	Tempora/Pent05-4	Feria quinta infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	1	7	2021	Rubrics 1960 - 1960	Sancti/07-01	Pretiosissimi Sanguinis Domini Nostri Jesu Christi;;Duplex I classis;;6;;
+T	5	7	2021	Rubrics 1960 - 1960	Tempora/Pent06-1	Feria secunda infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	5	7	2021	Rubrics 1960 - 1960	Sancti/07-05	S. Antonii Mariæ Zaccaria Confessoris;;Duplex;;3;;vide C5
+T	10	7	2021	Rubrics 1960 - 1960	Tempora/Pent06-6	Sabbato infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	10	7	2021	Rubrics 1960 - 1960	Sancti/07-10	Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	7	2021	Rubrics 1960 - 1960	Tempora/Pent07-4	Feria quinta infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	15	7	2021	Rubrics 1960 - 1960	Sancti/07-15	S. Henrici Imperatoris Confessoris;;Semiduplex;;2.2;;vide C5
+T	17	7	2021	Rubrics 1960 - 1960	Tempora/Pent07-6	Sabbato infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	17	7	2021	Rubrics 1960 - 1960	Sancti/07-17	S. Alexii Confessoris;;Simplex;;1.1;;vide C5
+T	20	7	2021	Rubrics 1960 - 1960	Tempora/Pent08-2	Feria tertia infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	20	7	2021	Rubrics 1960 - 1960	Sancti/07-20	S. Hieronymi Æmiliani Confessoris;;Duplex;;3;;vide C5
+T	22	7	2021	Rubrics 1960 - 1960	Tempora/Pent08-4	Feria quinta infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	22	7	2021	Rubrics 1960 - 1960	Sancti/07-22	S. Mariæ Magdalenæ Pœnitentis;;Duplex;;3;;vide C7a
+T	25	7	2021	Rubrics 1960 - 1960	Tempora/Pent09-0	Dominica IX Post Pentecosten;;Semiduplex;;5
+S	25	7	2021	Rubrics 1960 - 1960	Sancti/07-25	S. Jacobi Apostoli;;Duplex II classis;;5;;ex C1
+T	28	7	2021	Rubrics 1960 - 1960	Tempora/Pent09-3	Feria quarta infra Hebdomadam IX post Octavam Pentecostes;;Feria;;1
+S	28	7	2021	Rubrics 1960 - 1960	Sancti/07-28	Ss. Nazarii et Celsi Martyrum, Victoris I Papæ et Martyris ac Innocentii I Papæ et Confessoris;;Semiduplex;;3;;vide C3
+T	1	12	2021	Rubrics 1960 - 1960	Tempora/Adv1-3	Feria IV infra Hebdomadam I Adventus;;Feria major;;2.1
+T	5	12	2021	Rubrics 1960 - 1960	Tempora/Adv2-0	Dominica II Adventus;;Semiduplex;;6.01
+S	5	12	2021	Rubrics 1960 - 1960	Sancti/12-05	S. Sabbæ Abbatis;;Simplex;;1.1;;vide C5b
+T	10	12	2021	Rubrics 1960 - 1960	Tempora/Adv2-5	Feria VI infra Hebdomadam II Adventus;;Feria major;;2.1
+S	10	12	2021	Rubrics 1960 - 1960	Sancti/12-10o	S. Melchiadis Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	15	12	2021	Rubrics 1960 - 1960	Tempora/Adv3-3	Feria IV Quattuor Temporum Adventus;;Feria major;;4.9
+T	17	12	2021	Rubrics 1960 - 1960	Tempora/Adv3-5	Feria VI Quattuor Temporum Adventus;;Feria major;;4.9
+T	20	12	2021	Rubrics 1960 - 1960	Tempora/Adv4-1	Feria II infra Hebdomadam IV Adventus;;Feria major;;4.9
+T	22	12	2021	Rubrics 1960 - 1960	Tempora/Adv4-3	Feria IV infra Hebdomadam IV Adventus;;Feria major;;4.9
+S	25	12	2021	Rubrics 1960 - 1960	Sancti/12-25	In Nativitate Domini;;Duplex I Classis;;7
+T	28	12	2021	Rubrics 1960 - 1960	Tempora/Nat28	Die quarta post Nativitatem;;Duplex II classis;;5;;ex Sancti/12-25
+S	28	12	2021	Rubrics 1960 - 1960	Sancti/12-28r	Ss. Innocentium;;Duplex II class;;5.4;;ex C3
+T	1	1	2022	Rubrics 1960 - 1960	Tempora/Nat01	Ad Romános, cap. 4;;Feria;;1.2;;vide Sancti/01-01
+S	1	1	2022	Rubrics 1960 - 1960	Sancti/01-01	Die Octavæ Nativitatis Domini;;Duplex I classis;;6;;ex Sancti/12-25
+T	5	1	2022	Rubrics 1960 - 1960	Tempora/Nat05	Die Quinta Januarii;;Feria;;1.2;;vide Sancti/01-01
+S	5	1	2022	Rubrics 1960 - 1960	Sancti/01-05cc	S. Telesphori Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	10	1	2022	Rubrics 1960 - 1960	Tempora/Epi1-1	Feria II infra Hebdomadam I post Epiphaniam;;Feria;;1;;
+S	10	1	2022	Rubrics 1960 - 1960	Sancti/01-10	Die Decima Januarii;;Feria;;1.2;;vide Sancti/01-06
+T	15	1	2022	Rubrics 1960 - 1960	Tempora/Epi1-6	Sabbato infra Hebdomadam I post Epiphaniam;;Feria;;1
+S	15	1	2022	Rubrics 1960 - 1960	Sancti/01-15	S. Pauli Primi Eremitæ et Confessoris;;Duplex;;3;;vide C5
+T	17	1	2022	Rubrics 1960 - 1960	Tempora/Epi2-1	Feria II infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	17	1	2022	Rubrics 1960 - 1960	Sancti/01-17	S. Antonii Abbatis;;Duplex;;3;;vide C5b
+T	20	1	2022	Rubrics 1960 - 1960	Tempora/Epi2-4	Feria V infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	20	1	2022	Rubrics 1960 - 1960	Sancti/01-20	Ss. Fabiani et Sebastiani Martyrum;;Duplex;;3;;vide C3
+T	22	1	2022	Rubrics 1960 - 1960	Tempora/Epi2-6	Sabbato infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	22	1	2022	Rubrics 1960 - 1960	Sancti/01-22	Ss. Vincentii et Anastasii Martyrum;;Semiduplex;;2.2;;vide C3
+T	25	1	2022	Rubrics 1960 - 1960	Tempora/Epi3-2	Feria III infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	25	1	2022	Rubrics 1960 - 1960	Sancti/01-25r	In Conversione S. Pauli Apostoli;;Duplex majus;;4;;ex Sancti/01-25
+T	28	1	2022	Rubrics 1960 - 1960	Tempora/Epi3-5	Feria VI infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	28	1	2022	Rubrics 1960 - 1960	Sancti/01-28	S. Petri Nolasci Confessoris;;Duplex;;3;;vide C5-1
+T	1	2	2022	Rubrics 1960 - 1960	Tempora/Epi4-2	Feria Tertia infra Hebdomadam IV post Epiphaniam;;Feria;;1
+S	1	2	2022	Rubrics 1960 - 1960	Sancti/02-01	S. Ignatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	5	2	2022	Rubrics 1960 - 1960	Tempora/Epi4-6	Sabbato infra Hebdomadam IV post Epiphaniam;;Feria;;1
+S	5	2	2022	Rubrics 1960 - 1960	Sancti/02-05	S. Agathæ Virginis et Martyris;;Duplex;;3;;vide C6
+T	10	2	2022	Rubrics 1960 - 1960	Tempora/Epi5-4	Feria V infra Hebdomadam V post Epiphaniam;;Feria;;1
+S	10	2	2022	Rubrics 1960 - 1960	Sancti/02-10	S. Scholasticæ Virginis;;Duplex;;3;;vide C6a
+T	15	2	2022	Rubrics 1960 - 1960	Tempora/Quadp1-2	Feria III infra Hebdomadam Septuagesimæ;;Feria;;1
+S	15	2	2022	Rubrics 1960 - 1960	Sancti/02-15	SS. Faustini et Jovitæ;;Simplex;;1.1;;vide C3a-1
+T	17	2	2022	Rubrics 1960 - 1960	Tempora/Quadp1-4	Feria V infra Hebdomadam Septuagesimæ;;Feria;;1
+T	20	2	2022	Rubrics 1960 - 1960	Tempora/Quadp2-0	Dominica in Sexagesima;;Semiduplex;;5
+T	22	2	2022	Rubrics 1960 - 1960	Tempora/Quadp2-2	Feria III infra Hebdomadam Sexagesimæ;;Feria;;1
+S	22	2	2022	Rubrics 1960 - 1960	Sancti/02-22	In Cathedra S. Petri Apostoli;;Duplex II classis;;5;;ex C4
+T	25	2	2022	Rubrics 1960 - 1960	Tempora/Quadp2-5	Feria VI infra Hebdomadam Sexagesimæ;;Feria;;1
+T	28	2	2022	Rubrics 1960 - 1960	Tempora/Quadp3-1	Feria II infra Hebdomadam Quinquagesimæ;;Feria;;1
+T	1	3	2022	Rubrics 1960 - 1960	Tempora/Quadp3-2	Feria III infra Hebdomadam Quinquagesimæ;;Feria;;1
+T	5	3	2022	Rubrics 1960 - 1960	Tempora/Quadp3-6	Sabbato post Cineres;;Feria major;;3.9
+T	10	3	2022	Rubrics 1960 - 1960	Tempora/Quad1-4	Feria Quinta infra Hebdomadam I in Quadragesima;;Feria major;;3.9
+S	10	3	2022	Rubrics 1960 - 1960	Sancti/03-10	Ss. Quadraginta Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	3	2022	Rubrics 1960 - 1960	Tempora/Quad2-2	Feria Tertia infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+T	17	3	2022	Rubrics 1960 - 1960	Tempora/Quad2-4	Feria Quinta infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+S	17	3	2022	Rubrics 1960 - 1960	Sancti/03-17	S. Patricii Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	3	2022	Rubrics 1960 - 1960	Tempora/Quad3-0	Dominica III in Quadragesima;;I classis Semiduplex;;6.9
+T	22	3	2022	Rubrics 1960 - 1960	Tempora/Quad3-2	Feria Tertia infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+T	25	3	2022	Rubrics 1960 - 1960	Tempora/Quad3-5	Feria Sexta infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+S	25	3	2022	Rubrics 1960 - 1960	Sancti/03-25	In Annuntiatione Beatæ Mariæ Virginis;;Duplex I classis;;6;;ex C11
+T	28	3	2022	Rubrics 1960 - 1960	Tempora/Quad4-1	Feria Secunda infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+S	28	3	2022	Rubrics 1960 - 1960	Sancti/03-28	S. Joannis a Capistrano Confessoris;;Semiduplex;;2.2;;vide C5
+T	1	4	2022	Rubrics 1960 - 1960	Tempora/Quad4-5	Feria Sexta infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+T	5	4	2022	Rubrics 1960 - 1960	Tempora/Quad5-2	Feria Tertia infra Hebdomadam Passionis;;Feria major;;3.9
+S	5	4	2022	Rubrics 1960 - 1960	Sancti/04-05	S. Vincentii Ferrerii Confessoris;;Duplex;;3;;vide C5
+T	10	4	2022	Rubrics 1960 - 1960	Tempora/Quad6-0r	Dominica II Passionis seu in Palmis;;I classis Semiduplex;;6
+T	15	4	2022	Rubrics 1960 - 1960	Tempora/Quad6-5r	Feria Sexta in Passione et Morte Domini;;Feria privilegiata Duplex I classis;;7
+T	17	4	2022	Rubrics 1960 - 1960	Tempora/Pasc0-0	Dominica Resurrectionis;;Duplex I classis cum Octava Privilegiata I;;7
+S	17	4	2022	Rubrics 1960 - 1960	Sancti/04-17	S. Aniceti Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	20	4	2022	Rubrics 1960 - 1960	Tempora/Pasc0-3	Die IV infra octavam Paschæ;;Semiduplex I classis;;6.9;;ex Pasc0-0
+T	22	4	2022	Rubrics 1960 - 1960	Tempora/Pasc0-5	Die VI infra octavam Paschæ;;Semiduplex I class;;6.9;;ex Pasc0-0
+S	22	4	2022	Rubrics 1960 - 1960	Sancti/04-22	SS. Soteris et Caji Summorum Pontificum et Martyrum;;Semiduplex;;2.2;;vide C3b
+T	25	4	2022	Rubrics 1960 - 1960	Tempora/Pasc1-1	Feria Secunda infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	25	4	2022	Rubrics 1960 - 1960	Sancti/04-25	S. Marci Evangelistæ;;Duplex II classis;;5;;ex C1a
+T	28	4	2022	Rubrics 1960 - 1960	Tempora/Pasc1-4	Feria Quinta infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	28	4	2022	Rubrics 1960 - 1960	Sancti/04-28	S. Pauli a Cruce Confessoris;;Duplex;;3;;vide C5
+T	1	5	2022	Rubrics 1960 - 1960	Tempora/Pasc2-0	Dominica II Post Pascha;;Semiduplex;;5;;
+S	1	5	2022	Rubrics 1960 - 1960	Sancti/05-01r	S. Joseph Opificis;;Duplex I classis;;6;;
+T	5	5	2022	Rubrics 1960 - 1960	Tempora/Pasc2-4Feria	Feria Quinta infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	5	5	2022	Rubrics 1960 - 1960	Sancti/05-05	S. Pii V Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	10	5	2022	Rubrics 1960 - 1960	Tempora/Pasc3-2Feria	Feria Tertia infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	10	5	2022	Rubrics 1960 - 1960	Sancti/05-10	S. Antonini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	15	5	2022	Rubrics 1960 - 1960	Tempora/Pasc4-0	Dominica IV Post Pascha;;Semiduplex;;5;;
+S	15	5	2022	Rubrics 1960 - 1960	Sancti/05-15	S. Joannis Baptistæ de la Salle Confessoris;;Duplex;;3;;vide C5
+T	17	5	2022	Rubrics 1960 - 1960	Tempora/Pasc4-2	Feria Tertia infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	17	5	2022	Rubrics 1960 - 1960	Sancti/05-17	S. Paschalis Baylon Confessoris;;Duplex;;3;;vide C5
+T	20	5	2022	Rubrics 1960 - 1960	Tempora/Pasc4-5	Feria Sexta infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	20	5	2022	Rubrics 1960 - 1960	Sancti/05-20	S. Bernardini Senensis Confessoris;;Semiduplex;;2.2;;vide C5
+T	22	5	2022	Rubrics 1960 - 1960	Tempora/Pasc5-0	Dominica V Post Pascha;;Semiduplex;;5;;
+T	25	5	2022	Rubrics 1960 - 1960	Tempora/Pasc5-3	In Vigilia Ascensionis;;Feria;;5
+S	25	5	2022	Rubrics 1960 - 1960	Sancti/05-25	S. Gregorii VII Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	28	5	2022	Rubrics 1960 - 1960	Tempora/Pasc5-6	Sabbato post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	28	5	2022	Rubrics 1960 - 1960	Sancti/05-28	S. Augustini Episcopi et Confessoris;;Duplex;;3;;vide C4-1
+T	1	6	2022	Rubrics 1960 - 1960	Tempora/Pasc6-3	Feria IV post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	1	6	2022	Rubrics 1960 - 1960	Sancti/06-01	S. Angelæ Mericiæ Virginis;;Duplex;;3;;vide C6a
+T	5	6	2022	Rubrics 1960 - 1960	Tempora/Pasc7-0	Dominica Pentecostes;;Duplex I Classis cum Octava privilegiata I ordinis;;7
+S	5	6	2022	Rubrics 1960 - 1960	Sancti/06-05	S. Bonifatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	10	6	2022	Rubrics 1960 - 1960	Tempora/Pasc7-5	Feria Sexta Quattuor Temporum Pentecostes;;Semiduplex I classis;;6.9;;ex Pasc7-0
+S	10	6	2022	Rubrics 1960 - 1960	Sancti/06-10	S. Margaritæ Reginæ Viduæ;;Semiduplex;;2.2;;vide C7a
+T	15	6	2022	Rubrics 1960 - 1960	Tempora/Pent01-3	Feria Quarta infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	15	6	2022	Rubrics 1960 - 1960	Sancti/06-15	Ss. Viti, Modesti atque Crescentiæ Martyrum;;Simplex;;1.1;;vide C3
+T	17	6	2022	Rubrics 1960 - 1960	Tempora/Pent01-5	Feria VI infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	17	6	2022	Rubrics 1960 - 1960	Sancti/06-17r	S. Gregorii Barbadici Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	6	2022	Rubrics 1960 - 1960	Tempora/Pent02-1	Feria II infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	20	6	2022	Rubrics 1960 - 1960	Sancti/06-20	S. Silverii Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	22	6	2022	Rubrics 1960 - 1960	Tempora/Pent02-3	Feria IV infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	22	6	2022	Rubrics 1960 - 1960	Sancti/06-22	S. Paulini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	25	6	2022	Rubrics 1960 - 1960	Tempora/Pent02-6Feria	Sabbato infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	25	6	2022	Rubrics 1960 - 1960	Sancti/06-24	In Nativitate S. Joannis Baptistæ;;Duplex I classis;;6;;
+T	28	6	2022	Rubrics 1960 - 1960	Tempora/Pent03-2Feria	Feria tertia infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	28	6	2022	Rubrics 1960 - 1960	Sancti/06-28r	In Vigilia Ss. Petri et Pauli Apostolorum;;Duplex II classis;;5
+T	1	7	2022	Rubrics 1960 - 1960	Tempora/Pent03-5Feria	Feria sexta infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	1	7	2022	Rubrics 1960 - 1960	Sancti/07-01	Pretiosissimi Sanguinis Domini Nostri Jesu Christi;;Duplex I classis;;6;;
+T	5	7	2022	Rubrics 1960 - 1960	Tempora/Pent04-2	Feria tertia infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	5	7	2022	Rubrics 1960 - 1960	Sancti/07-05	S. Antonii Mariæ Zaccaria Confessoris;;Duplex;;3;;vide C5
+T	10	7	2022	Rubrics 1960 - 1960	Tempora/Pent05-0	Dominica V Post Pentecosten;;Semiduplex;;5
+S	10	7	2022	Rubrics 1960 - 1960	Sancti/07-10	Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	7	2022	Rubrics 1960 - 1960	Tempora/Pent05-5	Feria sexta infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	15	7	2022	Rubrics 1960 - 1960	Sancti/07-15	S. Henrici Imperatoris Confessoris;;Semiduplex;;2.2;;vide C5
+T	17	7	2022	Rubrics 1960 - 1960	Tempora/Pent06-0	Dominica VI Post Pentecosten;;Semiduplex;;5
+S	17	7	2022	Rubrics 1960 - 1960	Sancti/07-17	S. Alexii Confessoris;;Simplex;;1.1;;vide C5
+T	20	7	2022	Rubrics 1960 - 1960	Tempora/Pent06-3	Feria quarta infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	20	7	2022	Rubrics 1960 - 1960	Sancti/07-20	S. Hieronymi Æmiliani Confessoris;;Duplex;;3;;vide C5
+T	22	7	2022	Rubrics 1960 - 1960	Tempora/Pent06-5	Feria sexta infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	22	7	2022	Rubrics 1960 - 1960	Sancti/07-22	S. Mariæ Magdalenæ Pœnitentis;;Duplex;;3;;vide C7a
+T	25	7	2022	Rubrics 1960 - 1960	Tempora/Pent07-1	Feria secunda infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	25	7	2022	Rubrics 1960 - 1960	Sancti/07-25	S. Jacobi Apostoli;;Duplex II classis;;5;;ex C1
+T	28	7	2022	Rubrics 1960 - 1960	Tempora/Pent07-4	Feria quinta infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	28	7	2022	Rubrics 1960 - 1960	Sancti/07-28	Ss. Nazarii et Celsi Martyrum, Victoris I Papæ et Martyris ac Innocentii I Papæ et Confessoris;;Semiduplex;;3;;vide C3
+T	1	12	2022	Rubrics 1960 - 1960	Tempora/Adv1-4	Feria V infra Hebdomadam I Adventus;;Feria major;;2.1
+T	5	12	2022	Rubrics 1960 - 1960	Tempora/Adv2-1	Feria II infra Hebdomadam II Adventus;;Feria major;;2.1
+S	5	12	2022	Rubrics 1960 - 1960	Sancti/12-05	S. Sabbæ Abbatis;;Simplex;;1.1;;vide C5b
+T	10	12	2022	Rubrics 1960 - 1960	Tempora/Adv2-6	Sabbato infra Hebdomadam II Adventus;;Feria major;;2.1
+S	10	12	2022	Rubrics 1960 - 1960	Sancti/12-10o	S. Melchiadis Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	15	12	2022	Rubrics 1960 - 1960	Tempora/Adv3-4	Feria V infra Hebdomadam III Adventus;;Feria major;;2.1
+T	17	12	2022	Rubrics 1960 - 1960	Tempora/Adv3-6	Sabbato Quattuor Temporum Adventus;;Feria major;;4.9
+T	20	12	2022	Rubrics 1960 - 1960	Tempora/Adv4-2	Feria III infra Hebdomadam IV Adventus;;Feria major;;4.9
+T	22	12	2022	Rubrics 1960 - 1960	Tempora/Adv4-4	Feria V infra Hebdomadam IV Adventus;;Feria major;;4.9
+S	25	12	2022	Rubrics 1960 - 1960	Sancti/12-25	In Nativitate Domini;;Duplex I Classis;;7
+T	28	12	2022	Rubrics 1960 - 1960	Tempora/Nat28	Die quarta post Nativitatem;;Duplex II classis;;5;;ex Sancti/12-25
+S	28	12	2022	Rubrics 1960 - 1960	Sancti/12-28r	Ss. Innocentium;;Duplex II class;;5.4;;ex C3
+T	1	1	2023	Rubrics 1960 - 1960	Tempora/Nat01	Ad Romános, cap. 4;;Feria;;1.2;;vide Sancti/01-01
+S	1	1	2023	Rubrics 1960 - 1960	Sancti/01-01	Die Octavæ Nativitatis Domini;;Duplex I classis;;6;;ex Sancti/12-25
+T	5	1	2023	Rubrics 1960 - 1960	Tempora/Nat05	Die Quinta Januarii;;Feria;;1.2;;vide Sancti/01-01
+S	5	1	2023	Rubrics 1960 - 1960	Sancti/01-05cc	S. Telesphori Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	10	1	2023	Rubrics 1960 - 1960	Tempora/Epi1-2	Feria III infra Hebdomadam I post Epiphaniam;;Feria;;1
+S	10	1	2023	Rubrics 1960 - 1960	Sancti/01-10	Die Decima Januarii;;Feria;;1.2;;vide Sancti/01-06
+T	15	1	2023	Rubrics 1960 - 1960	Tempora/Epi2-0	Dominica II post Epiphaniam;;Semiduplex;;5
+S	15	1	2023	Rubrics 1960 - 1960	Sancti/01-15	S. Pauli Primi Eremitæ et Confessoris;;Duplex;;3;;vide C5
+T	17	1	2023	Rubrics 1960 - 1960	Tempora/Epi2-2	Feria III infra Hebdomadam II post Epiphaniam;;Feria;;1;;
+S	17	1	2023	Rubrics 1960 - 1960	Sancti/01-17	S. Antonii Abbatis;;Duplex;;3;;vide C5b
+T	20	1	2023	Rubrics 1960 - 1960	Tempora/Epi2-5	Feria VI infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	20	1	2023	Rubrics 1960 - 1960	Sancti/01-20	Ss. Fabiani et Sebastiani Martyrum;;Duplex;;3;;vide C3
+T	22	1	2023	Rubrics 1960 - 1960	Tempora/Epi3-0	Dominica III Post Epiphaniam;;Semiduplex;;5
+S	22	1	2023	Rubrics 1960 - 1960	Sancti/01-22	Ss. Vincentii et Anastasii Martyrum;;Semiduplex;;2.2;;vide C3
+T	25	1	2023	Rubrics 1960 - 1960	Tempora/Epi3-3	Feria IV infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	25	1	2023	Rubrics 1960 - 1960	Sancti/01-25r	In Conversione S. Pauli Apostoli;;Duplex majus;;4;;ex Sancti/01-25
+T	28	1	2023	Rubrics 1960 - 1960	Tempora/Epi3-6	Sabbato infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	28	1	2023	Rubrics 1960 - 1960	Sancti/01-28	S. Petri Nolasci Confessoris;;Duplex;;3;;vide C5-1
+T	1	2	2023	Rubrics 1960 - 1960	Tempora/Epi4-3	Feria IV infra Hebdomadam IV post Epiphaniam;;Feria;;1
+S	1	2	2023	Rubrics 1960 - 1960	Sancti/02-01	S. Ignatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	5	2	2023	Rubrics 1960 - 1960	Tempora/Quadp1-0	Dominica in Septuagesima;;Semiduplex;;5
+S	5	2	2023	Rubrics 1960 - 1960	Sancti/02-05	S. Agathæ Virginis et Martyris;;Duplex;;3;;vide C6
+T	10	2	2023	Rubrics 1960 - 1960	Tempora/Quadp1-5	Feria VI infra Hebdomadam Septuagesimæ;;Feria;;1
+S	10	2	2023	Rubrics 1960 - 1960	Sancti/02-10	S. Scholasticæ Virginis;;Duplex;;3;;vide C6a
+T	15	2	2023	Rubrics 1960 - 1960	Tempora/Quadp2-3	Feria IV infra Hebdomadam Sexagesimæ;;Feria;;1
+S	15	2	2023	Rubrics 1960 - 1960	Sancti/02-15	SS. Faustini et Jovitæ;;Simplex;;1.1;;vide C3a-1
+T	17	2	2023	Rubrics 1960 - 1960	Tempora/Quadp2-5	Feria VI infra Hebdomadam Sexagesimæ;;Feria;;1
+T	20	2	2023	Rubrics 1960 - 1960	Tempora/Quadp3-1	Feria II infra Hebdomadam Quinquagesimæ;;Feria;;1
+T	22	2	2023	Rubrics 1960 - 1960	Tempora/Quadp3-3	Feria IV Cinerum;;Feria privilegiata;;7
+S	22	2	2023	Rubrics 1960 - 1960	Sancti/02-22	In Cathedra S. Petri Apostoli;;Duplex II classis;;5;;ex C4
+T	25	2	2023	Rubrics 1960 - 1960	Tempora/Quadp3-6	Sabbato post Cineres;;Feria major;;3.9
+T	28	2	2023	Rubrics 1960 - 1960	Tempora/Quad1-2	Feria Tertia infra Hebdomadam I in Quadragesima;;Feria major;;3.9
+T	1	3	2023	Rubrics 1960 - 1960	Tempora/Quad1-3	Feria Quarta Quattuor Temporum Quadragesimæ;;Feria major;;4.9
+T	5	3	2023	Rubrics 1960 - 1960	Tempora/Quad2-0	Dominica II in Quadragesima;;I classis Semiduplex;;6.9
+T	10	3	2023	Rubrics 1960 - 1960	Tempora/Quad2-5	Feria Sexta infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+S	10	3	2023	Rubrics 1960 - 1960	Sancti/03-10	Ss. Quadraginta Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	3	2023	Rubrics 1960 - 1960	Tempora/Quad3-3	Feria Quarta infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+T	17	3	2023	Rubrics 1960 - 1960	Tempora/Quad3-5	Feria Sexta infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+S	17	3	2023	Rubrics 1960 - 1960	Sancti/03-17	S. Patricii Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	3	2023	Rubrics 1960 - 1960	Tempora/Quad4-1	Feria Secunda infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+S	20	3	2023	Rubrics 1960 - 1960	Sancti/03-19	S. Joseph Sponsi B.M.V. Confessoris;;Duplex I classis;;6;;
+T	22	3	2023	Rubrics 1960 - 1960	Tempora/Quad4-3	Feria Quarta infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+T	25	3	2023	Rubrics 1960 - 1960	Tempora/Quad4-6	Sabbato infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+S	25	3	2023	Rubrics 1960 - 1960	Sancti/03-25	In Annuntiatione Beatæ Mariæ Virginis;;Duplex I classis;;6;;ex C11
+T	28	3	2023	Rubrics 1960 - 1960	Tempora/Quad5-2	Feria Tertia infra Hebdomadam Passionis;;Feria major;;3.9
+S	28	3	2023	Rubrics 1960 - 1960	Sancti/03-28	S. Joannis a Capistrano Confessoris;;Semiduplex;;2.2;;vide C5
+T	1	4	2023	Rubrics 1960 - 1960	Tempora/Quad5-6	Sabbato infra Hebdomadam Passionis;;Feria major;;3.9
+T	5	4	2023	Rubrics 1960 - 1960	Tempora/Quad6-3	Feria Quarta Hebdomadæ Sanctæ;;Feria privilegiata;;7
+S	5	4	2023	Rubrics 1960 - 1960	Sancti/04-05	S. Vincentii Ferrerii Confessoris;;Duplex;;3;;vide C5
+T	10	4	2023	Rubrics 1960 - 1960	Tempora/Pasc0-1	Die II infra octavam Paschæ;;Duplex I classis;;7;;ex Pasc0-0
+T	15	4	2023	Rubrics 1960 - 1960	Tempora/Pasc0-6	Sabbato in Albis;;Semiduplex I class;;6.9;;ex Pasc0-0
+T	17	4	2023	Rubrics 1960 - 1960	Tempora/Pasc1-1	Feria Secunda infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	17	4	2023	Rubrics 1960 - 1960	Sancti/04-17	S. Aniceti Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	20	4	2023	Rubrics 1960 - 1960	Tempora/Pasc1-4	Feria Quinta infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+T	22	4	2023	Rubrics 1960 - 1960	Tempora/Pasc1-6	Sabbato infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	22	4	2023	Rubrics 1960 - 1960	Sancti/04-22	SS. Soteris et Caji Summorum Pontificum et Martyrum;;Semiduplex;;2.2;;vide C3b
+T	25	4	2023	Rubrics 1960 - 1960	Tempora/Pasc2-2	Feria Tertia infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	25	4	2023	Rubrics 1960 - 1960	Sancti/04-25	S. Marci Evangelistæ;;Duplex II classis;;5;;ex C1a
+T	28	4	2023	Rubrics 1960 - 1960	Tempora/Pasc2-5Feria	Feria Sexta infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	28	4	2023	Rubrics 1960 - 1960	Sancti/04-28	S. Pauli a Cruce Confessoris;;Duplex;;3;;vide C5
+T	1	5	2023	Rubrics 1960 - 1960	Tempora/Pasc3-1Feria	Feria Secunda infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	1	5	2023	Rubrics 1960 - 1960	Sancti/05-01r	S. Joseph Opificis;;Duplex I classis;;6;;
+T	5	5	2023	Rubrics 1960 - 1960	Tempora/Pasc3-5	Feria Sexta infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	5	5	2023	Rubrics 1960 - 1960	Sancti/05-05	S. Pii V Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	10	5	2023	Rubrics 1960 - 1960	Tempora/Pasc4-3	Feria Quarta infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	10	5	2023	Rubrics 1960 - 1960	Sancti/05-10	S. Antonini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	15	5	2023	Rubrics 1960 - 1960	Tempora/Pasc5-1r	Feria Secunda in Rogationibus;;Feria;;1
+S	15	5	2023	Rubrics 1960 - 1960	Sancti/05-15	S. Joannis Baptistæ de la Salle Confessoris;;Duplex;;3;;vide C5
+T	17	5	2023	Rubrics 1960 - 1960	Tempora/Pasc5-3	In Vigilia Ascensionis;;Feria;;5
+S	17	5	2023	Rubrics 1960 - 1960	Sancti/05-17	S. Paschalis Baylon Confessoris;;Duplex;;3;;vide C5
+T	20	5	2023	Rubrics 1960 - 1960	Tempora/Pasc5-6	Sabbato post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	20	5	2023	Rubrics 1960 - 1960	Sancti/05-20	S. Bernardini Senensis Confessoris;;Semiduplex;;2.2;;vide C5
+T	22	5	2023	Rubrics 1960 - 1960	Tempora/Pasc6-1	Feria II post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+T	25	5	2023	Rubrics 1960 - 1960	Tempora/Pasc6-4r	Feria V infra Hebdomadam post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	25	5	2023	Rubrics 1960 - 1960	Sancti/05-25	S. Gregorii VII Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	28	5	2023	Rubrics 1960 - 1960	Tempora/Pasc7-0	Dominica Pentecostes;;Duplex I Classis cum Octava privilegiata I ordinis;;7
+S	28	5	2023	Rubrics 1960 - 1960	Sancti/05-28	S. Augustini Episcopi et Confessoris;;Duplex;;3;;vide C4-1
+T	1	6	2023	Rubrics 1960 - 1960	Tempora/Pasc7-4	Die Quinta infra octavam Pentecostes;;Semiduplex I classis;;6;;ex Pasc7-0
+S	1	6	2023	Rubrics 1960 - 1960	Sancti/06-01	S. Angelæ Mericiæ Virginis;;Duplex;;3;;vide C6a
+T	5	6	2023	Rubrics 1960 - 1960	Tempora/Pent01-1	Feria Secunda infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	5	6	2023	Rubrics 1960 - 1960	Sancti/06-05	S. Bonifatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	10	6	2023	Rubrics 1960 - 1960	Tempora/Pent01-6	Sabbato infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	10	6	2023	Rubrics 1960 - 1960	Sancti/06-10	S. Margaritæ Reginæ Viduæ;;Semiduplex;;2.2;;vide C7a
+T	15	6	2023	Rubrics 1960 - 1960	Tempora/Pent02-4	Feria V infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	15	6	2023	Rubrics 1960 - 1960	Sancti/06-15	Ss. Viti, Modesti atque Crescentiæ Martyrum;;Simplex;;1.1;;vide C3
+T	17	6	2023	Rubrics 1960 - 1960	Tempora/Pent02-6Feria	Sabbato infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	17	6	2023	Rubrics 1960 - 1960	Sancti/06-17r	S. Gregorii Barbadici Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	6	2023	Rubrics 1960 - 1960	Tempora/Pent03-2Feria	Feria tertia infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	20	6	2023	Rubrics 1960 - 1960	Sancti/06-20	S. Silverii Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	22	6	2023	Rubrics 1960 - 1960	Tempora/Pent03-4Feria	Feria quinta infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	22	6	2023	Rubrics 1960 - 1960	Sancti/06-22	S. Paulini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	25	6	2023	Rubrics 1960 - 1960	Tempora/Pent04-0	Dominica IV Post Pentecosten;;Semiduplex;;5
+S	25	6	2023	Rubrics 1960 - 1960	Sancti/06-25	S. Gulielmi Abbatis;;Duplex;;3;;vide C5b
+T	28	6	2023	Rubrics 1960 - 1960	Tempora/Pent04-3	Feria quarta infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	28	6	2023	Rubrics 1960 - 1960	Sancti/06-28r	In Vigilia Ss. Petri et Pauli Apostolorum;;Duplex II classis;;5
+T	1	7	2023	Rubrics 1960 - 1960	Tempora/Pent04-6	Sabbato infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	1	7	2023	Rubrics 1960 - 1960	Sancti/07-01	Pretiosissimi Sanguinis Domini Nostri Jesu Christi;;Duplex I classis;;6;;
+T	5	7	2023	Rubrics 1960 - 1960	Tempora/Pent05-3	Feria quarta infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	5	7	2023	Rubrics 1960 - 1960	Sancti/07-05	S. Antonii Mariæ Zaccaria Confessoris;;Duplex;;3;;vide C5
+T	10	7	2023	Rubrics 1960 - 1960	Tempora/Pent06-1	Feria secunda infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	10	7	2023	Rubrics 1960 - 1960	Sancti/07-10	Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	7	2023	Rubrics 1960 - 1960	Tempora/Pent06-6	Sabbato infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	15	7	2023	Rubrics 1960 - 1960	Sancti/07-15	S. Henrici Imperatoris Confessoris;;Semiduplex;;2.2;;vide C5
+T	17	7	2023	Rubrics 1960 - 1960	Tempora/Pent07-1	Feria secunda infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	17	7	2023	Rubrics 1960 - 1960	Sancti/07-17	S. Alexii Confessoris;;Simplex;;1.1;;vide C5
+T	20	7	2023	Rubrics 1960 - 1960	Tempora/Pent07-4	Feria quinta infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	20	7	2023	Rubrics 1960 - 1960	Sancti/07-20	S. Hieronymi Æmiliani Confessoris;;Duplex;;3;;vide C5
+T	22	7	2023	Rubrics 1960 - 1960	Tempora/Pent07-6	Sabbato infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	22	7	2023	Rubrics 1960 - 1960	Sancti/07-22	S. Mariæ Magdalenæ Pœnitentis;;Duplex;;3;;vide C7a
+T	25	7	2023	Rubrics 1960 - 1960	Tempora/Pent08-2	Feria tertia infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	25	7	2023	Rubrics 1960 - 1960	Sancti/07-25	S. Jacobi Apostoli;;Duplex II classis;;5;;ex C1
+T	28	7	2023	Rubrics 1960 - 1960	Tempora/Pent08-5	Feria sexta infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	28	7	2023	Rubrics 1960 - 1960	Sancti/07-28	Ss. Nazarii et Celsi Martyrum, Victoris I Papæ et Martyris ac Innocentii I Papæ et Confessoris;;Semiduplex;;3;;vide C3
+T	1	12	2023	Rubrics 1960 - 1960	Tempora/Pent24-5	Feria Sexta infra Hebdomadam XXIV post Octavam Pentecostes;;Feria;;1
+T	5	12	2023	Rubrics 1960 - 1960	Tempora/Adv1-2	Feria III infra Hebdomadam I Adventus;;Feria major;;2.1
+S	5	12	2023	Rubrics 1960 - 1960	Sancti/12-05	S. Sabbæ Abbatis;;Simplex;;1.1;;vide C5b
+T	10	12	2023	Rubrics 1960 - 1960	Tempora/Adv2-0	Dominica II Adventus;;Semiduplex;;6.01
+S	10	12	2023	Rubrics 1960 - 1960	Sancti/12-10o	S. Melchiadis Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	15	12	2023	Rubrics 1960 - 1960	Tempora/Adv2-5	Feria VI infra Hebdomadam II Adventus;;Feria major;;2.1
+T	17	12	2023	Rubrics 1960 - 1960	Tempora/Adv3-0	Dominica III Adventus;;Semiduplex;;6.01
+T	20	12	2023	Rubrics 1960 - 1960	Tempora/Adv3-3	Feria IV Quattuor Temporum Adventus;;Feria major;;4.9
+T	22	12	2023	Rubrics 1960 - 1960	Tempora/Adv3-5	Feria VI Quattuor Temporum Adventus;;Feria major;;4.9
+S	25	12	2023	Rubrics 1960 - 1960	Sancti/12-25	In Nativitate Domini;;Duplex I Classis;;7
+T	28	12	2023	Rubrics 1960 - 1960	Tempora/Nat28	Die quarta post Nativitatem;;Duplex II classis;;5;;ex Sancti/12-25
+S	28	12	2023	Rubrics 1960 - 1960	Sancti/12-28r	Ss. Innocentium;;Duplex II class;;5.4;;ex C3
+T	1	1	2024	Rubrics 1960 - 1960	Tempora/Nat01	Ad Romános, cap. 4;;Feria;;1.2;;vide Sancti/01-01
+S	1	1	2024	Rubrics 1960 - 1960	Sancti/01-01	Die Octavæ Nativitatis Domini;;Duplex I classis;;6;;ex Sancti/12-25
+T	5	1	2024	Rubrics 1960 - 1960	Tempora/Nat05	Die Quinta Januarii;;Feria;;1.2;;vide Sancti/01-01
+S	5	1	2024	Rubrics 1960 - 1960	Sancti/01-05cc	S. Telesphori Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	10	1	2024	Rubrics 1960 - 1960	Tempora/Epi1-3	Feria IV infra Hebdomadam I post Epiphaniam;;Feria;;1
+S	10	1	2024	Rubrics 1960 - 1960	Sancti/01-10	Die Decima Januarii;;Feria;;1.2;;vide Sancti/01-06
+T	15	1	2024	Rubrics 1960 - 1960	Tempora/Epi2-1	Feria II infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	15	1	2024	Rubrics 1960 - 1960	Sancti/01-15	S. Pauli Primi Eremitæ et Confessoris;;Duplex;;3;;vide C5
+T	17	1	2024	Rubrics 1960 - 1960	Tempora/Epi2-3	Feria IV infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	17	1	2024	Rubrics 1960 - 1960	Sancti/01-17	S. Antonii Abbatis;;Duplex;;3;;vide C5b
+T	20	1	2024	Rubrics 1960 - 1960	Tempora/Epi2-6	Sabbato infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	20	1	2024	Rubrics 1960 - 1960	Sancti/01-20	Ss. Fabiani et Sebastiani Martyrum;;Duplex;;3;;vide C3
+T	22	1	2024	Rubrics 1960 - 1960	Tempora/Epi3-1	Feria II infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	22	1	2024	Rubrics 1960 - 1960	Sancti/01-22	Ss. Vincentii et Anastasii Martyrum;;Semiduplex;;2.2;;vide C3
+T	25	1	2024	Rubrics 1960 - 1960	Tempora/Epi3-4	Feria V infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	25	1	2024	Rubrics 1960 - 1960	Sancti/01-25r	In Conversione S. Pauli Apostoli;;Duplex majus;;4;;ex Sancti/01-25
+T	28	1	2024	Rubrics 1960 - 1960	Tempora/Quadp1-0	Dominica in Septuagesima;;Semiduplex;;5
+S	28	1	2024	Rubrics 1960 - 1960	Sancti/01-28	S. Petri Nolasci Confessoris;;Duplex;;3;;vide C5-1
+T	1	2	2024	Rubrics 1960 - 1960	Tempora/Quadp1-4	Feria V infra Hebdomadam Septuagesimæ;;Feria;;1
+S	1	2	2024	Rubrics 1960 - 1960	Sancti/02-01	S. Ignatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	5	2	2024	Rubrics 1960 - 1960	Tempora/Quadp2-1	Feria II infra Hebdomadam Sexagesimæ;;Feria;;1
+S	5	2	2024	Rubrics 1960 - 1960	Sancti/02-05	S. Agathæ Virginis et Martyris;;Duplex;;3;;vide C6
+T	10	2	2024	Rubrics 1960 - 1960	Tempora/Quadp2-6	Sabbato infra Hebdomadam Sexagesimæ;;Feria;;1
+S	10	2	2024	Rubrics 1960 - 1960	Sancti/02-10	S. Scholasticæ Virginis;;Duplex;;3;;vide C6a
+T	15	2	2024	Rubrics 1960 - 1960	Tempora/Quadp3-4	Feria V post Cineres;;Feria major;;3.9
+S	15	2	2024	Rubrics 1960 - 1960	Sancti/02-15	SS. Faustini et Jovitæ;;Simplex;;1.1;;vide C3a-1
+T	17	2	2024	Rubrics 1960 - 1960	Tempora/Quadp3-6	Sabbato post Cineres;;Feria major;;3.9
+T	20	2	2024	Rubrics 1960 - 1960	Tempora/Quad1-2	Feria Tertia infra Hebdomadam I in Quadragesima;;Feria major;;3.9
+T	22	2	2024	Rubrics 1960 - 1960	Tempora/Quad1-4	Feria Quinta infra Hebdomadam I in Quadragesima;;Feria major;;3.9
+S	22	2	2024	Rubrics 1960 - 1960	Sancti/02-22	In Cathedra S. Petri Apostoli;;Duplex II classis;;5;;ex C4
+T	25	2	2024	Rubrics 1960 - 1960	Tempora/Quad2-0	Dominica II in Quadragesima;;I classis Semiduplex;;6.9
+S	25	2	2024	Rubrics 1960 - 1960	Sancti/02-24	S. Matthiæ Apostoli;;Duplex II classis;;5;;ex C1
+T	28	2	2024	Rubrics 1960 - 1960	Tempora/Quad2-3	Feria Quarta infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+S	28	2	2024	Rubrics 1960 - 1960	Sancti/02-27	S. Gabrielis a Virgine Perdolente Confessoris;;Duplex;;3;;vide C5
+T	1	3	2024	Rubrics 1960 - 1960	Tempora/Quad2-5	Feria Sexta infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+T	5	3	2024	Rubrics 1960 - 1960	Tempora/Quad3-2	Feria Tertia infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+T	10	3	2024	Rubrics 1960 - 1960	Tempora/Quad4-0	Dominica IV in Quadragesima;;I classis Semiduplex;;6.9
+S	10	3	2024	Rubrics 1960 - 1960	Sancti/03-10	Ss. Quadraginta Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	3	2024	Rubrics 1960 - 1960	Tempora/Quad4-5	Feria Sexta infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+T	17	3	2024	Rubrics 1960 - 1960	Tempora/Quad5-0	Dominica I Passionis;;I classis Semiduplex;;6
+S	17	3	2024	Rubrics 1960 - 1960	Sancti/03-17	S. Patricii Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	3	2024	Rubrics 1960 - 1960	Tempora/Quad5-3	Feria Quarta infra Hebdomadam Passionis;;Feria major;;3.9
+T	22	3	2024	Rubrics 1960 - 1960	Tempora/Quad5-5	Septem Dolorum Beatæ Mariæ Virginis;;Duplex I classis;;6
+T	25	3	2024	Rubrics 1960 - 1960	Tempora/Quad6-1	Feria Secunda Hebdomadæ Sanctæ;;Feria privilegiata;;7
+T	28	3	2024	Rubrics 1960 - 1960	Tempora/Quad6-4r	Feria Quinta in Cena Domini;;Feria privilegiata Duplex I classis;;7
+S	28	3	2024	Rubrics 1960 - 1960	Sancti/03-28	S. Joannis a Capistrano Confessoris;;Semiduplex;;2.2;;vide C5
+T	1	4	2024	Rubrics 1960 - 1960	Tempora/Pasc0-1	Die II infra octavam Paschæ;;Duplex I classis;;7;;ex Pasc0-0
+T	5	4	2024	Rubrics 1960 - 1960	Tempora/Pasc0-5	Die VI infra octavam Paschæ;;Semiduplex I class;;6.9;;ex Pasc0-0
+S	5	4	2024	Rubrics 1960 - 1960	Sancti/04-05	S. Vincentii Ferrerii Confessoris;;Duplex;;3;;vide C5
+T	10	4	2024	Rubrics 1960 - 1960	Tempora/Pasc1-3	Feria Quarta infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+T	15	4	2024	Rubrics 1960 - 1960	Tempora/Pasc2-1	Feria Secunda infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+T	17	4	2024	Rubrics 1960 - 1960	Tempora/Pasc2-3Feria	Feria Quarta infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	17	4	2024	Rubrics 1960 - 1960	Sancti/04-17	S. Aniceti Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	20	4	2024	Rubrics 1960 - 1960	Tempora/Pasc2-6Feria	Sabbato infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+T	22	4	2024	Rubrics 1960 - 1960	Tempora/Pasc3-1Feria	Feria Secunda infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	22	4	2024	Rubrics 1960 - 1960	Sancti/04-22	SS. Soteris et Caji Summorum Pontificum et Martyrum;;Semiduplex;;2.2;;vide C3b
+T	25	4	2024	Rubrics 1960 - 1960	Tempora/Pasc3-4	Feria Quinta infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	25	4	2024	Rubrics 1960 - 1960	Sancti/04-25	S. Marci Evangelistæ;;Duplex II classis;;5;;ex C1a
+T	28	4	2024	Rubrics 1960 - 1960	Tempora/Pasc4-0	Dominica IV Post Pascha;;Semiduplex;;5;;
+S	28	4	2024	Rubrics 1960 - 1960	Sancti/04-28	S. Pauli a Cruce Confessoris;;Duplex;;3;;vide C5
+T	1	5	2024	Rubrics 1960 - 1960	Tempora/Pasc4-3	Feria Quarta infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	1	5	2024	Rubrics 1960 - 1960	Sancti/05-01r	S. Joseph Opificis;;Duplex I classis;;6;;
+T	5	5	2024	Rubrics 1960 - 1960	Tempora/Pasc5-0	Dominica V Post Pascha;;Semiduplex;;5;;
+S	5	5	2024	Rubrics 1960 - 1960	Sancti/05-05	S. Pii V Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	10	5	2024	Rubrics 1960 - 1960	Tempora/Pasc5-5	Feria VI post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	10	5	2024	Rubrics 1960 - 1960	Sancti/05-10	S. Antonini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	15	5	2024	Rubrics 1960 - 1960	Tempora/Pasc6-3	Feria IV post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	15	5	2024	Rubrics 1960 - 1960	Sancti/05-15	S. Joannis Baptistæ de la Salle Confessoris;;Duplex;;3;;vide C5
+T	17	5	2024	Rubrics 1960 - 1960	Tempora/Pasc6-5	Feria VI infra Hebdomadam post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	17	5	2024	Rubrics 1960 - 1960	Sancti/05-17	S. Paschalis Baylon Confessoris;;Duplex;;3;;vide C5
+T	20	5	2024	Rubrics 1960 - 1960	Tempora/Pasc7-1	Die II infra octavam Pentecostes;;Duplex I classis;;7;;ex Pasc7-0
+S	20	5	2024	Rubrics 1960 - 1960	Sancti/05-20	S. Bernardini Senensis Confessoris;;Semiduplex;;2.2;;vide C5
+T	22	5	2024	Rubrics 1960 - 1960	Tempora/Pasc7-3	Feria Quarta Quattuor Temporum Pentecostes;;Semiduplex I classis;;6;;ex Pasc7-0
+T	25	5	2024	Rubrics 1960 - 1960	Tempora/Pasc7-6	Sabbato Quattuor Temporum Pentecostes;;Semiduplex I classis;;6.9;;ex Pasc7-0
+S	25	5	2024	Rubrics 1960 - 1960	Sancti/05-25	S. Gregorii VII Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	28	5	2024	Rubrics 1960 - 1960	Tempora/Pent01-2	Feria Tertia infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	28	5	2024	Rubrics 1960 - 1960	Sancti/05-28	S. Augustini Episcopi et Confessoris;;Duplex;;3;;vide C4-1
+T	1	6	2024	Rubrics 1960 - 1960	Tempora/Pent01-6	Sabbato infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	1	6	2024	Rubrics 1960 - 1960	Sancti/06-01	S. Angelæ Mericiæ Virginis;;Duplex;;3;;vide C6a
+T	5	6	2024	Rubrics 1960 - 1960	Tempora/Pent02-3	Feria IV infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	5	6	2024	Rubrics 1960 - 1960	Sancti/06-05	S. Bonifatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	10	6	2024	Rubrics 1960 - 1960	Tempora/Pent03-1Feria	Feria secunda infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	10	6	2024	Rubrics 1960 - 1960	Sancti/06-10	S. Margaritæ Reginæ Viduæ;;Semiduplex;;2.2;;vide C7a
+T	15	6	2024	Rubrics 1960 - 1960	Tempora/Pent03-6	Sabbato infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	15	6	2024	Rubrics 1960 - 1960	Sancti/06-15	Ss. Viti, Modesti atque Crescentiæ Martyrum;;Simplex;;1.1;;vide C3
+T	17	6	2024	Rubrics 1960 - 1960	Tempora/Pent04-1	Feria secunda infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	17	6	2024	Rubrics 1960 - 1960	Sancti/06-17r	S. Gregorii Barbadici Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	6	2024	Rubrics 1960 - 1960	Tempora/Pent04-4	Feria quinta infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	20	6	2024	Rubrics 1960 - 1960	Sancti/06-20	S. Silverii Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	22	6	2024	Rubrics 1960 - 1960	Tempora/Pent04-6	Sabbato infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	22	6	2024	Rubrics 1960 - 1960	Sancti/06-22	S. Paulini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	25	6	2024	Rubrics 1960 - 1960	Tempora/Pent05-2	Feria tertia infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	25	6	2024	Rubrics 1960 - 1960	Sancti/06-25	S. Gulielmi Abbatis;;Duplex;;3;;vide C5b
+T	28	6	2024	Rubrics 1960 - 1960	Tempora/Pent05-5	Feria sexta infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	28	6	2024	Rubrics 1960 - 1960	Sancti/06-28r	In Vigilia Ss. Petri et Pauli Apostolorum;;Duplex II classis;;5
+T	1	7	2024	Rubrics 1960 - 1960	Tempora/Pent06-1	Feria secunda infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	1	7	2024	Rubrics 1960 - 1960	Sancti/07-01	Pretiosissimi Sanguinis Domini Nostri Jesu Christi;;Duplex I classis;;6;;
+T	5	7	2024	Rubrics 1960 - 1960	Tempora/Pent06-5	Feria sexta infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	5	7	2024	Rubrics 1960 - 1960	Sancti/07-05	S. Antonii Mariæ Zaccaria Confessoris;;Duplex;;3;;vide C5
+T	10	7	2024	Rubrics 1960 - 1960	Tempora/Pent07-3	Feria quarta infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	10	7	2024	Rubrics 1960 - 1960	Sancti/07-10	Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	7	2024	Rubrics 1960 - 1960	Tempora/Pent08-1	Feria secunda infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	15	7	2024	Rubrics 1960 - 1960	Sancti/07-15	S. Henrici Imperatoris Confessoris;;Semiduplex;;2.2;;vide C5
+T	17	7	2024	Rubrics 1960 - 1960	Tempora/Pent08-3	Feria quarta infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	17	7	2024	Rubrics 1960 - 1960	Sancti/07-17	S. Alexii Confessoris;;Simplex;;1.1;;vide C5
+T	20	7	2024	Rubrics 1960 - 1960	Tempora/Pent08-6	Sabbato infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	20	7	2024	Rubrics 1960 - 1960	Sancti/07-20	S. Hieronymi Æmiliani Confessoris;;Duplex;;3;;vide C5
+T	22	7	2024	Rubrics 1960 - 1960	Tempora/Pent09-1	Feria secunda infra Hebdomadam IX post Octavam Pentecostes;;Feria;;1
+S	22	7	2024	Rubrics 1960 - 1960	Sancti/07-22	S. Mariæ Magdalenæ Pœnitentis;;Duplex;;3;;vide C7a
+T	25	7	2024	Rubrics 1960 - 1960	Tempora/Pent09-4	Feria quinta infra Hebdomadam IX post Octavam Pentecostes;;Feria;;1
+S	25	7	2024	Rubrics 1960 - 1960	Sancti/07-25	S. Jacobi Apostoli;;Duplex II classis;;5;;ex C1
+T	28	7	2024	Rubrics 1960 - 1960	Tempora/Pent10-0	Dominica X Post Pentecosten;;Semiduplex;;5
+S	28	7	2024	Rubrics 1960 - 1960	Sancti/07-28	Ss. Nazarii et Celsi Martyrum, Victoris I Papæ et Martyris ac Innocentii I Papæ et Confessoris;;Semiduplex;;3;;vide C3
+T	1	12	2024	Rubrics 1960 - 1960	Tempora/Adv1-0	Dominica I Adventus;;Semiduplex;;6.9
+T	5	12	2024	Rubrics 1960 - 1960	Tempora/Adv1-4	Feria V infra Hebdomadam I Adventus;;Feria major;;2.1
+S	5	12	2024	Rubrics 1960 - 1960	Sancti/12-05	S. Sabbæ Abbatis;;Simplex;;1.1;;vide C5b
+T	10	12	2024	Rubrics 1960 - 1960	Tempora/Adv2-2	Feria III infra Hebdomadam II Adventus;;Feria major;;2.1
+S	10	12	2024	Rubrics 1960 - 1960	Sancti/12-10o	S. Melchiadis Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	15	12	2024	Rubrics 1960 - 1960	Tempora/Adv3-0	Dominica III Adventus;;Semiduplex;;6.01
+T	17	12	2024	Rubrics 1960 - 1960	Tempora/Adv3-2	Feria III infra Hebdomadam III Adventus;;Feria major;;4.9
+T	20	12	2024	Rubrics 1960 - 1960	Tempora/Adv3-5	Feria VI Quattuor Temporum Adventus;;Feria major;;4.9
+T	22	12	2024	Rubrics 1960 - 1960	Tempora/Adv4-0	Dominica IV Adventus;;Semiduplex;;6.01
+S	25	12	2024	Rubrics 1960 - 1960	Sancti/12-25	In Nativitate Domini;;Duplex I Classis;;7
+T	28	12	2024	Rubrics 1960 - 1960	Tempora/Nat28	Die quarta post Nativitatem;;Duplex II classis;;5;;ex Sancti/12-25
+S	28	12	2024	Rubrics 1960 - 1960	Sancti/12-28r	Ss. Innocentium;;Duplex II class;;5.4;;ex C3
+T	1	1	2025	Rubrics 1960 - 1960	Tempora/Nat01	Ad Romános, cap. 4;;Feria;;1.2;;vide Sancti/01-01
+S	1	1	2025	Rubrics 1960 - 1960	Sancti/01-01	Die Octavæ Nativitatis Domini;;Duplex I classis;;6;;ex Sancti/12-25
+T	5	1	2025	Rubrics 1960 - 1960	Tempora/Nat2-0	Sanctissimi Nominis Jesu;;Duplex 2 class;;5;;
+S	5	1	2025	Rubrics 1960 - 1960	Sancti/01-05cc	S. Telesphori Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	10	1	2025	Rubrics 1960 - 1960	Tempora/Nat10	Ad Romános, cap. 14;;Feria;;1;;vide Sancti/01-06
+S	10	1	2025	Rubrics 1960 - 1960	Sancti/01-10	Die Decima Januarii;;Feria;;1.2;;vide Sancti/01-06
+T	15	1	2025	Rubrics 1960 - 1960	Tempora/Epi1-3	Feria IV infra Hebdomadam I post Epiphaniam;;Feria;;1
+S	15	1	2025	Rubrics 1960 - 1960	Sancti/01-15	S. Pauli Primi Eremitæ et Confessoris;;Duplex;;3;;vide C5
+T	17	1	2025	Rubrics 1960 - 1960	Tempora/Epi1-5	Feria VI infra Hebdomadam I post Epiphaniam;;Feria;;1
+S	17	1	2025	Rubrics 1960 - 1960	Sancti/01-17	S. Antonii Abbatis;;Duplex;;3;;vide C5b
+T	20	1	2025	Rubrics 1960 - 1960	Tempora/Epi2-1	Feria II infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	20	1	2025	Rubrics 1960 - 1960	Sancti/01-20	Ss. Fabiani et Sebastiani Martyrum;;Duplex;;3;;vide C3
+T	22	1	2025	Rubrics 1960 - 1960	Tempora/Epi2-3	Feria IV infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	22	1	2025	Rubrics 1960 - 1960	Sancti/01-22	Ss. Vincentii et Anastasii Martyrum;;Semiduplex;;2.2;;vide C3
+T	25	1	2025	Rubrics 1960 - 1960	Tempora/Epi2-6	Sabbato infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	25	1	2025	Rubrics 1960 - 1960	Sancti/01-25r	In Conversione S. Pauli Apostoli;;Duplex majus;;4;;ex Sancti/01-25
+T	28	1	2025	Rubrics 1960 - 1960	Tempora/Epi3-2	Feria III infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	28	1	2025	Rubrics 1960 - 1960	Sancti/01-28	S. Petri Nolasci Confessoris;;Duplex;;3;;vide C5-1
+T	1	2	2025	Rubrics 1960 - 1960	Tempora/Epi3-6	Sabbato infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	1	2	2025	Rubrics 1960 - 1960	Sancti/02-01	S. Ignatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	5	2	2025	Rubrics 1960 - 1960	Tempora/Epi4-3	Feria IV infra Hebdomadam IV post Epiphaniam;;Feria;;1
+S	5	2	2025	Rubrics 1960 - 1960	Sancti/02-05	S. Agathæ Virginis et Martyris;;Duplex;;3;;vide C6
+T	10	2	2025	Rubrics 1960 - 1960	Tempora/Epi5-1	Feria II infra Hebdomadam V post Epiphaniam;;Feria;;1
+S	10	2	2025	Rubrics 1960 - 1960	Sancti/02-10	S. Scholasticæ Virginis;;Duplex;;3;;vide C6a
+T	15	2	2025	Rubrics 1960 - 1960	Tempora/Epi5-6	Sabbato infra Hebdomadam V post Epiphaniam;;Feria;;1
+S	15	2	2025	Rubrics 1960 - 1960	Sancti/02-15	SS. Faustini et Jovitæ;;Simplex;;1.1;;vide C3a-1
+T	17	2	2025	Rubrics 1960 - 1960	Tempora/Quadp1-1	Feria II infra Hebdomadam Septuagesimæ;;Feria;;1
+T	20	2	2025	Rubrics 1960 - 1960	Tempora/Quadp1-4	Feria V infra Hebdomadam Septuagesimæ;;Feria;;1
+T	22	2	2025	Rubrics 1960 - 1960	Tempora/Quadp1-6	Sabbato infra Hebdomadam Septuagesimæ;;Feria;;1
+S	22	2	2025	Rubrics 1960 - 1960	Sancti/02-22	In Cathedra S. Petri Apostoli;;Duplex II classis;;5;;ex C4
+T	25	2	2025	Rubrics 1960 - 1960	Tempora/Quadp2-2	Feria III infra Hebdomadam Sexagesimæ;;Feria;;1
+T	28	2	2025	Rubrics 1960 - 1960	Tempora/Quadp2-5	Feria VI infra Hebdomadam Sexagesimæ;;Feria;;1
+T	1	3	2025	Rubrics 1960 - 1960	Tempora/Quadp2-6	Sabbato infra Hebdomadam Sexagesimæ;;Feria;;1
+T	5	3	2025	Rubrics 1960 - 1960	Tempora/Quadp3-3	Feria IV Cinerum;;Feria privilegiata;;7
+T	10	3	2025	Rubrics 1960 - 1960	Tempora/Quad1-1	Feria Secunda infra Hebdomadam I in Quadragesima;;Feria major;;3.9
+S	10	3	2025	Rubrics 1960 - 1960	Sancti/03-10	Ss. Quadraginta Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	3	2025	Rubrics 1960 - 1960	Tempora/Quad1-6	Sabbato Quattuor Temporum Quadragesimæ;;Feria major;;4.9
+T	17	3	2025	Rubrics 1960 - 1960	Tempora/Quad2-1	Feria Secunda infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+S	17	3	2025	Rubrics 1960 - 1960	Sancti/03-17	S. Patricii Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	3	2025	Rubrics 1960 - 1960	Tempora/Quad2-4	Feria Quinta infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+T	22	3	2025	Rubrics 1960 - 1960	Tempora/Quad2-6	Sabbato infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+T	25	3	2025	Rubrics 1960 - 1960	Tempora/Quad3-2	Feria Tertia infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+S	25	3	2025	Rubrics 1960 - 1960	Sancti/03-25	In Annuntiatione Beatæ Mariæ Virginis;;Duplex I classis;;6;;ex C11
+T	28	3	2025	Rubrics 1960 - 1960	Tempora/Quad3-5	Feria Sexta infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+S	28	3	2025	Rubrics 1960 - 1960	Sancti/03-28	S. Joannis a Capistrano Confessoris;;Semiduplex;;2.2;;vide C5
+T	1	4	2025	Rubrics 1960 - 1960	Tempora/Quad4-2	Feria Tertia infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+T	5	4	2025	Rubrics 1960 - 1960	Tempora/Quad4-6	Sabbato infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+S	5	4	2025	Rubrics 1960 - 1960	Sancti/04-05	S. Vincentii Ferrerii Confessoris;;Duplex;;3;;vide C5
+T	10	4	2025	Rubrics 1960 - 1960	Tempora/Quad5-4	Feria Quinta infra Hebdomadam Passionis;;Feria major;;3.9
+T	15	4	2025	Rubrics 1960 - 1960	Tempora/Quad6-2	Feria Tertia Hebdomadæ Sanctæ;;Feria privilegiata;;7
+T	17	4	2025	Rubrics 1960 - 1960	Tempora/Quad6-4r	Feria Quinta in Cena Domini;;Feria privilegiata Duplex I classis;;7
+S	17	4	2025	Rubrics 1960 - 1960	Sancti/04-17	S. Aniceti Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	20	4	2025	Rubrics 1960 - 1960	Tempora/Pasc0-0	Dominica Resurrectionis;;Duplex I classis cum Octava Privilegiata I;;7
+T	22	4	2025	Rubrics 1960 - 1960	Tempora/Pasc0-2	Die III infra octavam Paschæ;;Duplex I classis;;7;;ex Pasc0-0
+S	22	4	2025	Rubrics 1960 - 1960	Sancti/04-22	SS. Soteris et Caji Summorum Pontificum et Martyrum;;Semiduplex;;2.2;;vide C3b
+T	25	4	2025	Rubrics 1960 - 1960	Tempora/Pasc0-5	Die VI infra octavam Paschæ;;Semiduplex I class;;6.9;;ex Pasc0-0
+S	25	4	2025	Rubrics 1960 - 1960	Sancti/04-25	S. Marci Evangelistæ;;Duplex II classis;;5;;ex C1a
+T	28	4	2025	Rubrics 1960 - 1960	Tempora/Pasc1-1	Feria Secunda infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	28	4	2025	Rubrics 1960 - 1960	Sancti/04-28	S. Pauli a Cruce Confessoris;;Duplex;;3;;vide C5
+T	1	5	2025	Rubrics 1960 - 1960	Tempora/Pasc1-4	Feria Quinta infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	1	5	2025	Rubrics 1960 - 1960	Sancti/05-01r	S. Joseph Opificis;;Duplex I classis;;6;;
+T	5	5	2025	Rubrics 1960 - 1960	Tempora/Pasc2-1	Feria Secunda infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	5	5	2025	Rubrics 1960 - 1960	Sancti/05-05	S. Pii V Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	10	5	2025	Rubrics 1960 - 1960	Tempora/Pasc2-6Feria	Sabbato infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	10	5	2025	Rubrics 1960 - 1960	Sancti/05-10	S. Antonini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	15	5	2025	Rubrics 1960 - 1960	Tempora/Pasc3-4	Feria Quinta infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	15	5	2025	Rubrics 1960 - 1960	Sancti/05-15	S. Joannis Baptistæ de la Salle Confessoris;;Duplex;;3;;vide C5
+T	17	5	2025	Rubrics 1960 - 1960	Tempora/Pasc3-6	Sabbato infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	17	5	2025	Rubrics 1960 - 1960	Sancti/05-17	S. Paschalis Baylon Confessoris;;Duplex;;3;;vide C5
+T	20	5	2025	Rubrics 1960 - 1960	Tempora/Pasc4-2	Feria Tertia infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	20	5	2025	Rubrics 1960 - 1960	Sancti/05-20	S. Bernardini Senensis Confessoris;;Semiduplex;;2.2;;vide C5
+T	22	5	2025	Rubrics 1960 - 1960	Tempora/Pasc4-4	Feria Quinta infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+T	25	5	2025	Rubrics 1960 - 1960	Tempora/Pasc5-0	Dominica V Post Pascha;;Semiduplex;;5;;
+S	25	5	2025	Rubrics 1960 - 1960	Sancti/05-25	S. Gregorii VII Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	28	5	2025	Rubrics 1960 - 1960	Tempora/Pasc5-3	In Vigilia Ascensionis;;Feria;;5
+S	28	5	2025	Rubrics 1960 - 1960	Sancti/05-28	S. Augustini Episcopi et Confessoris;;Duplex;;3;;vide C4-1
+T	1	6	2025	Rubrics 1960 - 1960	Tempora/Pasc6-0	Dominica post Ascensionem;;Semiduplex;;5;;vide Tempora/Pasc5-4
+S	1	6	2025	Rubrics 1960 - 1960	Sancti/06-01	S. Angelæ Mericiæ Virginis;;Duplex;;3;;vide C6a
+T	5	6	2025	Rubrics 1960 - 1960	Tempora/Pasc6-4r	Feria V infra Hebdomadam post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	5	6	2025	Rubrics 1960 - 1960	Sancti/06-05	S. Bonifatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	10	6	2025	Rubrics 1960 - 1960	Tempora/Pasc7-2	Die III infra octavam Pentecostes;;Duplex I classis;;7;;ex Pasc7-0
+S	10	6	2025	Rubrics 1960 - 1960	Sancti/06-10	S. Margaritæ Reginæ Viduæ;;Semiduplex;;2.2;;vide C7a
+T	15	6	2025	Rubrics 1960 - 1960	Tempora/Pent01-0r	Dominica Sanctissimæ Trinitatis;;Duplex I classis;;7
+S	15	6	2025	Rubrics 1960 - 1960	Sancti/06-15	Ss. Viti, Modesti atque Crescentiæ Martyrum;;Simplex;;1.1;;vide C3
+T	17	6	2025	Rubrics 1960 - 1960	Tempora/Pent01-2	Feria Tertia infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	17	6	2025	Rubrics 1960 - 1960	Sancti/06-17r	S. Gregorii Barbadici Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	6	2025	Rubrics 1960 - 1960	Tempora/Pent01-5	Feria VI infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	20	6	2025	Rubrics 1960 - 1960	Sancti/06-20	S. Silverii Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	22	6	2025	Rubrics 1960 - 1960	Tempora/Pent02-0r	Dominica II Post Pentecosten;;Semiduplex I classis;;5
+S	22	6	2025	Rubrics 1960 - 1960	Sancti/06-22	S. Paulini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	25	6	2025	Rubrics 1960 - 1960	Tempora/Pent02-3	Feria IV infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	25	6	2025	Rubrics 1960 - 1960	Sancti/06-25	S. Gulielmi Abbatis;;Duplex;;3;;vide C5b
+T	28	6	2025	Rubrics 1960 - 1960	Tempora/Pent02-6Feria	Sabbato infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	28	6	2025	Rubrics 1960 - 1960	Sancti/06-28r	In Vigilia Ss. Petri et Pauli Apostolorum;;Duplex II classis;;5
+T	1	7	2025	Rubrics 1960 - 1960	Tempora/Pent03-2Feria	Feria tertia infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	1	7	2025	Rubrics 1960 - 1960	Sancti/07-01	Pretiosissimi Sanguinis Domini Nostri Jesu Christi;;Duplex I classis;;6;;
+T	5	7	2025	Rubrics 1960 - 1960	Tempora/Pent03-6	Sabbato infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	5	7	2025	Rubrics 1960 - 1960	Sancti/07-05	S. Antonii Mariæ Zaccaria Confessoris;;Duplex;;3;;vide C5
+T	10	7	2025	Rubrics 1960 - 1960	Tempora/Pent04-4	Feria quinta infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	10	7	2025	Rubrics 1960 - 1960	Sancti/07-10	Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	7	2025	Rubrics 1960 - 1960	Tempora/Pent05-2	Feria tertia infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	15	7	2025	Rubrics 1960 - 1960	Sancti/07-15	S. Henrici Imperatoris Confessoris;;Semiduplex;;2.2;;vide C5
+T	17	7	2025	Rubrics 1960 - 1960	Tempora/Pent05-4	Feria quinta infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	17	7	2025	Rubrics 1960 - 1960	Sancti/07-17	S. Alexii Confessoris;;Simplex;;1.1;;vide C5
+T	20	7	2025	Rubrics 1960 - 1960	Tempora/Pent06-0	Dominica VI Post Pentecosten;;Semiduplex;;5
+S	20	7	2025	Rubrics 1960 - 1960	Sancti/07-20	S. Hieronymi Æmiliani Confessoris;;Duplex;;3;;vide C5
+T	22	7	2025	Rubrics 1960 - 1960	Tempora/Pent06-2	Feria tertia infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	22	7	2025	Rubrics 1960 - 1960	Sancti/07-22	S. Mariæ Magdalenæ Pœnitentis;;Duplex;;3;;vide C7a
+T	25	7	2025	Rubrics 1960 - 1960	Tempora/Pent06-5	Feria sexta infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	25	7	2025	Rubrics 1960 - 1960	Sancti/07-25	S. Jacobi Apostoli;;Duplex II classis;;5;;ex C1
+T	28	7	2025	Rubrics 1960 - 1960	Tempora/Pent07-1	Feria secunda infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	28	7	2025	Rubrics 1960 - 1960	Sancti/07-28	Ss. Nazarii et Celsi Martyrum, Victoris I Papæ et Martyris ac Innocentii I Papæ et Confessoris;;Semiduplex;;3;;vide C3
+T	1	12	2025	Rubrics 1960 - 1960	Tempora/Adv1-1	Feria II infra Hebdomadam I Adventus;;Feria major;;2.1
+T	5	12	2025	Rubrics 1960 - 1960	Tempora/Adv1-5	Feria VI infra Hebdomadam I Adventus;;Feria major;;2.1
+S	5	12	2025	Rubrics 1960 - 1960	Sancti/12-05	S. Sabbæ Abbatis;;Simplex;;1.1;;vide C5b
+T	10	12	2025	Rubrics 1960 - 1960	Tempora/Adv2-3	Feria IV infra Hebdomadam II Adventus;;Feria major;;2.1
+S	10	12	2025	Rubrics 1960 - 1960	Sancti/12-10o	S. Melchiadis Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	15	12	2025	Rubrics 1960 - 1960	Tempora/Adv3-1	Feria II infra Hebdomadam III Adventus;;Feria major;;2.1
+T	17	12	2025	Rubrics 1960 - 1960	Tempora/Adv3-3	Feria IV Quattuor Temporum Adventus;;Feria major;;4.9
+T	20	12	2025	Rubrics 1960 - 1960	Tempora/Adv3-6	Sabbato Quattuor Temporum Adventus;;Feria major;;4.9
+T	22	12	2025	Rubrics 1960 - 1960	Tempora/Adv4-1	Feria II infra Hebdomadam IV Adventus;;Feria major;;4.9
+S	25	12	2025	Rubrics 1960 - 1960	Sancti/12-25	In Nativitate Domini;;Duplex I Classis;;7
+T	28	12	2025	Rubrics 1960 - 1960	Tempora/Nat1-0	Dominica Infra Octavam Nativitatis;;Semiduplex;;5.4;;ex Sancti/12-25
+S	28	12	2025	Rubrics 1960 - 1960	Sancti/12-28r	Ss. Innocentium;;Duplex II class;;5.4;;ex C3
+T	1	1	2026	Rubrics 1960 - 1960	Tempora/Nat01	Ad Romános, cap. 4;;Feria;;1.2;;vide Sancti/01-01
+S	1	1	2026	Rubrics 1960 - 1960	Sancti/01-01	Die Octavæ Nativitatis Domini;;Duplex I classis;;6;;ex Sancti/12-25
+T	5	1	2026	Rubrics 1960 - 1960	Tempora/Nat05	Die Quinta Januarii;;Feria;;1.2;;vide Sancti/01-01
+S	5	1	2026	Rubrics 1960 - 1960	Sancti/01-05cc	S. Telesphori Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	10	1	2026	Rubrics 1960 - 1960	Tempora/Nat10	Ad Romános, cap. 14;;Feria;;1;;vide Sancti/01-06
+S	10	1	2026	Rubrics 1960 - 1960	Sancti/01-10	Die Decima Januarii;;Feria;;1.2;;vide Sancti/01-06
+T	15	1	2026	Rubrics 1960 - 1960	Tempora/Epi1-4	Feria V infra Hebdomadam I post Epiphaniam;;Feria;;1
+S	15	1	2026	Rubrics 1960 - 1960	Sancti/01-15	S. Pauli Primi Eremitæ et Confessoris;;Duplex;;3;;vide C5
+T	17	1	2026	Rubrics 1960 - 1960	Tempora/Epi1-6	Sabbato infra Hebdomadam I post Epiphaniam;;Feria;;1
+S	17	1	2026	Rubrics 1960 - 1960	Sancti/01-17	S. Antonii Abbatis;;Duplex;;3;;vide C5b
+T	20	1	2026	Rubrics 1960 - 1960	Tempora/Epi2-2	Feria III infra Hebdomadam II post Epiphaniam;;Feria;;1;;
+S	20	1	2026	Rubrics 1960 - 1960	Sancti/01-20	Ss. Fabiani et Sebastiani Martyrum;;Duplex;;3;;vide C3
+T	22	1	2026	Rubrics 1960 - 1960	Tempora/Epi2-4	Feria V infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	22	1	2026	Rubrics 1960 - 1960	Sancti/01-22	Ss. Vincentii et Anastasii Martyrum;;Semiduplex;;2.2;;vide C3
+T	25	1	2026	Rubrics 1960 - 1960	Tempora/Epi3-0	Dominica III Post Epiphaniam;;Semiduplex;;5
+S	25	1	2026	Rubrics 1960 - 1960	Sancti/01-25r	In Conversione S. Pauli Apostoli;;Duplex majus;;4;;ex Sancti/01-25
+T	28	1	2026	Rubrics 1960 - 1960	Tempora/Epi3-3	Feria IV infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	28	1	2026	Rubrics 1960 - 1960	Sancti/01-28	S. Petri Nolasci Confessoris;;Duplex;;3;;vide C5-1
+T	1	2	2026	Rubrics 1960 - 1960	Tempora/Quadp1-0	Dominica in Septuagesima;;Semiduplex;;5
+S	1	2	2026	Rubrics 1960 - 1960	Sancti/02-01	S. Ignatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	5	2	2026	Rubrics 1960 - 1960	Tempora/Quadp1-4	Feria V infra Hebdomadam Septuagesimæ;;Feria;;1
+S	5	2	2026	Rubrics 1960 - 1960	Sancti/02-05	S. Agathæ Virginis et Martyris;;Duplex;;3;;vide C6
+T	10	2	2026	Rubrics 1960 - 1960	Tempora/Quadp2-2	Feria III infra Hebdomadam Sexagesimæ;;Feria;;1
+S	10	2	2026	Rubrics 1960 - 1960	Sancti/02-10	S. Scholasticæ Virginis;;Duplex;;3;;vide C6a
+T	15	2	2026	Rubrics 1960 - 1960	Tempora/Quadp3-0	Dominica in Quinquagesima;;Semiduplex;;5
+S	15	2	2026	Rubrics 1960 - 1960	Sancti/02-15	SS. Faustini et Jovitæ;;Simplex;;1.1;;vide C3a-1
+T	17	2	2026	Rubrics 1960 - 1960	Tempora/Quadp3-2	Feria III infra Hebdomadam Quinquagesimæ;;Feria;;1
+T	20	2	2026	Rubrics 1960 - 1960	Tempora/Quadp3-5	Feria VI post Cineres;;Feria major;;3.9
+T	22	2	2026	Rubrics 1960 - 1960	Tempora/Quad1-0	Dominica I in Quadragesima;;I classis Semiduplex;;6.9
+S	22	2	2026	Rubrics 1960 - 1960	Sancti/02-22	In Cathedra S. Petri Apostoli;;Duplex II classis;;5;;ex C4
+T	25	2	2026	Rubrics 1960 - 1960	Tempora/Quad1-3	Feria Quarta Quattuor Temporum Quadragesimæ;;Feria major;;4.9
+T	28	2	2026	Rubrics 1960 - 1960	Tempora/Quad1-6	Sabbato Quattuor Temporum Quadragesimæ;;Feria major;;4.9
+T	1	3	2026	Rubrics 1960 - 1960	Tempora/Quad2-0	Dominica II in Quadragesima;;I classis Semiduplex;;6.9
+T	5	3	2026	Rubrics 1960 - 1960	Tempora/Quad2-4	Feria Quinta infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+T	10	3	2026	Rubrics 1960 - 1960	Tempora/Quad3-2	Feria Tertia infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+S	10	3	2026	Rubrics 1960 - 1960	Sancti/03-10	Ss. Quadraginta Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	3	2026	Rubrics 1960 - 1960	Tempora/Quad4-0	Dominica IV in Quadragesima;;I classis Semiduplex;;6.9
+T	17	3	2026	Rubrics 1960 - 1960	Tempora/Quad4-2	Feria Tertia infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+S	17	3	2026	Rubrics 1960 - 1960	Sancti/03-17	S. Patricii Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	3	2026	Rubrics 1960 - 1960	Tempora/Quad4-5	Feria Sexta infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+T	22	3	2026	Rubrics 1960 - 1960	Tempora/Quad5-0	Dominica I Passionis;;I classis Semiduplex;;6
+T	25	3	2026	Rubrics 1960 - 1960	Tempora/Quad5-3	Feria Quarta infra Hebdomadam Passionis;;Feria major;;3.9
+S	25	3	2026	Rubrics 1960 - 1960	Sancti/03-25	In Annuntiatione Beatæ Mariæ Virginis;;Duplex I classis;;6;;ex C11
+T	28	3	2026	Rubrics 1960 - 1960	Tempora/Quad5-6	Sabbato infra Hebdomadam Passionis;;Feria major;;3.9
+S	28	3	2026	Rubrics 1960 - 1960	Sancti/03-28	S. Joannis a Capistrano Confessoris;;Semiduplex;;2.2;;vide C5
+T	1	4	2026	Rubrics 1960 - 1960	Tempora/Quad6-3	Feria Quarta Hebdomadæ Sanctæ;;Feria privilegiata;;7
+T	5	4	2026	Rubrics 1960 - 1960	Tempora/Pasc0-0	Dominica Resurrectionis;;Duplex I classis cum Octava Privilegiata I;;7
+S	5	4	2026	Rubrics 1960 - 1960	Sancti/04-05	S. Vincentii Ferrerii Confessoris;;Duplex;;3;;vide C5
+T	10	4	2026	Rubrics 1960 - 1960	Tempora/Pasc0-5	Die VI infra octavam Paschæ;;Semiduplex I class;;6.9;;ex Pasc0-0
+T	15	4	2026	Rubrics 1960 - 1960	Tempora/Pasc1-3	Feria Quarta infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+T	17	4	2026	Rubrics 1960 - 1960	Tempora/Pasc1-5	Feria Sexta infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	17	4	2026	Rubrics 1960 - 1960	Sancti/04-17	S. Aniceti Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	20	4	2026	Rubrics 1960 - 1960	Tempora/Pasc2-1	Feria Secunda infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+T	22	4	2026	Rubrics 1960 - 1960	Tempora/Pasc2-3Feria	Feria Quarta infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	22	4	2026	Rubrics 1960 - 1960	Sancti/04-22	SS. Soteris et Caji Summorum Pontificum et Martyrum;;Semiduplex;;2.2;;vide C3b
+T	25	4	2026	Rubrics 1960 - 1960	Tempora/Pasc2-6Feria	Sabbato infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	25	4	2026	Rubrics 1960 - 1960	Sancti/04-25	S. Marci Evangelistæ;;Duplex II classis;;5;;ex C1a
+T	28	4	2026	Rubrics 1960 - 1960	Tempora/Pasc3-2Feria	Feria Tertia infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	28	4	2026	Rubrics 1960 - 1960	Sancti/04-28	S. Pauli a Cruce Confessoris;;Duplex;;3;;vide C5
+T	1	5	2026	Rubrics 1960 - 1960	Tempora/Pasc3-5	Feria Sexta infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	1	5	2026	Rubrics 1960 - 1960	Sancti/05-01r	S. Joseph Opificis;;Duplex I classis;;6;;
+T	5	5	2026	Rubrics 1960 - 1960	Tempora/Pasc4-2	Feria Tertia infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	5	5	2026	Rubrics 1960 - 1960	Sancti/05-05	S. Pii V Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	10	5	2026	Rubrics 1960 - 1960	Tempora/Pasc5-0	Dominica V Post Pascha;;Semiduplex;;5;;
+S	10	5	2026	Rubrics 1960 - 1960	Sancti/05-10	S. Antonini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	15	5	2026	Rubrics 1960 - 1960	Tempora/Pasc5-5	Feria VI post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	15	5	2026	Rubrics 1960 - 1960	Sancti/05-15	S. Joannis Baptistæ de la Salle Confessoris;;Duplex;;3;;vide C5
+T	17	5	2026	Rubrics 1960 - 1960	Tempora/Pasc6-0	Dominica post Ascensionem;;Semiduplex;;5;;vide Tempora/Pasc5-4
+S	17	5	2026	Rubrics 1960 - 1960	Sancti/05-17	S. Paschalis Baylon Confessoris;;Duplex;;3;;vide C5
+T	20	5	2026	Rubrics 1960 - 1960	Tempora/Pasc6-3	Feria IV post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	20	5	2026	Rubrics 1960 - 1960	Sancti/05-20	S. Bernardini Senensis Confessoris;;Semiduplex;;2.2;;vide C5
+T	22	5	2026	Rubrics 1960 - 1960	Tempora/Pasc6-5	Feria VI infra Hebdomadam post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+T	25	5	2026	Rubrics 1960 - 1960	Tempora/Pasc7-1	Die II infra octavam Pentecostes;;Duplex I classis;;7;;ex Pasc7-0
+S	25	5	2026	Rubrics 1960 - 1960	Sancti/05-25	S. Gregorii VII Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	28	5	2026	Rubrics 1960 - 1960	Tempora/Pasc7-4	Die Quinta infra octavam Pentecostes;;Semiduplex I classis;;6;;ex Pasc7-0
+S	28	5	2026	Rubrics 1960 - 1960	Sancti/05-28	S. Augustini Episcopi et Confessoris;;Duplex;;3;;vide C4-1
+T	1	6	2026	Rubrics 1960 - 1960	Tempora/Pent01-1	Feria Secunda infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	1	6	2026	Rubrics 1960 - 1960	Sancti/06-01	S. Angelæ Mericiæ Virginis;;Duplex;;3;;vide C6a
+T	5	6	2026	Rubrics 1960 - 1960	Tempora/Pent01-5	Feria VI infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	5	6	2026	Rubrics 1960 - 1960	Sancti/06-05	S. Bonifatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	10	6	2026	Rubrics 1960 - 1960	Tempora/Pent02-3	Feria IV infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	10	6	2026	Rubrics 1960 - 1960	Sancti/06-10	S. Margaritæ Reginæ Viduæ;;Semiduplex;;2.2;;vide C7a
+T	15	6	2026	Rubrics 1960 - 1960	Tempora/Pent03-1Feria	Feria secunda infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	15	6	2026	Rubrics 1960 - 1960	Sancti/06-15	Ss. Viti, Modesti atque Crescentiæ Martyrum;;Simplex;;1.1;;vide C3
+T	17	6	2026	Rubrics 1960 - 1960	Tempora/Pent03-3Feria	Feria quarta infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	17	6	2026	Rubrics 1960 - 1960	Sancti/06-17r	S. Gregorii Barbadici Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	6	2026	Rubrics 1960 - 1960	Tempora/Pent03-6	Sabbato infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	20	6	2026	Rubrics 1960 - 1960	Sancti/06-20	S. Silverii Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	22	6	2026	Rubrics 1960 - 1960	Tempora/Pent04-1	Feria secunda infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	22	6	2026	Rubrics 1960 - 1960	Sancti/06-22	S. Paulini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	25	6	2026	Rubrics 1960 - 1960	Tempora/Pent04-4	Feria quinta infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	25	6	2026	Rubrics 1960 - 1960	Sancti/06-25	S. Gulielmi Abbatis;;Duplex;;3;;vide C5b
+T	28	6	2026	Rubrics 1960 - 1960	Tempora/Pent05-0	Dominica V Post Pentecosten;;Semiduplex;;5
+S	28	6	2026	Rubrics 1960 - 1960	Sancti/06-28r	In Vigilia Ss. Petri et Pauli Apostolorum;;Duplex II classis;;5
+T	1	7	2026	Rubrics 1960 - 1960	Tempora/Pent05-3	Feria quarta infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	1	7	2026	Rubrics 1960 - 1960	Sancti/07-01	Pretiosissimi Sanguinis Domini Nostri Jesu Christi;;Duplex I classis;;6;;
+T	5	7	2026	Rubrics 1960 - 1960	Tempora/Pent06-0	Dominica VI Post Pentecosten;;Semiduplex;;5
+S	5	7	2026	Rubrics 1960 - 1960	Sancti/07-05	S. Antonii Mariæ Zaccaria Confessoris;;Duplex;;3;;vide C5
+T	10	7	2026	Rubrics 1960 - 1960	Tempora/Pent06-5	Feria sexta infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	10	7	2026	Rubrics 1960 - 1960	Sancti/07-10	Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	7	2026	Rubrics 1960 - 1960	Tempora/Pent07-3	Feria quarta infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	15	7	2026	Rubrics 1960 - 1960	Sancti/07-15	S. Henrici Imperatoris Confessoris;;Semiduplex;;2.2;;vide C5
+T	17	7	2026	Rubrics 1960 - 1960	Tempora/Pent07-5	Feria sexta infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	17	7	2026	Rubrics 1960 - 1960	Sancti/07-17	S. Alexii Confessoris;;Simplex;;1.1;;vide C5
+T	20	7	2026	Rubrics 1960 - 1960	Tempora/Pent08-1	Feria secunda infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	20	7	2026	Rubrics 1960 - 1960	Sancti/07-20	S. Hieronymi Æmiliani Confessoris;;Duplex;;3;;vide C5
+T	22	7	2026	Rubrics 1960 - 1960	Tempora/Pent08-3	Feria quarta infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	22	7	2026	Rubrics 1960 - 1960	Sancti/07-22	S. Mariæ Magdalenæ Pœnitentis;;Duplex;;3;;vide C7a
+T	25	7	2026	Rubrics 1960 - 1960	Tempora/Pent08-6	Sabbato infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	25	7	2026	Rubrics 1960 - 1960	Sancti/07-25	S. Jacobi Apostoli;;Duplex II classis;;5;;ex C1
+T	28	7	2026	Rubrics 1960 - 1960	Tempora/Pent09-2	Feria tertia infra Hebdomadam IX post Octavam Pentecostes;;Feria;;1
+S	28	7	2026	Rubrics 1960 - 1960	Sancti/07-28	Ss. Nazarii et Celsi Martyrum, Victoris I Papæ et Martyris ac Innocentii I Papæ et Confessoris;;Semiduplex;;3;;vide C3
+T	1	12	2026	Rubrics 1960 - 1960	Tempora/Adv1-2	Feria III infra Hebdomadam I Adventus;;Feria major;;2.1
+T	5	12	2026	Rubrics 1960 - 1960	Tempora/Adv1-6	Sabbato infra Hebdomadam I Adventus;;Feria major;;2.1
+S	5	12	2026	Rubrics 1960 - 1960	Sancti/12-05	S. Sabbæ Abbatis;;Simplex;;1.1;;vide C5b
+T	10	12	2026	Rubrics 1960 - 1960	Tempora/Adv2-4	Feria V infra Hebdomadam II Adventus;;Feria major;;2.1
+S	10	12	2026	Rubrics 1960 - 1960	Sancti/12-10o	S. Melchiadis Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	15	12	2026	Rubrics 1960 - 1960	Tempora/Adv3-2	Feria III infra Hebdomadam III Adventus;;Feria major;;2.1
+T	17	12	2026	Rubrics 1960 - 1960	Tempora/Adv3-4	Feria V infra Hebdomadam III Adventus;;Feria major;;4.9
+T	20	12	2026	Rubrics 1960 - 1960	Tempora/Adv4-0	Dominica IV Adventus;;Semiduplex;;6.01
+T	22	12	2026	Rubrics 1960 - 1960	Tempora/Adv4-2	Feria III infra Hebdomadam IV Adventus;;Feria major;;4.9
+S	25	12	2026	Rubrics 1960 - 1960	Sancti/12-25	In Nativitate Domini;;Duplex I Classis;;7
+T	28	12	2026	Rubrics 1960 - 1960	Tempora/Nat28	Die quarta post Nativitatem;;Duplex II classis;;5;;ex Sancti/12-25
+S	28	12	2026	Rubrics 1960 - 1960	Sancti/12-28r	Ss. Innocentium;;Duplex II class;;5.4;;ex C3
+T	1	1	2027	Rubrics 1960 - 1960	Tempora/Nat01	Ad Romános, cap. 4;;Feria;;1.2;;vide Sancti/01-01
+S	1	1	2027	Rubrics 1960 - 1960	Sancti/01-01	Die Octavæ Nativitatis Domini;;Duplex I classis;;6;;ex Sancti/12-25
+T	5	1	2027	Rubrics 1960 - 1960	Tempora/Nat05	Die Quinta Januarii;;Feria;;1.2;;vide Sancti/01-01
+S	5	1	2027	Rubrics 1960 - 1960	Sancti/01-05cc	S. Telesphori Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	10	1	2027	Rubrics 1960 - 1960	Tempora/Epi1-0	Sanctæ Familiæ Jesu Mariæ Joseph;;Duplex II classis;;5
+S	10	1	2027	Rubrics 1960 - 1960	Sancti/01-10	Die Decima Januarii;;Feria;;1.2;;vide Sancti/01-06
+T	15	1	2027	Rubrics 1960 - 1960	Tempora/Epi1-5	Feria VI infra Hebdomadam I post Epiphaniam;;Feria;;1
+S	15	1	2027	Rubrics 1960 - 1960	Sancti/01-15	S. Pauli Primi Eremitæ et Confessoris;;Duplex;;3;;vide C5
+T	17	1	2027	Rubrics 1960 - 1960	Tempora/Epi2-0	Dominica II post Epiphaniam;;Semiduplex;;5
+S	17	1	2027	Rubrics 1960 - 1960	Sancti/01-17	S. Antonii Abbatis;;Duplex;;3;;vide C5b
+T	20	1	2027	Rubrics 1960 - 1960	Tempora/Epi2-3	Feria IV infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	20	1	2027	Rubrics 1960 - 1960	Sancti/01-20	Ss. Fabiani et Sebastiani Martyrum;;Duplex;;3;;vide C3
+T	22	1	2027	Rubrics 1960 - 1960	Tempora/Epi2-5	Feria VI infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	22	1	2027	Rubrics 1960 - 1960	Sancti/01-22	Ss. Vincentii et Anastasii Martyrum;;Semiduplex;;2.2;;vide C3
+T	25	1	2027	Rubrics 1960 - 1960	Tempora/Quadp1-1	Feria II infra Hebdomadam Septuagesimæ;;Feria;;1
+S	25	1	2027	Rubrics 1960 - 1960	Sancti/01-25r	In Conversione S. Pauli Apostoli;;Duplex majus;;4;;ex Sancti/01-25
+T	28	1	2027	Rubrics 1960 - 1960	Tempora/Quadp1-4	Feria V infra Hebdomadam Septuagesimæ;;Feria;;1
+S	28	1	2027	Rubrics 1960 - 1960	Sancti/01-28	S. Petri Nolasci Confessoris;;Duplex;;3;;vide C5-1
+T	1	2	2027	Rubrics 1960 - 1960	Tempora/Quadp2-1	Feria II infra Hebdomadam Sexagesimæ;;Feria;;1
+S	1	2	2027	Rubrics 1960 - 1960	Sancti/02-01	S. Ignatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	5	2	2027	Rubrics 1960 - 1960	Tempora/Quadp2-5	Feria VI infra Hebdomadam Sexagesimæ;;Feria;;1
+S	5	2	2027	Rubrics 1960 - 1960	Sancti/02-05	S. Agathæ Virginis et Martyris;;Duplex;;3;;vide C6
+T	10	2	2027	Rubrics 1960 - 1960	Tempora/Quadp3-3	Feria IV Cinerum;;Feria privilegiata;;7
+S	10	2	2027	Rubrics 1960 - 1960	Sancti/02-10	S. Scholasticæ Virginis;;Duplex;;3;;vide C6a
+T	15	2	2027	Rubrics 1960 - 1960	Tempora/Quad1-1	Feria Secunda infra Hebdomadam I in Quadragesima;;Feria major;;3.9
+S	15	2	2027	Rubrics 1960 - 1960	Sancti/02-15	SS. Faustini et Jovitæ;;Simplex;;1.1;;vide C3a-1
+T	17	2	2027	Rubrics 1960 - 1960	Tempora/Quad1-3	Feria Quarta Quattuor Temporum Quadragesimæ;;Feria major;;4.9
+T	20	2	2027	Rubrics 1960 - 1960	Tempora/Quad1-6	Sabbato Quattuor Temporum Quadragesimæ;;Feria major;;4.9
+T	22	2	2027	Rubrics 1960 - 1960	Tempora/Quad2-1	Feria Secunda infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+S	22	2	2027	Rubrics 1960 - 1960	Sancti/02-22	In Cathedra S. Petri Apostoli;;Duplex II classis;;5;;ex C4
+T	25	2	2027	Rubrics 1960 - 1960	Tempora/Quad2-4	Feria Quinta infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+T	28	2	2027	Rubrics 1960 - 1960	Tempora/Quad3-0	Dominica III in Quadragesima;;I classis Semiduplex;;6.9
+T	1	3	2027	Rubrics 1960 - 1960	Tempora/Quad3-1	Feria Secunda infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+T	5	3	2027	Rubrics 1960 - 1960	Tempora/Quad3-5	Feria Sexta infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+T	10	3	2027	Rubrics 1960 - 1960	Tempora/Quad4-3	Feria Quarta infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+S	10	3	2027	Rubrics 1960 - 1960	Sancti/03-10	Ss. Quadraginta Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	3	2027	Rubrics 1960 - 1960	Tempora/Quad5-1	Feria Secunda infra Hebdomadam Passionis;;Feria major;;3.9
+T	17	3	2027	Rubrics 1960 - 1960	Tempora/Quad5-3	Feria Quarta infra Hebdomadam Passionis;;Feria major;;3.9
+S	17	3	2027	Rubrics 1960 - 1960	Sancti/03-17	S. Patricii Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	3	2027	Rubrics 1960 - 1960	Tempora/Quad5-6	Sabbato infra Hebdomadam Passionis;;Feria major;;3.9
+T	22	3	2027	Rubrics 1960 - 1960	Tempora/Quad6-1	Feria Secunda Hebdomadæ Sanctæ;;Feria privilegiata;;7
+T	25	3	2027	Rubrics 1960 - 1960	Tempora/Quad6-4r	Feria Quinta in Cena Domini;;Feria privilegiata Duplex I classis;;7
+T	28	3	2027	Rubrics 1960 - 1960	Tempora/Pasc0-0	Dominica Resurrectionis;;Duplex I classis cum Octava Privilegiata I;;7
+S	28	3	2027	Rubrics 1960 - 1960	Sancti/03-28	S. Joannis a Capistrano Confessoris;;Semiduplex;;2.2;;vide C5
+T	1	4	2027	Rubrics 1960 - 1960	Tempora/Pasc0-4	Die V infra octavam Paschæ;;Semiduplex I classis;;6.9;;ex Pasc0-0
+T	5	4	2027	Rubrics 1960 - 1960	Tempora/Pasc1-1	Feria Secunda infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	5	4	2027	Rubrics 1960 - 1960	Sancti/03-25	In Annuntiatione Beatæ Mariæ Virginis;;Duplex I classis;;6;;ex C11
+T	10	4	2027	Rubrics 1960 - 1960	Tempora/Pasc1-6	Sabbato infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+T	15	4	2027	Rubrics 1960 - 1960	Tempora/Pasc2-4Feria	Feria Quinta infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+T	17	4	2027	Rubrics 1960 - 1960	Tempora/Pasc2-6Feria	Sabbato infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	17	4	2027	Rubrics 1960 - 1960	Sancti/04-17	S. Aniceti Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	20	4	2027	Rubrics 1960 - 1960	Tempora/Pasc3-2Feria	Feria Tertia infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+T	22	4	2027	Rubrics 1960 - 1960	Tempora/Pasc3-4	Feria Quinta infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	22	4	2027	Rubrics 1960 - 1960	Sancti/04-22	SS. Soteris et Caji Summorum Pontificum et Martyrum;;Semiduplex;;2.2;;vide C3b
+T	25	4	2027	Rubrics 1960 - 1960	Tempora/Pasc4-0	Dominica IV Post Pascha;;Semiduplex;;5;;
+S	25	4	2027	Rubrics 1960 - 1960	Sancti/04-25	S. Marci Evangelistæ;;Duplex II classis;;5;;ex C1a
+T	28	4	2027	Rubrics 1960 - 1960	Tempora/Pasc4-3	Feria Quarta infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	28	4	2027	Rubrics 1960 - 1960	Sancti/04-28	S. Pauli a Cruce Confessoris;;Duplex;;3;;vide C5
+T	1	5	2027	Rubrics 1960 - 1960	Tempora/Pasc4-6	Sabbato infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	1	5	2027	Rubrics 1960 - 1960	Sancti/05-01r	S. Joseph Opificis;;Duplex I classis;;6;;
+T	5	5	2027	Rubrics 1960 - 1960	Tempora/Pasc5-3	In Vigilia Ascensionis;;Feria;;5
+S	5	5	2027	Rubrics 1960 - 1960	Sancti/05-05	S. Pii V Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	10	5	2027	Rubrics 1960 - 1960	Tempora/Pasc6-1	Feria II post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	10	5	2027	Rubrics 1960 - 1960	Sancti/05-10	S. Antonini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	15	5	2027	Rubrics 1960 - 1960	Tempora/Pasc6-6r	Sabbato in Vigilia Pentecostes;;I classis Semiduplex;;6;;vide Tempora/Pasc5-4
+S	15	5	2027	Rubrics 1960 - 1960	Sancti/05-15	S. Joannis Baptistæ de la Salle Confessoris;;Duplex;;3;;vide C5
+T	17	5	2027	Rubrics 1960 - 1960	Tempora/Pasc7-1	Die II infra octavam Pentecostes;;Duplex I classis;;7;;ex Pasc7-0
+S	17	5	2027	Rubrics 1960 - 1960	Sancti/05-17	S. Paschalis Baylon Confessoris;;Duplex;;3;;vide C5
+T	20	5	2027	Rubrics 1960 - 1960	Tempora/Pasc7-4	Die Quinta infra octavam Pentecostes;;Semiduplex I classis;;6;;ex Pasc7-0
+S	20	5	2027	Rubrics 1960 - 1960	Sancti/05-20	S. Bernardini Senensis Confessoris;;Semiduplex;;2.2;;vide C5
+T	22	5	2027	Rubrics 1960 - 1960	Tempora/Pasc7-6	Sabbato Quattuor Temporum Pentecostes;;Semiduplex I classis;;6.9;;ex Pasc7-0
+T	25	5	2027	Rubrics 1960 - 1960	Tempora/Pent01-2	Feria Tertia infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	25	5	2027	Rubrics 1960 - 1960	Sancti/05-25	S. Gregorii VII Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	28	5	2027	Rubrics 1960 - 1960	Tempora/Pent01-5	Feria VI infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	28	5	2027	Rubrics 1960 - 1960	Sancti/05-28	S. Augustini Episcopi et Confessoris;;Duplex;;3;;vide C4-1
+T	1	6	2027	Rubrics 1960 - 1960	Tempora/Pent02-2	Feria III infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	1	6	2027	Rubrics 1960 - 1960	Sancti/06-01	S. Angelæ Mericiæ Virginis;;Duplex;;3;;vide C6a
+T	5	6	2027	Rubrics 1960 - 1960	Tempora/Pent02-6Feria	Sabbato infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	5	6	2027	Rubrics 1960 - 1960	Sancti/06-05	S. Bonifatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	10	6	2027	Rubrics 1960 - 1960	Tempora/Pent03-4Feria	Feria quinta infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	10	6	2027	Rubrics 1960 - 1960	Sancti/06-10	S. Margaritæ Reginæ Viduæ;;Semiduplex;;2.2;;vide C7a
+T	15	6	2027	Rubrics 1960 - 1960	Tempora/Pent04-2	Feria tertia infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	15	6	2027	Rubrics 1960 - 1960	Sancti/06-15	Ss. Viti, Modesti atque Crescentiæ Martyrum;;Simplex;;1.1;;vide C3
+T	17	6	2027	Rubrics 1960 - 1960	Tempora/Pent04-4	Feria quinta infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	17	6	2027	Rubrics 1960 - 1960	Sancti/06-17r	S. Gregorii Barbadici Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	6	2027	Rubrics 1960 - 1960	Tempora/Pent05-0	Dominica V Post Pentecosten;;Semiduplex;;5
+S	20	6	2027	Rubrics 1960 - 1960	Sancti/06-20	S. Silverii Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	22	6	2027	Rubrics 1960 - 1960	Tempora/Pent05-2	Feria tertia infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	22	6	2027	Rubrics 1960 - 1960	Sancti/06-22	S. Paulini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	25	6	2027	Rubrics 1960 - 1960	Tempora/Pent05-5	Feria sexta infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	25	6	2027	Rubrics 1960 - 1960	Sancti/06-25	S. Gulielmi Abbatis;;Duplex;;3;;vide C5b
+T	28	6	2027	Rubrics 1960 - 1960	Tempora/Pent06-1	Feria secunda infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	28	6	2027	Rubrics 1960 - 1960	Sancti/06-28r	In Vigilia Ss. Petri et Pauli Apostolorum;;Duplex II classis;;5
+T	1	7	2027	Rubrics 1960 - 1960	Tempora/Pent06-4	Feria quinta infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	1	7	2027	Rubrics 1960 - 1960	Sancti/07-01	Pretiosissimi Sanguinis Domini Nostri Jesu Christi;;Duplex I classis;;6;;
+T	5	7	2027	Rubrics 1960 - 1960	Tempora/Pent07-1	Feria secunda infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	5	7	2027	Rubrics 1960 - 1960	Sancti/07-05	S. Antonii Mariæ Zaccaria Confessoris;;Duplex;;3;;vide C5
+T	10	7	2027	Rubrics 1960 - 1960	Tempora/Pent07-6	Sabbato infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	10	7	2027	Rubrics 1960 - 1960	Sancti/07-10	Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	7	2027	Rubrics 1960 - 1960	Tempora/Pent08-4	Feria quinta infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	15	7	2027	Rubrics 1960 - 1960	Sancti/07-15	S. Henrici Imperatoris Confessoris;;Semiduplex;;2.2;;vide C5
+T	17	7	2027	Rubrics 1960 - 1960	Tempora/Pent08-6	Sabbato infra Hebdomadam VIII post Octavam Pentecostes;;Feria;;1
+S	17	7	2027	Rubrics 1960 - 1960	Sancti/07-17	S. Alexii Confessoris;;Simplex;;1.1;;vide C5
+T	20	7	2027	Rubrics 1960 - 1960	Tempora/Pent09-2	Feria tertia infra Hebdomadam IX post Octavam Pentecostes;;Feria;;1
+S	20	7	2027	Rubrics 1960 - 1960	Sancti/07-20	S. Hieronymi Æmiliani Confessoris;;Duplex;;3;;vide C5
+T	22	7	2027	Rubrics 1960 - 1960	Tempora/Pent09-4	Feria quinta infra Hebdomadam IX post Octavam Pentecostes;;Feria;;1
+S	22	7	2027	Rubrics 1960 - 1960	Sancti/07-22	S. Mariæ Magdalenæ Pœnitentis;;Duplex;;3;;vide C7a
+T	25	7	2027	Rubrics 1960 - 1960	Tempora/Pent10-0	Dominica X Post Pentecosten;;Semiduplex;;5
+S	25	7	2027	Rubrics 1960 - 1960	Sancti/07-25	S. Jacobi Apostoli;;Duplex II classis;;5;;ex C1
+T	28	7	2027	Rubrics 1960 - 1960	Tempora/Pent10-3	Feria quarta infra Hebdomadam X post Octavam Pentecostes;;Feria;;1
+S	28	7	2027	Rubrics 1960 - 1960	Sancti/07-28	Ss. Nazarii et Celsi Martyrum, Victoris I Papæ et Martyris ac Innocentii I Papæ et Confessoris;;Semiduplex;;3;;vide C3
+T	1	12	2027	Rubrics 1960 - 1960	Tempora/Adv1-3	Feria IV infra Hebdomadam I Adventus;;Feria major;;2.1
+T	5	12	2027	Rubrics 1960 - 1960	Tempora/Adv2-0	Dominica II Adventus;;Semiduplex;;6.01
+S	5	12	2027	Rubrics 1960 - 1960	Sancti/12-05	S. Sabbæ Abbatis;;Simplex;;1.1;;vide C5b
+T	10	12	2027	Rubrics 1960 - 1960	Tempora/Adv2-5	Feria VI infra Hebdomadam II Adventus;;Feria major;;2.1
+S	10	12	2027	Rubrics 1960 - 1960	Sancti/12-10o	S. Melchiadis Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	15	12	2027	Rubrics 1960 - 1960	Tempora/Adv3-3	Feria IV Quattuor Temporum Adventus;;Feria major;;4.9
+T	17	12	2027	Rubrics 1960 - 1960	Tempora/Adv3-5	Feria VI Quattuor Temporum Adventus;;Feria major;;4.9
+T	20	12	2027	Rubrics 1960 - 1960	Tempora/Adv4-1	Feria II infra Hebdomadam IV Adventus;;Feria major;;4.9
+T	22	12	2027	Rubrics 1960 - 1960	Tempora/Adv4-3	Feria IV infra Hebdomadam IV Adventus;;Feria major;;4.9
+S	25	12	2027	Rubrics 1960 - 1960	Sancti/12-25	In Nativitate Domini;;Duplex I Classis;;7
+T	28	12	2027	Rubrics 1960 - 1960	Tempora/Nat28	Die quarta post Nativitatem;;Duplex II classis;;5;;ex Sancti/12-25
+S	28	12	2027	Rubrics 1960 - 1960	Sancti/12-28r	Ss. Innocentium;;Duplex II class;;5.4;;ex C3
+T	1	1	2028	Rubrics 1960 - 1960	Tempora/Nat01	Ad Romános, cap. 4;;Feria;;1.2;;vide Sancti/01-01
+S	1	1	2028	Rubrics 1960 - 1960	Sancti/01-01	Die Octavæ Nativitatis Domini;;Duplex I classis;;6;;ex Sancti/12-25
+T	5	1	2028	Rubrics 1960 - 1960	Tempora/Nat05	Die Quinta Januarii;;Feria;;1.2;;vide Sancti/01-01
+S	5	1	2028	Rubrics 1960 - 1960	Sancti/01-05cc	S. Telesphori Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	10	1	2028	Rubrics 1960 - 1960	Tempora/Epi1-1	Feria II infra Hebdomadam I post Epiphaniam;;Feria;;1;;
+S	10	1	2028	Rubrics 1960 - 1960	Sancti/01-10	Die Decima Januarii;;Feria;;1.2;;vide Sancti/01-06
+T	15	1	2028	Rubrics 1960 - 1960	Tempora/Epi1-6	Sabbato infra Hebdomadam I post Epiphaniam;;Feria;;1
+S	15	1	2028	Rubrics 1960 - 1960	Sancti/01-15	S. Pauli Primi Eremitæ et Confessoris;;Duplex;;3;;vide C5
+T	17	1	2028	Rubrics 1960 - 1960	Tempora/Epi2-1	Feria II infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	17	1	2028	Rubrics 1960 - 1960	Sancti/01-17	S. Antonii Abbatis;;Duplex;;3;;vide C5b
+T	20	1	2028	Rubrics 1960 - 1960	Tempora/Epi2-4	Feria V infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	20	1	2028	Rubrics 1960 - 1960	Sancti/01-20	Ss. Fabiani et Sebastiani Martyrum;;Duplex;;3;;vide C3
+T	22	1	2028	Rubrics 1960 - 1960	Tempora/Epi2-6	Sabbato infra Hebdomadam II post Epiphaniam;;Feria;;1
+S	22	1	2028	Rubrics 1960 - 1960	Sancti/01-22	Ss. Vincentii et Anastasii Martyrum;;Semiduplex;;2.2;;vide C3
+T	25	1	2028	Rubrics 1960 - 1960	Tempora/Epi3-2	Feria III infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	25	1	2028	Rubrics 1960 - 1960	Sancti/01-25r	In Conversione S. Pauli Apostoli;;Duplex majus;;4;;ex Sancti/01-25
+T	28	1	2028	Rubrics 1960 - 1960	Tempora/Epi3-5	Feria VI infra Hebdomadam III post Epiphaniam;;Feria;;1
+S	28	1	2028	Rubrics 1960 - 1960	Sancti/01-28	S. Petri Nolasci Confessoris;;Duplex;;3;;vide C5-1
+T	1	2	2028	Rubrics 1960 - 1960	Tempora/Epi4-2	Feria Tertia infra Hebdomadam IV post Epiphaniam;;Feria;;1
+S	1	2	2028	Rubrics 1960 - 1960	Sancti/02-01	S. Ignatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	5	2	2028	Rubrics 1960 - 1960	Tempora/Epi4-6	Sabbato infra Hebdomadam IV post Epiphaniam;;Feria;;1
+S	5	2	2028	Rubrics 1960 - 1960	Sancti/02-05	S. Agathæ Virginis et Martyris;;Duplex;;3;;vide C6
+T	10	2	2028	Rubrics 1960 - 1960	Tempora/Epi5-4	Feria V infra Hebdomadam V post Epiphaniam;;Feria;;1
+S	10	2	2028	Rubrics 1960 - 1960	Sancti/02-10	S. Scholasticæ Virginis;;Duplex;;3;;vide C6a
+T	15	2	2028	Rubrics 1960 - 1960	Tempora/Quadp1-2	Feria III infra Hebdomadam Septuagesimæ;;Feria;;1
+S	15	2	2028	Rubrics 1960 - 1960	Sancti/02-15	SS. Faustini et Jovitæ;;Simplex;;1.1;;vide C3a-1
+T	17	2	2028	Rubrics 1960 - 1960	Tempora/Quadp1-4	Feria V infra Hebdomadam Septuagesimæ;;Feria;;1
+T	20	2	2028	Rubrics 1960 - 1960	Tempora/Quadp2-0	Dominica in Sexagesima;;Semiduplex;;5
+T	22	2	2028	Rubrics 1960 - 1960	Tempora/Quadp2-2	Feria III infra Hebdomadam Sexagesimæ;;Feria;;1
+S	22	2	2028	Rubrics 1960 - 1960	Sancti/02-22	In Cathedra S. Petri Apostoli;;Duplex II classis;;5;;ex C4
+T	25	2	2028	Rubrics 1960 - 1960	Tempora/Quadp2-5	Feria VI infra Hebdomadam Sexagesimæ;;Feria;;1
+S	25	2	2028	Rubrics 1960 - 1960	Sancti/02-24	S. Matthiæ Apostoli;;Duplex II classis;;5;;ex C1
+T	28	2	2028	Rubrics 1960 - 1960	Tempora/Quadp3-1	Feria II infra Hebdomadam Quinquagesimæ;;Feria;;1
+S	28	2	2028	Rubrics 1960 - 1960	Sancti/02-27	S. Gabrielis a Virgine Perdolente Confessoris;;Duplex;;3;;vide C5
+T	1	3	2028	Rubrics 1960 - 1960	Tempora/Quadp3-3	Feria IV Cinerum;;Feria privilegiata;;7
+T	5	3	2028	Rubrics 1960 - 1960	Tempora/Quad1-0	Dominica I in Quadragesima;;I classis Semiduplex;;6.9
+T	10	3	2028	Rubrics 1960 - 1960	Tempora/Quad1-5	Feria Sexta Quattuor Temporum Quadragesimæ;;Feria major;;4.9
+S	10	3	2028	Rubrics 1960 - 1960	Sancti/03-10	Ss. Quadraginta Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	3	2028	Rubrics 1960 - 1960	Tempora/Quad2-3	Feria Quarta infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+T	17	3	2028	Rubrics 1960 - 1960	Tempora/Quad2-5	Feria Sexta infra Hebdomadam II in Quadragesima;;Feria major;;3.9
+S	17	3	2028	Rubrics 1960 - 1960	Sancti/03-17	S. Patricii Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	3	2028	Rubrics 1960 - 1960	Tempora/Quad3-1	Feria Secunda infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+S	20	3	2028	Rubrics 1960 - 1960	Sancti/03-19	S. Joseph Sponsi B.M.V. Confessoris;;Duplex I classis;;6;;
+T	22	3	2028	Rubrics 1960 - 1960	Tempora/Quad3-3	Feria Quarta infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+T	25	3	2028	Rubrics 1960 - 1960	Tempora/Quad3-6	Sabbato infra Hebdomadam III in Quadragesima;;Feria major;;3.9
+S	25	3	2028	Rubrics 1960 - 1960	Sancti/03-25	In Annuntiatione Beatæ Mariæ Virginis;;Duplex I classis;;6;;ex C11
+T	28	3	2028	Rubrics 1960 - 1960	Tempora/Quad4-2	Feria Tertia infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+S	28	3	2028	Rubrics 1960 - 1960	Sancti/03-28	S. Joannis a Capistrano Confessoris;;Semiduplex;;2.2;;vide C5
+T	1	4	2028	Rubrics 1960 - 1960	Tempora/Quad4-6	Sabbato infra Hebdomadam IV in Quadragesima;;Feria major;;3.9
+T	5	4	2028	Rubrics 1960 - 1960	Tempora/Quad5-3	Feria Quarta infra Hebdomadam Passionis;;Feria major;;3.9
+S	5	4	2028	Rubrics 1960 - 1960	Sancti/04-05	S. Vincentii Ferrerii Confessoris;;Duplex;;3;;vide C5
+T	10	4	2028	Rubrics 1960 - 1960	Tempora/Quad6-1	Feria Secunda Hebdomadæ Sanctæ;;Feria privilegiata;;7
+T	15	4	2028	Rubrics 1960 - 1960	Tempora/Quad6-6r	Sabbato Sancto;;Feria privilegiata Duplex I classis;;7
+T	17	4	2028	Rubrics 1960 - 1960	Tempora/Pasc0-1	Die II infra octavam Paschæ;;Duplex I classis;;7;;ex Pasc0-0
+S	17	4	2028	Rubrics 1960 - 1960	Sancti/04-17	S. Aniceti Papæ et Martyris;;Simplex;;1.1;;vide C2b-1
+T	20	4	2028	Rubrics 1960 - 1960	Tempora/Pasc0-4	Die V infra octavam Paschæ;;Semiduplex I classis;;6.9;;ex Pasc0-0
+T	22	4	2028	Rubrics 1960 - 1960	Tempora/Pasc0-6	Sabbato in Albis;;Semiduplex I class;;6.9;;ex Pasc0-0
+S	22	4	2028	Rubrics 1960 - 1960	Sancti/04-22	SS. Soteris et Caji Summorum Pontificum et Martyrum;;Semiduplex;;2.2;;vide C3b
+T	25	4	2028	Rubrics 1960 - 1960	Tempora/Pasc1-2	Feria Tertia infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	25	4	2028	Rubrics 1960 - 1960	Sancti/04-25	S. Marci Evangelistæ;;Duplex II classis;;5;;ex C1a
+T	28	4	2028	Rubrics 1960 - 1960	Tempora/Pasc1-5	Feria Sexta infra Hebdomadam I post Octavam Paschæ;;Feria;;1
+S	28	4	2028	Rubrics 1960 - 1960	Sancti/04-28	S. Pauli a Cruce Confessoris;;Duplex;;3;;vide C5
+T	1	5	2028	Rubrics 1960 - 1960	Tempora/Pasc2-1	Feria Secunda infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	1	5	2028	Rubrics 1960 - 1960	Sancti/05-01r	S. Joseph Opificis;;Duplex I classis;;6;;
+T	5	5	2028	Rubrics 1960 - 1960	Tempora/Pasc2-5Feria	Feria Sexta infra Hebdomadam II post Octavam Paschæ;;Feria;;1
+S	5	5	2028	Rubrics 1960 - 1960	Sancti/05-05	S. Pii V Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	10	5	2028	Rubrics 1960 - 1960	Tempora/Pasc3-3Feria	Feria Quarta infra Hebdomadam III post Octavam Paschæ;;Feria;;1
+S	10	5	2028	Rubrics 1960 - 1960	Sancti/05-10	S. Antonini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	15	5	2028	Rubrics 1960 - 1960	Tempora/Pasc4-1	Feria Secunda infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	15	5	2028	Rubrics 1960 - 1960	Sancti/05-15	S. Joannis Baptistæ de la Salle Confessoris;;Duplex;;3;;vide C5
+T	17	5	2028	Rubrics 1960 - 1960	Tempora/Pasc4-3	Feria Quarta infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	17	5	2028	Rubrics 1960 - 1960	Sancti/05-17	S. Paschalis Baylon Confessoris;;Duplex;;3;;vide C5
+T	20	5	2028	Rubrics 1960 - 1960	Tempora/Pasc4-6	Sabbato infra Hebdomadam IV post Octavam Paschæ;;Feria;;1
+S	20	5	2028	Rubrics 1960 - 1960	Sancti/05-20	S. Bernardini Senensis Confessoris;;Semiduplex;;2.2;;vide C5
+T	22	5	2028	Rubrics 1960 - 1960	Tempora/Pasc5-1r	Feria Secunda in Rogationibus;;Feria;;1
+T	25	5	2028	Rubrics 1960 - 1960	Tempora/Pasc5-4	In Ascensione Domini;;Duplex I classis;;7
+S	25	5	2028	Rubrics 1960 - 1960	Sancti/05-25	S. Gregorii VII Papæ et Confessoris;;Duplex;;3;;vide C4b
+T	28	5	2028	Rubrics 1960 - 1960	Tempora/Pasc6-0	Dominica post Ascensionem;;Semiduplex;;5;;vide Tempora/Pasc5-4
+S	28	5	2028	Rubrics 1960 - 1960	Sancti/05-28	S. Augustini Episcopi et Confessoris;;Duplex;;3;;vide C4-1
+T	1	6	2028	Rubrics 1960 - 1960	Tempora/Pasc6-4r	Feria V infra Hebdomadam post Ascensionem;;Feria;;1;;vide Tempora/Pasc5-4
+S	1	6	2028	Rubrics 1960 - 1960	Sancti/06-01	S. Angelæ Mericiæ Virginis;;Duplex;;3;;vide C6a
+T	5	6	2028	Rubrics 1960 - 1960	Tempora/Pasc7-1	Die II infra octavam Pentecostes;;Duplex I classis;;7;;ex Pasc7-0
+S	5	6	2028	Rubrics 1960 - 1960	Sancti/06-05	S. Bonifatii Episcopi et Martyris;;Duplex;;3;;vide C2
+T	10	6	2028	Rubrics 1960 - 1960	Tempora/Pasc7-6	Sabbato Quattuor Temporum Pentecostes;;Semiduplex I classis;;6.9;;ex Pasc7-0
+S	10	6	2028	Rubrics 1960 - 1960	Sancti/06-10	S. Margaritæ Reginæ Viduæ;;Semiduplex;;2.2;;vide C7a
+T	15	6	2028	Rubrics 1960 - 1960	Tempora/Pent01-4	Festum Sanctissimi Corporis Christi;;Duplex I classis;;7
+S	15	6	2028	Rubrics 1960 - 1960	Sancti/06-15	Ss. Viti, Modesti atque Crescentiæ Martyrum;;Simplex;;1.1;;vide C3
+T	17	6	2028	Rubrics 1960 - 1960	Tempora/Pent01-6	Sabbato infra Hebdomadam I post Octavam Pentecostes;;Feria;;1
+S	17	6	2028	Rubrics 1960 - 1960	Sancti/06-17r	S. Gregorii Barbadici Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	20	6	2028	Rubrics 1960 - 1960	Tempora/Pent02-2	Feria III infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	20	6	2028	Rubrics 1960 - 1960	Sancti/06-20	S. Silverii Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	22	6	2028	Rubrics 1960 - 1960	Tempora/Pent02-4	Feria V infra Hebdomadam II post Octavam Pentecostes;;Feria;;1
+S	22	6	2028	Rubrics 1960 - 1960	Sancti/06-22	S. Paulini Episcopi et Confessoris;;Duplex;;3;;vide C4
+T	25	6	2028	Rubrics 1960 - 1960	Tempora/Pent03-0r	Dominica III Post Pentecosten;;Semiduplex;;5
+S	25	6	2028	Rubrics 1960 - 1960	Sancti/06-25	S. Gulielmi Abbatis;;Duplex;;3;;vide C5b
+T	28	6	2028	Rubrics 1960 - 1960	Tempora/Pent03-3Feria	Feria quarta infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	28	6	2028	Rubrics 1960 - 1960	Sancti/06-28r	In Vigilia Ss. Petri et Pauli Apostolorum;;Duplex II classis;;5
+T	1	7	2028	Rubrics 1960 - 1960	Tempora/Pent03-6	Sabbato infra Hebdomadam III post Octavam Pentecostes;;Feria;;1
+S	1	7	2028	Rubrics 1960 - 1960	Sancti/07-01	Pretiosissimi Sanguinis Domini Nostri Jesu Christi;;Duplex I classis;;6;;
+T	5	7	2028	Rubrics 1960 - 1960	Tempora/Pent04-3	Feria quarta infra Hebdomadam IV post Octavam Pentecostes;;Feria;;1
+S	5	7	2028	Rubrics 1960 - 1960	Sancti/07-05	S. Antonii Mariæ Zaccaria Confessoris;;Duplex;;3;;vide C5
+T	10	7	2028	Rubrics 1960 - 1960	Tempora/Pent05-1	Feria secunda infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	10	7	2028	Rubrics 1960 - 1960	Sancti/07-10	Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum;;Semiduplex;;2.2;;vide C3
+T	15	7	2028	Rubrics 1960 - 1960	Tempora/Pent05-6	Sabbato infra Hebdomadam V post Octavam Pentecostes;;Feria;;1
+S	15	7	2028	Rubrics 1960 - 1960	Sancti/07-15	S. Henrici Imperatoris Confessoris;;Semiduplex;;2.2;;vide C5
+T	17	7	2028	Rubrics 1960 - 1960	Tempora/Pent06-1	Feria secunda infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	17	7	2028	Rubrics 1960 - 1960	Sancti/07-17	S. Alexii Confessoris;;Simplex;;1.1;;vide C5
+T	20	7	2028	Rubrics 1960 - 1960	Tempora/Pent06-4	Feria quinta infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	20	7	2028	Rubrics 1960 - 1960	Sancti/07-20	S. Hieronymi Æmiliani Confessoris;;Duplex;;3;;vide C5
+T	22	7	2028	Rubrics 1960 - 1960	Tempora/Pent06-6	Sabbato infra Hebdomadam VI post Octavam Pentecostes;;Feria;;1
+S	22	7	2028	Rubrics 1960 - 1960	Sancti/07-22	S. Mariæ Magdalenæ Pœnitentis;;Duplex;;3;;vide C7a
+T	25	7	2028	Rubrics 1960 - 1960	Tempora/Pent07-2	Feria tertia infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	25	7	2028	Rubrics 1960 - 1960	Sancti/07-25	S. Jacobi Apostoli;;Duplex II classis;;5;;ex C1
+T	28	7	2028	Rubrics 1960 - 1960	Tempora/Pent07-5	Feria sexta infra Hebdomadam VII post Octavam Pentecostes;;Feria;;1
+S	28	7	2028	Rubrics 1960 - 1960	Sancti/07-28	Ss. Nazarii et Celsi Martyrum, Victoris I Papæ et Martyris ac Innocentii I Papæ et Confessoris;;Semiduplex;;3;;vide C3
+T	1	12	2028	Rubrics 1960 - 1960	Tempora/Pent24-5	Feria Sexta infra Hebdomadam XXIV post Octavam Pentecostes;;Feria;;1
+T	5	12	2028	Rubrics 1960 - 1960	Tempora/Adv1-2	Feria III infra Hebdomadam I Adventus;;Feria major;;2.1
+S	5	12	2028	Rubrics 1960 - 1960	Sancti/12-05	S. Sabbæ Abbatis;;Simplex;;1.1;;vide C5b
+T	10	12	2028	Rubrics 1960 - 1960	Tempora/Adv2-0	Dominica II Adventus;;Semiduplex;;6.01
+S	10	12	2028	Rubrics 1960 - 1960	Sancti/12-10o	S. Melchiadis Papæ et Martyris;;Simplex;;1.1;;vide C2b
+T	15	12	2028	Rubrics 1960 - 1960	Tempora/Adv2-5	Feria VI infra Hebdomadam II Adventus;;Feria major;;2.1
+T	17	12	2028	Rubrics 1960 - 1960	Tempora/Adv3-0	Dominica III Adventus;;Semiduplex;;6.01
+T	20	12	2028	Rubrics 1960 - 1960	Tempora/Adv3-3	Feria IV Quattuor Temporum Adventus;;Feria major;;4.9
+T	22	12	2028	Rubrics 1960 - 1960	Tempora/Adv3-5	Feria VI Quattuor Temporum Adventus;;Feria major;;4.9
+S	25	12	2028	Rubrics 1960 - 1960	Sancti/12-25	In Nativitate Domini;;Duplex I Classis;;7
+T	28	12	2028	Rubrics 1960 - 1960	Tempora/Nat28	Die quarta post Nativitatem;;Duplex II classis;;5;;ex Sancti/12-25
+S	28	12	2028	Rubrics 1960 - 1960	Sancti/12-28r	Ss. Innocentium;;Duplex II class;;5.4;;ex C3

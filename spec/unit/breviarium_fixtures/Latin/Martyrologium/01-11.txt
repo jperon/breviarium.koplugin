@@ -1,0 +1,22 @@
+[Titulus]
+Tértio Idus Januárii
+
+[Martyrologium]
+@:Hygini
+
+@:Melchiadis
+(rubrica 1960 omittitur)
+
+(rubrica 1960 dicitur)
+@Martyrologium/01-10:Pauli
+
+@:Anastasii-Sociorum
+
+[Hygini]
+Romæ sancti Hygíni, Papæ et Mártyris; qui, in persecutióne Antoníni, glorióse martýrium consummávit.
+
+[Melchiadis]
+Item Romæ natális sancti Melchíadis, Papæ et Mártyris.
+
+[Anastasii-Sociorum]
+Suppentóniæ, apud montem Soráctem, sancti Anastásii Mónachi, et Sociórum.

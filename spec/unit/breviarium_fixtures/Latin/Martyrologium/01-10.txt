@@ -1,0 +1,8 @@
+[Titulus]
+Quarto Idus Januárii
+
+[Martyrologium]
+@:Pauli
+
+[Pauli]
+In Thebáide natális beáti Pauli, primi Eremítæ, Confessóris.

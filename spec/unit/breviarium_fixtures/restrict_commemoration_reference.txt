@@ -1,0 +1,2182 @@
+01	01	1960	Sancti/01-01.txt	ex Sancti/12-25;Psalmi DominicaAntiphonas Horas9 lectiones 1960no commemoratioLectio1 TempNat	5			
+02	01	1960	Tempora/Nat2-0.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=115Doxology=NatFestum Domini	6			
+03	01	1960	Tempora/Nat2-0.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=115Doxology=NatFestum Domini	0			
+04	01	1960	Tempora/Nat04.txt	vide Sancti/01-01Feria Te Deum	1			
+05	01	1960	Sancti/01-06.txt	Psalmi DominicaAntiphonas horasOmit ad Matutinum Incipit Invitatorium HymnusDoxology=Epi9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=113Festum Domini	2			
+06	01	1960	Sancti/01-06.txt	Psalmi DominicaAntiphonas horasOmit ad Matutinum Incipit Invitatorium HymnusDoxology=Epi9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=113Festum Domini	3			
+07	01	1960	Sancti/01-07.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumNo prima VesperaInfra octavam Epiphaniæ Domini	4			
+08	01	1960	Sancti/01-08.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	5			
+09	01	1960	Tempora/Epi1-0.txt	9 lectionesPsalmi DominicaAntiphonas horasNo Sunday CommemoratioFestum Domini	6			
+10	01	1960	Tempora/Epi1-0.txt	9 lectionesPsalmi DominicaAntiphonas horasNo Sunday CommemoratioFestum Domini	0			
+11	01	1960	Sancti/01-11.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	1	Sancti/01-11cc.txt		Sancti/01-11cc.txt
+12	01	1960	Sancti/01-12.txt	ex Sancti/01-06Lectio1 tempora Doxology=Epi9 lectionesFeria Te DeumNo secunda vesperaInfra octavam Epiphaniæ Domini	2			
+13	01	1960	Sancti/01-13.txt	ex Sancti/01-06;Lectio1 temporaDoxology=Epi9 lectionesComkey=20no commemoratioFestum Domini	3			
+14	01	1960	Sancti/01-14.txt	vide C4a;mtv9 lectiones	4	Sancti/01-14cc.txt		Sancti/01-14cc.txt
+15	01	1960	Sancti/01-15.txt	vide C5;mtv9 lectiones	5	Sancti/01-15cc.txt		Sancti/01-15cc.txt
+16	01	1960	Tempora/Epi2-0.txt	9 lectiones	6			
+17	01	1960	Tempora/Epi2-0.txt	9 lectiones	0			
+18	01	1960	Sancti/01-19.txt	ex C4;9 lectiones;Antiphonas horas	1			
+19	01	1960	Sancti/01-19.txt	ex C4;9 lectiones;Antiphonas horas	2	Sancti/01-19o.txt		Sancti/01-19o.txt
+20	01	1960	Sancti/01-20.txt	vide C3;9 lectiones	3			
+21	01	1960	Sancti/01-21.txt	vide C6-1;9 lectionesAnt Vespera3=147in 1 Nocturno Lectiones ex Commune in 2 loco	4			
+22	01	1960	Sancti/01-22.txt	vide C3;9 lectiones	5			
+23	01	1960	Tempora/Epi3-0.txt	9 lectionesSymbolum Athanasium	6			
+24	01	1960	Tempora/Epi3-0.txt	9 lectionesSymbolum Athanasium	0			
+25	01	1960	Sancti/01-25r.txt	ex Sancti/01-25;Sub unica conclPsalmi Dominica	1			
+26	01	1960	Sancti/01-26.txt	vide C2-1;9 lectiones	2			
+27	01	1960	Sancti/01-27.txt	vide C4a;mtv9 lectiones	3			
+28	01	1960	Sancti/01-28.txt	vide C5-1;mtv9 lectiones	4	Sancti/01-28t.txt		Sancti/01-28t.txt
+29	01	1960	Sancti/01-29.txt	vide C4a;mtv9 lectiones	5			
+30	01	1960	Tempora/Epi4-0.txt	9 lectionesSymbolum Athanasium	6			
+31	01	1960	Tempora/Epi4-0.txt	9 lectionesSymbolum Athanasium	0			
+01	02	1960	Sancti/02-01.txt	vide C2;9 lectiones	1			
+02	02	1960	Sancti/02-02.txt	ex C11;9 lectionesDoxology=NatFestum Domini	2			
+03	02	1960	Tempora/Epi4-3.txt	Oratio Dominica	3			
+04	02	1960	Sancti/02-04.txt	vide C4;mtv9 lectiones	4			
+05	02	1960	Sancti/02-05.txt	vide C6;9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=147in 1 Nocturno Lectiones ex Commune in 2 loco;in 3 Nocturno Lectiones ex Commune in 3 loco;	5			
+06	02	1960	Tempora/Epi5-0.txt	9 lectionesSymbolum Athanasium	6			
+07	02	1960	Tempora/Epi5-0.txt	9 lectionesSymbolum Athanasium	0			
+08	02	1960	Sancti/02-08.txt	vide C5;mtv9 lectiones	1			
+09	02	1960	Sancti/02-09.txt	vide C4a;mtv9 lectiones	2	Sancti/02-09o.txt		Sancti/02-09o.txt
+10	02	1960	Sancti/02-10.txt	vide C6a;9 lectiones	3			
+11	02	1960	Sancti/02-11.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	4			
+12	02	1960	Sancti/02-12.txt	vide C5;;9 lectiones	5			
+13	02	1960	Tempora/Quadp1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+14	02	1960	Tempora/Quadp1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+15	02	1960	Tempora/Quadp1-1.txt	Oratio Dominica	1			
+16	02	1960	Tempora/Quadp1-2.txt	Oratio Dominica	2			
+17	02	1960	Tempora/Quadp1-3.txt	Oratio Dominica	3			
+18	02	1960	Tempora/Quadp1-4.txt	Oratio Dominica	4			
+19	02	1960	Tempora/Quadp1-5.txt	Oratio Dominica	5			
+20	02	1960	Tempora/Quadp2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+21	02	1960	Tempora/Quadp2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+22	02	1960	Sancti/02-22.txt	ex C4;Psalmi DominicaAntiphonas horas9 lectionesCommemoratio3Sub unica conclPsalm5 Vespera=116Psalm5 Vespera3=131	1			
+23	02	1960	Sancti/02-23r.txt	vide C4a;9 Lectiones	2			
+24	02	1960	Tempora/Quadp2-3.txt	Oratio Dominica	3			
+25	02	1960	Sancti/02-24.txt	ex C1;Antiphonas horasPsalmi Dominica9 lectiones	4			
+26	02	1960	Tempora/Quadp2-5.txt	Oratio Dominica	5			
+27	02	1960	Tempora/Quadp3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+28	02	1960	Tempora/Quadp3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+29	02	1960	Tempora/Quadp3-1.txt	Oratio Dominica	1			
+01	03	1960	Tempora/Quadp3-2.txt	Oratio Dominica	2			
+02	03	1960	Tempora/Quadp3-3.txt	Preces Feriales	3			
+03	03	1960	Tempora/Quadp3-4.txt	Preces Feriales	4			
+04	03	1960	Tempora/Quadp3-5.txt	Preces Feriales	5			
+05	03	1960	Tempora/Quad1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+06	03	1960	Tempora/Quad1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+07	03	1960	Tempora/Quad1-1.txt		1			
+08	03	1960	Tempora/Quad1-2.txt		2			
+09	03	1960	Tempora/Quad1-3.txt		3			
+10	03	1960	Tempora/Quad1-4.txt		4			
+11	03	1960	Tempora/Quad1-5.txt		5			
+12	03	1960	Tempora/Quad2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+13	03	1960	Tempora/Quad2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+14	03	1960	Tempora/Quad2-1.txt		1			
+15	03	1960	Tempora/Quad2-2.txt		2			
+16	03	1960	Tempora/Quad2-3.txt		3			
+17	03	1960	Tempora/Quad2-4.txt		4			
+18	03	1960	Sancti/03-19.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	5	Tempora/Quad2-5.txt		Tempora/Quad2-5.txt
+19	03	1960	Tempora/Quad3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6	Sancti/03-19.txt		Sancti/03-19.txt
+20	03	1960	Tempora/Quad3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+21	03	1960	Tempora/Quad3-1.txt		1			
+22	03	1960	Tempora/Quad3-2.txt		2			
+23	03	1960	Tempora/Quad3-3.txt		3			
+24	03	1960	Sancti/03-25.txt	ex C11;Psalmi DominicaAntiphonas horasDoxology=Nat9 lectiones;Ant Matutinum 12 special	4	Tempora/Quad3-4.txt		Tempora/Quad3-4.txt
+25	03	1960	Sancti/03-25.txt	ex C11;Psalmi DominicaAntiphonas horasDoxology=Nat9 lectiones;Ant Matutinum 12 special	5	Tempora/Quad3-5.txt		Tempora/Quad3-5.txt
+26	03	1960	Tempora/Quad4-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+27	03	1960	Tempora/Quad4-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+28	03	1960	Tempora/Quad4-1.txt		1			
+29	03	1960	Tempora/Quad4-2.txt		2			
+30	03	1960	Tempora/Quad4-3.txt		3			
+31	03	1960	Tempora/Quad4-4.txt		4			
+01	04	1960	Tempora/Quad4-5.txt		5			
+02	04	1960	Tempora/Quad5-0.txt	9 lectiones	6			
+03	04	1960	Tempora/Quad5-0.txt	9 lectiones	0			
+04	04	1960	Tempora/Quad5-1.txt		1			
+05	04	1960	Tempora/Quad5-2.txt		2			
+06	04	1960	Tempora/Quad5-3.txt		3			
+07	04	1960	Tempora/Quad5-5.txt	Psalmi DominicaAntiphonas horas9 lectiones 19609 lectionesGloria responsory	4			
+08	04	1960	Tempora/Quad5-5.txt	Psalmi DominicaAntiphonas horas9 lectiones 19609 lectionesGloria responsory	5			
+09	04	1960	Tempora/Quad6-0r.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+10	04	1960	Tempora/Quad6-0r.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+11	04	1960	Tempora/Quad6-1.txt	Antiphonas horasFeria	1			
+12	04	1960	Tempora/Quad6-2.txt	Antiphonas horasFeria	2			
+13	04	1960	Tempora/Quad6-3.txt	Antiphonas horasFeria	3			
+14	04	1960	Tempora/Quad6-4r.txt	Psalmi minores DominicaAntiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio9 lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	4			
+15	04	1960	Tempora/Quad6-5r.txt	DuplexPsalmi minores DominicaLaudes 2Antiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio9 Lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	5			
+16	04	1960	Tempora/Quad6-6r.txt	Psalmi minores DominicaAntiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio(rubrica 1955 aut rubrica 196)9 lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	6			
+17	04	1960	Tempora/Pasc0-0.txt	1 nocturn;Omit Hymnus Preces Suffragium Commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi DominicaPrima=53	0			
+18	04	1960	Tempora/Pasc0-1.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium Commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;no prima vespera	1			
+19	04	1960	Tempora/Pasc0-2.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;no commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	2			
+20	04	1960	Tempora/Pasc0-3.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	3			
+21	04	1960	Tempora/Pasc0-4.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	4			
+22	04	1960	Tempora/Pasc0-5.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	5			
+23	04	1960	Tempora/Pasc1-0.txt	9 LectionesDuplexUna Antiphona	6			
+24	04	1960	Tempora/Pasc1-0.txt	9 LectionesDuplexUna Antiphona	0			
+25	04	1960	Sancti/04-25.txt	ex C1a;9 lectionesLaudes LitaniaPsalmi DominicaAntiphonas horasPsalm5 Vespera=138	1			
+26	04	1960	Sancti/04-26.txt	vide C3b;9 lectiones	2			
+27	04	1960	Sancti/04-27.txt	vide C5a;mtv9 lectiones;	3			
+28	04	1960	Sancti/04-28.txt	vide C5;mtv9 lectiones	4			
+29	04	1960	Sancti/04-29.txt	vide C2a-1;9 lectiones	5			
+30	04	1960	Sancti/05-01r.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	6			
+01	05	1960	Sancti/05-01r.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	0	Tempora/Pasc2-0.txt		Tempora/Pasc2-0.txt
+02	05	1960	Sancti/05-02.txt	vide C4a;9 lectiones	1			
+03	05	1960	Tempora/Pasc2-2.txt	Oratio DominicaUna AntiphonaFeria Te Deum	2			
+04	05	1960	Sancti/05-04.txt	vide C7a;9 lectiones	3			
+07	05	1960	Tempora/Pasc3-0r.txt	9 LectionesDuplexUna Antiphona	6			
+08	05	1960	Tempora/Pasc3-0r.txt	9 LectionesDuplexUna Antiphona	0			
+09	05	1960	Sancti/05-09.txt	vide C4a;9 lectiones	1			
+10	05	1960	Sancti/05-10.txt	vide C4;mtv9 lectiones	2			
+11	05	1960	Sancti/05-11r.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasStJamesRule=Jas	3			
+12	05	1960	Sancti/05-12.txt	vide C3a-1;9 lectiones	4			
+13	05	1960	Sancti/05-13.txt	vide C4a;mtv9 lectiones;	5			
+14	05	1960	Tempora/Pasc4-0.txt	9 LectionesUna AntiphonaStJamesRule=Jas	6			
+15	05	1960	Tempora/Pasc4-0.txt	9 LectionesUna AntiphonaStJamesRule=Jas	0			
+16	05	1960	Sancti/05-16.txt	vide C4;9 lectiones	1			
+17	05	1960	Sancti/05-17.txt	vide C5;9 lectiones	2			
+18	05	1960	Sancti/05-18.txt	vide C2a;9 lectiones	3			
+19	05	1960	Sancti/05-19.txt	vide C4b;9 lectiones	4	Sancti/05-19o.txt		Sancti/05-19o.txt
+20	05	1960	Sancti/05-20.txt	vide C5;9 lectiones	5			
+21	05	1960	Tempora/Pasc5-0.txt	9 LectionesUna Antiphona	6			
+22	05	1960	Tempora/Pasc5-0.txt	9 LectionesUna Antiphona	0			
+23	05	1960	Tempora/Pasc5-1r.txt	Oratio DominicaUna AntiphonaFeria Te DeumLaudes Litania	1			
+24	05	1960	Tempora/Pasc5-2.txt	Oratio DominicaUna AntiphonaFeria Te DeumLaudes Litania	2			
+25	05	1960	Tempora/Pasc5-4.txt	Psalmi DominicaAntiphonas horasDuplex9 LectionesDoxology=AscPsalm5 vespera=116No Commemoratio	3			
+26	05	1960	Tempora/Pasc5-4.txt	Psalmi DominicaAntiphonas horasDuplex9 LectionesDoxology=AscPsalm5 vespera=116No Commemoratio	4			
+27	05	1960	Sancti/05-27.txt	vide C5a;mtv9 lectiones	5			
+28	05	1960	Tempora/Pasc6-0.txt	ex Tempora/Pasc5-4; Doxology=AscStJamesRule=1 Joannes	6			
+29	05	1960	Tempora/Pasc6-0.txt	ex Tempora/Pasc5-4; Doxology=AscStJamesRule=1 Joannes	0			
+30	05	1960	Tempora/Pasc6-1.txt	ex Tempora/Pasc5-4;9 LectionesDoxology=AscFeria Te DeumNo prima Vespera	1			
+31	05	1960	Sancti/05-31.txt	ex C11;9 lectionesIpsa Virgo VirginumDoxology=NatAntiphonas horasPsalmi Dominica	2	Sancti/05-31o.txt		Sancti/05-31o.txt
+01	06	1960	Sancti/06-01.txt	vide C6a;9 lectionesnocomm1960	3			
+02	06	1960	Tempora/Pasc6-4r.txt	Feria Te DeumDoxology=Asc	4			
+03	06	1960	Tempora/Pasc6-5.txt	ex Tempora/Pasc5-4;9 LectionesDoxology=AscFeria Te DeumNo suffragium	5			
+04	06	1960	Tempora/Pasc7-0.txt	1 NocturnPsalmi Dominica;Antiphonas horasPrima=53	6			
+05	06	1960	Tempora/Pasc7-0.txt	1 NocturnPsalmi Dominica;Antiphonas horasPrima=53	0			
+06	06	1960	Tempora/Pasc7-1.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasNo commemorationno prima vespera	1			
+07	06	1960	Tempora/Pasc7-2.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasNo commemoration	2			
+08	06	1960	Tempora/Pasc7-3.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	3			
+09	06	1960	Tempora/Pasc7-4.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	4			
+10	06	1960	Tempora/Pasc7-5.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	5			
+11	06	1960	Tempora/Pent01-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum AthanasiumNo CommemorationNo suffragiumPsalm5 Vespera=116Psalm5 Vespera3=113Prima=53	6			
+12	06	1960	Tempora/Pent01-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum AthanasiumNo CommemorationNo suffragiumPsalm5 Vespera=116Psalm5 Vespera3=113Prima=53	0			
+13	06	1960	Sancti/06-13.txt	vide C5a;9 lectiones	1			
+14	06	1960	Sancti/06-14.txt	vide C4a;mtv9 lectiones	2			
+15	06	1960	Tempora/Pent01-4.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=CorpNo Commemoratio	3			
+16	06	1960	Tempora/Pent01-4.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=CorpNo Commemoratio	4			
+17	06	1960	Sancti/06-17r.txt	vide C4;9 lectiones	5			
+18	06	1960	Tempora/Pent02-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=Corp	6			
+19	06	1960	Tempora/Pent02-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=Corp	0			
+20	06	1960	Tempora/Pent02-1.txt	ex Tempora/Pent01-4;9 lectionesDoxology=Corp	1			
+21	06	1960	Sancti/06-21.txt	vide C5;9 lectiones	2			
+22	06	1960	Sancti/06-22.txt	vide C4;9 lectiones	3			
+23	06	1960	Tempora/Pent02-5.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=HeartPrima=53Festum Domini	4			
+24	06	1960	Tempora/Pent02-5.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=HeartPrima=53Festum Domini	5	Sancti/06-24.txt		Sancti/06-24.txt
+25	06	1960	Sancti/06-24.txt	Proper;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116	6	Tempora/Pent03-0r.txt		Tempora/Pent03-0r.txt
+26	06	1960	Tempora/Pent03-0r.txt	Psalmi DominicaAntiphonas horas	0			
+27	06	1960	Tempora/Pent03-1Feria.txt	Oratio Dominica	1			
+28	06	1960	Sancti/06-29.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasnor commemoratioPsalm5 Vespera=116Psalm5 Vespera3=138	2			
+29	06	1960	Sancti/06-29.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasnor commemoratioPsalm5 Vespera=116Psalm5 Vespera3=138	3			
+30	06	1960	Sancti/07-01.txt	proprium9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=147Festum Domini	4			
+01	07	1960	Sancti/07-01.txt	proprium9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=147Festum Domini	5			
+02	07	1960	Sancti/07-02.txt	ex C11;9 lectionesIpsa Virgo VirginumDoxology=NatAntiphonas horasPsalmi Dominica	6	Tempora/Pent04-0.txt		Tempora/Pent04-0.txt
+03	07	1960	Tempora/Pent04-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+04	07	1960	Tempora/Pent04-1.txt	Oratio Dominica	1			
+05	07	1960	Sancti/07-05.txt	vide C5;9 lectiones	2			
+06	07	1960	Tempora/Pent04-3.txt	Oratio Dominica	3			
+07	07	1960	Sancti/07-07.txt	vide C4-1;9 lectiones	4			
+08	07	1960	Sancti/07-08.txt	vide C7a;9 lectiones	5			
+09	07	1960	Tempora/Pent05-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+10	07	1960	Tempora/Pent05-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+11	07	1960	Tempora/Pent05-1.txt	Oratio Dominica	1			
+12	07	1960	Sancti/07-12.txt	vide C5b;9 lectiones	2	Sancti/07-12o.txt		Sancti/07-12o.txt
+13	07	1960	Tempora/Pent05-3.txt	Oratio Dominica	3			
+14	07	1960	Sancti/07-14.txt	vide C4a;mtv9 lectiones	4			
+15	07	1960	Sancti/07-15.txt	vide C5;mtv9 lectiones	5			
+16	07	1960	Tempora/Pent06-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+17	07	1960	Tempora/Pent06-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+18	07	1960	Sancti/07-18.txt	vide C5;mtv9 lectiones;	1	Sancti/07-18o.txt		Sancti/07-18o.txt
+19	07	1960	Sancti/07-19.txt	vide C5-1;mtv9 lectiones;	2			
+20	07	1960	Sancti/07-20.txt	vide C5;mtv9 lectiones;m.t.v.	3	Sancti/07-20o.txt		Sancti/07-20o.txt
+21	07	1960	Sancti/07-21r.txt	vide C5a;	4	Sancti/07-21.txt		Sancti/07-21.txt
+22	07	1960	Sancti/07-22.txt	vide C7a;9 lectiones;scriptura1960	5			
+23	07	1960	Tempora/Pent07-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+24	07	1960	Tempora/Pent07-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+25	07	1960	Sancti/07-25.txt	ex C1;9 lectiones;Psalmi DominicaAntiphonas horas	1	Sancti/07-25cc.txt		Sancti/07-25cc.txt
+26	07	1960	Sancti/07-26.txt	ex C7a;9 lectiones;	2			
+27	07	1960	Tempora/Pent07-3.txt	Oratio Dominica	3			
+28	07	1960	Sancti/07-28.txt	vide C3;9 lectiones;	4			
+29	07	1960	Sancti/07-29.txt	vide C6a;9 lectiones;	5	Sancti/07-29cc.txt		Sancti/07-29cc.txt
+30	07	1960	Tempora/Pent08-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+31	07	1960	Tempora/Pent08-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+01	08	1960	Tempora/Pent08-1.txt	Oratio Dominica	1			
+02	08	1960	Sancti/08-02.txt	vide C4a;mtv9 lectiones	2	Sancti/08-02o.txt		Sancti/08-02o.txt
+03	08	1960	Tempora/Pent08-3.txt	Oratio Dominica	3			
+04	08	1960	Sancti/08-04.txt	vide C5;mtv9 lectionesPsalmi Dominica	4			
+05	08	1960	Sancti/08-05.txt		5			
+06	08	1960	Sancti/08-06.txt	properFestum Domini9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Doxology=Epi	6	Sancti/08-06cc.txt		Sancti/08-06cc.txt
+07	08	1960	Tempora/Pent09-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+08	08	1960	Sancti/08-09.txt	vide C5;9 lectiones	1	Sancti/08-08.txt		Sancti/08-08.txt
+09	08	1960	Sancti/08-09t.txt	Responsory FeriaPreces ferialesVersum Feriano Te DeumLaudes 2	2	Sancti/08-09cc.txt		Sancti/08-09cc.txt
+10	08	1960	Sancti/08-10.txt	ex C2a9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	3			
+11	08	1960	Tempora/Pent09-4.txt	Oratio Dominica	4			
+12	08	1960	Sancti/08-12.txt	vide C6a;9 lectiones	5			
+13	08	1960	Tempora/Pent10-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+14	08	1960	Sancti/08-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas HorasDoxology=Nat	0	Tempora/Pent10-0.txt		Tempora/Pent10-0.txt
+15	08	1960	Sancti/08-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas HorasDoxology=Nat	1			
+16	08	1960	Sancti/08-16.txt	ex C5;mtv9 lectiones	2			
+17	08	1960	Sancti/08-17.txt	vide C5;mtv9 lectiones	3			
+18	08	1960	Tempora/Pent10-4.txt	Oratio Dominica	4			
+19	08	1960	Sancti/08-19.txt	vide C5;9 lectiones	5			
+20	08	1960	Tempora/Pent11-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+21	08	1960	Tempora/Pent11-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+22	08	1960	Sancti/08-22.txt	ex C11;9 lectionesDoxology=Nat	1	Sancti/08-22cc.txt		Sancti/08-22cc.txt
+23	08	1960	Sancti/08-23.txt	vide C5-1;mtv9 lectiones	2			
+24	08	1960	Sancti/08-24.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horas	3			
+25	08	1960	Sancti/08-25.txt	vide C5;9 lectiones	4			
+26	08	1960	Tempora/Pent11-5.txt	Oratio Dominica	5			
+27	08	1960	Tempora/Pent12-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+28	08	1960	Tempora/Pent12-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+29	08	1960	Sancti/08-29.txt	ex C2a;9 lectionesPsalmi DominicaAntiphonas HorasPsalm5 Vespera=116Psalm5 Vespera3=115scriptura1960	1	Sancti/08-29cc.txt		Sancti/08-29cc.txt
+30	08	1960	Sancti/08-30.txt	vide C6a;9 lectiones	2	Sancti/08-30o.txt		Sancti/08-30o.txt
+31	08	1960	Sancti/08-31.txt	vide C5;mtv9 lectiones	3			
+01	09	1960	Tempora/Pent12-4.txt	Oratio Dominica	4	Sancti/09-01cc.txt		Sancti/09-01cc.txt
+02	09	1960	Sancti/09-03.txt	ex C4;9 lectiones;Antiphonas horas	5			
+03	09	1960	Sancti/09-03.txt	ex C4;9 lectiones;Antiphonas horas	6	Tempora/Pent13-0.txt		Tempora/Pent13-0.txt
+04	09	1960	Tempora/Pent13-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+05	09	1960	Sancti/09-05.txt	vide C4;mtv9 lectiones;	1			
+06	09	1960	Tempora/Pent13-2.txt	Oratio Dominica	2			
+07	09	1960	Tempora/Pent13-3.txt	Oratio Dominica	3			
+08	09	1960	Sancti/09-08.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	4	Sancti/09-08cc.txt		Sancti/09-08cc.txt
+09	09	1960	Tempora/Pent13-5.txt	Oratio Dominica	5			
+10	09	1960	Tempora/Pent14-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+11	09	1960	Tempora/Pent14-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+12	09	1960	Sancti/09-12.txt	vide C11;9 lectionesIpsa Virgo VirginumPsalmi DominicaAntiphonas horasDoxology=NatBMV	1			
+13	09	1960	Tempora/Pent14-2.txt	Oratio Dominica	2			
+14	09	1960	Sancti/09-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horas	3	Sancti/09-14.txt		Sancti/09-14.txt
+15	09	1960	Sancti/09-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horas	4	Sancti/09-15cc.txt		Sancti/09-15cc.txt
+16	09	1960	Sancti/09-16.txt	vide C3;9 lectiones	5	Sancti/09-16cc.txt		Sancti/09-16cc.txt
+17	09	1960	Tempora/Pent15-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+18	09	1960	Tempora/Pent15-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+19	09	1960	Sancti/09-19.txt	vide C3a-1;9 lectionesQuorum Festum	1			
+20	09	1960	Tempora/Pent15-2.txt	Oratio Dominica	2			
+21	09	1960	Sancti/09-21.txt	ex C1a;9 lectionesPsalmi DominicaAntiphonas horas	3	Tempora/Pent15-3.txt		Tempora/Pent15-3.txt
+22	09	1960	Sancti/09-22.txt	vide C4;mtv9 lectiones	4	Sancti/09-22o.txt		Sancti/09-22o.txt
+23	09	1960	Tempora/Pent15-5.txt	Preces feriales	5			
+24	09	1960	Tempora/Pent16-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+25	09	1960	Tempora/Pent16-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+26	09	1960	Tempora/Pent16-1.txt	Oratio Dominica	1			
+27	09	1960	Sancti/09-27.txt	vide C3a;9 lectionesQuorum Festum	2			
+28	09	1960	Sancti/09-29.txt	ex Sancti/05-089 lectionesPsalm5 Vespera=116Psalm5 Vespera3=137Quorum FestumContract8	3			
+29	09	1960	Sancti/09-29.txt	ex Sancti/05-089 lectionesPsalm5 Vespera=116Psalm5 Vespera3=137Quorum FestumContract8	4			
+30	09	1960	Sancti/09-30.txt	vide C5a;9 lectionesscriptura1960	5			
+01	10	1960	Tempora/Pent17-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+02	10	1960	Tempora/Pent17-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+03	10	1960	Sancti/10-03.txt	vide C6a;9 lectiones	1			
+04	10	1960	Sancti/10-04.txt	vide C5;9 lectiones	2			
+05	10	1960	Tempora/Pent17-3.txt	Oratio Dominica	3			
+06	10	1960	Sancti/10-06.txt	vide C5;9 lectiones	4			
+07	10	1960	Sancti/10-07.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	5	Sancti/10-07t.txt		Sancti/10-07t.txt
+08	10	1960	Tempora/Pent18-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+09	10	1960	Tempora/Pent18-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+10	10	1960	Sancti/10-10.txt	vide C5;mtv9 lectiones	1			
+11	10	1960	Sancti/10-11.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	2			
+12	10	1960	Tempora/Pent18-3.txt	Oratio Dominica	3			
+13	10	1960	Sancti/10-13.txt	vide C5;mtv9 lectiones	4			
+14	10	1960	Sancti/10-14.txt	vide C2b;9 lectiones	5			
+15	10	1960	Tempora/Pent19-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+16	10	1960	Tempora/Pent19-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+17	10	1960	Sancti/10-17.txt	vide C6a9 lectiones	1			
+18	10	1960	Sancti/10-18.txt	ex C1a;9 lectionesPsalmi DominicaAntiphonas horas	2			
+19	10	1960	Sancti/10-19.txt	vide C5-1;mtv9 lectiones	3			
+20	10	1960	Sancti/10-20.txt	vide C5;9 lectiones	4			
+21	10	1960	Tempora/Pent19-5.txt	Oratio Dominica	5	Sancti/10-21cc.txt		Sancti/10-21cc.txt
+22	10	1960	Tempora/Pent20-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+23	10	1960	Tempora/Pent20-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+24	10	1960	Sancti/10-24.txt	ex Sancti/05-089 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=137Horas1960 Feria	1			
+25	10	1960	Tempora/Pent20-2.txt	Oratio Dominica	2			
+26	10	1960	Tempora/Pent20-3.txt	Oratio Dominica	3			
+27	10	1960	Tempora/Pent20-4.txt	Oratio Dominica	4			
+28	10	1960	Sancti/10-28.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horas	5			
+29	10	1960	Sancti/10-DUr.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Festum Domini	6			
+30	10	1960	Sancti/10-DUr.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Festum Domini	0			
+31	10	1960	Sancti/11-01.txt	vide C3;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	1			
+01	11	1960	Sancti/11-01.txt	vide C3;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	2			
+02	11	1960	Sancti/11-02.txt	ex C9Psalmi DominicaAntiphonas horasSpecial ConclusioCapitulum Versum 2 ad Laudes et VesperasOmit Incipit Hymnus Capitulum Lectio Preces Commemoratio SuffragiumLimit Benedictiones OratioRequiem gloria9 lectionesResponsory9no Te DeumNo prima Vespera	3			
+03	11	1960	Tempora/Pent21-4.txt	Oratio Dominica	4			
+04	11	1960	Sancti/11-04.txt	vide C4;9 lectiones	5	Sancti/11-04cc.txt		Sancti/11-04cc.txt
+05	11	1960	Tempora/Pent22-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+06	11	1960	Tempora/Pent22-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+07	11	1960	Tempora/Pent22-1.txt	Oratio Dominica	1			
+08	11	1960	Tempora/Pent22-2.txt	Oratio Dominica	2			
+09	11	1960	Sancti/11-09.txt	ex C8;Domini9 lectionesFestum Domini	3	Sancti/11-09cc.txt		Sancti/11-09cc.txt
+10	11	1960	Sancti/11-10.txt	vide C5;9 lectiones	4	Sancti/11-10o.txt		Sancti/11-10o.txt
+11	11	1960	Sancti/11-11.txt	vide C4;9 lectiones	5	Sancti/11-11cc.txt		Sancti/11-11cc.txt
+12	11	1960	Tempora/Pent23-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+13	11	1960	Tempora/Pent23-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+14	11	1960	Sancti/11-14.txt	vide C2;9 lectiones	1			
+15	11	1960	Sancti/11-15.txt	vide C4a;9 lectiones	2			
+16	11	1960	Sancti/11-16.txt	vide C6a;9 lectiones	3			
+17	11	1960	Sancti/11-17.txt	vide C4;9 lectiones	4			
+18	11	1960	Sancti/11-18r.txt	vide C8;	5			
+19	11	1960	Tempora/Pent24-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+20	11	1960	Tempora/Pent24-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+21	11	1960	Sancti/11-21.txt		1			
+22	11	1960	Sancti/11-22.txt	vide C6;9 lectionesin 1 Nocturno Lectiones ex Commune 1 loco	2			
+23	11	1960	Sancti/11-23.txt	vide C2b;9 lectiones	3	Sancti/11-23cc.txt		Sancti/11-23cc.txt
+24	11	1960	Sancti/11-24.txt	vide C5a;mtv9 lectiones	4	Sancti/11-24o.txt		Sancti/11-24o.txt
+25	11	1960	Sancti/11-25.txt	vide C6;9 lectiones	5			
+26	11	1960	Tempora/Adv1-0.txt	9 lectionesAntiphonas horas	6			
+27	11	1960	Tempora/Adv1-0.txt	9 lectionesAntiphonas horas	0			
+28	11	1960	Tempora/Adv1-1.txt	Oratio Dominica	1			
+29	11	1960	Tempora/Adv1-2.txt	Oratio Dominica	2			
+30	11	1960	Sancti/11-30.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=138	3	Tempora/Adv1-3.txt		Tempora/Adv1-3.txt
+01	12	1960	Tempora/Adv1-4.txt	Oratio Dominica	4			
+02	12	1960	Sancti/12-02.txt	vide C6-1;9 lectionesin 3 Nocturno Lectiones ex Commune in 2 loco;	5	Tempora/Adv1-5.txt		Tempora/Adv1-5.txt
+03	12	1960	Tempora/Adv2-0.txt	9 lectionesAntiphonas horas	6	Tempora/Adv1-6.txt		Tempora/Adv1-6.txt
+04	12	1960	Tempora/Adv2-0.txt	9 lectionesAntiphonas horas	0			
+05	12	1960	Tempora/Adv2-1.txt	Oratio Dominica	1			
+06	12	1960	Sancti/12-06.txt	vide C4;9 lectiones;	2	Tempora/Adv2-2.txt		Tempora/Adv2-2.txt
+07	12	1960	Sancti/12-08.txt	ex C11;Psalmi Dominica9 lectiones;Psalmi DominicaAntiphonas horasDoxology=Nat	3	Tempora/Adv2-3.txt		Tempora/Adv2-3.txt
+08	12	1960	Sancti/12-08.txt	ex C11;Psalmi Dominica9 lectiones;Psalmi DominicaAntiphonas horasDoxology=Nat	4	Tempora/Adv2-4.txt		Tempora/Adv2-4.txt
+09	12	1960	Tempora/Adv2-5.txt	Oratio Dominica	5			
+10	12	1960	Tempora/Adv3-0.txt	9 lectionesAntiphonas horas	6			
+11	12	1960	Tempora/Adv3-0.txt	9 lectionesAntiphonas horas	0			
+12	12	1960	Tempora/Adv3-1.txt	Oratio Dominica	1			
+13	12	1960	Sancti/12-13r.txt	vide C6;9 lectiones;Doxology=NatCommemoratio3in 3 Nocturno Lectiones ex Commune in 2 loco;	2	Tempora/Adv3-2.txt		Tempora/Adv3-2.txt
+14	12	1960	Tempora/Adv3-3.txt	Preces Feriales	3			
+15	12	1960	Tempora/Adv3-4.txt	Oratio Dominica	4			
+16	12	1960	Tempora/Adv3-5.txt	Preces Feriales	5			
+17	12	1960	Tempora/Adv4-0.txt	9 lectionesAntiphonas horas	6			
+18	12	1960	Tempora/Adv4-0.txt	9 lectionesAntiphonas horas	0			
+19	12	1960	Tempora/Adv4-1.txt	Oratio Dominica	1			
+20	12	1960	Tempora/Adv4-2.txt	Oratio Dominica	2			
+21	12	1960	Sancti/12-21.txt	ex C1;9 lectiones;Psalmi DominicaAntiphonas horas	3	Tempora/Adv4-3.txt		Tempora/Adv4-3.txt
+22	12	1960	Tempora/Adv4-4.txt	Oratio Dominica	4			
+23	12	1960	Tempora/Adv4-5.txt	Oratio Dominica	5			
+24	12	1960	Sancti/12-25.txt	9 lectionesPsalmi DominicaAntiphonas HorasDoxology=NatNo commemoratio	6			
+25	12	1960	Sancti/12-25.txt	9 lectionesPsalmi DominicaAntiphonas HorasDoxology=NatNo commemoratio	0			
+26	12	1960	Sancti/12-26.txt	ex C2a;Psalmi DominicaAntiphonas horas9 lectionesno Psalm5	1	Tempora/Nat26.txt		Tempora/Nat26.txt
+27	12	1960	Sancti/12-27.txt	ex C1;Psalmi DominicaAntiphonas horas9 lectiones	2	Tempora/Nat27.txt		Tempora/Nat27.txt
+28	12	1960	Sancti/12-28r.txt	ex C3;Ant Matutinum 11 specialPsalmi dominicaAntiphonas Horas9 lectionesno Psalm5	3	Tempora/Nat28.txt		Tempora/Nat28.txt
+29	12	1960	Tempora/Nat1-0.txt	9 lectionesex Sancti/12-25 Psalmi DominicaLectio1 OctNat	4			
+30	12	1960	Tempora/Nat1-0.txt	9 lectionesex Sancti/12-25 Psalmi DominicaLectio1 OctNat	5			
+31	12	1960	Sancti/01-01.txt	ex Sancti/12-25;Psalmi DominicaAntiphonas Horas9 lectiones 1960no commemoratioLectio1 TempNat	6			
+01	01	1962	Sancti/01-01.txt	ex Sancti/12-25;Psalmi DominicaAntiphonas Horas9 lectiones 1960no commemoratioLectio1 TempNat	1			
+02	01	1962	Tempora/Nat2-0.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=115Doxology=NatFestum Domini	2			
+03	01	1962	Tempora/Nat03.txt	vide Sancti/01-01Feria Te Deum	3			
+04	01	1962	Tempora/Nat04.txt	vide Sancti/01-01Feria Te Deum	4			
+05	01	1962	Sancti/01-06.txt	Psalmi DominicaAntiphonas horasOmit ad Matutinum Incipit Invitatorium HymnusDoxology=Epi9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=113Festum Domini	5			
+06	01	1962	Tempora/Epi1-0.txt	9 lectionesPsalmi DominicaAntiphonas horasNo Sunday CommemoratioFestum Domini	6			
+07	01	1962	Tempora/Epi1-0.txt	9 lectionesPsalmi DominicaAntiphonas horasNo Sunday CommemoratioFestum Domini	0			
+08	01	1962	Sancti/01-08.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	1			
+09	01	1962	Sancti/01-09.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	2			
+10	01	1962	Sancti/01-10.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	3			
+11	01	1962	Sancti/01-11.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	4	Sancti/01-11cc.txt		Sancti/01-11cc.txt
+12	01	1962	Sancti/01-12.txt	ex Sancti/01-06Lectio1 tempora Doxology=Epi9 lectionesFeria Te DeumNo secunda vesperaInfra octavam Epiphaniæ Domini	5			
+13	01	1962	Sancti/01-13.txt	ex Sancti/01-06;Lectio1 temporaDoxology=Epi9 lectionesComkey=20no commemoratioFestum Domini	6			
+14	01	1962	Tempora/Epi2-0.txt	9 lectiones	0			
+15	01	1962	Sancti/01-15.txt	vide C5;mtv9 lectiones	1	Sancti/01-15cc.txt		Sancti/01-15cc.txt
+16	01	1962	Sancti/01-16.txt	vide C2b;9 lectiones	2			
+17	01	1962	Sancti/01-17.txt	vide C5b;9 lectiones	3			
+18	01	1962	Sancti/01-19.txt	ex C4;9 lectiones;Antiphonas horas	4			
+19	01	1962	Sancti/01-19.txt	ex C4;9 lectiones;Antiphonas horas	5	Sancti/01-19o.txt		Sancti/01-19o.txt
+20	01	1962	Tempora/Epi3-0.txt	9 lectionesSymbolum Athanasium	6			
+21	01	1962	Tempora/Epi3-0.txt	9 lectionesSymbolum Athanasium	0			
+22	01	1962	Sancti/01-22.txt	vide C3;9 lectiones	1			
+23	01	1962	Sancti/01-23.txt	vide C5;mtv9 lectiones	2	Sancti/01-23o.txt		Sancti/01-23o.txt
+24	01	1962	Sancti/01-24.txt	vide C2;9 lectiones	3			
+25	01	1962	Sancti/01-25r.txt	ex Sancti/01-25;Sub unica conclPsalmi Dominica	4			
+26	01	1962	Sancti/01-26.txt	vide C2-1;9 lectiones	5			
+27	01	1962	Tempora/Epi4-0.txt	9 lectionesSymbolum Athanasium	6			
+28	01	1962	Tempora/Epi4-0.txt	9 lectionesSymbolum Athanasium	0			
+29	01	1962	Sancti/01-29.txt	vide C4a;mtv9 lectiones	1			
+30	01	1962	Sancti/01-30.txt	vide C6;9 lectiones	2			
+31	01	1962	Sancti/01-31.txt	vide C5;9 lectiones	3			
+01	02	1962	Sancti/02-01.txt	vide C2;9 lectiones	4			
+02	02	1962	Sancti/02-02.txt	ex C11;9 lectionesDoxology=NatFestum Domini	5			
+03	02	1962	Tempora/Epi5-0.txt	9 lectionesSymbolum Athanasium	6			
+04	02	1962	Tempora/Epi5-0.txt	9 lectionesSymbolum Athanasium	0			
+05	02	1962	Sancti/02-05.txt	vide C6;9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=147in 1 Nocturno Lectiones ex Commune in 2 loco;in 3 Nocturno Lectiones ex Commune in 3 loco;	1			
+06	02	1962	Sancti/02-06.txt	vide C4;mtv9 lectiones	2	Sancti/02-06o.txt		Sancti/02-06o.txt
+07	02	1962	Sancti/02-07.txt	vide C5;mtv9 lectiones	3			
+08	02	1962	Sancti/02-08.txt	vide C5;mtv9 lectiones	4			
+09	02	1962	Sancti/02-09.txt	vide C4a;mtv9 lectiones	5	Sancti/02-09o.txt		Sancti/02-09o.txt
+10	02	1962	Tempora/Epi6-0.txt	9 lectionesSymbolum Athanasium	6			
+11	02	1962	Tempora/Epi6-0.txt	9 lectionesSymbolum Athanasium	0			
+12	02	1962	Sancti/02-12.txt	vide C5;;9 lectiones	1			
+13	02	1962	Tempora/Epi6-2.txt	Oratio Dominica	2			
+14	02	1962	Tempora/Epi6-3.txt	Oratio Dominica	3			
+15	02	1962	Tempora/Epi6-4.txt	Oratio Dominica	4			
+16	02	1962	Tempora/Epi6-5.txt	Oratio Dominica	5			
+17	02	1962	Tempora/Quadp1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+18	02	1962	Tempora/Quadp1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+19	02	1962	Tempora/Quadp1-1.txt	Oratio Dominica	1			
+20	02	1962	Tempora/Quadp1-2.txt	Oratio Dominica	2			
+21	02	1962	Tempora/Quadp1-3.txt	Oratio Dominica	3			
+22	02	1962	Sancti/02-22.txt	ex C4;Psalmi DominicaAntiphonas horas9 lectionesCommemoratio3Sub unica conclPsalm5 Vespera=116Psalm5 Vespera3=131	4			
+23	02	1962	Sancti/02-23r.txt	vide C4a;9 Lectiones	5			
+24	02	1962	Sancti/02-24.txt	ex C1;Antiphonas horasPsalmi Dominica9 lectiones	6	Tempora/Quadp2-0.txt		Tempora/Quadp2-0.txt
+25	02	1962	Tempora/Quadp2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+26	02	1962	Tempora/Quadp2-1.txt	Oratio Dominica	1			
+27	02	1962	Sancti/02-27.txt	vide C5;;9 lectionesscriptura1960	2			
+28	02	1962	Tempora/Quadp2-3.txt	Oratio Dominica	3			
+01	03	1962	Tempora/Quadp2-4.txt	Oratio Dominica	4			
+02	03	1962	Tempora/Quadp2-5.txt	Oratio Dominica	5			
+03	03	1962	Tempora/Quadp3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+04	03	1962	Tempora/Quadp3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+05	03	1962	Tempora/Quadp3-1.txt	Oratio Dominica	1			
+06	03	1962	Sancti/03-06.txt	vide C7b;9 lectionesQuarum festum	2			
+07	03	1962	Tempora/Quadp3-3.txt	Preces Feriales	3			
+08	03	1962	Tempora/Quadp3-4.txt	Preces Feriales	4			
+09	03	1962	Tempora/Quadp3-5.txt	Preces Feriales	5			
+10	03	1962	Tempora/Quad1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+11	03	1962	Tempora/Quad1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+12	03	1962	Tempora/Quad1-1.txt		1			
+13	03	1962	Tempora/Quad1-2.txt		2			
+14	03	1962	Tempora/Quad1-3.txt		3			
+15	03	1962	Tempora/Quad1-4.txt		4			
+16	03	1962	Tempora/Quad1-5.txt		5			
+17	03	1962	Tempora/Quad2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+18	03	1962	Tempora/Quad2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0	Sancti/03-19.txt		Sancti/03-19.txt
+19	03	1962	Sancti/03-19.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	1	Tempora/Quad2-1.txt		Tempora/Quad2-1.txt
+20	03	1962	Tempora/Quad2-2.txt		2			
+21	03	1962	Tempora/Quad2-3.txt		3			
+22	03	1962	Tempora/Quad2-4.txt		4			
+23	03	1962	Tempora/Quad2-5.txt		5			
+24	03	1962	Tempora/Quad3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+25	03	1962	Tempora/Quad3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0	Sancti/03-25.txt		Sancti/03-25.txt
+26	03	1962	Sancti/03-25.txt	ex C11;Psalmi DominicaAntiphonas horasDoxology=Nat9 lectiones;Ant Matutinum 12 special	1	Tempora/Quad3-1.txt		Tempora/Quad3-1.txt
+27	03	1962	Tempora/Quad3-2.txt		2			
+28	03	1962	Tempora/Quad3-3.txt		3			
+29	03	1962	Tempora/Quad3-4.txt		4			
+30	03	1962	Tempora/Quad3-5.txt		5			
+31	03	1962	Tempora/Quad4-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+01	04	1962	Tempora/Quad4-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+02	04	1962	Tempora/Quad4-1.txt		1			
+03	04	1962	Tempora/Quad4-2.txt		2			
+04	04	1962	Tempora/Quad4-3.txt		3			
+05	04	1962	Tempora/Quad4-4.txt		4			
+06	04	1962	Tempora/Quad4-5.txt		5			
+07	04	1962	Tempora/Quad5-0.txt	9 lectiones	6			
+08	04	1962	Tempora/Quad5-0.txt	9 lectiones	0			
+09	04	1962	Tempora/Quad5-1.txt		1			
+10	04	1962	Tempora/Quad5-2.txt		2			
+11	04	1962	Tempora/Quad5-3.txt		3			
+12	04	1962	Tempora/Quad5-5.txt	Psalmi DominicaAntiphonas horas9 lectiones 19609 lectionesGloria responsory	4			
+13	04	1962	Tempora/Quad5-5.txt	Psalmi DominicaAntiphonas horas9 lectiones 19609 lectionesGloria responsory	5			
+14	04	1962	Tempora/Quad6-0r.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+15	04	1962	Tempora/Quad6-0r.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+16	04	1962	Tempora/Quad6-1.txt	Antiphonas horasFeria	1			
+17	04	1962	Tempora/Quad6-2.txt	Antiphonas horasFeria	2			
+18	04	1962	Tempora/Quad6-3.txt	Antiphonas horasFeria	3			
+19	04	1962	Tempora/Quad6-4r.txt	Psalmi minores DominicaAntiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio9 lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	4			
+20	04	1962	Tempora/Quad6-5r.txt	DuplexPsalmi minores DominicaLaudes 2Antiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio9 Lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	5			
+21	04	1962	Tempora/Quad6-6r.txt	Psalmi minores DominicaAntiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio(rubrica 1955 aut rubrica 196)9 lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	6			
+22	04	1962	Tempora/Pasc0-0.txt	1 nocturn;Omit Hymnus Preces Suffragium Commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi DominicaPrima=53	0			
+23	04	1962	Tempora/Pasc0-1.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium Commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;no prima vespera	1			
+24	04	1962	Tempora/Pasc0-2.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;no commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	2			
+25	04	1962	Tempora/Pasc0-3.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	3			
+26	04	1962	Tempora/Pasc0-4.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	4			
+27	04	1962	Tempora/Pasc0-5.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	5			
+28	04	1962	Tempora/Pasc1-0.txt	9 LectionesDuplexUna Antiphona	6			
+29	04	1962	Tempora/Pasc1-0.txt	9 LectionesDuplexUna Antiphona	0			
+30	04	1962	Sancti/05-01r.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	1			
+01	05	1962	Sancti/05-01r.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	2			
+02	05	1962	Sancti/05-02.txt	vide C4a;9 lectiones	3			
+03	05	1962	Tempora/Pasc1-4.txt	Oratio DominicaUna AntiphonaFeria Te Deum	4			
+04	05	1962	Sancti/05-04.txt	vide C7a;9 lectiones	5			
+07	05	1962	Sancti/05-07.txt	vide C2-1;9 lectiones	1			
+08	05	1962	Tempora/Pasc2-2.txt	Oratio DominicaUna AntiphonaFeria Te Deum	2			
+09	05	1962	Sancti/05-09.txt	vide C4a;9 lectiones	3			
+10	05	1962	Sancti/05-10.txt	vide C4;mtv9 lectiones	4			
+11	05	1962	Sancti/05-11r.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasStJamesRule=Jas	5			
+12	05	1962	Tempora/Pasc3-0r.txt	9 LectionesDuplexUna Antiphona	6			
+13	05	1962	Tempora/Pasc3-0r.txt	9 LectionesDuplexUna Antiphona	0			
+14	05	1962	Tempora/Pasc3-1Feria.txt	Una AntiphonaFeria Te Deum	1			
+15	05	1962	Sancti/05-15.txt	vide C5;mtv9 lectiones	2			
+16	05	1962	Sancti/05-16.txt	vide C4;9 lectiones	3			
+17	05	1962	Sancti/05-17.txt	vide C5;9 lectiones	4			
+18	05	1962	Sancti/05-18.txt	vide C2a;9 lectiones	5			
+19	05	1962	Tempora/Pasc4-0.txt	9 LectionesUna AntiphonaStJamesRule=Jas	6			
+20	05	1962	Tempora/Pasc4-0.txt	9 LectionesUna AntiphonaStJamesRule=Jas	0			
+21	05	1962	Tempora/Pasc4-1.txt	Oratio DominicaUna AntiphonaFeria Te Deum	1			
+22	05	1962	Tempora/Pasc4-2.txt	Oratio DominicaUna AntiphonaFeria Te Deum	2			
+23	05	1962	Tempora/Pasc4-3.txt	Oratio DominicaUna AntiphonaFeria Te Deum	3			
+24	05	1962	Tempora/Pasc4-4.txt	Oratio DominicaUna AntiphonaFeria Te Deum	4			
+25	05	1962	Sancti/05-25.txt	vide C4b;9 lectiones	5			
+26	05	1962	Tempora/Pasc5-0.txt	9 LectionesUna Antiphona	6			
+27	05	1962	Tempora/Pasc5-0.txt	9 LectionesUna Antiphona	0			
+28	05	1962	Sancti/05-28.txt	vide C4-1;mtv9 lectiones	1			
+29	05	1962	Sancti/05-29.txt	vide C6a;9 lectiones	2			
+30	05	1962	Tempora/Pasc5-4.txt	Psalmi DominicaAntiphonas horasDuplex9 LectionesDoxology=AscPsalm5 vespera=116No Commemoratio	3			
+31	05	1962	Tempora/Pasc5-4.txt	Psalmi DominicaAntiphonas horasDuplex9 LectionesDoxology=AscPsalm5 vespera=116No Commemoratio	4			
+01	06	1962	Sancti/06-01.txt	vide C6a;9 lectionesnocomm1960	5			
+02	06	1962	Tempora/Pasc6-0.txt	ex Tempora/Pasc5-4; Doxology=AscStJamesRule=1 Joannes	6			
+03	06	1962	Tempora/Pasc6-0.txt	ex Tempora/Pasc5-4; Doxology=AscStJamesRule=1 Joannes	0			
+04	06	1962	Sancti/06-04.txt	vide C5;9 lectiones	1			
+05	06	1962	Sancti/06-05.txt	vide C2;9 lectiones	2			
+06	06	1962	Sancti/06-06.txt	vide C4;9 lectiones	3			
+07	06	1962	Tempora/Pasc6-4r.txt	Feria Te DeumDoxology=Asc	4			
+08	06	1962	Tempora/Pasc6-5.txt	ex Tempora/Pasc5-4;9 LectionesDoxology=AscFeria Te DeumNo suffragium	5			
+09	06	1962	Tempora/Pasc7-0.txt	1 NocturnPsalmi Dominica;Antiphonas horasPrima=53	6			
+10	06	1962	Tempora/Pasc7-0.txt	1 NocturnPsalmi Dominica;Antiphonas horasPrima=53	0			
+11	06	1962	Tempora/Pasc7-1.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasNo commemorationno prima vespera	1			
+12	06	1962	Tempora/Pasc7-2.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasNo commemoration	2			
+13	06	1962	Tempora/Pasc7-3.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	3			
+14	06	1962	Tempora/Pasc7-4.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	4			
+15	06	1962	Tempora/Pasc7-5.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	5			
+16	06	1962	Tempora/Pent01-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum AthanasiumNo CommemorationNo suffragiumPsalm5 Vespera=116Psalm5 Vespera3=113Prima=53	6			
+17	06	1962	Tempora/Pent01-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum AthanasiumNo CommemorationNo suffragiumPsalm5 Vespera=116Psalm5 Vespera3=113Prima=53	0			
+18	06	1962	Sancti/06-18.txt	vide C5a;9 lectiones	1	Sancti/06-18t.txt		Sancti/06-18t.txt
+19	06	1962	Sancti/06-19.txt	vide C6a;9 lectiones	2	Sancti/06-19o.txt		Sancti/06-19o.txt
+20	06	1962	Tempora/Pent01-4.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=CorpNo Commemoratio	3			
+21	06	1962	Tempora/Pent01-4.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=CorpNo Commemoratio	4			
+22	06	1962	Sancti/06-22.txt	vide C4;9 lectiones	5			
+23	06	1962	Sancti/06-24.txt	Proper;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116	6			
+24	06	1962	Sancti/06-24.txt	Proper;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116	0	Tempora/Pent02-0r.txt		Tempora/Pent02-0r.txt
+25	06	1962	Sancti/06-25.txt	vide C5b;9 lectionesPsalmi Dominica (rubrica cisterciensis)	1			
+26	06	1962	Sancti/06-26.txt	vide C3;9 lectionesscriptura1960Psalmi Dominica (rubrica cisterciensis)	2			
+27	06	1962	Tempora/Pent02-3.txt	ex Tempora/Pent01-4;9 lectionesDoxology=Corp	3			
+28	06	1962	Tempora/Pent02-5.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=HeartPrima=53Festum Domini	4			
+29	06	1962	Tempora/Pent02-5.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=HeartPrima=53Festum Domini	5	Sancti/06-29.txt		Sancti/06-29.txt
+30	06	1962	Sancti/07-01.txt	proprium9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=147Festum Domini	6			
+01	07	1962	Sancti/07-01.txt	proprium9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=147Festum Domini	0			
+02	07	1962	Sancti/07-02.txt	ex C11;9 lectionesIpsa Virgo VirginumDoxology=NatAntiphonas horasPsalmi Dominica	1	Sancti/07-02cc.txt		Sancti/07-02cc.txt
+03	07	1962	Sancti/07-03r.txt	vide C2;9 lectiones	2			
+04	07	1962	Tempora/Pent03-3Feria.txt	Oratio Dominica	3			
+05	07	1962	Sancti/07-05.txt	vide C5;9 lectiones	4			
+06	07	1962	Tempora/Pent03-5Feria.txt	Oratio Dominica	5			
+07	07	1962	Tempora/Pent04-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+08	07	1962	Tempora/Pent04-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+09	07	1962	Tempora/Pent04-1.txt	Oratio Dominica	1			
+10	07	1962	Sancti/07-10.txt	vide C3;9 lectionesQuorum Festum	2			
+11	07	1962	Tempora/Pent04-3.txt	Oratio Dominica	3			
+12	07	1962	Sancti/07-12.txt	vide C5b;9 lectiones	4	Sancti/07-12o.txt		Sancti/07-12o.txt
+13	07	1962	Tempora/Pent04-5.txt	Oratio Dominica	5			
+14	07	1962	Tempora/Pent05-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+15	07	1962	Tempora/Pent05-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+16	07	1962	Tempora/Pent05-1.txt	Oratio Dominica	1			
+17	07	1962	Tempora/Pent05-2.txt	Oratio Dominica	2			
+18	07	1962	Sancti/07-18.txt	vide C5;mtv9 lectiones;	3	Sancti/07-18o.txt		Sancti/07-18o.txt
+19	07	1962	Sancti/07-19.txt	vide C5-1;mtv9 lectiones;	4			
+20	07	1962	Sancti/07-20.txt	vide C5;mtv9 lectiones;m.t.v.	5	Sancti/07-20o.txt		Sancti/07-20o.txt
+21	07	1962	Tempora/Pent06-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+22	07	1962	Tempora/Pent06-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+23	07	1962	Sancti/07-23.txt	vide C2-1;9 lectiones;	1	Sancti/07-23cc.txt		Sancti/07-23cc.txt
+24	07	1962	Tempora/Pent06-2.txt	Oratio Dominica	2			
+25	07	1962	Sancti/07-25.txt	ex C1;9 lectiones;Psalmi DominicaAntiphonas horas	3	Sancti/07-25cc.txt		Sancti/07-25cc.txt
+26	07	1962	Sancti/07-26.txt	ex C7a;9 lectiones;	4			
+27	07	1962	Tempora/Pent06-5.txt	Oratio Dominica	5			
+28	07	1962	Tempora/Pent07-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+29	07	1962	Tempora/Pent07-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+30	07	1962	Tempora/Pent07-1.txt	Oratio Dominica	1			
+31	07	1962	Sancti/07-31.txt	vide C5;9 lectiones;	2			
+01	08	1962	Tempora/Pent07-3.txt	Oratio Dominica	3			
+02	08	1962	Sancti/08-02.txt	vide C4a;mtv9 lectiones	4	Sancti/08-02o.txt		Sancti/08-02o.txt
+03	08	1962	Tempora/Pent07-5.txt	Oratio Dominica	5			
+04	08	1962	Tempora/Pent08-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+05	08	1962	Tempora/Pent08-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+06	08	1962	Sancti/08-06.txt	properFestum Domini9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Doxology=Epi	1	Sancti/08-06cc.txt		Sancti/08-06cc.txt
+07	08	1962	Sancti/08-07.txt	vide C5;9 lectiones	2	Sancti/08-07o.txt		Sancti/08-07o.txt
+08	08	1962	Sancti/08-09.txt	vide C5;9 lectiones	3	Sancti/08-08.txt		Sancti/08-08.txt
+09	08	1962	Sancti/08-09t.txt	Responsory FeriaPreces ferialesVersum Feriano Te DeumLaudes 2	4	Sancti/08-09cc.txt		Sancti/08-09cc.txt
+10	08	1962	Sancti/08-10.txt	ex C2a9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	5			
+11	08	1962	Tempora/Pent09-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+12	08	1962	Tempora/Pent09-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+13	08	1962	Tempora/Pent09-1.txt	Oratio Dominica	1			
+14	08	1962	Sancti/08-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas HorasDoxology=Nat	2			
+15	08	1962	Sancti/08-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas HorasDoxology=Nat	3			
+16	08	1962	Sancti/08-16.txt	ex C5;mtv9 lectiones	4			
+17	08	1962	Sancti/08-17.txt	vide C5;mtv9 lectiones	5			
+18	08	1962	Tempora/Pent10-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+19	08	1962	Tempora/Pent10-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+20	08	1962	Sancti/08-20.txt	vide C5a;9 lectiones	1			
+21	08	1962	Sancti/08-21.txt	vide C7a;9 lectiones	2			
+22	08	1962	Sancti/08-22.txt	ex C11;9 lectionesDoxology=Nat	3	Sancti/08-22cc.txt		Sancti/08-22cc.txt
+23	08	1962	Sancti/08-23.txt	vide C5-1;mtv9 lectiones	4			
+24	08	1962	Sancti/08-24.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horas	5			
+25	08	1962	Tempora/Pent11-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+26	08	1962	Tempora/Pent11-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+27	08	1962	Sancti/08-27.txt	vide C5;mtv9 lectiones	1			
+28	08	1962	Sancti/08-28.txt	vide C4a;9 lectiones	2	Sancti/08-28cc.txt		Sancti/08-28cc.txt
+29	08	1962	Sancti/08-29.txt	ex C2a;9 lectionesPsalmi DominicaAntiphonas HorasPsalm5 Vespera=116Psalm5 Vespera3=115scriptura1960	3	Sancti/08-29cc.txt		Sancti/08-29cc.txt
+30	08	1962	Sancti/08-30.txt	vide C6a;9 lectiones	4	Sancti/08-30o.txt		Sancti/08-30o.txt
+31	08	1962	Sancti/08-31.txt	vide C5;mtv9 lectiones	5			
+01	09	1962	Tempora/Pent12-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+02	09	1962	Sancti/09-03.txt	ex C4;9 lectiones;Antiphonas horas	0	Tempora/Pent12-0.txt		Tempora/Pent12-0.txt
+03	09	1962	Sancti/09-03.txt	ex C4;9 lectiones;Antiphonas horas	1			
+04	09	1962	Tempora/Pent12-2.txt	Oratio Dominica	2			
+05	09	1962	Sancti/09-05.txt	vide C4;mtv9 lectiones;	3			
+06	09	1962	Tempora/Pent12-4.txt	Oratio Dominica	4			
+07	09	1962	Tempora/Pent12-5.txt	Oratio Dominica	5			
+08	09	1962	Sancti/09-08.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	6	Tempora/Pent13-0.txt		Tempora/Pent13-0.txt
+09	09	1962	Tempora/Pent13-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+10	09	1962	Sancti/09-10.txt	vide C5-1;9 lectiones	1			
+11	09	1962	Tempora/Pent13-2.txt	Oratio Dominica	2			
+12	09	1962	Sancti/09-12.txt	vide C11;9 lectionesIpsa Virgo VirginumPsalmi DominicaAntiphonas horasDoxology=NatBMV	3			
+13	09	1962	Tempora/Pent13-4.txt	Oratio Dominica	4			
+14	09	1962	Sancti/09-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horas	5	Sancti/09-14.txt		Sancti/09-14.txt
+15	09	1962	Sancti/09-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horas	6	Tempora/Pent14-0.txt		Tempora/Pent14-0.txt
+16	09	1962	Tempora/Pent14-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+17	09	1962	Tempora/Pent14-1.txt	Oratio Dominica	1			
+18	09	1962	Sancti/09-18.txt	vide C5;9 lectionesscriptura1960	2			
+19	09	1962	Tempora/Pent14-3.txt	Preces Feriales	3			
+20	09	1962	Tempora/Pent14-4.txt	Oratio Dominica	4			
+21	09	1962	Sancti/09-21.txt	ex C1a;9 lectionesPsalmi DominicaAntiphonas horas	5	Tempora/Pent14-5.txt		Tempora/Pent14-5.txt
+22	09	1962	Tempora/Pent15-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+23	09	1962	Tempora/Pent15-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+24	09	1962	Tempora/Pent15-1.txt	Oratio Dominica	1			
+25	09	1962	Tempora/Pent15-2.txt	Oratio Dominica	2			
+26	09	1962	Tempora/Pent15-3.txt	Oratio Dominica	3			
+27	09	1962	Sancti/09-27.txt	vide C3a;9 lectionesQuorum Festum	4			
+28	09	1962	Sancti/09-29.txt	ex Sancti/05-089 lectionesPsalm5 Vespera=116Psalm5 Vespera3=137Quorum FestumContract8	5			
+29	09	1962	Sancti/09-29.txt	ex Sancti/05-089 lectionesPsalm5 Vespera=116Psalm5 Vespera3=137Quorum FestumContract8	6	Tempora/Pent16-0.txt		Tempora/Pent16-0.txt
+30	09	1962	Tempora/Pent16-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+01	10	1962	Tempora/Pent16-1.txt	Oratio Dominica	1			
+02	10	1962	Sancti/10-02.txt	vide C4;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=137Horas1960 feria	2			
+03	10	1962	Sancti/10-03.txt	vide C6a;9 lectiones	3			
+04	10	1962	Sancti/10-04.txt	vide C5;9 lectiones	4			
+05	10	1962	Tempora/Pent16-5.txt	Oratio Dominica	5			
+06	10	1962	Tempora/Pent17-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+07	10	1962	Tempora/Pent17-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+08	10	1962	Sancti/10-08.txt	vide C7a;9 lectiones	1	Sancti/10-07cc.txt		Sancti/10-07cc.txt
+09	10	1962	Sancti/10-09.txt	vide C5;9 lectiones	2	Sancti/10-09t.txt		Sancti/10-09t.txt
+10	10	1962	Sancti/10-10.txt	vide C5;mtv9 lectiones	3			
+11	10	1962	Sancti/10-11.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	4			
+12	10	1962	Tempora/Pent17-5.txt	Oratio Dominica	5			
+13	10	1962	Tempora/Pent18-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+14	10	1962	Tempora/Pent18-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+15	10	1962	Sancti/10-15.txt	vide C6a;9 lectiones	1			
+16	10	1962	Sancti/10-16.txt	vide C7a9 lectiones	2			
+17	10	1962	Sancti/10-17.txt	vide C6a9 lectiones	3			
+18	10	1962	Sancti/10-18.txt	ex C1a;9 lectionesPsalmi DominicaAntiphonas horas	4			
+19	10	1962	Sancti/10-19.txt	vide C5-1;mtv9 lectiones	5			
+20	10	1962	Tempora/Pent19-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+21	10	1962	Tempora/Pent19-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+22	10	1962	Tempora/Pent19-1.txt	Oratio Dominica	1			
+23	10	1962	Sancti/10-23r.txt	vide C4-1;9 lectiones	2			
+24	10	1962	Sancti/10-24.txt	ex Sancti/05-089 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=137Horas1960 Feria	3			
+25	10	1962	Tempora/Pent19-4.txt	Oratio Dominica	4			
+26	10	1962	Tempora/Pent19-5.txt	Oratio Dominica	5			
+27	10	1962	Sancti/10-DUr.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Festum Domini	6			
+28	10	1962	Sancti/10-DUr.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Festum Domini	0			
+29	10	1962	Tempora/Pent20-1.txt	Oratio Dominica	1			
+30	10	1962	Tempora/Pent20-2.txt	Oratio Dominica	2			
+31	10	1962	Sancti/11-01.txt	vide C3;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	3			
+01	11	1962	Sancti/11-01.txt	vide C3;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	4			
+02	11	1962	Sancti/11-02.txt	ex C9Psalmi DominicaAntiphonas horasSpecial ConclusioCapitulum Versum 2 ad Laudes et VesperasOmit Incipit Hymnus Capitulum Lectio Preces Commemoratio SuffragiumLimit Benedictiones OratioRequiem gloria9 lectionesResponsory9no Te DeumNo prima Vespera	5			
+03	11	1962	Tempora/Pent21-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+04	11	1962	Tempora/Pent21-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+05	11	1962	Tempora/Pent21-1.txt	Oratio Dominica	1			
+06	11	1962	Tempora/Pent21-2.txt	Oratio Dominica	2			
+07	11	1962	Tempora/Pent21-3.txt	Oratio Dominica	3			
+08	11	1962	Tempora/Pent21-4.txt	Oratio Dominica	4			
+09	11	1962	Sancti/11-09.txt	ex C8;Domini9 lectionesFestum Domini	5	Sancti/11-09cc.txt		Sancti/11-09cc.txt
+10	11	1962	Tempora/Pent22-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+11	11	1962	Tempora/Pent22-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+12	11	1962	Sancti/11-12.txt	vide C2b-1;9 lectiones	1			
+13	11	1962	Sancti/11-13.txt	vide C5-1;mtv9 lectiones	2			
+14	11	1962	Sancti/11-14.txt	vide C2;9 lectiones	3			
+15	11	1962	Sancti/11-15.txt	vide C4a;9 lectiones	4			
+16	11	1962	Sancti/11-16.txt	vide C6a;9 lectiones	5			
+17	11	1962	Tempora/Pent23-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+18	11	1962	Tempora/Pent23-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+19	11	1962	Sancti/11-19.txt	vide C7a;9 lectiones	1	Sancti/11-19o.txt		Sancti/11-19o.txt
+20	11	1962	Sancti/11-20.txt	vide C5-1;mtv9 lectiones	2			
+21	11	1962	Sancti/11-21.txt		3			
+22	11	1962	Sancti/11-22.txt	vide C6;9 lectionesin 1 Nocturno Lectiones ex Commune 1 loco	4			
+23	11	1962	Sancti/11-23.txt	vide C2b;9 lectiones	5	Sancti/11-23cc.txt		Sancti/11-23cc.txt
+24	11	1962	Tempora/Pent24-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+25	11	1962	Tempora/Pent24-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+26	11	1962	Sancti/11-26.txt	vide C5b;9 lectiones	1	Sancti/11-26t.txt		Sancti/11-26t.txt
+27	11	1962	Tempora/Pent24-2.txt	Oratio Dominica	2			
+28	11	1962	Tempora/Pent24-3.txt	Oratio Dominica	3			
+29	11	1962	Tempora/Pent24-4.txt	Oratio Dominica	4			
+30	11	1962	Sancti/11-30.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=138	5			
+01	12	1962	Tempora/Adv1-0.txt	9 lectionesAntiphonas horas	6			
+02	12	1962	Tempora/Adv1-0.txt	9 lectionesAntiphonas horas	0			
+03	12	1962	Sancti/12-03.txt	vide C5-1;mtv9 lectiones;	1	Tempora/Adv1-1.txt		Tempora/Adv1-1.txt
+04	12	1962	Sancti/12-04.txt	vide C4a;mtv9 lectiones;	2	Tempora/Adv1-2.txt		Tempora/Adv1-2.txt
+05	12	1962	Tempora/Adv1-3.txt	Oratio Dominica	3			
+06	12	1962	Sancti/12-06.txt	vide C4;9 lectiones;	4	Tempora/Adv1-4.txt		Tempora/Adv1-4.txt
+07	12	1962	Sancti/12-08.txt	ex C11;Psalmi Dominica9 lectiones;Psalmi DominicaAntiphonas horasDoxology=Nat	5	Tempora/Adv1-5.txt		Tempora/Adv1-5.txt
+08	12	1962	Sancti/12-08.txt	ex C11;Psalmi Dominica9 lectiones;Psalmi DominicaAntiphonas horasDoxology=Nat	6	Tempora/Adv2-0.txt		Tempora/Adv2-0.txt
+09	12	1962	Tempora/Adv2-0.txt	9 lectionesAntiphonas horas	0			
+10	12	1962	Tempora/Adv2-1.txt	Oratio Dominica	1			
+11	12	1962	Sancti/12-11.txt	vide C4b;9 lectiones;Doxology=NatOmit Preces	2	Tempora/Adv2-2.txt		Tempora/Adv2-2.txt
+12	12	1962	Tempora/Adv2-3.txt	Oratio Dominica	3			
+13	12	1962	Sancti/12-13r.txt	vide C6;9 lectiones;Doxology=NatCommemoratio3in 3 Nocturno Lectiones ex Commune in 2 loco;	4	Tempora/Adv2-4.txt		Tempora/Adv2-4.txt
+14	12	1962	Tempora/Adv2-5.txt	Oratio Dominica	5			
+15	12	1962	Tempora/Adv3-0.txt	9 lectionesAntiphonas horas	6			
+16	12	1962	Tempora/Adv3-0.txt	9 lectionesAntiphonas horas	0			
+17	12	1962	Tempora/Adv3-1.txt	Oratio Dominica	1			
+18	12	1962	Tempora/Adv3-2.txt	Oratio Dominica	2			
+19	12	1962	Tempora/Adv3-3.txt	Preces Feriales	3			
+20	12	1962	Tempora/Adv3-4.txt	Oratio Dominica	4			
+21	12	1962	Sancti/12-21.txt	ex C1;9 lectiones;Psalmi DominicaAntiphonas horas	5	Tempora/Adv3-5.txt		Tempora/Adv3-5.txt
+22	12	1962	Tempora/Adv4-0.txt	9 lectionesAntiphonas horas	6			
+23	12	1962	Tempora/Adv4-0.txt	9 lectionesAntiphonas horas	0			
+24	12	1962	Sancti/12-25.txt	9 lectionesPsalmi DominicaAntiphonas HorasDoxology=NatNo commemoratio	1			
+25	12	1962	Sancti/12-25.txt	9 lectionesPsalmi DominicaAntiphonas HorasDoxology=NatNo commemoratio	2			
+26	12	1962	Sancti/12-26.txt	ex C2a;Psalmi DominicaAntiphonas horas9 lectionesno Psalm5	3	Tempora/Nat26.txt		Tempora/Nat26.txt
+27	12	1962	Sancti/12-27.txt	ex C1;Psalmi DominicaAntiphonas horas9 lectiones	4	Tempora/Nat27.txt		Tempora/Nat27.txt
+28	12	1962	Sancti/12-28r.txt	ex C3;Ant Matutinum 11 specialPsalmi dominicaAntiphonas Horas9 lectionesno Psalm5	5	Tempora/Nat28.txt		Tempora/Nat28.txt
+29	12	1962	Tempora/Nat1-0.txt	9 lectionesex Sancti/12-25 Psalmi DominicaLectio1 OctNat	6			
+30	12	1962	Tempora/Nat1-0.txt	9 lectionesex Sancti/12-25 Psalmi DominicaLectio1 OctNat	0			
+31	12	1962	Sancti/01-01.txt	ex Sancti/12-25;Psalmi DominicaAntiphonas Horas9 lectiones 1960no commemoratioLectio1 TempNat	1			
+01	01	1990	Sancti/01-01.txt	ex Sancti/12-25;Psalmi DominicaAntiphonas Horas9 lectiones 1960no commemoratioLectio1 TempNat	1			
+02	01	1990	Tempora/Nat2-0.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=115Doxology=NatFestum Domini	2			
+03	01	1990	Tempora/Nat03.txt	vide Sancti/01-01Feria Te Deum	3			
+04	01	1990	Tempora/Nat04.txt	vide Sancti/01-01Feria Te Deum	4			
+05	01	1990	Sancti/01-06.txt	Psalmi DominicaAntiphonas horasOmit ad Matutinum Incipit Invitatorium HymnusDoxology=Epi9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=113Festum Domini	5			
+06	01	1990	Tempora/Epi1-0.txt	9 lectionesPsalmi DominicaAntiphonas horasNo Sunday CommemoratioFestum Domini	6			
+07	01	1990	Tempora/Epi1-0.txt	9 lectionesPsalmi DominicaAntiphonas horasNo Sunday CommemoratioFestum Domini	0			
+08	01	1990	Sancti/01-08.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	1			
+09	01	1990	Sancti/01-09.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	2			
+10	01	1990	Sancti/01-10.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	3			
+11	01	1990	Sancti/01-11.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	4	Sancti/01-11cc.txt		Sancti/01-11cc.txt
+12	01	1990	Sancti/01-12.txt	ex Sancti/01-06Lectio1 tempora Doxology=Epi9 lectionesFeria Te DeumNo secunda vesperaInfra octavam Epiphaniæ Domini	5			
+13	01	1990	Sancti/01-13.txt	ex Sancti/01-06;Lectio1 temporaDoxology=Epi9 lectionesComkey=20no commemoratioFestum Domini	6			
+14	01	1990	Tempora/Epi2-0.txt	9 lectiones	0			
+15	01	1990	Sancti/01-15.txt	vide C5;mtv9 lectiones	1	Sancti/01-15cc.txt		Sancti/01-15cc.txt
+16	01	1990	Sancti/01-16.txt	vide C2b;9 lectiones	2			
+17	01	1990	Sancti/01-17.txt	vide C5b;9 lectiones	3			
+18	01	1990	Sancti/01-19.txt	ex C4;9 lectiones;Antiphonas horas	4			
+19	01	1990	Sancti/01-19.txt	ex C4;9 lectiones;Antiphonas horas	5	Sancti/01-19o.txt		Sancti/01-19o.txt
+20	01	1990	Tempora/Epi3-0.txt	9 lectionesSymbolum Athanasium	6			
+21	01	1990	Tempora/Epi3-0.txt	9 lectionesSymbolum Athanasium	0			
+22	01	1990	Sancti/01-22.txt	vide C3;9 lectiones	1			
+23	01	1990	Sancti/01-23.txt	vide C5;mtv9 lectiones	2	Sancti/01-23o.txt		Sancti/01-23o.txt
+24	01	1990	Sancti/01-24.txt	vide C2;9 lectiones	3			
+25	01	1990	Sancti/01-25r.txt	ex Sancti/01-25;Sub unica conclPsalmi Dominica	4			
+26	01	1990	Sancti/01-26.txt	vide C2-1;9 lectiones	5			
+27	01	1990	Tempora/Epi4-0.txt	9 lectionesSymbolum Athanasium	6			
+28	01	1990	Tempora/Epi4-0.txt	9 lectionesSymbolum Athanasium	0			
+29	01	1990	Sancti/01-29.txt	vide C4a;mtv9 lectiones	1			
+30	01	1990	Sancti/01-30.txt	vide C6;9 lectiones	2			
+31	01	1990	Sancti/01-31.txt	vide C5;9 lectiones	3			
+01	02	1990	Sancti/02-01.txt	vide C2;9 lectiones	4			
+02	02	1990	Sancti/02-02.txt	ex C11;9 lectionesDoxology=NatFestum Domini	5			
+03	02	1990	Tempora/Epi5-0.txt	9 lectionesSymbolum Athanasium	6			
+04	02	1990	Tempora/Epi5-0.txt	9 lectionesSymbolum Athanasium	0			
+05	02	1990	Sancti/02-05.txt	vide C6;9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=147in 1 Nocturno Lectiones ex Commune in 2 loco;in 3 Nocturno Lectiones ex Commune in 3 loco;	1			
+06	02	1990	Sancti/02-06.txt	vide C4;mtv9 lectiones	2	Sancti/02-06o.txt		Sancti/02-06o.txt
+07	02	1990	Sancti/02-07.txt	vide C5;mtv9 lectiones	3			
+08	02	1990	Sancti/02-08.txt	vide C5;mtv9 lectiones	4			
+09	02	1990	Sancti/02-09.txt	vide C4a;mtv9 lectiones	5	Sancti/02-09o.txt		Sancti/02-09o.txt
+10	02	1990	Tempora/Quadp1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+11	02	1990	Tempora/Quadp1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+12	02	1990	Sancti/02-12.txt	vide C5;;9 lectiones	1			
+13	02	1990	Tempora/Quadp1-2.txt	Oratio Dominica	2			
+14	02	1990	Tempora/Quadp1-3.txt	Oratio Dominica	3			
+15	02	1990	Tempora/Quadp1-4.txt	Oratio Dominica	4			
+16	02	1990	Tempora/Quadp1-5.txt	Oratio Dominica	5			
+17	02	1990	Tempora/Quadp2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+18	02	1990	Tempora/Quadp2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+19	02	1990	Tempora/Quadp2-1.txt	Oratio Dominica	1			
+20	02	1990	Tempora/Quadp2-2.txt	Oratio Dominica	2			
+21	02	1990	Tempora/Quadp2-3.txt	Oratio Dominica	3			
+22	02	1990	Sancti/02-22.txt	ex C4;Psalmi DominicaAntiphonas horas9 lectionesCommemoratio3Sub unica conclPsalm5 Vespera=116Psalm5 Vespera3=131	4			
+23	02	1990	Sancti/02-23r.txt	vide C4a;9 Lectiones	5			
+24	02	1990	Sancti/02-24.txt	ex C1;Antiphonas horasPsalmi Dominica9 lectiones	6	Tempora/Quadp3-0.txt		Tempora/Quadp3-0.txt
+25	02	1990	Tempora/Quadp3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+26	02	1990	Tempora/Quadp3-1.txt	Oratio Dominica	1			
+27	02	1990	Sancti/02-27.txt	vide C5;;9 lectionesscriptura1960	2			
+28	02	1990	Tempora/Quadp3-3.txt	Preces Feriales	3			
+01	03	1990	Tempora/Quadp3-4.txt	Preces Feriales	4			
+02	03	1990	Tempora/Quadp3-5.txt	Preces Feriales	5			
+03	03	1990	Tempora/Quad1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+04	03	1990	Tempora/Quad1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+05	03	1990	Tempora/Quad1-1.txt		1			
+06	03	1990	Tempora/Quad1-2.txt		2			
+07	03	1990	Tempora/Quad1-3.txt		3			
+08	03	1990	Tempora/Quad1-4.txt		4			
+09	03	1990	Tempora/Quad1-5.txt		5			
+10	03	1990	Tempora/Quad2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+11	03	1990	Tempora/Quad2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+12	03	1990	Tempora/Quad2-1.txt		1			
+13	03	1990	Tempora/Quad2-2.txt		2			
+14	03	1990	Tempora/Quad2-3.txt		3			
+15	03	1990	Tempora/Quad2-4.txt		4			
+16	03	1990	Tempora/Quad2-5.txt		5			
+17	03	1990	Tempora/Quad3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+18	03	1990	Tempora/Quad3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0	Sancti/03-19.txt		Sancti/03-19.txt
+19	03	1990	Sancti/03-19.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	1	Tempora/Quad3-1.txt		Tempora/Quad3-1.txt
+20	03	1990	Tempora/Quad3-2.txt		2			
+21	03	1990	Tempora/Quad3-3.txt		3			
+22	03	1990	Tempora/Quad3-4.txt		4			
+23	03	1990	Tempora/Quad3-5.txt		5			
+24	03	1990	Tempora/Quad4-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+25	03	1990	Tempora/Quad4-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0	Sancti/03-25.txt		Sancti/03-25.txt
+26	03	1990	Sancti/03-25.txt	ex C11;Psalmi DominicaAntiphonas horasDoxology=Nat9 lectiones;Ant Matutinum 12 special	1	Tempora/Quad4-1.txt		Tempora/Quad4-1.txt
+27	03	1990	Tempora/Quad4-2.txt		2			
+28	03	1990	Tempora/Quad4-3.txt		3			
+29	03	1990	Tempora/Quad4-4.txt		4			
+30	03	1990	Tempora/Quad4-5.txt		5			
+31	03	1990	Tempora/Quad5-0.txt	9 lectiones	6			
+01	04	1990	Tempora/Quad5-0.txt	9 lectiones	0			
+02	04	1990	Tempora/Quad5-1.txt		1			
+03	04	1990	Tempora/Quad5-2.txt		2			
+04	04	1990	Tempora/Quad5-3.txt		3			
+05	04	1990	Tempora/Quad5-5.txt	Psalmi DominicaAntiphonas horas9 lectiones 19609 lectionesGloria responsory	4			
+06	04	1990	Tempora/Quad5-5.txt	Psalmi DominicaAntiphonas horas9 lectiones 19609 lectionesGloria responsory	5			
+07	04	1990	Tempora/Quad6-0r.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+08	04	1990	Tempora/Quad6-0r.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+09	04	1990	Tempora/Quad6-1.txt	Antiphonas horasFeria	1			
+10	04	1990	Tempora/Quad6-2.txt	Antiphonas horasFeria	2			
+11	04	1990	Tempora/Quad6-3.txt	Antiphonas horasFeria	3			
+12	04	1990	Tempora/Quad6-4r.txt	Psalmi minores DominicaAntiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio9 lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	4			
+13	04	1990	Tempora/Quad6-5r.txt	DuplexPsalmi minores DominicaLaudes 2Antiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio9 Lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	5			
+14	04	1990	Tempora/Quad6-6r.txt	Psalmi minores DominicaAntiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio(rubrica 1955 aut rubrica 196)9 lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	6			
+15	04	1990	Tempora/Pasc0-0.txt	1 nocturn;Omit Hymnus Preces Suffragium Commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi DominicaPrima=53	0			
+16	04	1990	Tempora/Pasc0-1.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium Commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;no prima vespera	1			
+17	04	1990	Tempora/Pasc0-2.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;no commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	2			
+18	04	1990	Tempora/Pasc0-3.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	3			
+19	04	1990	Tempora/Pasc0-4.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	4			
+20	04	1990	Tempora/Pasc0-5.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	5			
+21	04	1990	Tempora/Pasc1-0.txt	9 LectionesDuplexUna Antiphona	6			
+22	04	1990	Tempora/Pasc1-0.txt	9 LectionesDuplexUna Antiphona	0			
+23	04	1990	Tempora/Pasc1-1.txt	Oratio DominicaUna AntiphonaFeria Te Deum	1			
+24	04	1990	Sancti/04-24.txt	vide C2a;9 lectiones	2			
+25	04	1990	Sancti/04-25.txt	ex C1a;9 lectionesLaudes LitaniaPsalmi DominicaAntiphonas horasPsalm5 Vespera=138	3			
+26	04	1990	Sancti/04-26.txt	vide C3b;9 lectiones	4			
+27	04	1990	Sancti/04-27.txt	vide C5a;mtv9 lectiones;	5			
+28	04	1990	Tempora/Pasc2-0.txt	9 LectionesUna Antiphona	6			
+29	04	1990	Tempora/Pasc2-0.txt	9 LectionesUna Antiphona	0			
+30	04	1990	Sancti/05-01r.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	1			
+01	05	1990	Sancti/05-01r.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	2			
+02	05	1990	Sancti/05-02.txt	vide C4a;9 lectiones	3			
+03	05	1990	Tempora/Pasc2-4Feria.txt	Oratio DominicaUna AntiphonaFeria Te Deum	4			
+04	05	1990	Sancti/05-04.txt	vide C7a;9 lectiones	5			
+07	05	1990	Sancti/05-07.txt	vide C2-1;9 lectiones	1			
+08	05	1990	Tempora/Pasc3-2Feria.txt	Una AntiphonaFeria Te Deum	2			
+09	05	1990	Sancti/05-09.txt	vide C4a;9 lectiones	3			
+10	05	1990	Sancti/05-10.txt	vide C4;mtv9 lectiones	4			
+11	05	1990	Sancti/05-11r.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasStJamesRule=Jas	5			
+12	05	1990	Tempora/Pasc4-0.txt	9 LectionesUna AntiphonaStJamesRule=Jas	6			
+13	05	1990	Tempora/Pasc4-0.txt	9 LectionesUna AntiphonaStJamesRule=Jas	0			
+14	05	1990	Tempora/Pasc4-1.txt	Oratio DominicaUna AntiphonaFeria Te Deum	1			
+15	05	1990	Sancti/05-15.txt	vide C5;mtv9 lectiones	2			
+16	05	1990	Sancti/05-16.txt	vide C4;9 lectiones	3			
+17	05	1990	Sancti/05-17.txt	vide C5;9 lectiones	4			
+18	05	1990	Sancti/05-18.txt	vide C2a;9 lectiones	5			
+19	05	1990	Tempora/Pasc5-0.txt	9 LectionesUna Antiphona	6			
+20	05	1990	Tempora/Pasc5-0.txt	9 LectionesUna Antiphona	0			
+21	05	1990	Tempora/Pasc5-1r.txt	Oratio DominicaUna AntiphonaFeria Te DeumLaudes Litania	1			
+22	05	1990	Tempora/Pasc5-2.txt	Oratio DominicaUna AntiphonaFeria Te DeumLaudes Litania	2			
+23	05	1990	Tempora/Pasc5-4.txt	Psalmi DominicaAntiphonas horasDuplex9 LectionesDoxology=AscPsalm5 vespera=116No Commemoratio	3			
+24	05	1990	Tempora/Pasc5-4.txt	Psalmi DominicaAntiphonas horasDuplex9 LectionesDoxology=AscPsalm5 vespera=116No Commemoratio	4			
+25	05	1990	Sancti/05-25.txt	vide C4b;9 lectiones	5			
+26	05	1990	Tempora/Pasc6-0.txt	ex Tempora/Pasc5-4; Doxology=AscStJamesRule=1 Joannes	6			
+27	05	1990	Tempora/Pasc6-0.txt	ex Tempora/Pasc5-4; Doxology=AscStJamesRule=1 Joannes	0			
+28	05	1990	Sancti/05-28.txt	vide C4-1;mtv9 lectiones	1			
+29	05	1990	Sancti/05-29.txt	vide C6a;9 lectiones	2			
+30	05	1990	Tempora/Pasc6-3.txt	ex Tempora/Pasc5-4;9 LectionesDoxology=AscFeria Te Deum	3			
+31	05	1990	Sancti/05-31.txt	ex C11;9 lectionesIpsa Virgo VirginumDoxology=NatAntiphonas horasPsalmi Dominica	4	Sancti/05-31o.txt		Sancti/05-31o.txt
+01	06	1990	Sancti/06-01.txt	vide C6a;9 lectionesnocomm1960	5			
+02	06	1990	Tempora/Pasc7-0.txt	1 NocturnPsalmi Dominica;Antiphonas horasPrima=53	6			
+03	06	1990	Tempora/Pasc7-0.txt	1 NocturnPsalmi Dominica;Antiphonas horasPrima=53	0			
+04	06	1990	Tempora/Pasc7-1.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasNo commemorationno prima vespera	1			
+05	06	1990	Tempora/Pasc7-2.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasNo commemoration	2			
+06	06	1990	Tempora/Pasc7-3.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	3			
+07	06	1990	Tempora/Pasc7-4.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	4			
+08	06	1990	Tempora/Pasc7-5.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	5			
+09	06	1990	Tempora/Pent01-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum AthanasiumNo CommemorationNo suffragiumPsalm5 Vespera=116Psalm5 Vespera3=113Prima=53	6			
+10	06	1990	Tempora/Pent01-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum AthanasiumNo CommemorationNo suffragiumPsalm5 Vespera=116Psalm5 Vespera3=113Prima=53	0			
+11	06	1990	Sancti/06-11.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horas	1			
+12	06	1990	Sancti/06-12.txt	vide C5;mtv9 lectiones	2	Sancti/06-12o.txt		Sancti/06-12o.txt
+13	06	1990	Tempora/Pent01-4.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=CorpNo Commemoratio	3			
+14	06	1990	Tempora/Pent01-4.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=CorpNo Commemoratio	4			
+15	06	1990	Tempora/Pent01-5.txt	ex Tempora/Pent01-4;9 lectionesDoxology=Corp	5			
+16	06	1990	Tempora/Pent02-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=Corp	6			
+17	06	1990	Tempora/Pent02-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=Corp	0			
+18	06	1990	Sancti/06-18.txt	vide C5a;9 lectiones	1	Sancti/06-18t.txt		Sancti/06-18t.txt
+19	06	1990	Sancti/06-19.txt	vide C6a;9 lectiones	2	Sancti/06-19o.txt		Sancti/06-19o.txt
+20	06	1990	Tempora/Pent02-3.txt	ex Tempora/Pent01-4;9 lectionesDoxology=Corp	3			
+21	06	1990	Tempora/Pent02-5.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=HeartPrima=53Festum Domini	4			
+22	06	1990	Tempora/Pent02-5.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=HeartPrima=53Festum Domini	5			
+23	06	1990	Sancti/06-24.txt	Proper;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116	6			
+24	06	1990	Sancti/06-24.txt	Proper;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116	0	Tempora/Pent03-0r.txt		Tempora/Pent03-0r.txt
+25	06	1990	Sancti/06-25.txt	vide C5b;9 lectionesPsalmi Dominica (rubrica cisterciensis)	1			
+26	06	1990	Sancti/06-26.txt	vide C3;9 lectionesscriptura1960Psalmi Dominica (rubrica cisterciensis)	2			
+27	06	1990	Tempora/Pent03-3Feria.txt	Oratio Dominica	3			
+28	06	1990	Sancti/06-29.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasnor commemoratioPsalm5 Vespera=116Psalm5 Vespera3=138	4			
+29	06	1990	Sancti/06-29.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasnor commemoratioPsalm5 Vespera=116Psalm5 Vespera3=138	5			
+30	06	1990	Sancti/07-01.txt	proprium9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=147Festum Domini	6			
+01	07	1990	Sancti/07-01.txt	proprium9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=147Festum Domini	0			
+02	07	1990	Sancti/07-02.txt	ex C11;9 lectionesIpsa Virgo VirginumDoxology=NatAntiphonas horasPsalmi Dominica	1	Sancti/07-02cc.txt		Sancti/07-02cc.txt
+03	07	1990	Sancti/07-03r.txt	vide C2;9 lectiones	2			
+04	07	1990	Tempora/Pent04-3.txt	Oratio Dominica	3			
+05	07	1990	Sancti/07-05.txt	vide C5;9 lectiones	4			
+06	07	1990	Tempora/Pent04-5.txt	Oratio Dominica	5			
+07	07	1990	Tempora/Pent05-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+08	07	1990	Tempora/Pent05-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+09	07	1990	Tempora/Pent05-1.txt	Oratio Dominica	1			
+10	07	1990	Sancti/07-10.txt	vide C3;9 lectionesQuorum Festum	2			
+11	07	1990	Tempora/Pent05-3.txt	Oratio Dominica	3			
+12	07	1990	Sancti/07-12.txt	vide C5b;9 lectiones	4	Sancti/07-12o.txt		Sancti/07-12o.txt
+13	07	1990	Tempora/Pent05-5.txt	Oratio Dominica	5			
+14	07	1990	Tempora/Pent06-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+15	07	1990	Tempora/Pent06-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+16	07	1990	Tempora/Pent06-1.txt	Oratio Dominica	1			
+17	07	1990	Tempora/Pent06-2.txt	Oratio Dominica	2			
+18	07	1990	Sancti/07-18.txt	vide C5;mtv9 lectiones;	3	Sancti/07-18o.txt		Sancti/07-18o.txt
+19	07	1990	Sancti/07-19.txt	vide C5-1;mtv9 lectiones;	4			
+20	07	1990	Sancti/07-20.txt	vide C5;mtv9 lectiones;m.t.v.	5	Sancti/07-20o.txt		Sancti/07-20o.txt
+21	07	1990	Tempora/Pent07-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+22	07	1990	Tempora/Pent07-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+23	07	1990	Sancti/07-23.txt	vide C2-1;9 lectiones;	1	Sancti/07-23cc.txt		Sancti/07-23cc.txt
+24	07	1990	Tempora/Pent07-2.txt	Oratio Dominica	2			
+25	07	1990	Sancti/07-25.txt	ex C1;9 lectiones;Psalmi DominicaAntiphonas horas	3	Sancti/07-25cc.txt		Sancti/07-25cc.txt
+26	07	1990	Sancti/07-26.txt	ex C7a;9 lectiones;	4			
+27	07	1990	Tempora/Pent07-5.txt	Oratio Dominica	5			
+28	07	1990	Tempora/Pent08-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+29	07	1990	Tempora/Pent08-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+30	07	1990	Tempora/Pent08-1.txt	Oratio Dominica	1			
+31	07	1990	Sancti/07-31.txt	vide C5;9 lectiones;	2			
+01	08	1990	Tempora/Pent08-3.txt	Oratio Dominica	3			
+02	08	1990	Sancti/08-02.txt	vide C4a;mtv9 lectiones	4	Sancti/08-02o.txt		Sancti/08-02o.txt
+03	08	1990	Tempora/Pent08-5.txt	Oratio Dominica	5			
+04	08	1990	Tempora/Pent09-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+05	08	1990	Tempora/Pent09-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+06	08	1990	Sancti/08-06.txt	properFestum Domini9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Doxology=Epi	1	Sancti/08-06cc.txt		Sancti/08-06cc.txt
+07	08	1990	Sancti/08-07.txt	vide C5;9 lectiones	2	Sancti/08-07o.txt		Sancti/08-07o.txt
+08	08	1990	Sancti/08-09.txt	vide C5;9 lectiones	3	Sancti/08-08.txt		Sancti/08-08.txt
+09	08	1990	Sancti/08-09t.txt	Responsory FeriaPreces ferialesVersum Feriano Te DeumLaudes 2	4	Sancti/08-09cc.txt		Sancti/08-09cc.txt
+10	08	1990	Sancti/08-10.txt	ex C2a9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	5			
+11	08	1990	Tempora/Pent10-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+12	08	1990	Tempora/Pent10-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+13	08	1990	Tempora/Pent10-1.txt	Oratio Dominica	1			
+14	08	1990	Sancti/08-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas HorasDoxology=Nat	2			
+15	08	1990	Sancti/08-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas HorasDoxology=Nat	3			
+16	08	1990	Sancti/08-16.txt	ex C5;mtv9 lectiones	4			
+17	08	1990	Sancti/08-17.txt	vide C5;mtv9 lectiones	5			
+18	08	1990	Tempora/Pent11-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+19	08	1990	Tempora/Pent11-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+20	08	1990	Sancti/08-20.txt	vide C5a;9 lectiones	1			
+21	08	1990	Sancti/08-21.txt	vide C7a;9 lectiones	2			
+22	08	1990	Sancti/08-22.txt	ex C11;9 lectionesDoxology=Nat	3	Sancti/08-22cc.txt		Sancti/08-22cc.txt
+23	08	1990	Sancti/08-23.txt	vide C5-1;mtv9 lectiones	4			
+24	08	1990	Sancti/08-24.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horas	5			
+25	08	1990	Tempora/Pent12-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+26	08	1990	Tempora/Pent12-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+27	08	1990	Sancti/08-27.txt	vide C5;mtv9 lectiones	1			
+28	08	1990	Sancti/08-28.txt	vide C4a;9 lectiones	2	Sancti/08-28cc.txt		Sancti/08-28cc.txt
+29	08	1990	Sancti/08-29.txt	ex C2a;9 lectionesPsalmi DominicaAntiphonas HorasPsalm5 Vespera=116Psalm5 Vespera3=115scriptura1960	3	Sancti/08-29cc.txt		Sancti/08-29cc.txt
+30	08	1990	Sancti/08-30.txt	vide C6a;9 lectiones	4	Sancti/08-30o.txt		Sancti/08-30o.txt
+31	08	1990	Sancti/08-31.txt	vide C5;mtv9 lectiones	5			
+01	09	1990	Tempora/Pent13-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+02	09	1990	Sancti/09-03.txt	ex C4;9 lectiones;Antiphonas horas	0	Tempora/Pent13-0.txt		Tempora/Pent13-0.txt
+03	09	1990	Sancti/09-03.txt	ex C4;9 lectiones;Antiphonas horas	1			
+04	09	1990	Tempora/Pent13-2.txt	Oratio Dominica	2			
+05	09	1990	Sancti/09-05.txt	vide C4;mtv9 lectiones;	3			
+06	09	1990	Tempora/Pent13-4.txt	Oratio Dominica	4			
+07	09	1990	Tempora/Pent13-5.txt	Oratio Dominica	5			
+08	09	1990	Sancti/09-08.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	6	Tempora/Pent14-0.txt		Tempora/Pent14-0.txt
+09	09	1990	Tempora/Pent14-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+10	09	1990	Sancti/09-10.txt	vide C5-1;9 lectiones	1			
+11	09	1990	Tempora/Pent14-2.txt	Oratio Dominica	2			
+12	09	1990	Sancti/09-12.txt	vide C11;9 lectionesIpsa Virgo VirginumPsalmi DominicaAntiphonas horasDoxology=NatBMV	3			
+13	09	1990	Tempora/Pent14-4.txt	Oratio Dominica	4			
+14	09	1990	Sancti/09-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horas	5	Sancti/09-14.txt		Sancti/09-14.txt
+15	09	1990	Sancti/09-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horas	6	Tempora/Pent15-0.txt		Tempora/Pent15-0.txt
+16	09	1990	Tempora/Pent15-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+17	09	1990	Tempora/Pent15-1.txt	Oratio Dominica	1			
+18	09	1990	Sancti/09-18.txt	vide C5;9 lectionesscriptura1960	2			
+19	09	1990	Tempora/Pent15-3.txt	Preces Feriales	3			
+20	09	1990	Tempora/Pent15-4.txt	Oratio Dominica	4			
+21	09	1990	Sancti/09-21.txt	ex C1a;9 lectionesPsalmi DominicaAntiphonas horas	5	Tempora/Pent15-5.txt		Tempora/Pent15-5.txt
+22	09	1990	Tempora/Pent16-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+23	09	1990	Tempora/Pent16-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+24	09	1990	Tempora/Pent16-1.txt	Oratio Dominica	1			
+25	09	1990	Tempora/Pent16-2.txt	Oratio Dominica	2			
+26	09	1990	Tempora/Pent16-3.txt	Oratio Dominica	3			
+27	09	1990	Sancti/09-27.txt	vide C3a;9 lectionesQuorum Festum	4			
+28	09	1990	Sancti/09-29.txt	ex Sancti/05-089 lectionesPsalm5 Vespera=116Psalm5 Vespera3=137Quorum FestumContract8	5			
+29	09	1990	Sancti/09-29.txt	ex Sancti/05-089 lectionesPsalm5 Vespera=116Psalm5 Vespera3=137Quorum FestumContract8	6	Tempora/Pent17-0.txt		Tempora/Pent17-0.txt
+30	09	1990	Tempora/Pent17-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+01	10	1990	Tempora/Pent17-1.txt	Oratio Dominica	1			
+02	10	1990	Sancti/10-02.txt	vide C4;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=137Horas1960 feria	2			
+03	10	1990	Sancti/10-03.txt	vide C6a;9 lectiones	3			
+04	10	1990	Sancti/10-04.txt	vide C5;9 lectiones	4			
+05	10	1990	Tempora/Pent17-5.txt	Oratio Dominica	5			
+06	10	1990	Tempora/Pent18-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+07	10	1990	Tempora/Pent18-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+08	10	1990	Sancti/10-08.txt	vide C7a;9 lectiones	1	Sancti/10-07cc.txt		Sancti/10-07cc.txt
+09	10	1990	Sancti/10-09.txt	vide C5;9 lectiones	2	Sancti/10-09t.txt		Sancti/10-09t.txt
+10	10	1990	Sancti/10-10.txt	vide C5;mtv9 lectiones	3			
+11	10	1990	Sancti/10-11.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	4			
+12	10	1990	Tempora/Pent18-5.txt	Oratio Dominica	5			
+13	10	1990	Tempora/Pent19-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+14	10	1990	Tempora/Pent19-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+15	10	1990	Sancti/10-15.txt	vide C6a;9 lectiones	1			
+16	10	1990	Sancti/10-16.txt	vide C7a9 lectiones	2			
+17	10	1990	Sancti/10-17.txt	vide C6a9 lectiones	3			
+18	10	1990	Sancti/10-18.txt	ex C1a;9 lectionesPsalmi DominicaAntiphonas horas	4			
+19	10	1990	Sancti/10-19.txt	vide C5-1;mtv9 lectiones	5			
+20	10	1990	Tempora/Pent20-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+21	10	1990	Tempora/Pent20-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+22	10	1990	Tempora/Pent20-1.txt	Oratio Dominica	1			
+23	10	1990	Sancti/10-23r.txt	vide C4-1;9 lectiones	2			
+24	10	1990	Sancti/10-24.txt	ex Sancti/05-089 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=137Horas1960 Feria	3			
+25	10	1990	Tempora/Pent20-4.txt	Oratio Dominica	4			
+26	10	1990	Tempora/Pent20-5.txt	Oratio Dominica	5			
+27	10	1990	Sancti/10-DUr.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Festum Domini	6			
+28	10	1990	Sancti/10-DUr.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Festum Domini	0			
+29	10	1990	Tempora/Pent21-1.txt	Oratio Dominica	1			
+30	10	1990	Tempora/Pent21-2.txt	Oratio Dominica	2			
+31	10	1990	Sancti/11-01.txt	vide C3;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	3			
+01	11	1990	Sancti/11-01.txt	vide C3;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	4			
+02	11	1990	Sancti/11-02.txt	ex C9Psalmi DominicaAntiphonas horasSpecial ConclusioCapitulum Versum 2 ad Laudes et VesperasOmit Incipit Hymnus Capitulum Lectio Preces Commemoratio SuffragiumLimit Benedictiones OratioRequiem gloria9 lectionesResponsory9no Te DeumNo prima Vespera	5			
+03	11	1990	Tempora/Pent22-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+04	11	1990	Tempora/Pent22-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+05	11	1990	Tempora/Pent22-1.txt	Oratio Dominica	1			
+06	11	1990	Tempora/Pent22-2.txt	Oratio Dominica	2			
+07	11	1990	Tempora/Pent22-3.txt	Oratio Dominica	3			
+08	11	1990	Tempora/Pent22-4.txt	Oratio Dominica	4			
+09	11	1990	Sancti/11-09.txt	ex C8;Domini9 lectionesFestum Domini	5	Sancti/11-09cc.txt		Sancti/11-09cc.txt
+10	11	1990	Tempora/Pent23-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+11	11	1990	Tempora/Pent23-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+12	11	1990	Sancti/11-12.txt	vide C2b-1;9 lectiones	1			
+13	11	1990	Sancti/11-13.txt	vide C5-1;mtv9 lectiones	2			
+14	11	1990	Sancti/11-14.txt	vide C2;9 lectiones	3			
+15	11	1990	Sancti/11-15.txt	vide C4a;9 lectiones	4			
+16	11	1990	Sancti/11-16.txt	vide C6a;9 lectiones	5			
+17	11	1990	Tempora/Epi6-0.txt	9 lectionesSymbolum Athanasium	6			
+18	11	1990	Tempora/Epi6-0.txt	9 lectionesSymbolum Athanasium	0			
+19	11	1990	Sancti/11-19.txt	vide C7a;9 lectiones	1	Sancti/11-19o.txt		Sancti/11-19o.txt
+20	11	1990	Sancti/11-20.txt	vide C5-1;mtv9 lectiones	2			
+21	11	1990	Sancti/11-21.txt		3			
+22	11	1990	Sancti/11-22.txt	vide C6;9 lectionesin 1 Nocturno Lectiones ex Commune 1 loco	4			
+23	11	1990	Sancti/11-23.txt	vide C2b;9 lectiones	5	Sancti/11-23cc.txt		Sancti/11-23cc.txt
+24	11	1990	Tempora/Pent24-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+25	11	1990	Tempora/Pent24-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+26	11	1990	Sancti/11-26.txt	vide C5b;9 lectiones	1	Sancti/11-26t.txt		Sancti/11-26t.txt
+27	11	1990	Tempora/Pent24-2.txt	Oratio Dominica	2			
+28	11	1990	Tempora/Pent24-3.txt	Oratio Dominica	3			
+29	11	1990	Tempora/Pent24-4.txt	Oratio Dominica	4			
+30	11	1990	Sancti/11-30.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=138	5			
+01	12	1990	Tempora/Adv1-0.txt	9 lectionesAntiphonas horas	6			
+02	12	1990	Tempora/Adv1-0.txt	9 lectionesAntiphonas horas	0			
+03	12	1990	Sancti/12-03.txt	vide C5-1;mtv9 lectiones;	1	Tempora/Adv1-1.txt		Tempora/Adv1-1.txt
+04	12	1990	Sancti/12-04.txt	vide C4a;mtv9 lectiones;	2	Tempora/Adv1-2.txt		Tempora/Adv1-2.txt
+05	12	1990	Tempora/Adv1-3.txt	Oratio Dominica	3			
+06	12	1990	Sancti/12-06.txt	vide C4;9 lectiones;	4	Tempora/Adv1-4.txt		Tempora/Adv1-4.txt
+07	12	1990	Sancti/12-08.txt	ex C11;Psalmi Dominica9 lectiones;Psalmi DominicaAntiphonas horasDoxology=Nat	5	Tempora/Adv1-5.txt		Tempora/Adv1-5.txt
+08	12	1990	Sancti/12-08.txt	ex C11;Psalmi Dominica9 lectiones;Psalmi DominicaAntiphonas horasDoxology=Nat	6	Tempora/Adv2-0.txt		Tempora/Adv2-0.txt
+09	12	1990	Tempora/Adv2-0.txt	9 lectionesAntiphonas horas	0			
+10	12	1990	Tempora/Adv2-1.txt	Oratio Dominica	1			
+11	12	1990	Sancti/12-11.txt	vide C4b;9 lectiones;Doxology=NatOmit Preces	2	Tempora/Adv2-2.txt		Tempora/Adv2-2.txt
+12	12	1990	Tempora/Adv2-3.txt	Oratio Dominica	3			
+13	12	1990	Sancti/12-13r.txt	vide C6;9 lectiones;Doxology=NatCommemoratio3in 3 Nocturno Lectiones ex Commune in 2 loco;	4	Tempora/Adv2-4.txt		Tempora/Adv2-4.txt
+14	12	1990	Tempora/Adv2-5.txt	Oratio Dominica	5			
+15	12	1990	Tempora/Adv3-0.txt	9 lectionesAntiphonas horas	6			
+16	12	1990	Tempora/Adv3-0.txt	9 lectionesAntiphonas horas	0			
+17	12	1990	Tempora/Adv3-1.txt	Oratio Dominica	1			
+18	12	1990	Tempora/Adv3-2.txt	Oratio Dominica	2			
+19	12	1990	Tempora/Adv3-3.txt	Preces Feriales	3			
+20	12	1990	Tempora/Adv3-4.txt	Oratio Dominica	4			
+21	12	1990	Sancti/12-21.txt	ex C1;9 lectiones;Psalmi DominicaAntiphonas horas	5	Tempora/Adv3-5.txt		Tempora/Adv3-5.txt
+22	12	1990	Tempora/Adv4-0.txt	9 lectionesAntiphonas horas	6			
+23	12	1990	Tempora/Adv4-0.txt	9 lectionesAntiphonas horas	0			
+24	12	1990	Sancti/12-25.txt	9 lectionesPsalmi DominicaAntiphonas HorasDoxology=NatNo commemoratio	1			
+25	12	1990	Sancti/12-25.txt	9 lectionesPsalmi DominicaAntiphonas HorasDoxology=NatNo commemoratio	2			
+26	12	1990	Sancti/12-26.txt	ex C2a;Psalmi DominicaAntiphonas horas9 lectionesno Psalm5	3	Tempora/Nat26.txt		Tempora/Nat26.txt
+27	12	1990	Sancti/12-27.txt	ex C1;Psalmi DominicaAntiphonas horas9 lectiones	4	Tempora/Nat27.txt		Tempora/Nat27.txt
+28	12	1990	Sancti/12-28r.txt	ex C3;Ant Matutinum 11 specialPsalmi dominicaAntiphonas Horas9 lectionesno Psalm5	5	Tempora/Nat28.txt		Tempora/Nat28.txt
+29	12	1990	Tempora/Nat1-0.txt	9 lectionesex Sancti/12-25 Psalmi DominicaLectio1 OctNat	6			
+30	12	1990	Tempora/Nat1-0.txt	9 lectionesex Sancti/12-25 Psalmi DominicaLectio1 OctNat	0			
+31	12	1990	Sancti/01-01.txt	ex Sancti/12-25;Psalmi DominicaAntiphonas Horas9 lectiones 1960no commemoratioLectio1 TempNat	1			
+01	01	2000	Sancti/01-01.txt	ex Sancti/12-25;Psalmi DominicaAntiphonas Horas9 lectiones 1960no commemoratioLectio1 TempNat	6			
+02	01	2000	Tempora/Nat2-0.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=115Doxology=NatFestum Domini	0			
+03	01	2000	Tempora/Nat03.txt	vide Sancti/01-01Feria Te Deum	1			
+04	01	2000	Tempora/Nat04.txt	vide Sancti/01-01Feria Te Deum	2			
+05	01	2000	Sancti/01-06.txt	Psalmi DominicaAntiphonas horasOmit ad Matutinum Incipit Invitatorium HymnusDoxology=Epi9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=113Festum Domini	3			
+06	01	2000	Sancti/01-06.txt	Psalmi DominicaAntiphonas horasOmit ad Matutinum Incipit Invitatorium HymnusDoxology=Epi9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=113Festum Domini	4			
+07	01	2000	Sancti/01-07.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumNo prima VesperaInfra octavam Epiphaniæ Domini	5			
+08	01	2000	Tempora/Epi1-0.txt	9 lectionesPsalmi DominicaAntiphonas horasNo Sunday CommemoratioFestum Domini	6			
+09	01	2000	Tempora/Epi1-0.txt	9 lectionesPsalmi DominicaAntiphonas horasNo Sunday CommemoratioFestum Domini	0			
+10	01	2000	Sancti/01-10.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	1			
+11	01	2000	Sancti/01-11.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	2	Sancti/01-11cc.txt		Sancti/01-11cc.txt
+12	01	2000	Sancti/01-12.txt	ex Sancti/01-06Lectio1 tempora Doxology=Epi9 lectionesFeria Te DeumNo secunda vesperaInfra octavam Epiphaniæ Domini	3			
+13	01	2000	Sancti/01-13.txt	ex Sancti/01-06;Lectio1 temporaDoxology=Epi9 lectionesComkey=20no commemoratioFestum Domini	4			
+14	01	2000	Sancti/01-14.txt	vide C4a;mtv9 lectiones	5	Sancti/01-14cc.txt		Sancti/01-14cc.txt
+15	01	2000	Tempora/Epi2-0.txt	9 lectiones	6			
+16	01	2000	Tempora/Epi2-0.txt	9 lectiones	0			
+17	01	2000	Sancti/01-17.txt	vide C5b;9 lectiones	1			
+18	01	2000	Sancti/01-19.txt	ex C4;9 lectiones;Antiphonas horas	2			
+19	01	2000	Sancti/01-19.txt	ex C4;9 lectiones;Antiphonas horas	3	Sancti/01-19o.txt		Sancti/01-19o.txt
+20	01	2000	Sancti/01-20.txt	vide C3;9 lectiones	4			
+21	01	2000	Sancti/01-21.txt	vide C6-1;9 lectionesAnt Vespera3=147in 1 Nocturno Lectiones ex Commune in 2 loco	5			
+22	01	2000	Tempora/Epi3-0.txt	9 lectionesSymbolum Athanasium	6			
+23	01	2000	Tempora/Epi3-0.txt	9 lectionesSymbolum Athanasium	0			
+24	01	2000	Sancti/01-24.txt	vide C2;9 lectiones	1			
+25	01	2000	Sancti/01-25r.txt	ex Sancti/01-25;Sub unica conclPsalmi Dominica	2			
+26	01	2000	Sancti/01-26.txt	vide C2-1;9 lectiones	3			
+27	01	2000	Sancti/01-27.txt	vide C4a;mtv9 lectiones	4			
+28	01	2000	Sancti/01-28.txt	vide C5-1;mtv9 lectiones	5	Sancti/01-28t.txt		Sancti/01-28t.txt
+29	01	2000	Tempora/Epi4-0.txt	9 lectionesSymbolum Athanasium	6			
+30	01	2000	Tempora/Epi4-0.txt	9 lectionesSymbolum Athanasium	0			
+31	01	2000	Sancti/01-31.txt	vide C5;9 lectiones	1			
+01	02	2000	Sancti/02-01.txt	vide C2;9 lectiones	2			
+02	02	2000	Sancti/02-02.txt	ex C11;9 lectionesDoxology=NatFestum Domini	3			
+03	02	2000	Tempora/Epi4-4.txt	Oratio Dominica	4			
+04	02	2000	Sancti/02-04.txt	vide C4;mtv9 lectiones	5			
+05	02	2000	Tempora/Epi5-0.txt	9 lectionesSymbolum Athanasium	6			
+06	02	2000	Tempora/Epi5-0.txt	9 lectionesSymbolum Athanasium	0			
+07	02	2000	Sancti/02-07.txt	vide C5;mtv9 lectiones	1			
+08	02	2000	Sancti/02-08.txt	vide C5;mtv9 lectiones	2			
+09	02	2000	Sancti/02-09.txt	vide C4a;mtv9 lectiones	3	Sancti/02-09o.txt		Sancti/02-09o.txt
+10	02	2000	Sancti/02-10.txt	vide C6a;9 lectiones	4			
+11	02	2000	Sancti/02-11.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	5			
+12	02	2000	Tempora/Epi6-0.txt	9 lectionesSymbolum Athanasium	6			
+13	02	2000	Tempora/Epi6-0.txt	9 lectionesSymbolum Athanasium	0			
+14	02	2000	Tempora/Epi6-1.txt	Oratio Dominica	1			
+15	02	2000	Tempora/Epi6-2.txt	Oratio Dominica	2			
+16	02	2000	Tempora/Epi6-3.txt	Oratio Dominica	3			
+17	02	2000	Tempora/Epi6-4.txt	Oratio Dominica	4			
+18	02	2000	Tempora/Epi6-5.txt	Oratio Dominica	5			
+19	02	2000	Tempora/Quadp1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+20	02	2000	Tempora/Quadp1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+21	02	2000	Tempora/Quadp1-1.txt	Oratio Dominica	1			
+22	02	2000	Sancti/02-22.txt	ex C4;Psalmi DominicaAntiphonas horas9 lectionesCommemoratio3Sub unica conclPsalm5 Vespera=116Psalm5 Vespera3=131	2			
+23	02	2000	Sancti/02-23r.txt	vide C4a;9 Lectiones	3			
+24	02	2000	Tempora/Quadp1-4.txt	Oratio Dominica	4			
+25	02	2000	Sancti/02-24.txt	ex C1;Antiphonas horasPsalmi Dominica9 lectiones	5			
+26	02	2000	Tempora/Quadp2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+27	02	2000	Tempora/Quadp2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+28	02	2000	Sancti/02-27.txt	vide C5;;9 lectionesscriptura1960	1			
+29	02	2000	Tempora/Quadp2-2.txt	Oratio Dominica	2			
+01	03	2000	Tempora/Quadp2-3.txt	Oratio Dominica	3			
+02	03	2000	Tempora/Quadp2-4.txt	Oratio Dominica	4			
+03	03	2000	Tempora/Quadp2-5.txt	Oratio Dominica	5			
+04	03	2000	Tempora/Quadp3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+05	03	2000	Tempora/Quadp3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+06	03	2000	Sancti/03-06.txt	vide C7b;9 lectionesQuarum festum	1			
+07	03	2000	Sancti/03-07.txt	vide C5a;9 lectiones	2			
+08	03	2000	Tempora/Quadp3-3.txt	Preces Feriales	3			
+09	03	2000	Tempora/Quadp3-4.txt	Preces Feriales	4			
+10	03	2000	Tempora/Quadp3-5.txt	Preces Feriales	5			
+11	03	2000	Tempora/Quad1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+12	03	2000	Tempora/Quad1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+13	03	2000	Tempora/Quad1-1.txt		1			
+14	03	2000	Tempora/Quad1-2.txt		2			
+15	03	2000	Tempora/Quad1-3.txt		3			
+16	03	2000	Tempora/Quad1-4.txt		4			
+17	03	2000	Tempora/Quad1-5.txt		5			
+18	03	2000	Tempora/Quad2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+19	03	2000	Tempora/Quad2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0	Sancti/03-19.txt		Sancti/03-19.txt
+20	03	2000	Sancti/03-19.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	1	Tempora/Quad2-1.txt		Tempora/Quad2-1.txt
+21	03	2000	Tempora/Quad2-2.txt		2			
+22	03	2000	Tempora/Quad2-3.txt		3			
+23	03	2000	Tempora/Quad2-4.txt		4			
+24	03	2000	Sancti/03-25.txt	ex C11;Psalmi DominicaAntiphonas horasDoxology=Nat9 lectiones;Ant Matutinum 12 special	5	Tempora/Quad2-5.txt		Tempora/Quad2-5.txt
+25	03	2000	Tempora/Quad3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6	Sancti/03-25.txt		Sancti/03-25.txt
+26	03	2000	Tempora/Quad3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+27	03	2000	Tempora/Quad3-1.txt		1			
+28	03	2000	Tempora/Quad3-2.txt		2			
+29	03	2000	Tempora/Quad3-3.txt		3			
+30	03	2000	Tempora/Quad3-4.txt		4			
+31	03	2000	Tempora/Quad3-5.txt		5			
+01	04	2000	Tempora/Quad4-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+02	04	2000	Tempora/Quad4-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+03	04	2000	Tempora/Quad4-1.txt		1			
+04	04	2000	Tempora/Quad4-2.txt		2			
+05	04	2000	Tempora/Quad4-3.txt		3			
+06	04	2000	Tempora/Quad4-4.txt		4			
+07	04	2000	Tempora/Quad4-5.txt		5			
+08	04	2000	Tempora/Quad5-0.txt	9 lectiones	6			
+09	04	2000	Tempora/Quad5-0.txt	9 lectiones	0			
+10	04	2000	Tempora/Quad5-1.txt		1			
+11	04	2000	Tempora/Quad5-2.txt		2			
+12	04	2000	Tempora/Quad5-3.txt		3			
+13	04	2000	Tempora/Quad5-5.txt	Psalmi DominicaAntiphonas horas9 lectiones 19609 lectionesGloria responsory	4			
+14	04	2000	Tempora/Quad5-5.txt	Psalmi DominicaAntiphonas horas9 lectiones 19609 lectionesGloria responsory	5			
+15	04	2000	Tempora/Quad6-0r.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+16	04	2000	Tempora/Quad6-0r.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+17	04	2000	Tempora/Quad6-1.txt	Antiphonas horasFeria	1			
+18	04	2000	Tempora/Quad6-2.txt	Antiphonas horasFeria	2			
+19	04	2000	Tempora/Quad6-3.txt	Antiphonas horasFeria	3			
+20	04	2000	Tempora/Quad6-4r.txt	Psalmi minores DominicaAntiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio9 lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	4			
+21	04	2000	Tempora/Quad6-5r.txt	DuplexPsalmi minores DominicaLaudes 2Antiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio9 Lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	5			
+22	04	2000	Tempora/Quad6-6r.txt	Psalmi minores DominicaAntiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio(rubrica 1955 aut rubrica 196)9 lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	6			
+23	04	2000	Tempora/Pasc0-0.txt	1 nocturn;Omit Hymnus Preces Suffragium Commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi DominicaPrima=53	0			
+24	04	2000	Tempora/Pasc0-1.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium Commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;no prima vespera	1			
+25	04	2000	Tempora/Pasc0-2.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;no commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	2			
+26	04	2000	Tempora/Pasc0-3.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	3			
+27	04	2000	Tempora/Pasc0-4.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	4			
+28	04	2000	Tempora/Pasc0-5.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	5			
+29	04	2000	Tempora/Pasc1-0.txt	9 LectionesDuplexUna Antiphona	6			
+30	04	2000	Tempora/Pasc1-0.txt	9 LectionesDuplexUna Antiphona	0	Sancti/05-01r.txt		Sancti/05-01r.txt
+01	05	2000	Sancti/05-01r.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	1			
+02	05	2000	Sancti/05-02.txt	vide C4a;9 lectiones	2			
+03	05	2000	Tempora/Pasc1-3.txt	Oratio DominicaUna AntiphonaFeria Te Deum	3			
+04	05	2000	Sancti/05-04.txt	vide C7a;9 lectiones	4			
+07	05	2000	Tempora/Pasc2-0.txt	9 LectionesUna Antiphona	0			
+08	05	2000	Tempora/Pasc2-1.txt	Oratio DominicaUna AntiphonaFeria Te Deum	1			
+09	05	2000	Sancti/05-09.txt	vide C4a;9 lectiones	2			
+10	05	2000	Sancti/05-10.txt	vide C4;mtv9 lectiones	3			
+11	05	2000	Sancti/05-11r.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasStJamesRule=Jas	4			
+12	05	2000	Sancti/05-12.txt	vide C3a-1;9 lectiones	5			
+13	05	2000	Tempora/Pasc3-0r.txt	9 LectionesDuplexUna Antiphona	6			
+14	05	2000	Tempora/Pasc3-0r.txt	9 LectionesDuplexUna Antiphona	0			
+15	05	2000	Sancti/05-15.txt	vide C5;mtv9 lectiones	1			
+16	05	2000	Sancti/05-16.txt	vide C4;9 lectiones	2			
+17	05	2000	Sancti/05-17.txt	vide C5;9 lectiones	3			
+18	05	2000	Sancti/05-18.txt	vide C2a;9 lectiones	4			
+19	05	2000	Sancti/05-19.txt	vide C4b;9 lectiones	5	Sancti/05-19o.txt		Sancti/05-19o.txt
+20	05	2000	Tempora/Pasc4-0.txt	9 LectionesUna AntiphonaStJamesRule=Jas	6			
+21	05	2000	Tempora/Pasc4-0.txt	9 LectionesUna AntiphonaStJamesRule=Jas	0			
+22	05	2000	Tempora/Pasc4-1.txt	Oratio DominicaUna AntiphonaFeria Te Deum	1			
+23	05	2000	Tempora/Pasc4-2.txt	Oratio DominicaUna AntiphonaFeria Te Deum	2			
+24	05	2000	Tempora/Pasc4-3.txt	Oratio DominicaUna AntiphonaFeria Te Deum	3			
+25	05	2000	Sancti/05-25.txt	vide C4b;9 lectiones	4			
+26	05	2000	Sancti/05-26.txt	vide C5;9 lectiones	5			
+27	05	2000	Tempora/Pasc5-0.txt	9 LectionesUna Antiphona	6			
+28	05	2000	Tempora/Pasc5-0.txt	9 LectionesUna Antiphona	0			
+29	05	2000	Sancti/05-29.txt	vide C6a;9 lectiones	1			
+30	05	2000	Tempora/Pasc5-2.txt	Oratio DominicaUna AntiphonaFeria Te DeumLaudes Litania	2			
+31	05	2000	Tempora/Pasc5-4.txt	Psalmi DominicaAntiphonas horasDuplex9 LectionesDoxology=AscPsalm5 vespera=116No Commemoratio	3			
+01	06	2000	Tempora/Pasc5-4.txt	Psalmi DominicaAntiphonas horasDuplex9 LectionesDoxology=AscPsalm5 vespera=116No Commemoratio	4			
+02	06	2000	Tempora/Pasc5-5.txt	ex Tempora/Pasc5-4;9 LectionesDoxology=AscFeria Te Deum	5			
+03	06	2000	Tempora/Pasc6-0.txt	ex Tempora/Pasc5-4; Doxology=AscStJamesRule=1 Joannes	6			
+04	06	2000	Tempora/Pasc6-0.txt	ex Tempora/Pasc5-4; Doxology=AscStJamesRule=1 Joannes	0			
+05	06	2000	Sancti/06-05.txt	vide C2;9 lectiones	1			
+06	06	2000	Sancti/06-06.txt	vide C4;9 lectiones	2			
+07	06	2000	Tempora/Pasc6-3.txt	ex Tempora/Pasc5-4;9 LectionesDoxology=AscFeria Te Deum	3			
+08	06	2000	Tempora/Pasc6-4r.txt	Feria Te DeumDoxology=Asc	4			
+09	06	2000	Tempora/Pasc6-5.txt	ex Tempora/Pasc5-4;9 LectionesDoxology=AscFeria Te DeumNo suffragium	5			
+10	06	2000	Tempora/Pasc7-0.txt	1 NocturnPsalmi Dominica;Antiphonas horasPrima=53	6			
+11	06	2000	Tempora/Pasc7-0.txt	1 NocturnPsalmi Dominica;Antiphonas horasPrima=53	0			
+12	06	2000	Tempora/Pasc7-1.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasNo commemorationno prima vespera	1			
+13	06	2000	Tempora/Pasc7-2.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasNo commemoration	2			
+14	06	2000	Tempora/Pasc7-3.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	3			
+15	06	2000	Tempora/Pasc7-4.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	4			
+16	06	2000	Tempora/Pasc7-5.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	5			
+17	06	2000	Tempora/Pent01-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum AthanasiumNo CommemorationNo suffragiumPsalm5 Vespera=116Psalm5 Vespera3=113Prima=53	6			
+18	06	2000	Tempora/Pent01-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum AthanasiumNo CommemorationNo suffragiumPsalm5 Vespera=116Psalm5 Vespera3=113Prima=53	0			
+19	06	2000	Sancti/06-19.txt	vide C6a;9 lectiones	1	Sancti/06-19o.txt		Sancti/06-19o.txt
+20	06	2000	Tempora/Pent01-2.txt		2			
+21	06	2000	Tempora/Pent01-4.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=CorpNo Commemoratio	3			
+22	06	2000	Tempora/Pent01-4.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=CorpNo Commemoratio	4			
+23	06	2000	Sancti/06-24.txt	Proper;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116	5			
+24	06	2000	Sancti/06-24.txt	Proper;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116	6	Tempora/Pent02-0r.txt		Tempora/Pent02-0r.txt
+25	06	2000	Tempora/Pent02-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=Corp	0			
+26	06	2000	Sancti/06-26.txt	vide C3;9 lectionesscriptura1960Psalmi Dominica (rubrica cisterciensis)	1			
+27	06	2000	Tempora/Pent02-2.txt	ex Tempora/Pent01-4;9 lectionesDoxology=Corp	2			
+28	06	2000	Sancti/06-29.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasnor commemoratioPsalm5 Vespera=116Psalm5 Vespera3=138	3			
+29	06	2000	Sancti/06-29.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasnor commemoratioPsalm5 Vespera=116Psalm5 Vespera3=138	4	Tempora/Pent02-5.txt		Tempora/Pent02-5.txt
+30	06	2000	Tempora/Pent02-5.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=HeartPrima=53Festum Domini	5			
+01	07	2000	Sancti/07-01.txt	proprium9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=147Festum Domini	6			
+02	07	2000	Tempora/Pent03-0r.txt	Psalmi DominicaAntiphonas horas	0			
+03	07	2000	Sancti/07-03r.txt	vide C2;9 lectiones	1			
+04	07	2000	Tempora/Pent03-2Feria.txt	Oratio Dominica	2			
+05	07	2000	Sancti/07-05.txt	vide C5;9 lectiones	3			
+06	07	2000	Tempora/Pent03-4Feria.txt	Oratio Dominica	4			
+07	07	2000	Sancti/07-07.txt	vide C4-1;9 lectiones	5			
+08	07	2000	Tempora/Pent04-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+09	07	2000	Tempora/Pent04-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+10	07	2000	Sancti/07-10.txt	vide C3;9 lectionesQuorum Festum	1			
+11	07	2000	Tempora/Pent04-2.txt	Oratio Dominica	2			
+12	07	2000	Sancti/07-12.txt	vide C5b;9 lectiones	3	Sancti/07-12o.txt		Sancti/07-12o.txt
+13	07	2000	Tempora/Pent04-4.txt	Oratio Dominica	4			
+14	07	2000	Sancti/07-14.txt	vide C4a;mtv9 lectiones	5			
+15	07	2000	Tempora/Pent05-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+16	07	2000	Tempora/Pent05-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+17	07	2000	Tempora/Pent05-1.txt	Oratio Dominica	1			
+18	07	2000	Sancti/07-18.txt	vide C5;mtv9 lectiones;	2	Sancti/07-18o.txt		Sancti/07-18o.txt
+19	07	2000	Sancti/07-19.txt	vide C5-1;mtv9 lectiones;	3			
+20	07	2000	Sancti/07-20.txt	vide C5;mtv9 lectiones;m.t.v.	4	Sancti/07-20o.txt		Sancti/07-20o.txt
+21	07	2000	Sancti/07-21r.txt	vide C5a;	5	Sancti/07-21.txt		Sancti/07-21.txt
+22	07	2000	Tempora/Pent06-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+23	07	2000	Tempora/Pent06-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+24	07	2000	Tempora/Pent06-1.txt	Oratio Dominica	1			
+25	07	2000	Sancti/07-25.txt	ex C1;9 lectiones;Psalmi DominicaAntiphonas horas	2	Sancti/07-25cc.txt		Sancti/07-25cc.txt
+26	07	2000	Sancti/07-26.txt	ex C7a;9 lectiones;	3			
+27	07	2000	Tempora/Pent06-4.txt	Oratio Dominica	4			
+28	07	2000	Sancti/07-28.txt	vide C3;9 lectiones;	5			
+29	07	2000	Tempora/Pent07-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+30	07	2000	Tempora/Pent07-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+31	07	2000	Sancti/07-31.txt	vide C5;9 lectiones;	1			
+01	08	2000	Tempora/Pent07-2.txt	Oratio Dominica	2			
+02	08	2000	Sancti/08-02.txt	vide C4a;mtv9 lectiones	3	Sancti/08-02o.txt		Sancti/08-02o.txt
+03	08	2000	Tempora/Pent07-4.txt	Oratio Dominica	4			
+04	08	2000	Sancti/08-04.txt	vide C5;mtv9 lectionesPsalmi Dominica	5			
+05	08	2000	Sancti/08-06.txt	properFestum Domini9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Doxology=Epi	6			
+06	08	2000	Sancti/08-06.txt	properFestum Domini9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Doxology=Epi	0			
+07	08	2000	Sancti/08-07.txt	vide C5;9 lectiones	1	Sancti/08-07o.txt		Sancti/08-07o.txt
+08	08	2000	Sancti/08-09.txt	vide C5;9 lectiones	2	Sancti/08-08.txt		Sancti/08-08.txt
+09	08	2000	Sancti/08-09t.txt	Responsory FeriaPreces ferialesVersum Feriano Te DeumLaudes 2	3	Sancti/08-09cc.txt		Sancti/08-09cc.txt
+10	08	2000	Sancti/08-10.txt	ex C2a9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	4			
+11	08	2000	Tempora/Pent08-5.txt	Oratio Dominica	5			
+12	08	2000	Tempora/Pent09-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+13	08	2000	Tempora/Pent09-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+14	08	2000	Sancti/08-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas HorasDoxology=Nat	1			
+15	08	2000	Sancti/08-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas HorasDoxology=Nat	2			
+16	08	2000	Sancti/08-16.txt	ex C5;mtv9 lectiones	3			
+17	08	2000	Sancti/08-17.txt	vide C5;mtv9 lectiones	4			
+18	08	2000	Tempora/Pent09-5.txt	Oratio Dominica	5			
+19	08	2000	Tempora/Pent10-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+20	08	2000	Tempora/Pent10-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+21	08	2000	Sancti/08-21.txt	vide C7a;9 lectiones	1			
+22	08	2000	Sancti/08-22.txt	ex C11;9 lectionesDoxology=Nat	2	Sancti/08-22cc.txt		Sancti/08-22cc.txt
+23	08	2000	Sancti/08-23.txt	vide C5-1;mtv9 lectiones	3			
+24	08	2000	Sancti/08-24.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horas	4			
+25	08	2000	Sancti/08-25.txt	vide C5;9 lectiones	5			
+26	08	2000	Tempora/Pent11-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+27	08	2000	Tempora/Pent11-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+28	08	2000	Sancti/08-28.txt	vide C4a;9 lectiones	1	Sancti/08-28cc.txt		Sancti/08-28cc.txt
+29	08	2000	Sancti/08-29.txt	ex C2a;9 lectionesPsalmi DominicaAntiphonas HorasPsalm5 Vespera=116Psalm5 Vespera3=115scriptura1960	2	Sancti/08-29cc.txt		Sancti/08-29cc.txt
+30	08	2000	Sancti/08-30.txt	vide C6a;9 lectiones	3	Sancti/08-30o.txt		Sancti/08-30o.txt
+31	08	2000	Sancti/08-31.txt	vide C5;mtv9 lectiones	4			
+01	09	2000	Tempora/Pent11-5.txt	Oratio Dominica	5	Sancti/09-01cc.txt		Sancti/09-01cc.txt
+02	09	2000	Sancti/09-03.txt	ex C4;9 lectiones;Antiphonas horas	6			
+03	09	2000	Sancti/09-03.txt	ex C4;9 lectiones;Antiphonas horas	0	Tempora/Pent12-0.txt		Tempora/Pent12-0.txt
+04	09	2000	Tempora/Pent12-1.txt	Oratio Dominica	1			
+05	09	2000	Sancti/09-05.txt	vide C4;mtv9 lectiones;	2			
+06	09	2000	Tempora/Pent12-3.txt	Oratio Dominica	3			
+07	09	2000	Tempora/Pent12-4.txt	Oratio Dominica	4			
+08	09	2000	Sancti/09-08.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	5	Sancti/09-08cc.txt		Sancti/09-08cc.txt
+09	09	2000	Tempora/Pent13-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+10	09	2000	Tempora/Pent13-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+11	09	2000	Tempora/Pent13-1.txt	Oratio Dominica	1			
+12	09	2000	Sancti/09-12.txt	vide C11;9 lectionesIpsa Virgo VirginumPsalmi DominicaAntiphonas horasDoxology=NatBMV	2			
+13	09	2000	Tempora/Pent13-3.txt	Oratio Dominica	3			
+14	09	2000	Sancti/09-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horas	4	Sancti/09-14.txt		Sancti/09-14.txt
+15	09	2000	Sancti/09-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horas	5	Sancti/09-15cc.txt		Sancti/09-15cc.txt
+16	09	2000	Tempora/Pent14-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+17	09	2000	Tempora/Pent14-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+18	09	2000	Sancti/09-18.txt	vide C5;9 lectionesscriptura1960	1			
+19	09	2000	Sancti/09-19.txt	vide C3a-1;9 lectionesQuorum Festum	2			
+20	09	2000	Tempora/Pent14-3.txt	Preces Feriales	3			
+21	09	2000	Sancti/09-21.txt	ex C1a;9 lectionesPsalmi DominicaAntiphonas horas	4			
+22	09	2000	Tempora/Pent14-5.txt	Preces feriales	5			
+23	09	2000	Tempora/Pent15-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+24	09	2000	Tempora/Pent15-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+25	09	2000	Tempora/Pent15-1.txt	Oratio Dominica	1			
+26	09	2000	Tempora/Pent15-2.txt	Oratio Dominica	2			
+27	09	2000	Sancti/09-27.txt	vide C3a;9 lectionesQuorum Festum	3			
+28	09	2000	Sancti/09-29.txt	ex Sancti/05-089 lectionesPsalm5 Vespera=116Psalm5 Vespera3=137Quorum FestumContract8	4			
+29	09	2000	Sancti/09-29.txt	ex Sancti/05-089 lectionesPsalm5 Vespera=116Psalm5 Vespera3=137Quorum FestumContract8	5			
+30	09	2000	Tempora/Pent16-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+01	10	2000	Tempora/Pent16-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+02	10	2000	Sancti/10-02.txt	vide C4;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=137Horas1960 feria	1			
+03	10	2000	Sancti/10-03.txt	vide C6a;9 lectiones	2			
+04	10	2000	Sancti/10-04.txt	vide C5;9 lectiones	3			
+05	10	2000	Tempora/Pent16-4.txt	Oratio Dominica	4			
+06	10	2000	Sancti/10-06.txt	vide C5;9 lectiones	5			
+07	10	2000	Sancti/10-07.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	6	Tempora/Pent17-0.txt		Tempora/Pent17-0.txt
+08	10	2000	Tempora/Pent17-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+09	10	2000	Sancti/10-09.txt	vide C5;9 lectiones	1	Sancti/10-09t.txt		Sancti/10-09t.txt
+10	10	2000	Sancti/10-10.txt	vide C5;mtv9 lectiones	2			
+11	10	2000	Sancti/10-11.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	3			
+12	10	2000	Tempora/Pent17-4.txt	Oratio Dominica	4			
+13	10	2000	Sancti/10-13.txt	vide C5;mtv9 lectiones	5			
+14	10	2000	Tempora/Pent18-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+15	10	2000	Tempora/Pent18-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+16	10	2000	Sancti/10-16.txt	vide C7a9 lectiones	1			
+17	10	2000	Sancti/10-17.txt	vide C6a9 lectiones	2			
+18	10	2000	Sancti/10-18.txt	ex C1a;9 lectionesPsalmi DominicaAntiphonas horas	3			
+19	10	2000	Sancti/10-19.txt	vide C5-1;mtv9 lectiones	4			
+20	10	2000	Sancti/10-20.txt	vide C5;9 lectiones	5			
+21	10	2000	Tempora/Pent19-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+22	10	2000	Tempora/Pent19-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+23	10	2000	Sancti/10-23r.txt	vide C4-1;9 lectiones	1			
+24	10	2000	Sancti/10-24.txt	ex Sancti/05-089 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=137Horas1960 Feria	2			
+25	10	2000	Tempora/Pent19-3.txt	Oratio Dominica	3			
+26	10	2000	Tempora/Pent19-4.txt	Oratio Dominica	4			
+27	10	2000	Tempora/Pent19-5.txt	Oratio Dominica	5			
+28	10	2000	Sancti/10-DUr.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Festum Domini	6			
+29	10	2000	Sancti/10-DUr.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Festum Domini	0			
+30	10	2000	Tempora/Pent20-1.txt	Oratio Dominica	1			
+31	10	2000	Sancti/11-01.txt	vide C3;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	2			
+01	11	2000	Sancti/11-01.txt	vide C3;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	3			
+02	11	2000	Sancti/11-02.txt	ex C9Psalmi DominicaAntiphonas horasSpecial ConclusioCapitulum Versum 2 ad Laudes et VesperasOmit Incipit Hymnus Capitulum Lectio Preces Commemoratio SuffragiumLimit Benedictiones OratioRequiem gloria9 lectionesResponsory9no Te DeumNo prima Vespera	4			
+03	11	2000	Tempora/Pent20-5.txt	Oratio Dominica	5			
+04	11	2000	Tempora/Pent21-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+05	11	2000	Tempora/Pent21-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+06	11	2000	Tempora/Pent21-1.txt	Oratio Dominica	1			
+07	11	2000	Tempora/Pent21-2.txt	Oratio Dominica	2			
+08	11	2000	Tempora/Pent21-3.txt	Oratio Dominica	3			
+09	11	2000	Sancti/11-09.txt	ex C8;Domini9 lectionesFestum Domini	4	Sancti/11-09cc.txt		Sancti/11-09cc.txt
+10	11	2000	Sancti/11-10.txt	vide C5;9 lectiones	5	Sancti/11-10o.txt		Sancti/11-10o.txt
+11	11	2000	Tempora/Pent22-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+12	11	2000	Tempora/Pent22-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+13	11	2000	Sancti/11-13.txt	vide C5-1;mtv9 lectiones	1			
+14	11	2000	Sancti/11-14.txt	vide C2;9 lectiones	2			
+15	11	2000	Sancti/11-15.txt	vide C4a;9 lectiones	3			
+16	11	2000	Sancti/11-16.txt	vide C6a;9 lectiones	4			
+17	11	2000	Sancti/11-17.txt	vide C4;9 lectiones	5			
+18	11	2000	Tempora/Pent23-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+19	11	2000	Tempora/Pent23-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+20	11	2000	Sancti/11-20.txt	vide C5-1;mtv9 lectiones	1			
+21	11	2000	Sancti/11-21.txt		2			
+22	11	2000	Sancti/11-22.txt	vide C6;9 lectionesin 1 Nocturno Lectiones ex Commune 1 loco	3			
+23	11	2000	Sancti/11-23.txt	vide C2b;9 lectiones	4	Sancti/11-23cc.txt		Sancti/11-23cc.txt
+24	11	2000	Sancti/11-24.txt	vide C5a;mtv9 lectiones	5	Sancti/11-24o.txt		Sancti/11-24o.txt
+25	11	2000	Tempora/Pent24-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+26	11	2000	Tempora/Pent24-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+27	11	2000	Tempora/Pent24-1.txt	Oratio Dominica	1			
+28	11	2000	Tempora/Pent24-2.txt	Oratio Dominica	2			
+29	11	2000	Tempora/Pent24-3.txt	Oratio Dominica	3			
+30	11	2000	Sancti/11-30.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=138	4			
+01	12	2000	Tempora/Pent24-5.txt	Oratio Dominica	5			
+02	12	2000	Tempora/Adv1-0.txt	9 lectionesAntiphonas horas	6			
+03	12	2000	Tempora/Adv1-0.txt	9 lectionesAntiphonas horas	0			
+04	12	2000	Sancti/12-04.txt	vide C4a;mtv9 lectiones;	1	Tempora/Adv1-1.txt		Tempora/Adv1-1.txt
+05	12	2000	Tempora/Adv1-2.txt	Oratio Dominica	2			
+06	12	2000	Sancti/12-06.txt	vide C4;9 lectiones;	3	Tempora/Adv1-3.txt		Tempora/Adv1-3.txt
+07	12	2000	Sancti/12-08.txt	ex C11;Psalmi Dominica9 lectiones;Psalmi DominicaAntiphonas horasDoxology=Nat	4	Tempora/Adv1-4.txt		Tempora/Adv1-4.txt
+08	12	2000	Sancti/12-08.txt	ex C11;Psalmi Dominica9 lectiones;Psalmi DominicaAntiphonas horasDoxology=Nat	5	Tempora/Adv1-5.txt		Tempora/Adv1-5.txt
+09	12	2000	Tempora/Adv2-0.txt	9 lectionesAntiphonas horas	6			
+10	12	2000	Tempora/Adv2-0.txt	9 lectionesAntiphonas horas	0			
+11	12	2000	Sancti/12-11.txt	vide C4b;9 lectiones;Doxology=NatOmit Preces	1	Tempora/Adv2-1.txt		Tempora/Adv2-1.txt
+12	12	2000	Tempora/Adv2-2.txt	Oratio Dominica	2			
+13	12	2000	Sancti/12-13r.txt	vide C6;9 lectiones;Doxology=NatCommemoratio3in 3 Nocturno Lectiones ex Commune in 2 loco;	3	Tempora/Adv2-3.txt		Tempora/Adv2-3.txt
+14	12	2000	Tempora/Adv2-4.txt	Oratio Dominica	4			
+15	12	2000	Tempora/Adv2-5.txt	Oratio Dominica	5			
+16	12	2000	Tempora/Adv3-0.txt	9 lectionesAntiphonas horas	6	Tempora/Adv2-6.txt		Tempora/Adv2-6.txt
+17	12	2000	Tempora/Adv3-0.txt	9 lectionesAntiphonas horas	0			
+18	12	2000	Tempora/Adv3-1.txt	Oratio Dominica	1			
+19	12	2000	Tempora/Adv3-2.txt	Oratio Dominica	2			
+20	12	2000	Tempora/Adv3-3.txt	Preces Feriales	3			
+21	12	2000	Sancti/12-21.txt	ex C1;9 lectiones;Psalmi DominicaAntiphonas horas	4	Tempora/Adv3-4.txt		Tempora/Adv3-4.txt
+22	12	2000	Tempora/Adv3-5.txt	Preces Feriales	5			
+23	12	2000	Tempora/Adv4-0.txt	9 lectionesAntiphonas horas	6			
+24	12	2000	Sancti/12-25.txt	9 lectionesPsalmi DominicaAntiphonas HorasDoxology=NatNo commemoratio	0			
+25	12	2000	Sancti/12-25.txt	9 lectionesPsalmi DominicaAntiphonas HorasDoxology=NatNo commemoratio	1			
+26	12	2000	Sancti/12-26.txt	ex C2a;Psalmi DominicaAntiphonas horas9 lectionesno Psalm5	2	Tempora/Nat26.txt		Tempora/Nat26.txt
+27	12	2000	Sancti/12-27.txt	ex C1;Psalmi DominicaAntiphonas horas9 lectiones	3	Tempora/Nat27.txt		Tempora/Nat27.txt
+28	12	2000	Sancti/12-28r.txt	ex C3;Ant Matutinum 11 specialPsalmi dominicaAntiphonas Horas9 lectionesno Psalm5	4	Tempora/Nat28.txt		Tempora/Nat28.txt
+29	12	2000	Tempora/Nat29.txt	ex Sancti/12-25;9 lectiones	5			
+30	12	2000	Tempora/Nat1-0.txt	9 lectionesex Sancti/12-25 Psalmi DominicaLectio1 OctNat	6			
+31	12	2000	Sancti/01-01.txt	ex Sancti/12-25;Psalmi DominicaAntiphonas Horas9 lectiones 1960no commemoratioLectio1 TempNat	0			
+01	01	2020	Sancti/01-01.txt	ex Sancti/12-25;Psalmi DominicaAntiphonas Horas9 lectiones 1960no commemoratioLectio1 TempNat	3			
+02	01	2020	Tempora/Nat02.txt	vide Sancti/01-01Feria Te Deum	4			
+03	01	2020	Tempora/Nat03.txt	vide Sancti/01-01Feria Te Deum	5			
+04	01	2020	Tempora/Nat2-0.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=115Doxology=NatFestum Domini	6			
+05	01	2020	Sancti/01-06.txt	Psalmi DominicaAntiphonas horasOmit ad Matutinum Incipit Invitatorium HymnusDoxology=Epi9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=113Festum Domini	0			
+06	01	2020	Sancti/01-06.txt	Psalmi DominicaAntiphonas horasOmit ad Matutinum Incipit Invitatorium HymnusDoxology=Epi9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=113Festum Domini	1			
+07	01	2020	Sancti/01-07.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumNo prima VesperaInfra octavam Epiphaniæ Domini	2			
+08	01	2020	Sancti/01-08.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	3			
+09	01	2020	Sancti/01-09.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	4			
+10	01	2020	Sancti/01-10.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	5			
+11	01	2020	Tempora/Epi1-0.txt	9 lectionesPsalmi DominicaAntiphonas horasNo Sunday CommemoratioFestum Domini	6			
+12	01	2020	Tempora/Epi1-0.txt	9 lectionesPsalmi DominicaAntiphonas horasNo Sunday CommemoratioFestum Domini	0			
+13	01	2020	Sancti/01-13.txt	ex Sancti/01-06;Lectio1 temporaDoxology=Epi9 lectionesComkey=20no commemoratioFestum Domini	1			
+14	01	2020	Sancti/01-14.txt	vide C4a;mtv9 lectiones	2	Sancti/01-14cc.txt		Sancti/01-14cc.txt
+15	01	2020	Sancti/01-15.txt	vide C5;mtv9 lectiones	3	Sancti/01-15cc.txt		Sancti/01-15cc.txt
+16	01	2020	Sancti/01-16.txt	vide C2b;9 lectiones	4			
+17	01	2020	Sancti/01-17.txt	vide C5b;9 lectiones	5			
+18	01	2020	Sancti/01-19.txt	ex C4;9 lectiones;Antiphonas horas	6			
+19	01	2020	Sancti/01-19.txt	ex C4;9 lectiones;Antiphonas horas	0	Tempora/Epi2-0.txt		Tempora/Epi2-0.txt
+20	01	2020	Sancti/01-20.txt	vide C3;9 lectiones	1			
+21	01	2020	Sancti/01-21.txt	vide C6-1;9 lectionesAnt Vespera3=147in 1 Nocturno Lectiones ex Commune in 2 loco	2			
+22	01	2020	Sancti/01-22.txt	vide C3;9 lectiones	3			
+23	01	2020	Sancti/01-23.txt	vide C5;mtv9 lectiones	4	Sancti/01-23o.txt		Sancti/01-23o.txt
+24	01	2020	Sancti/01-24.txt	vide C2;9 lectiones	5			
+25	01	2020	Tempora/Epi3-0.txt	9 lectionesSymbolum Athanasium	6			
+26	01	2020	Tempora/Epi3-0.txt	9 lectionesSymbolum Athanasium	0			
+27	01	2020	Sancti/01-27.txt	vide C4a;mtv9 lectiones	1			
+28	01	2020	Sancti/01-28.txt	vide C5-1;mtv9 lectiones	2	Sancti/01-28t.txt		Sancti/01-28t.txt
+29	01	2020	Sancti/01-29.txt	vide C4a;mtv9 lectiones	3			
+30	01	2020	Sancti/01-30.txt	vide C6;9 lectiones	4			
+31	01	2020	Sancti/01-31.txt	vide C5;9 lectiones	5			
+01	02	2020	Sancti/02-02.txt	ex C11;9 lectionesDoxology=NatFestum Domini	6			
+02	02	2020	Sancti/02-02.txt	ex C11;9 lectionesDoxology=NatFestum Domini	0			
+03	02	2020	Tempora/Epi4-1.txt	Oratio Dominica	1			
+04	02	2020	Sancti/02-04.txt	vide C4;mtv9 lectiones	2			
+05	02	2020	Sancti/02-05.txt	vide C6;9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=147in 1 Nocturno Lectiones ex Commune in 2 loco;in 3 Nocturno Lectiones ex Commune in 3 loco;	3			
+06	02	2020	Sancti/02-06.txt	vide C4;mtv9 lectiones	4	Sancti/02-06o.txt		Sancti/02-06o.txt
+07	02	2020	Sancti/02-07.txt	vide C5;mtv9 lectiones	5			
+08	02	2020	Tempora/Quadp1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+09	02	2020	Tempora/Quadp1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+10	02	2020	Sancti/02-10.txt	vide C6a;9 lectiones	1			
+11	02	2020	Sancti/02-11.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	2			
+12	02	2020	Sancti/02-12.txt	vide C5;;9 lectiones	3			
+13	02	2020	Tempora/Quadp1-4.txt	Oratio Dominica	4			
+14	02	2020	Tempora/Quadp1-5.txt	Oratio Dominica	5			
+15	02	2020	Tempora/Quadp2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+16	02	2020	Tempora/Quadp2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+17	02	2020	Tempora/Quadp2-1.txt	Oratio Dominica	1			
+18	02	2020	Tempora/Quadp2-2.txt	Oratio Dominica	2			
+19	02	2020	Tempora/Quadp2-3.txt	Oratio Dominica	3			
+20	02	2020	Tempora/Quadp2-4.txt	Oratio Dominica	4			
+21	02	2020	Tempora/Quadp2-5.txt	Oratio Dominica	5			
+22	02	2020	Sancti/02-22.txt	ex C4;Psalmi DominicaAntiphonas horas9 lectionesCommemoratio3Sub unica conclPsalm5 Vespera=116Psalm5 Vespera3=131	6	Tempora/Quadp3-0.txt		Tempora/Quadp3-0.txt
+23	02	2020	Tempora/Quadp3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+24	02	2020	Tempora/Quadp3-1.txt	Oratio Dominica	1			
+25	02	2020	Sancti/02-24.txt	ex C1;Antiphonas horasPsalmi Dominica9 lectiones	2			
+26	02	2020	Tempora/Quadp3-3.txt	Preces Feriales	3			
+27	02	2020	Tempora/Quadp3-4.txt	Preces Feriales	4			
+28	02	2020	Tempora/Quadp3-5.txt	Preces Feriales	5			
+29	02	2020	Tempora/Quad1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+01	03	2020	Tempora/Quad1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+02	03	2020	Tempora/Quad1-1.txt		1			
+03	03	2020	Tempora/Quad1-2.txt		2			
+04	03	2020	Tempora/Quad1-3.txt		3			
+05	03	2020	Tempora/Quad1-4.txt		4			
+06	03	2020	Tempora/Quad1-5.txt		5			
+07	03	2020	Tempora/Quad2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+08	03	2020	Tempora/Quad2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+09	03	2020	Tempora/Quad2-1.txt		1			
+10	03	2020	Tempora/Quad2-2.txt		2			
+11	03	2020	Tempora/Quad2-3.txt		3			
+12	03	2020	Tempora/Quad2-4.txt		4			
+13	03	2020	Tempora/Quad2-5.txt		5			
+14	03	2020	Tempora/Quad3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+15	03	2020	Tempora/Quad3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+16	03	2020	Tempora/Quad3-1.txt		1			
+17	03	2020	Tempora/Quad3-2.txt		2			
+18	03	2020	Sancti/03-19.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	3	Tempora/Quad3-3.txt		Tempora/Quad3-3.txt
+19	03	2020	Sancti/03-19.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	4	Tempora/Quad3-4.txt		Tempora/Quad3-4.txt
+20	03	2020	Tempora/Quad3-5.txt		5			
+21	03	2020	Tempora/Quad4-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+22	03	2020	Tempora/Quad4-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+23	03	2020	Tempora/Quad4-1.txt		1			
+24	03	2020	Sancti/03-25.txt	ex C11;Psalmi DominicaAntiphonas horasDoxology=Nat9 lectiones;Ant Matutinum 12 special	2	Tempora/Quad4-2.txt		Tempora/Quad4-2.txt
+25	03	2020	Sancti/03-25.txt	ex C11;Psalmi DominicaAntiphonas horasDoxology=Nat9 lectiones;Ant Matutinum 12 special	3	Tempora/Quad4-3.txt		Tempora/Quad4-3.txt
+26	03	2020	Tempora/Quad4-4.txt		4			
+27	03	2020	Tempora/Quad4-5.txt		5			
+28	03	2020	Tempora/Quad5-0.txt	9 lectiones	6			
+29	03	2020	Tempora/Quad5-0.txt	9 lectiones	0			
+30	03	2020	Tempora/Quad5-1.txt		1			
+31	03	2020	Tempora/Quad5-2.txt		2			
+01	04	2020	Tempora/Quad5-3.txt		3			
+02	04	2020	Tempora/Quad5-5.txt	Psalmi DominicaAntiphonas horas9 lectiones 19609 lectionesGloria responsory	4			
+03	04	2020	Tempora/Quad5-5.txt	Psalmi DominicaAntiphonas horas9 lectiones 19609 lectionesGloria responsory	5			
+04	04	2020	Tempora/Quad6-0r.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+05	04	2020	Tempora/Quad6-0r.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+06	04	2020	Tempora/Quad6-1.txt	Antiphonas horasFeria	1			
+07	04	2020	Tempora/Quad6-2.txt	Antiphonas horasFeria	2			
+08	04	2020	Tempora/Quad6-3.txt	Antiphonas horasFeria	3			
+09	04	2020	Tempora/Quad6-4r.txt	Psalmi minores DominicaAntiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio9 lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	4			
+10	04	2020	Tempora/Quad6-5r.txt	DuplexPsalmi minores DominicaLaudes 2Antiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio9 Lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	5			
+11	04	2020	Tempora/Quad6-6r.txt	Psalmi minores DominicaAntiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio(rubrica 1955 aut rubrica 196)9 lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	6			
+12	04	2020	Tempora/Pasc0-0.txt	1 nocturn;Omit Hymnus Preces Suffragium Commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi DominicaPrima=53	0			
+13	04	2020	Tempora/Pasc0-1.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium Commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;no prima vespera	1			
+14	04	2020	Tempora/Pasc0-2.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;no commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	2			
+15	04	2020	Tempora/Pasc0-3.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	3			
+16	04	2020	Tempora/Pasc0-4.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	4			
+17	04	2020	Tempora/Pasc0-5.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	5			
+18	04	2020	Tempora/Pasc1-0.txt	9 LectionesDuplexUna Antiphona	6			
+19	04	2020	Tempora/Pasc1-0.txt	9 LectionesDuplexUna Antiphona	0			
+20	04	2020	Tempora/Pasc1-1.txt	Oratio DominicaUna AntiphonaFeria Te Deum	1			
+21	04	2020	Sancti/04-21.txt	vide C4a;9 lectiones	2			
+22	04	2020	Sancti/04-22.txt	vide C3b;9 lectiones	3			
+23	04	2020	Tempora/Pasc1-4.txt	Oratio DominicaUna AntiphonaFeria Te Deum	4			
+24	04	2020	Sancti/04-24.txt	vide C2a;9 lectiones	5			
+25	04	2020	Sancti/04-25.txt	ex C1a;9 lectionesLaudes LitaniaPsalmi DominicaAntiphonas horasPsalm5 Vespera=138	6	Tempora/Pasc2-0.txt		Tempora/Pasc2-0.txt
+26	04	2020	Tempora/Pasc2-0.txt	9 LectionesUna Antiphona	0			
+27	04	2020	Sancti/04-27.txt	vide C5a;mtv9 lectiones;	1			
+28	04	2020	Sancti/04-28.txt	vide C5;mtv9 lectiones	2			
+29	04	2020	Sancti/04-29.txt	vide C2a-1;9 lectiones	3			
+30	04	2020	Sancti/05-01r.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	4			
+01	05	2020	Sancti/05-01r.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	5			
+02	05	2020	Tempora/Pasc3-0r.txt	9 LectionesDuplexUna Antiphona	6			
+03	05	2020	Tempora/Pasc3-0r.txt	9 LectionesDuplexUna Antiphona	0			
+04	05	2020	Sancti/05-04.txt	vide C7a;9 lectiones	1			
+07	05	2020	Sancti/05-07.txt	vide C2-1;9 lectiones	4			
+08	05	2020	Tempora/Pasc3-5.txt	Una AntiphonaFeria Te Deum	5			
+09	05	2020	Tempora/Pasc4-0.txt	9 LectionesUna AntiphonaStJamesRule=Jas	6			
+10	05	2020	Tempora/Pasc4-0.txt	9 LectionesUna AntiphonaStJamesRule=Jas	0			
+11	05	2020	Sancti/05-11r.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasStJamesRule=Jas	1			
+12	05	2020	Sancti/05-12.txt	vide C3a-1;9 lectiones	2			
+13	05	2020	Sancti/05-13.txt	vide C4a;mtv9 lectiones;	3			
+14	05	2020	Tempora/Pasc4-4.txt	Oratio DominicaUna AntiphonaFeria Te Deum	4			
+15	05	2020	Sancti/05-15.txt	vide C5;mtv9 lectiones	5			
+16	05	2020	Tempora/Pasc5-0.txt	9 LectionesUna Antiphona	6			
+17	05	2020	Tempora/Pasc5-0.txt	9 LectionesUna Antiphona	0			
+18	05	2020	Sancti/05-18.txt	vide C2a;9 lectiones	1			
+19	05	2020	Sancti/05-19.txt	vide C4b;9 lectiones	2	Sancti/05-19o.txt		Sancti/05-19o.txt
+20	05	2020	Tempora/Pasc5-4.txt	Psalmi DominicaAntiphonas horasDuplex9 LectionesDoxology=AscPsalm5 vespera=116No Commemoratio	3			
+21	05	2020	Tempora/Pasc5-4.txt	Psalmi DominicaAntiphonas horasDuplex9 LectionesDoxology=AscPsalm5 vespera=116No Commemoratio	4			
+22	05	2020	Tempora/Pasc5-5.txt	ex Tempora/Pasc5-4;9 LectionesDoxology=AscFeria Te Deum	5			
+23	05	2020	Tempora/Pasc6-0.txt	ex Tempora/Pasc5-4; Doxology=AscStJamesRule=1 Joannes	6			
+24	05	2020	Tempora/Pasc6-0.txt	ex Tempora/Pasc5-4; Doxology=AscStJamesRule=1 Joannes	0			
+25	05	2020	Sancti/05-25.txt	vide C4b;9 lectiones	1			
+26	05	2020	Sancti/05-26.txt	vide C5;9 lectiones	2			
+27	05	2020	Sancti/05-27.txt	vide C5a;mtv9 lectiones	3			
+28	05	2020	Sancti/05-28.txt	vide C4-1;mtv9 lectiones	4			
+29	05	2020	Sancti/05-29.txt	vide C6a;9 lectiones	5			
+30	05	2020	Tempora/Pasc7-0.txt	1 NocturnPsalmi Dominica;Antiphonas horasPrima=53	6			
+31	05	2020	Tempora/Pasc7-0.txt	1 NocturnPsalmi Dominica;Antiphonas horasPrima=53	0			
+01	06	2020	Tempora/Pasc7-1.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasNo commemorationno prima vespera	1			
+02	06	2020	Tempora/Pasc7-2.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasNo commemoration	2			
+03	06	2020	Tempora/Pasc7-3.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	3			
+04	06	2020	Tempora/Pasc7-4.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	4			
+05	06	2020	Tempora/Pasc7-5.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	5			
+06	06	2020	Tempora/Pent01-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum AthanasiumNo CommemorationNo suffragiumPsalm5 Vespera=116Psalm5 Vespera3=113Prima=53	6			
+07	06	2020	Tempora/Pent01-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum AthanasiumNo CommemorationNo suffragiumPsalm5 Vespera=116Psalm5 Vespera3=113Prima=53	0			
+08	06	2020	Tempora/Pent01-1.txt	Initia cum responsory	1			
+09	06	2020	Tempora/Pent01-2.txt		2			
+10	06	2020	Tempora/Pent01-4.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=CorpNo Commemoratio	3			
+11	06	2020	Tempora/Pent01-4.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=CorpNo Commemoratio	4			
+12	06	2020	Sancti/06-12.txt	vide C5;mtv9 lectiones	5	Sancti/06-12o.txt		Sancti/06-12o.txt
+13	06	2020	Tempora/Pent02-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=Corp	6			
+14	06	2020	Tempora/Pent02-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=Corp	0			
+15	06	2020	Tempora/Pent02-1.txt	ex Tempora/Pent01-4;9 lectionesDoxology=Corp	1			
+16	06	2020	Tempora/Pent02-2.txt	ex Tempora/Pent01-4;9 lectionesDoxology=Corp	2			
+17	06	2020	Sancti/06-17r.txt	vide C4;9 lectiones	3			
+18	06	2020	Tempora/Pent02-5.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=HeartPrima=53Festum Domini	4			
+19	06	2020	Tempora/Pent02-5.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=HeartPrima=53Festum Domini	5			
+20	06	2020	Tempora/Pent03-0r.txt	Psalmi DominicaAntiphonas horas	6			
+21	06	2020	Tempora/Pent03-0r.txt	Psalmi DominicaAntiphonas horas	0			
+22	06	2020	Sancti/06-22.txt	vide C4;9 lectiones	1			
+23	06	2020	Sancti/06-24.txt	Proper;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116	2			
+24	06	2020	Sancti/06-24.txt	Proper;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116	3			
+25	06	2020	Sancti/06-25.txt	vide C5b;9 lectionesPsalmi Dominica (rubrica cisterciensis)	4			
+26	06	2020	Sancti/06-26.txt	vide C3;9 lectionesscriptura1960Psalmi Dominica (rubrica cisterciensis)	5			
+27	06	2020	Tempora/Pent04-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+28	06	2020	Sancti/06-29.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasnor commemoratioPsalm5 Vespera=116Psalm5 Vespera3=138	0	Tempora/Pent04-0.txt		Tempora/Pent04-0.txt
+29	06	2020	Sancti/06-29.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasnor commemoratioPsalm5 Vespera=116Psalm5 Vespera3=138	1			
+30	06	2020	Sancti/07-01.txt	proprium9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=147Festum Domini	2			
+01	07	2020	Sancti/07-01.txt	proprium9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=147Festum Domini	3			
+02	07	2020	Sancti/07-02.txt	ex C11;9 lectionesIpsa Virgo VirginumDoxology=NatAntiphonas horasPsalmi Dominica	4	Sancti/07-02cc.txt		Sancti/07-02cc.txt
+03	07	2020	Sancti/07-03r.txt	vide C2;9 lectiones	5			
+04	07	2020	Tempora/Pent05-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+05	07	2020	Tempora/Pent05-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+06	07	2020	Tempora/Pent05-1.txt	Oratio Dominica	1			
+07	07	2020	Sancti/07-07.txt	vide C4-1;9 lectiones	2			
+08	07	2020	Sancti/07-08.txt	vide C7a;9 lectiones	3			
+09	07	2020	Tempora/Pent05-4.txt	Oratio Dominica	4			
+10	07	2020	Sancti/07-10.txt	vide C3;9 lectionesQuorum Festum	5			
+11	07	2020	Tempora/Pent06-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+12	07	2020	Tempora/Pent06-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+13	07	2020	Tempora/Pent06-1.txt	Oratio Dominica	1			
+14	07	2020	Sancti/07-14.txt	vide C4a;mtv9 lectiones	2			
+15	07	2020	Sancti/07-15.txt	vide C5;mtv9 lectiones	3			
+16	07	2020	Tempora/Pent06-4.txt	Oratio Dominica	4			
+17	07	2020	Tempora/Pent06-5.txt	Oratio Dominica	5			
+18	07	2020	Tempora/Pent07-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+19	07	2020	Tempora/Pent07-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+20	07	2020	Sancti/07-20.txt	vide C5;mtv9 lectiones;m.t.v.	1	Sancti/07-20o.txt		Sancti/07-20o.txt
+21	07	2020	Sancti/07-21r.txt	vide C5a;	2	Sancti/07-21.txt		Sancti/07-21.txt
+22	07	2020	Sancti/07-22.txt	vide C7a;9 lectiones;scriptura1960	3			
+23	07	2020	Sancti/07-23.txt	vide C2-1;9 lectiones;	4	Sancti/07-23cc.txt		Sancti/07-23cc.txt
+24	07	2020	Tempora/Pent07-5.txt	Oratio Dominica	5			
+25	07	2020	Sancti/07-25.txt	ex C1;9 lectiones;Psalmi DominicaAntiphonas horas	6	Tempora/Pent08-0.txt		Tempora/Pent08-0.txt
+26	07	2020	Tempora/Pent08-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+27	07	2020	Tempora/Pent08-1.txt	Oratio Dominica	1			
+28	07	2020	Sancti/07-28.txt	vide C3;9 lectiones;	2			
+29	07	2020	Sancti/07-29.txt	vide C6a;9 lectiones;	3	Sancti/07-29cc.txt		Sancti/07-29cc.txt
+30	07	2020	Tempora/Pent08-4.txt	Oratio Dominica	4			
+31	07	2020	Sancti/07-31.txt	vide C5;9 lectiones;	5			
+01	08	2020	Tempora/Pent09-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+02	08	2020	Tempora/Pent09-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+03	08	2020	Tempora/Pent09-1.txt	Oratio Dominica	1			
+04	08	2020	Sancti/08-04.txt	vide C5;mtv9 lectionesPsalmi Dominica	2			
+05	08	2020	Sancti/08-05.txt		3			
+06	08	2020	Sancti/08-06.txt	properFestum Domini9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Doxology=Epi	4	Sancti/08-06cc.txt		Sancti/08-06cc.txt
+07	08	2020	Sancti/08-07.txt	vide C5;9 lectiones	5	Sancti/08-07o.txt		Sancti/08-07o.txt
+08	08	2020	Tempora/Pent10-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+09	08	2020	Tempora/Pent10-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+10	08	2020	Sancti/08-10.txt	ex C2a9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	1			
+11	08	2020	Tempora/Pent10-2.txt	Oratio Dominica	2			
+12	08	2020	Sancti/08-12.txt	vide C6a;9 lectiones	3			
+13	08	2020	Tempora/Pent10-4.txt	Oratio Dominica	4			
+14	08	2020	Sancti/08-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas HorasDoxology=Nat	5			
+15	08	2020	Sancti/08-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas HorasDoxology=Nat	6	Tempora/Pent11-0.txt		Tempora/Pent11-0.txt
+16	08	2020	Tempora/Pent11-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+17	08	2020	Sancti/08-17.txt	vide C5;mtv9 lectiones	1			
+18	08	2020	Tempora/Pent11-2.txt	Oratio Dominica	2			
+19	08	2020	Sancti/08-19.txt	vide C5;9 lectiones	3			
+20	08	2020	Sancti/08-20.txt	vide C5a;9 lectiones	4			
+21	08	2020	Sancti/08-21.txt	vide C7a;9 lectiones	5			
+22	08	2020	Sancti/08-22.txt	ex C11;9 lectionesDoxology=Nat	6	Tempora/Pent12-0.txt		Tempora/Pent12-0.txt
+23	08	2020	Tempora/Pent12-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+24	08	2020	Sancti/08-24.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horas	1			
+25	08	2020	Sancti/08-25.txt	vide C5;9 lectiones	2			
+26	08	2020	Tempora/Pent12-3.txt	Oratio Dominica	3			
+27	08	2020	Sancti/08-27.txt	vide C5;mtv9 lectiones	4			
+28	08	2020	Sancti/08-28.txt	vide C4a;9 lectiones	5	Sancti/08-28cc.txt		Sancti/08-28cc.txt
+29	08	2020	Tempora/Pent13-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+30	08	2020	Tempora/Pent13-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+31	08	2020	Sancti/08-31.txt	vide C5;mtv9 lectiones	1			
+01	09	2020	Tempora/Pent13-2.txt	Oratio Dominica	2	Sancti/09-01cc.txt		Sancti/09-01cc.txt
+02	09	2020	Sancti/09-03.txt	ex C4;9 lectiones;Antiphonas horas	3			
+03	09	2020	Sancti/09-03.txt	ex C4;9 lectiones;Antiphonas horas	4			
+04	09	2020	Tempora/Pent13-5.txt	Oratio Dominica	5			
+05	09	2020	Tempora/Pent14-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+06	09	2020	Tempora/Pent14-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+07	09	2020	Tempora/Pent14-1.txt	Oratio Dominica	1			
+08	09	2020	Sancti/09-08.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	2	Sancti/09-08cc.txt		Sancti/09-08cc.txt
+09	09	2020	Tempora/Pent14-3.txt	Oratio Dominica	3			
+10	09	2020	Sancti/09-10.txt	vide C5-1;9 lectiones	4			
+11	09	2020	Tempora/Pent14-5.txt	Oratio Dominica	5			
+12	09	2020	Tempora/Pent15-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+13	09	2020	Tempora/Pent15-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+14	09	2020	Sancti/09-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horas	1	Sancti/09-14.txt		Sancti/09-14.txt
+15	09	2020	Sancti/09-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horas	2	Sancti/09-15cc.txt		Sancti/09-15cc.txt
+16	09	2020	Sancti/09-16.txt	vide C3;9 lectiones	3	Sancti/09-16cc.txt		Sancti/09-16cc.txt
+17	09	2020	Tempora/Pent15-4.txt	Oratio Dominica	4			
+18	09	2020	Sancti/09-18.txt	vide C5;9 lectionesscriptura1960	5			
+19	09	2020	Tempora/Pent16-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+20	09	2020	Tempora/Pent16-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+21	09	2020	Sancti/09-21.txt	ex C1a;9 lectionesPsalmi DominicaAntiphonas horas	1			
+22	09	2020	Sancti/09-22.txt	vide C4;mtv9 lectiones	2	Sancti/09-22o.txt		Sancti/09-22o.txt
+23	09	2020	Tempora/Pent16-3.txt	Preces Feriales	3			
+24	09	2020	Tempora/Pent16-4.txt	Oratio Dominica	4			
+25	09	2020	Tempora/Pent16-5.txt	Preces feriales	5			
+26	09	2020	Tempora/Pent17-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+27	09	2020	Tempora/Pent17-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+28	09	2020	Sancti/09-29.txt	ex Sancti/05-089 lectionesPsalm5 Vespera=116Psalm5 Vespera3=137Quorum FestumContract8	1			
+29	09	2020	Sancti/09-29.txt	ex Sancti/05-089 lectionesPsalm5 Vespera=116Psalm5 Vespera3=137Quorum FestumContract8	2			
+30	09	2020	Sancti/09-30.txt	vide C5a;9 lectionesscriptura1960	3			
+01	10	2020	Tempora/Pent17-4.txt	Oratio Dominica	4			
+02	10	2020	Sancti/10-02.txt	vide C4;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=137Horas1960 feria	5			
+03	10	2020	Tempora/Pent18-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+04	10	2020	Tempora/Pent18-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+05	10	2020	Tempora/Pent18-1.txt	Oratio Dominica	1			
+06	10	2020	Sancti/10-06.txt	vide C5;9 lectiones	2			
+07	10	2020	Sancti/10-07.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	3	Sancti/10-07t.txt		Sancti/10-07t.txt
+08	10	2020	Sancti/10-08.txt	vide C7a;9 lectiones	4	Sancti/10-07cc.txt		Sancti/10-07cc.txt
+09	10	2020	Sancti/10-09.txt	vide C5;9 lectiones	5	Sancti/10-09t.txt		Sancti/10-09t.txt
+10	10	2020	Tempora/Pent19-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+11	10	2020	Tempora/Pent19-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+12	10	2020	Tempora/Pent19-1.txt	Oratio Dominica	1			
+13	10	2020	Sancti/10-13.txt	vide C5;mtv9 lectiones	2			
+14	10	2020	Sancti/10-14.txt	vide C2b;9 lectiones	3			
+15	10	2020	Sancti/10-15.txt	vide C6a;9 lectiones	4			
+16	10	2020	Sancti/10-16.txt	vide C7a9 lectiones	5			
+17	10	2020	Tempora/Pent20-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+18	10	2020	Tempora/Pent20-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+19	10	2020	Sancti/10-19.txt	vide C5-1;mtv9 lectiones	1			
+20	10	2020	Sancti/10-20.txt	vide C5;9 lectiones	2			
+21	10	2020	Tempora/Pent20-3.txt	Oratio Dominica	3	Sancti/10-21cc.txt		Sancti/10-21cc.txt
+22	10	2020	Tempora/Pent20-4.txt	Oratio Dominica	4			
+23	10	2020	Sancti/10-23r.txt	vide C4-1;9 lectiones	5			
+24	10	2020	Sancti/10-DUr.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Festum Domini	6			
+25	10	2020	Sancti/10-DUr.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Festum Domini	0			
+26	10	2020	Tempora/Pent21-1.txt	Oratio Dominica	1			
+27	10	2020	Tempora/Pent21-2.txt	Oratio Dominica	2			
+28	10	2020	Sancti/10-28.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horas	3			
+29	10	2020	Tempora/Pent21-4.txt	Oratio Dominica	4			
+30	10	2020	Tempora/Pent21-5.txt	Oratio Dominica	5			
+31	10	2020	Sancti/11-01.txt	vide C3;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	6			
+01	11	2020	Sancti/11-01.txt	vide C3;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	0	Tempora/Pent22-0.txt		Tempora/Pent22-0.txt
+02	11	2020	Sancti/11-02.txt	ex C9Psalmi DominicaAntiphonas horasSpecial ConclusioCapitulum Versum 2 ad Laudes et VesperasOmit Incipit Hymnus Capitulum Lectio Preces Commemoratio SuffragiumLimit Benedictiones OratioRequiem gloria9 lectionesResponsory9no Te DeumNo prima Vespera	1			
+03	11	2020	Tempora/Pent22-2.txt	Oratio Dominica	2			
+04	11	2020	Sancti/11-04.txt	vide C4;9 lectiones	3	Sancti/11-04cc.txt		Sancti/11-04cc.txt
+05	11	2020	Tempora/Pent22-4.txt	Oratio Dominica	4			
+06	11	2020	Tempora/Pent22-5.txt	Oratio Dominica	5			
+07	11	2020	Tempora/Pent23-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+08	11	2020	Tempora/Pent23-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+09	11	2020	Sancti/11-09.txt	ex C8;Domini9 lectionesFestum Domini	1	Sancti/11-09cc.txt		Sancti/11-09cc.txt
+10	11	2020	Sancti/11-10.txt	vide C5;9 lectiones	2	Sancti/11-10o.txt		Sancti/11-10o.txt
+11	11	2020	Sancti/11-11.txt	vide C4;9 lectiones	3	Sancti/11-11cc.txt		Sancti/11-11cc.txt
+12	11	2020	Sancti/11-12.txt	vide C2b-1;9 lectiones	4			
+13	11	2020	Sancti/11-13.txt	vide C5-1;mtv9 lectiones	5			
+14	11	2020	Tempora/Epi6-0.txt	9 lectionesSymbolum Athanasium	6			
+15	11	2020	Tempora/Epi6-0.txt	9 lectionesSymbolum Athanasium	0			
+16	11	2020	Sancti/11-16.txt	vide C6a;9 lectiones	1			
+17	11	2020	Sancti/11-17.txt	vide C4;9 lectiones	2			
+18	11	2020	Sancti/11-18r.txt	vide C8;	3			
+19	11	2020	Sancti/11-19.txt	vide C7a;9 lectiones	4	Sancti/11-19o.txt		Sancti/11-19o.txt
+20	11	2020	Sancti/11-20.txt	vide C5-1;mtv9 lectiones	5			
+21	11	2020	Tempora/Pent24-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+22	11	2020	Tempora/Pent24-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+23	11	2020	Sancti/11-23.txt	vide C2b;9 lectiones	1	Sancti/11-23cc.txt		Sancti/11-23cc.txt
+24	11	2020	Sancti/11-24.txt	vide C5a;mtv9 lectiones	2	Sancti/11-24o.txt		Sancti/11-24o.txt
+25	11	2020	Sancti/11-25.txt	vide C6;9 lectiones	3			
+26	11	2020	Sancti/11-26.txt	vide C5b;9 lectiones	4	Sancti/11-26t.txt		Sancti/11-26t.txt
+27	11	2020	Tempora/Pent24-5.txt	Oratio Dominica	5			
+28	11	2020	Tempora/Adv1-0.txt	9 lectionesAntiphonas horas	6			
+29	11	2020	Tempora/Adv1-0.txt	9 lectionesAntiphonas horas	0			
+30	11	2020	Sancti/11-30.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=138	1	Tempora/Adv1-1.txt		Tempora/Adv1-1.txt
+01	12	2020	Tempora/Adv1-2.txt	Oratio Dominica	2			
+02	12	2020	Sancti/12-02.txt	vide C6-1;9 lectionesin 3 Nocturno Lectiones ex Commune in 2 loco;	3	Tempora/Adv1-3.txt		Tempora/Adv1-3.txt
+03	12	2020	Sancti/12-03.txt	vide C5-1;mtv9 lectiones;	4	Tempora/Adv1-4.txt		Tempora/Adv1-4.txt
+04	12	2020	Sancti/12-04.txt	vide C4a;mtv9 lectiones;	5	Tempora/Adv1-5.txt		Tempora/Adv1-5.txt
+05	12	2020	Tempora/Adv2-0.txt	9 lectionesAntiphonas horas	6			
+06	12	2020	Tempora/Adv2-0.txt	9 lectionesAntiphonas horas	0			
+07	12	2020	Sancti/12-08.txt	ex C11;Psalmi Dominica9 lectiones;Psalmi DominicaAntiphonas horasDoxology=Nat	1	Tempora/Adv2-1.txt		Tempora/Adv2-1.txt
+08	12	2020	Sancti/12-08.txt	ex C11;Psalmi Dominica9 lectiones;Psalmi DominicaAntiphonas horasDoxology=Nat	2	Tempora/Adv2-2.txt		Tempora/Adv2-2.txt
+09	12	2020	Tempora/Adv2-3.txt	Oratio Dominica	3			
+10	12	2020	Tempora/Adv2-4.txt	Oratio Dominica	4			
+11	12	2020	Sancti/12-11.txt	vide C4b;9 lectiones;Doxology=NatOmit Preces	5	Tempora/Adv2-5.txt		Tempora/Adv2-5.txt
+12	12	2020	Tempora/Adv3-0.txt	9 lectionesAntiphonas horas	6			
+13	12	2020	Tempora/Adv3-0.txt	9 lectionesAntiphonas horas	0			
+14	12	2020	Tempora/Adv3-1.txt	Oratio Dominica	1			
+15	12	2020	Tempora/Adv3-2.txt	Oratio Dominica	2			
+16	12	2020	Tempora/Adv3-3.txt	Preces Feriales	3			
+17	12	2020	Tempora/Adv3-4.txt	Oratio Dominica	4			
+18	12	2020	Tempora/Adv3-5.txt	Preces Feriales	5			
+19	12	2020	Tempora/Adv4-0.txt	9 lectionesAntiphonas horas	6			
+20	12	2020	Tempora/Adv4-0.txt	9 lectionesAntiphonas horas	0			
+21	12	2020	Sancti/12-21.txt	ex C1;9 lectiones;Psalmi DominicaAntiphonas horas	1	Tempora/Adv4-1.txt		Tempora/Adv4-1.txt
+22	12	2020	Tempora/Adv4-2.txt	Oratio Dominica	2			
+23	12	2020	Tempora/Adv4-3.txt	Oratio Dominica	3			
+24	12	2020	Sancti/12-25.txt	9 lectionesPsalmi DominicaAntiphonas HorasDoxology=NatNo commemoratio	4			
+25	12	2020	Sancti/12-25.txt	9 lectionesPsalmi DominicaAntiphonas HorasDoxology=NatNo commemoratio	5			
+26	12	2020	Sancti/12-26.txt	ex C2a;Psalmi DominicaAntiphonas horas9 lectionesno Psalm5	6	Tempora/Nat1-0.txt		Tempora/Nat1-0.txt
+27	12	2020	Tempora/Nat1-0.txt	9 lectionesex Sancti/12-25 Psalmi DominicaLectio1 OctNat	0			
+28	12	2020	Sancti/12-28r.txt	ex C3;Ant Matutinum 11 specialPsalmi dominicaAntiphonas Horas9 lectionesno Psalm5	1	Tempora/Nat28.txt		Tempora/Nat28.txt
+29	12	2020	Tempora/Nat29.txt	ex Sancti/12-25;9 lectiones	2			
+30	12	2020	Tempora/Nat30.txt	ex Sancti/12-25;9 lectiones	3			
+31	12	2020	Sancti/01-01.txt	ex Sancti/12-25;Psalmi DominicaAntiphonas Horas9 lectiones 1960no commemoratioLectio1 TempNat	4			
+01	01	2024	Sancti/01-01.txt	ex Sancti/12-25;Psalmi DominicaAntiphonas Horas9 lectiones 1960no commemoratioLectio1 TempNat	1			
+02	01	2024	Tempora/Nat2-0.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=115Doxology=NatFestum Domini	2			
+03	01	2024	Tempora/Nat03.txt	vide Sancti/01-01Feria Te Deum	3			
+04	01	2024	Tempora/Nat04.txt	vide Sancti/01-01Feria Te Deum	4			
+05	01	2024	Sancti/01-06.txt	Psalmi DominicaAntiphonas horasOmit ad Matutinum Incipit Invitatorium HymnusDoxology=Epi9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=113Festum Domini	5			
+06	01	2024	Tempora/Epi1-0.txt	9 lectionesPsalmi DominicaAntiphonas horasNo Sunday CommemoratioFestum Domini	6			
+07	01	2024	Tempora/Epi1-0.txt	9 lectionesPsalmi DominicaAntiphonas horasNo Sunday CommemoratioFestum Domini	0			
+08	01	2024	Sancti/01-08.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	1			
+09	01	2024	Sancti/01-09.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	2			
+10	01	2024	Sancti/01-10.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	3			
+11	01	2024	Sancti/01-11.txt	ex Sancti/01-06Lectio1 temporaDoxology=Epi9 lectionesFeria Te DeumInfra octavam Epiphaniæ Domini	4	Sancti/01-11cc.txt		Sancti/01-11cc.txt
+12	01	2024	Sancti/01-12.txt	ex Sancti/01-06Lectio1 tempora Doxology=Epi9 lectionesFeria Te DeumNo secunda vesperaInfra octavam Epiphaniæ Domini	5			
+13	01	2024	Sancti/01-13.txt	ex Sancti/01-06;Lectio1 temporaDoxology=Epi9 lectionesComkey=20no commemoratioFestum Domini	6			
+14	01	2024	Tempora/Epi2-0.txt	9 lectiones	0			
+15	01	2024	Sancti/01-15.txt	vide C5;mtv9 lectiones	1	Sancti/01-15cc.txt		Sancti/01-15cc.txt
+16	01	2024	Sancti/01-16.txt	vide C2b;9 lectiones	2			
+17	01	2024	Sancti/01-17.txt	vide C5b;9 lectiones	3			
+18	01	2024	Sancti/01-19.txt	ex C4;9 lectiones;Antiphonas horas	4			
+19	01	2024	Sancti/01-19.txt	ex C4;9 lectiones;Antiphonas horas	5	Sancti/01-19o.txt		Sancti/01-19o.txt
+20	01	2024	Tempora/Epi3-0.txt	9 lectionesSymbolum Athanasium	6			
+21	01	2024	Tempora/Epi3-0.txt	9 lectionesSymbolum Athanasium	0			
+22	01	2024	Sancti/01-22.txt	vide C3;9 lectiones	1			
+23	01	2024	Sancti/01-23.txt	vide C5;mtv9 lectiones	2	Sancti/01-23o.txt		Sancti/01-23o.txt
+24	01	2024	Sancti/01-24.txt	vide C2;9 lectiones	3			
+25	01	2024	Sancti/01-25r.txt	ex Sancti/01-25;Sub unica conclPsalmi Dominica	4			
+26	01	2024	Sancti/01-26.txt	vide C2-1;9 lectiones	5			
+27	01	2024	Tempora/Quadp1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+28	01	2024	Tempora/Quadp1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+29	01	2024	Sancti/01-29.txt	vide C4a;mtv9 lectiones	1			
+30	01	2024	Sancti/01-30.txt	vide C6;9 lectiones	2			
+31	01	2024	Sancti/01-31.txt	vide C5;9 lectiones	3			
+01	02	2024	Sancti/02-01.txt	vide C2;9 lectiones	4			
+02	02	2024	Sancti/02-02.txt	ex C11;9 lectionesDoxology=NatFestum Domini	5			
+03	02	2024	Tempora/Quadp2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+04	02	2024	Tempora/Quadp2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+05	02	2024	Sancti/02-05.txt	vide C6;9 lectionesPsalm5 Vespera=116Psalm5 Vespera3=147in 1 Nocturno Lectiones ex Commune in 2 loco;in 3 Nocturno Lectiones ex Commune in 3 loco;	1			
+06	02	2024	Sancti/02-06.txt	vide C4;mtv9 lectiones	2	Sancti/02-06o.txt		Sancti/02-06o.txt
+07	02	2024	Sancti/02-07.txt	vide C5;mtv9 lectiones	3			
+08	02	2024	Sancti/02-08.txt	vide C5;mtv9 lectiones	4			
+09	02	2024	Sancti/02-09.txt	vide C4a;mtv9 lectiones	5	Sancti/02-09o.txt		Sancti/02-09o.txt
+10	02	2024	Tempora/Quadp3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	6			
+11	02	2024	Tempora/Quadp3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)Invit2	0			
+12	02	2024	Sancti/02-12.txt	vide C5;;9 lectiones	1			
+13	02	2024	Tempora/Quadp3-2.txt	Oratio Dominica	2			
+14	02	2024	Tempora/Quadp3-3.txt	Preces Feriales	3			
+15	02	2024	Tempora/Quadp3-4.txt	Preces Feriales	4			
+16	02	2024	Tempora/Quadp3-5.txt	Preces Feriales	5			
+17	02	2024	Tempora/Quad1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+18	02	2024	Tempora/Quad1-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+19	02	2024	Tempora/Quad1-1.txt		1			
+20	02	2024	Tempora/Quad1-2.txt		2			
+21	02	2024	Tempora/Quad1-3.txt		3			
+22	02	2024	Sancti/02-22.txt	ex C4;Psalmi DominicaAntiphonas horas9 lectionesCommemoratio3Sub unica conclPsalm5 Vespera=116Psalm5 Vespera3=131	4	Tempora/Quad1-4.txt		Tempora/Quad1-4.txt
+23	02	2024	Tempora/Quad1-5.txt		5			
+24	02	2024	Tempora/Quad2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+25	02	2024	Tempora/Quad2-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+26	02	2024	Tempora/Quad2-1.txt		1			
+27	02	2024	Tempora/Quad2-2.txt		2			
+28	02	2024	Tempora/Quad2-3.txt		3			
+29	02	2024	Tempora/Quad2-4.txt		4			
+01	03	2024	Tempora/Quad2-5.txt		5			
+02	03	2024	Tempora/Quad3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+03	03	2024	Tempora/Quad3-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+04	03	2024	Tempora/Quad3-1.txt		1			
+05	03	2024	Tempora/Quad3-2.txt		2			
+06	03	2024	Tempora/Quad3-3.txt		3			
+07	03	2024	Tempora/Quad3-4.txt		4			
+08	03	2024	Tempora/Quad3-5.txt		5			
+09	03	2024	Tempora/Quad4-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+10	03	2024	Tempora/Quad4-0.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+11	03	2024	Tempora/Quad4-1.txt		1			
+12	03	2024	Tempora/Quad4-2.txt		2			
+13	03	2024	Tempora/Quad4-3.txt		3			
+14	03	2024	Tempora/Quad4-4.txt		4			
+15	03	2024	Tempora/Quad4-5.txt		5			
+16	03	2024	Tempora/Quad5-0.txt	9 lectiones	6			
+17	03	2024	Tempora/Quad5-0.txt	9 lectiones	0			
+18	03	2024	Sancti/03-19.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	1	Tempora/Quad5-1.txt		Tempora/Quad5-1.txt
+19	03	2024	Sancti/03-19.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	2	Tempora/Quad5-2.txt		Tempora/Quad5-2.txt
+20	03	2024	Tempora/Quad5-3.txt		3			
+21	03	2024	Tempora/Quad5-5.txt	Psalmi DominicaAntiphonas horas9 lectiones 19609 lectionesGloria responsory	4			
+22	03	2024	Tempora/Quad5-5.txt	Psalmi DominicaAntiphonas horas9 lectiones 19609 lectionesGloria responsory	5			
+23	03	2024	Tempora/Quad6-0r.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	6			
+24	03	2024	Tempora/Quad6-0r.txt	9 lectionesSymbolum Athanasium(rubrica tridentina)	0			
+25	03	2024	Tempora/Quad6-1.txt	Antiphonas horasFeria	1			
+26	03	2024	Tempora/Quad6-2.txt	Antiphonas horasFeria	2			
+27	03	2024	Tempora/Quad6-3.txt	Antiphonas horasFeria	3			
+28	03	2024	Tempora/Quad6-4r.txt	Psalmi minores DominicaAntiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio9 lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	4			
+29	03	2024	Tempora/Quad6-5r.txt	DuplexPsalmi minores DominicaLaudes 2Antiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio9 Lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	5			
+30	03	2024	Tempora/Quad6-6r.txt	Psalmi minores DominicaAntiphonas horasOmit Incipit Invitatorium Hymnus Capitulum Lectio Commemoratio Antiphona finalis Preces Suffragium Conclusion Martyrologium De Officium CapituliLimit Benedictiones Oratio(rubrica 1955 aut rubrica 196)9 lectiones 1960Capitulum Versum 2 ad Laudes tantumMinores sine AntiphonaFeria	6			
+31	03	2024	Tempora/Pasc0-0.txt	1 nocturn;Omit Hymnus Preces Suffragium Commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi DominicaPrima=53	0			
+01	04	2024	Tempora/Pasc0-1.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium Commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;no prima vespera	1			
+02	04	2024	Tempora/Pasc0-2.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;no commemoratio;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	2			
+03	04	2024	Tempora/Pasc0-3.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	3			
+04	04	2024	Tempora/Pasc0-4.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	4			
+05	04	2024	Tempora/Pasc0-5.txt	ex Pasc0-0;1 nocturn;Omit Hymnus Preces Suffragium;Minores sine Antiphona;Capitulum Versum 2;Psalmi Dominica;	5			
+06	04	2024	Tempora/Pasc1-0.txt	9 LectionesDuplexUna Antiphona	6			
+07	04	2024	Tempora/Pasc1-0.txt	9 LectionesDuplexUna Antiphona	0	Sancti/03-25.txt		Sancti/03-25.txt
+08	04	2024	Sancti/03-25.txt	ex C11;Psalmi DominicaAntiphonas horasDoxology=Nat9 lectiones;Ant Matutinum 12 special	1			
+09	04	2024	Tempora/Pasc1-2.txt	Oratio DominicaUna AntiphonaFeria Te Deum	2			
+10	04	2024	Tempora/Pasc1-3.txt	Oratio DominicaUna AntiphonaFeria Te Deum	3			
+11	04	2024	Sancti/04-11.txt	vide C4b-2;mtv9 lectiones	4			
+12	04	2024	Tempora/Pasc1-5.txt	Oratio DominicaUna AntiphonaFeria Te Deum	5			
+13	04	2024	Tempora/Pasc2-0.txt	9 LectionesUna Antiphona	6			
+14	04	2024	Tempora/Pasc2-0.txt	9 LectionesUna Antiphona	0			
+15	04	2024	Tempora/Pasc2-1.txt	Oratio DominicaUna AntiphonaFeria Te Deum	1			
+16	04	2024	Tempora/Pasc2-2.txt	Oratio DominicaUna AntiphonaFeria Te Deum	2			
+17	04	2024	Tempora/Pasc2-3Feria.txt	Oratio DominicaUna AntiphonaFeria Te Deum	3			
+18	04	2024	Tempora/Pasc2-4Feria.txt	Oratio DominicaUna AntiphonaFeria Te Deum	4			
+19	04	2024	Tempora/Pasc2-5Feria.txt	Oratio DominicaUna AntiphonaFeria Te Deum	5			
+20	04	2024	Tempora/Pasc3-0r.txt	9 LectionesDuplexUna Antiphona	6			
+21	04	2024	Tempora/Pasc3-0r.txt	9 LectionesDuplexUna Antiphona	0			
+22	04	2024	Sancti/04-22.txt	vide C3b;9 lectiones	1			
+23	04	2024	Tempora/Pasc3-2Feria.txt	Una AntiphonaFeria Te Deum	2			
+24	04	2024	Sancti/04-24.txt	vide C2a;9 lectiones	3			
+25	04	2024	Sancti/04-25.txt	ex C1a;9 lectionesLaudes LitaniaPsalmi DominicaAntiphonas horasPsalm5 Vespera=138	4			
+26	04	2024	Sancti/04-26.txt	vide C3b;9 lectiones	5			
+27	04	2024	Tempora/Pasc4-0.txt	9 LectionesUna AntiphonaStJamesRule=Jas	6			
+28	04	2024	Tempora/Pasc4-0.txt	9 LectionesUna AntiphonaStJamesRule=Jas	0			
+29	04	2024	Sancti/04-29.txt	vide C2a-1;9 lectiones	1			
+30	04	2024	Sancti/05-01r.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	2			
+01	05	2024	Sancti/05-01r.txt	properPsalmi DominicaAntiphonas horas9 lectiones;Psalm5 Vespera=116	3			
+02	05	2024	Sancti/05-02.txt	vide C4a;9 lectiones	4			
+03	05	2024	Tempora/Pasc4-5.txt	Oratio DominicaUna AntiphonaFeria Te Deum	5			
+04	05	2024	Tempora/Pasc5-0.txt	9 LectionesUna Antiphona	6			
+07	05	2024	Sancti/05-07.txt	vide C2-1;9 lectiones	2			
+08	05	2024	Tempora/Pasc5-4.txt	Psalmi DominicaAntiphonas horasDuplex9 LectionesDoxology=AscPsalm5 vespera=116No Commemoratio	3			
+09	05	2024	Tempora/Pasc5-4.txt	Psalmi DominicaAntiphonas horasDuplex9 LectionesDoxology=AscPsalm5 vespera=116No Commemoratio	4			
+10	05	2024	Sancti/05-10.txt	vide C4;mtv9 lectiones	5			
+11	05	2024	Sancti/05-11r.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasStJamesRule=Jas	6	Tempora/Pasc6-0.txt		Tempora/Pasc6-0.txt
+12	05	2024	Tempora/Pasc6-0.txt	ex Tempora/Pasc5-4; Doxology=AscStJamesRule=1 Joannes	0			
+13	05	2024	Sancti/05-13.txt	vide C4a;mtv9 lectiones;	1			
+14	05	2024	Tempora/Pasc6-2.txt	ex Tempora/Pasc5-4;9 LectionesDoxology=AscFeria Te Deum	2			
+15	05	2024	Sancti/05-15.txt	vide C5;mtv9 lectiones	3			
+16	05	2024	Sancti/05-16.txt	vide C4;9 lectiones	4			
+17	05	2024	Sancti/05-17.txt	vide C5;9 lectiones	5			
+18	05	2024	Tempora/Pasc7-0.txt	1 NocturnPsalmi Dominica;Antiphonas horasPrima=53	6			
+19	05	2024	Tempora/Pasc7-0.txt	1 NocturnPsalmi Dominica;Antiphonas horasPrima=53	0			
+20	05	2024	Tempora/Pasc7-1.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasNo commemorationno prima vespera	1			
+21	05	2024	Tempora/Pasc7-2.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasNo commemoration	2			
+22	05	2024	Tempora/Pasc7-3.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	3			
+23	05	2024	Tempora/Pasc7-4.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	4			
+24	05	2024	Tempora/Pasc7-5.txt	ex Pasc7-0;1 nocturn;Psalmi Dominica;Antiphonas horasFeria Te Deumno93	5			
+25	05	2024	Tempora/Pent01-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum AthanasiumNo CommemorationNo suffragiumPsalm5 Vespera=116Psalm5 Vespera3=113Prima=53	6			
+26	05	2024	Tempora/Pent01-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum AthanasiumNo CommemorationNo suffragiumPsalm5 Vespera=116Psalm5 Vespera3=113Prima=53	0			
+27	05	2024	Sancti/05-27.txt	vide C5a;mtv9 lectiones	1			
+28	05	2024	Sancti/05-28.txt	vide C4-1;mtv9 lectiones	2			
+29	05	2024	Tempora/Pent01-4.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=CorpNo Commemoratio	3			
+30	05	2024	Tempora/Pent01-4.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=CorpNo Commemoratio	4			
+31	05	2024	Sancti/05-31.txt	ex C11;9 lectionesIpsa Virgo VirginumDoxology=NatAntiphonas horasPsalmi Dominica	5	Sancti/05-31o.txt		Sancti/05-31o.txt
+01	06	2024	Tempora/Pent02-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=Corp	6			
+02	06	2024	Tempora/Pent02-0r.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=Corp	0			
+03	06	2024	Tempora/Pent02-1.txt	ex Tempora/Pent01-4;9 lectionesDoxology=Corp	1			
+04	06	2024	Sancti/06-04.txt	vide C5;9 lectiones	2			
+05	06	2024	Sancti/06-05.txt	vide C2;9 lectiones	3			
+06	06	2024	Tempora/Pent02-5.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=HeartPrima=53Festum Domini	4			
+07	06	2024	Tempora/Pent02-5.txt	9 lectionesPsalmi DominicaAntiphonas horasDoxology=HeartPrima=53Festum Domini	5			
+08	06	2024	Tempora/Pent03-0r.txt	Psalmi DominicaAntiphonas horas	6			
+09	06	2024	Tempora/Pent03-0r.txt	Psalmi DominicaAntiphonas horas	0			
+10	06	2024	Sancti/06-10.txt	vide C7a;9 lectiones	1			
+11	06	2024	Sancti/06-11.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horas	2			
+12	06	2024	Sancti/06-12.txt	vide C5;mtv9 lectiones	3	Sancti/06-12o.txt		Sancti/06-12o.txt
+13	06	2024	Sancti/06-13.txt	vide C5a;9 lectiones	4			
+14	06	2024	Sancti/06-14.txt	vide C4a;mtv9 lectiones	5			
+15	06	2024	Tempora/Pent04-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+16	06	2024	Tempora/Pent04-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+17	06	2024	Sancti/06-17r.txt	vide C4;9 lectiones	1			
+18	06	2024	Sancti/06-18.txt	vide C5a;9 lectiones	2	Sancti/06-18t.txt		Sancti/06-18t.txt
+19	06	2024	Sancti/06-19.txt	vide C6a;9 lectiones	3	Sancti/06-19o.txt		Sancti/06-19o.txt
+20	06	2024	Tempora/Pent04-4.txt	Oratio Dominica	4			
+21	06	2024	Sancti/06-21.txt	vide C5;9 lectiones	5			
+22	06	2024	Tempora/Pent05-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+23	06	2024	Sancti/06-24.txt	Proper;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116	0	Tempora/Pent05-0.txt		Tempora/Pent05-0.txt
+24	06	2024	Sancti/06-24.txt	Proper;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116	1			
+25	06	2024	Sancti/06-25.txt	vide C5b;9 lectionesPsalmi Dominica (rubrica cisterciensis)	2			
+26	06	2024	Sancti/06-26.txt	vide C3;9 lectionesscriptura1960Psalmi Dominica (rubrica cisterciensis)	3			
+27	06	2024	Tempora/Pent05-4.txt	Oratio Dominica	4			
+28	06	2024	Sancti/06-29.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasnor commemoratioPsalm5 Vespera=116Psalm5 Vespera3=138	5			
+29	06	2024	Sancti/06-29.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horasnor commemoratioPsalm5 Vespera=116Psalm5 Vespera3=138	6	Tempora/Pent06-0.txt		Tempora/Pent06-0.txt
+30	06	2024	Sancti/07-01.txt	proprium9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=147Festum Domini	0			
+01	07	2024	Sancti/07-01.txt	proprium9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=147Festum Domini	1			
+02	07	2024	Sancti/07-02.txt	ex C11;9 lectionesIpsa Virgo VirginumDoxology=NatAntiphonas horasPsalmi Dominica	2	Sancti/07-02cc.txt		Sancti/07-02cc.txt
+03	07	2024	Sancti/07-03r.txt	vide C2;9 lectiones	3			
+04	07	2024	Tempora/Pent06-4.txt	Oratio Dominica	4			
+05	07	2024	Sancti/07-05.txt	vide C5;9 lectiones	5			
+06	07	2024	Tempora/Pent07-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+07	07	2024	Tempora/Pent07-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+08	07	2024	Sancti/07-08.txt	vide C7a;9 lectiones	1			
+09	07	2024	Tempora/Pent07-2.txt	Oratio Dominica	2			
+10	07	2024	Sancti/07-10.txt	vide C3;9 lectionesQuorum Festum	3			
+11	07	2024	Tempora/Pent07-4.txt	Oratio Dominica	4			
+12	07	2024	Sancti/07-12.txt	vide C5b;9 lectiones	5	Sancti/07-12o.txt		Sancti/07-12o.txt
+13	07	2024	Tempora/Pent08-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+14	07	2024	Tempora/Pent08-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+15	07	2024	Sancti/07-15.txt	vide C5;mtv9 lectiones	1			
+16	07	2024	Tempora/Pent08-2.txt	Oratio Dominica	2			
+17	07	2024	Tempora/Pent08-3.txt	Oratio Dominica	3			
+18	07	2024	Sancti/07-18.txt	vide C5;mtv9 lectiones;	4	Sancti/07-18o.txt		Sancti/07-18o.txt
+19	07	2024	Sancti/07-19.txt	vide C5-1;mtv9 lectiones;	5			
+20	07	2024	Tempora/Pent09-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+21	07	2024	Tempora/Pent09-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+22	07	2024	Sancti/07-22.txt	vide C7a;9 lectiones;scriptura1960	1			
+23	07	2024	Sancti/07-23.txt	vide C2-1;9 lectiones;	2	Sancti/07-23cc.txt		Sancti/07-23cc.txt
+24	07	2024	Tempora/Pent09-3.txt	Oratio Dominica	3			
+25	07	2024	Sancti/07-25.txt	ex C1;9 lectiones;Psalmi DominicaAntiphonas horas	4	Sancti/07-25cc.txt		Sancti/07-25cc.txt
+26	07	2024	Sancti/07-26.txt	ex C7a;9 lectiones;	5			
+27	07	2024	Tempora/Pent10-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+28	07	2024	Tempora/Pent10-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+29	07	2024	Sancti/07-29.txt	vide C6a;9 lectiones;	1	Sancti/07-29cc.txt		Sancti/07-29cc.txt
+30	07	2024	Tempora/Pent10-2.txt	Oratio Dominica	2			
+31	07	2024	Sancti/07-31.txt	vide C5;9 lectiones;	3			
+01	08	2024	Tempora/Pent10-4.txt	Oratio Dominica	4			
+02	08	2024	Sancti/08-02.txt	vide C4a;mtv9 lectiones	5	Sancti/08-02o.txt		Sancti/08-02o.txt
+03	08	2024	Tempora/Pent11-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+04	08	2024	Tempora/Pent11-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+05	08	2024	Sancti/08-05.txt		1			
+06	08	2024	Sancti/08-06.txt	properFestum Domini9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Doxology=Epi	2	Sancti/08-06cc.txt		Sancti/08-06cc.txt
+07	08	2024	Sancti/08-07.txt	vide C5;9 lectiones	3	Sancti/08-07o.txt		Sancti/08-07o.txt
+08	08	2024	Sancti/08-09.txt	vide C5;9 lectiones	4	Sancti/08-08.txt		Sancti/08-08.txt
+09	08	2024	Sancti/08-09t.txt	Responsory FeriaPreces ferialesVersum Feriano Te DeumLaudes 2	5	Sancti/08-09cc.txt		Sancti/08-09cc.txt
+10	08	2024	Sancti/08-10.txt	ex C2a9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	6	Tempora/Pent12-0.txt		Tempora/Pent12-0.txt
+11	08	2024	Tempora/Pent12-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+12	08	2024	Sancti/08-12.txt	vide C6a;9 lectiones	1			
+13	08	2024	Tempora/Pent12-2.txt	Oratio Dominica	2			
+14	08	2024	Sancti/08-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas HorasDoxology=Nat	3			
+15	08	2024	Sancti/08-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas HorasDoxology=Nat	4			
+16	08	2024	Sancti/08-16.txt	ex C5;mtv9 lectiones	5			
+17	08	2024	Tempora/Pent13-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+18	08	2024	Tempora/Pent13-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+19	08	2024	Sancti/08-19.txt	vide C5;9 lectiones	1			
+20	08	2024	Sancti/08-20.txt	vide C5a;9 lectiones	2			
+21	08	2024	Sancti/08-21.txt	vide C7a;9 lectiones	3			
+22	08	2024	Sancti/08-22.txt	ex C11;9 lectionesDoxology=Nat	4	Sancti/08-22cc.txt		Sancti/08-22cc.txt
+23	08	2024	Sancti/08-23.txt	vide C5-1;mtv9 lectiones	5			
+24	08	2024	Sancti/08-24.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horas	6	Tempora/Pent14-0.txt		Tempora/Pent14-0.txt
+25	08	2024	Tempora/Pent14-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+26	08	2024	Tempora/Pent14-1.txt	Oratio Dominica	1			
+27	08	2024	Sancti/08-27.txt	vide C5;mtv9 lectiones	2			
+28	08	2024	Sancti/08-28.txt	vide C4a;9 lectiones	3	Sancti/08-28cc.txt		Sancti/08-28cc.txt
+29	08	2024	Sancti/08-29.txt	ex C2a;9 lectionesPsalmi DominicaAntiphonas HorasPsalm5 Vespera=116Psalm5 Vespera3=115scriptura1960	4	Sancti/08-29cc.txt		Sancti/08-29cc.txt
+30	08	2024	Sancti/08-30.txt	vide C6a;9 lectiones	5	Sancti/08-30o.txt		Sancti/08-30o.txt
+31	08	2024	Tempora/Pent15-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+01	09	2024	Tempora/Pent15-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+02	09	2024	Sancti/09-03.txt	ex C4;9 lectiones;Antiphonas horas	1			
+03	09	2024	Sancti/09-03.txt	ex C4;9 lectiones;Antiphonas horas	2			
+04	09	2024	Tempora/Pent15-3.txt	Oratio Dominica	3			
+05	09	2024	Sancti/09-05.txt	vide C4;mtv9 lectiones;	4			
+06	09	2024	Tempora/Pent15-5.txt	Oratio Dominica	5			
+07	09	2024	Tempora/Pent16-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+08	09	2024	Tempora/Pent16-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+09	09	2024	Tempora/Pent16-1.txt	Oratio Dominica	1			
+10	09	2024	Sancti/09-10.txt	vide C5-1;9 lectiones	2			
+11	09	2024	Tempora/Pent16-3.txt	Oratio Dominica	3			
+12	09	2024	Sancti/09-12.txt	vide C11;9 lectionesIpsa Virgo VirginumPsalmi DominicaAntiphonas horasDoxology=NatBMV	4			
+13	09	2024	Tempora/Pent16-5.txt	Oratio Dominica	5			
+14	09	2024	Sancti/09-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horas	6	Sancti/09-14.txt		Sancti/09-14.txt
+15	09	2024	Sancti/09-15.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horas	0	Tempora/Pent17-0.txt		Tempora/Pent17-0.txt
+16	09	2024	Sancti/09-16.txt	vide C3;9 lectiones	1	Sancti/09-16cc.txt		Sancti/09-16cc.txt
+17	09	2024	Tempora/Pent17-2.txt	Oratio Dominica	2			
+18	09	2024	Tempora/Pent17-3.txt	Preces Feriales	3			
+19	09	2024	Sancti/09-19.txt	vide C3a-1;9 lectionesQuorum Festum	4			
+20	09	2024	Tempora/Pent17-5.txt	Preces feriales	5			
+21	09	2024	Sancti/09-21.txt	ex C1a;9 lectionesPsalmi DominicaAntiphonas horas	6	Tempora/Pent18-0.txt		Tempora/Pent18-0.txt
+22	09	2024	Tempora/Pent18-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+23	09	2024	Sancti/09-23.txt	vide C2b-1;9 lectiones	1	Sancti/09-23cc.txt		Sancti/09-23cc.txt
+24	09	2024	Tempora/Pent18-2.txt	Oratio Dominica	2			
+25	09	2024	Tempora/Pent18-3.txt	Oratio Dominica	3			
+26	09	2024	Tempora/Pent18-4.txt	Oratio Dominica	4			
+27	09	2024	Sancti/09-27.txt	vide C3a;9 lectionesQuorum Festum	5			
+28	09	2024	Sancti/09-29.txt	ex Sancti/05-089 lectionesPsalm5 Vespera=116Psalm5 Vespera3=137Quorum FestumContract8	6			
+29	09	2024	Sancti/09-29.txt	ex Sancti/05-089 lectionesPsalm5 Vespera=116Psalm5 Vespera3=137Quorum FestumContract8	0	Tempora/Pent19-0.txt		Tempora/Pent19-0.txt
+30	09	2024	Sancti/09-30.txt	vide C5a;9 lectionesscriptura1960	1			
+01	10	2024	Tempora/Pent19-2.txt	Oratio Dominica	2			
+02	10	2024	Sancti/10-02.txt	vide C4;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=137Horas1960 feria	3			
+03	10	2024	Sancti/10-03.txt	vide C6a;9 lectiones	4			
+04	10	2024	Sancti/10-04.txt	vide C5;9 lectiones	5			
+05	10	2024	Tempora/Pent20-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+06	10	2024	Tempora/Pent20-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+07	10	2024	Sancti/10-07.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	1	Sancti/10-07t.txt		Sancti/10-07t.txt
+08	10	2024	Sancti/10-08.txt	vide C7a;9 lectiones	2	Sancti/10-07cc.txt		Sancti/10-07cc.txt
+09	10	2024	Sancti/10-09.txt	vide C5;9 lectiones	3	Sancti/10-09t.txt		Sancti/10-09t.txt
+10	10	2024	Sancti/10-10.txt	vide C5;mtv9 lectiones	4			
+11	10	2024	Sancti/10-11.txt	ex C11;9 lectionesPsalmi DominicaAntiphonas horasDoxology=Nat	5			
+12	10	2024	Tempora/Pent21-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+13	10	2024	Tempora/Pent21-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+14	10	2024	Sancti/10-14.txt	vide C2b;9 lectiones	1			
+15	10	2024	Sancti/10-15.txt	vide C6a;9 lectiones	2			
+16	10	2024	Sancti/10-16.txt	vide C7a9 lectiones	3			
+17	10	2024	Sancti/10-17.txt	vide C6a9 lectiones	4			
+18	10	2024	Sancti/10-18.txt	ex C1a;9 lectionesPsalmi DominicaAntiphonas horas	5			
+19	10	2024	Tempora/Pent22-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+20	10	2024	Tempora/Pent22-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+21	10	2024	Tempora/Pent22-1.txt	Oratio Dominica	1	Sancti/10-21cc.txt		Sancti/10-21cc.txt
+22	10	2024	Tempora/Pent22-2.txt	Oratio Dominica	2			
+23	10	2024	Sancti/10-23r.txt	vide C4-1;9 lectiones	3			
+24	10	2024	Sancti/10-24.txt	ex Sancti/05-089 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=137Horas1960 Feria	4			
+25	10	2024	Tempora/Pent22-5.txt	Oratio Dominica	5			
+26	10	2024	Sancti/10-DUr.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Festum Domini	6			
+27	10	2024	Sancti/10-DUr.txt	9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Festum Domini	0			
+28	10	2024	Sancti/10-28.txt	ex C1;9 lectionesPsalmi DominicaAntiphonas horas	1			
+29	10	2024	Tempora/Pent23-2.txt	Oratio Dominica	2			
+30	10	2024	Tempora/Pent23-3.txt	Oratio Dominica	3			
+31	10	2024	Sancti/11-01.txt	vide C3;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	4			
+01	11	2024	Sancti/11-01.txt	vide C3;9 lectionesPsalmi DominicaAntiphonas horasPsalm5 Vespera=116Psalm5 Vespera3=115	5			
+02	11	2024	Sancti/11-02.txt	ex C9Psalmi DominicaAntiphonas horasSpecial ConclusioCapitulum Versum 2 ad Laudes et VesperasOmit Incipit Hymnus Capitulum Lectio Preces Commemoratio SuffragiumLimit Benedictiones OratioRequiem gloria9 lectionesResponsory9no Te DeumNo prima Vespera	6	Tempora/Epi4-0.txt		Tempora/Epi4-0.txt
+03	11	2024	Tempora/Epi4-0.txt	9 lectionesSymbolum Athanasium	0			
+04	11	2024	Sancti/11-04.txt	vide C4;9 lectiones	1	Sancti/11-04cc.txt		Sancti/11-04cc.txt
+05	11	2024	Tempora/Epi4-2.txt	Oratio Dominica	2			
+06	11	2024	Tempora/Epi4-3.txt	Oratio Dominica	3			
+07	11	2024	Tempora/Epi4-4.txt	Oratio Dominica	4			
+08	11	2024	Tempora/Epi4-5.txt	Oratio Dominica	5			
+09	11	2024	Sancti/11-09.txt	ex C8;Domini9 lectionesFestum Domini	6	Sancti/11-09cc.txt		Sancti/11-09cc.txt
+10	11	2024	Tempora/Epi5-0.txt	9 lectionesSymbolum Athanasium	0			
+11	11	2024	Sancti/11-11.txt	vide C4;9 lectiones	1	Sancti/11-11cc.txt		Sancti/11-11cc.txt
+12	11	2024	Sancti/11-12.txt	vide C2b-1;9 lectiones	2			
+13	11	2024	Sancti/11-13.txt	vide C5-1;mtv9 lectiones	3			
+14	11	2024	Sancti/11-14.txt	vide C2;9 lectiones	4			
+15	11	2024	Sancti/11-15.txt	vide C4a;9 lectiones	5			
+16	11	2024	Tempora/Epi6-0.txt	9 lectionesSymbolum Athanasium	6			
+17	11	2024	Tempora/Epi6-0.txt	9 lectionesSymbolum Athanasium	0			
+18	11	2024	Sancti/11-18r.txt	vide C8;	1			
+19	11	2024	Sancti/11-19.txt	vide C7a;9 lectiones	2	Sancti/11-19o.txt		Sancti/11-19o.txt
+20	11	2024	Sancti/11-20.txt	vide C5-1;mtv9 lectiones	3			
+21	11	2024	Sancti/11-21.txt		4			
+22	11	2024	Sancti/11-22.txt	vide C6;9 lectionesin 1 Nocturno Lectiones ex Commune 1 loco	5			
+23	11	2024	Tempora/Pent24-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	6			
+24	11	2024	Tempora/Pent24-0.txt	9 lectionesPsalmi DominicaAntiphonas horasSymbolum Athanasium	0			
+25	11	2024	Sancti/11-25.txt	vide C6;9 lectiones	1			
+26	11	2024	Sancti/11-26.txt	vide C5b;9 lectiones	2	Sancti/11-26t.txt		Sancti/11-26t.txt
+27	11	2024	Tempora/Pent24-3.txt	Oratio Dominica	3			
+28	11	2024	Tempora/Pent24-4.txt	Oratio Dominica	4			
+29	11	2024	Tempora/Pent24-5.txt	Oratio Dominica	5			
+30	11	2024	Tempora/Adv1-0.txt	9 lectionesAntiphonas horas	6			
+01	12	2024	Tempora/Adv1-0.txt	9 lectionesAntiphonas horas	0			
+02	12	2024	Sancti/12-02.txt	vide C6-1;9 lectionesin 3 Nocturno Lectiones ex Commune in 2 loco;	1	Tempora/Adv1-1.txt		Tempora/Adv1-1.txt
+03	12	2024	Sancti/12-03.txt	vide C5-1;mtv9 lectiones;	2	Tempora/Adv1-2.txt		Tempora/Adv1-2.txt
+04	12	2024	Sancti/12-04.txt	vide C4a;mtv9 lectiones;	3	Tempora/Adv1-3.txt		Tempora/Adv1-3.txt
+05	12	2024	Tempora/Adv1-4.txt	Oratio Dominica	4			
+06	12	2024	Sancti/12-06.txt	vide C4;9 lectiones;	5	Tempora/Adv1-5.txt		Tempora/Adv1-5.txt
+07	12	2024	Sancti/12-08.txt	ex C11;Psalmi Dominica9 lectiones;Psalmi DominicaAntiphonas horasDoxology=Nat	6	Tempora/Adv1-6.txt		Tempora/Adv1-6.txt
+08	12	2024	Sancti/12-08.txt	ex C11;Psalmi Dominica9 lectiones;Psalmi DominicaAntiphonas horasDoxology=Nat	0	Tempora/Adv2-0.txt		Tempora/Adv2-0.txt
+09	12	2024	Tempora/Adv2-1.txt	Oratio Dominica	1			
+10	12	2024	Tempora/Adv2-2.txt	Oratio Dominica	2			
+11	12	2024	Sancti/12-11.txt	vide C4b;9 lectiones;Doxology=NatOmit Preces	3	Tempora/Adv2-3.txt		Tempora/Adv2-3.txt
+12	12	2024	Tempora/Adv2-4.txt	Oratio Dominica	4			
+13	12	2024	Sancti/12-13r.txt	vide C6;9 lectiones;Doxology=NatCommemoratio3in 3 Nocturno Lectiones ex Commune in 2 loco;	5	Tempora/Adv2-5.txt		Tempora/Adv2-5.txt
+14	12	2024	Tempora/Adv3-0.txt	9 lectionesAntiphonas horas	6			
+15	12	2024	Tempora/Adv3-0.txt	9 lectionesAntiphonas horas	0			
+16	12	2024	Sancti/12-16.txt	vide C2-1;9 lectiones;	1	Tempora/Adv3-1.txt		Tempora/Adv3-1.txt
+17	12	2024	Tempora/Adv3-2.txt	Oratio Dominica	2			
+18	12	2024	Tempora/Adv3-3.txt	Preces Feriales	3			
+19	12	2024	Tempora/Adv3-4.txt	Oratio Dominica	4			
+20	12	2024	Tempora/Adv3-5.txt	Preces Feriales	5			
+21	12	2024	Tempora/Adv4-0.txt	9 lectionesAntiphonas horas	6			
+22	12	2024	Tempora/Adv4-0.txt	9 lectionesAntiphonas horas	0			
+23	12	2024	Tempora/Adv4-1.txt	Oratio Dominica	1			
+24	12	2024	Sancti/12-25.txt	9 lectionesPsalmi DominicaAntiphonas HorasDoxology=NatNo commemoratio	2			
+25	12	2024	Sancti/12-25.txt	9 lectionesPsalmi DominicaAntiphonas HorasDoxology=NatNo commemoratio	3			
+26	12	2024	Sancti/12-26.txt	ex C2a;Psalmi DominicaAntiphonas horas9 lectionesno Psalm5	4	Tempora/Nat26.txt		Tempora/Nat26.txt
+27	12	2024	Sancti/12-27.txt	ex C1;Psalmi DominicaAntiphonas horas9 lectiones	5	Tempora/Nat27.txt		Tempora/Nat27.txt
+28	12	2024	Sancti/12-28r.txt	ex C3;Ant Matutinum 11 specialPsalmi dominicaAntiphonas Horas9 lectionesno Psalm5	6	Tempora/Nat1-0a.txt		Tempora/Nat1-0a.txt
+29	12	2024	Tempora/Nat1-0a.txt	9 lectionesex Sancti/12-25 Psalmi DominicaLectio1 OctNat	0			
+30	12	2024	Tempora/Nat30.txt	ex Sancti/12-25;9 lectiones	1			
+31	12	2024	Sancti/01-01.txt	ex Sancti/12-25;Psalmi DominicaAntiphonas Horas9 lectiones 1960no commemoratioLectio1 TempNat	2			

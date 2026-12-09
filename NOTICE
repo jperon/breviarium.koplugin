@@ -1,0 +1,29 @@
+breviarium.koplugin
+Copyright (c) 2026 jperon
+Distributed under the MIT License (see LICENSE).
+
+Third-party components and sources
+==================================
+
+divinum-officium
+----------------
+MIT License, Copyright (c) 2026 Divinum Officium.
+https://github.com/DivinumOfficium/divinum-officium
+
+The Latin liturgical texts reproduced in spec/unit/breviarium_fixtures/ and
+read at runtime come from this project.
+
+MoonScript (embedded compiler, moonscript/)
+-------------------------------------------
+MIT License, Copyright (c) Leafo (Leaf Corcoran).
+https://github.com/leafo/moonscript
+
+The embedded copy ships without its own license file; the upstream repository
+carries the exact MIT text.
+
+Codex Rubricarum 1960 (docs/codex-rubricarum-1960.md, .epub)
+------------------------------------------------------------
+Official Latin text: Acta Apostolicae Sedis 52 (1960), pp. 593-740.
+The files in this repository are an OCR transcription of that text; the
+official AAS text is authoritative. No license is asserted here for the
+transcription or the EPUB.

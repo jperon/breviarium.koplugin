@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Exécute un outil MoonScript de dev-tools avec LE luajit de l'émulateur KOReader.
+#
+#   moonrun <chemin/outil.moon> [arguments...]
+#
+# package.path et package.cpath sont ASSIGNÉS (jamais ajoutés) : un MoonScript
+# installé ailleurs sur la machine ne doit pas changer le résultat. Les
+# arguments sont passés par un fichier NUL-séparé, comme dans runspec.sh, pour
+# survivre aux espaces et aux caractères spéciaux des chemins.
+set -euo pipefail
+
+HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+PLUGIN=$(cd -- "$HERE/.." && pwd -P)
+KO=${KOREADER_DIR:-$(cd -- "$PLUGIN/../.." && pwd -P)}
+EMU=$KO/koreader-emulator-x86_64-unknown-linux-gnu-debug/koreader
+
+die() {
+    echo "moonrun: $*" >&2
+    exit 2
+}
+
+[ "$#" -ge 1 ] || die "usage: moonrun <outil.moon> [arguments...]"
+[ -x "$EMU/luajit" ] || die "luajit de l'émulateur absent ($EMU)"
+[ -f "$PLUGIN/moonscript/init.lua" ] || die "moonscript du plugin absent ($PLUGIN/moonscript)"
+
+MOON=$1
+shift
+[ -f "$MOON" ] || die "fichier MoonScript absent ($MOON)"
+
+A=$(mktemp "${TMPDIR:-/tmp}/moonrun-args.XXXXXX")
+trap 'rm -f -- "$A"' EXIT
+for a in "$@"; do
+    printf '%s\0' "$a" >>"$A"
+done
+
+# Les chemins de l'émulateur viennent APRÈS ceux du plugin : un outil peut
+# require un module KOReader pur Lua (ffi/sha2, lua-ljsqlite3/init) sans
+# setupkoenv, sans jamais masquer un module du plugin.
+exec nice -n 19 ionice -c3 env \
+    LUA_PATH="$PLUGIN/?.lua;$PLUGIN/?/init.lua;$PLUGIN/lib/?.lua;$PLUGIN/lib/?/init.lua;$PLUGIN/moonscript/?.lua;$EMU/?.lua;$EMU/frontend/?.lua;$EMU/common/?.lua" \
+    LUA_CPATH="$EMU/?.so;$EMU/common/?.so" \
+    MOONRUN_FILE="$MOON" \
+    MOONRUN_DIR="$(dirname -- "$MOON")" \
+    MOONRUN_ARGS="$A" \
+    MOONRUN_NAME="$(basename -- "$MOON")" \
+    "$EMU/luajit" -e '
+        package.path = os.getenv "LUA_PATH"
+        package.cpath = os.getenv "LUA_CPATH"
+        local raw = assert(io.open(os.getenv "MOONRUN_ARGS", "rb")):read "*a"
+        arg = {}
+        for s in raw:gmatch "[^%z]+" do
+            arg[#arg + 1] = s
+        end
+        arg[0] = os.getenv "MOONRUN_NAME"
+        local chunk = assert(require("moonscript").loadfile(os.getenv "MOONRUN_FILE"))
+        local code = chunk(os.getenv "MOONRUN_LIBRARY" and true or false)
+        if code then
+            os.exit(code)
+        end
+    '

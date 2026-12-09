@@ -1,0 +1,213 @@
+1	1	1960	Nat01	5	Nat		Hymnus Nat
+5	1	1960	Nat05	2	Nat		Hymnus Nat
+10	1	1960	Epi1	0	Epi		Hymnus Epi
+15	1	1960	Epi1	5			Day5 Hymnus
+20	1	1960	Epi2	3			Day3 Hymnus
+25	1	1960	Epi3	1			Day1 Hymnus
+1	2	1960	Epi4	1			Day1 Hymnus
+5	2	1960	Epi4	5			Day5 Hymnus
+10	2	1960	Epi5	3			Day3 Hymnus
+15	2	1960	Quadp1	1			Day1 Hymnus
+20	2	1960	Quadp1	6			Day6 Hymnus
+25	2	1960	Quadp2	4			Day4 Hymnus
+1	3	1960	Quadp3	2			Day2 Hymnus
+5	3	1960	Quadp3	6			Day6 Hymnus
+10	3	1960	Quad1	4	Quad		Hymnus Quad
+15	3	1960	Quad2	2	Quad		Hymnus Quad
+20	3	1960	Quad3	0	Quad		Hymnus Quad
+25	3	1960	Quad3	5	Quad		Hymnus Quad
+1	4	1960	Quad4	5	Quad		Hymnus Quad
+5	4	1960	Quad5	2	Quad5		Hymnus Quad5
+10	4	1960	Quad6	0	Quad5		Hymnus Quad5
+15	4	1960	Quad6	5	Quad5		Hymnus Quad5
+20	4	1960	Pasc0	3	Pasch		Hymnus Pasch
+25	4	1960	Pasc1	1	Pasch		Hymnus Pasch
+1	5	1960	Pasc2	0	Pasch		Hymnus Pasch
+10	5	1960	Pasc3	2	Pasch		Hymnus Pasch
+15	5	1960	Pasc4	0	Pasch		Hymnus Pasch
+20	5	1960	Pasc4	5	Pasch		Hymnus Pasch
+25	5	1960	Pasc5	3	Pasch		Hymnus Pasch
+1	6	1960	Pasc6	3	Pasch		Hymnus Pasch
+5	6	1960	Pasc7	0	Pasch		Hymnus Pasch
+10	6	1960	Pasc7	5	Pasch		Hymnus Pasch
+15	6	1960	Pent01	3			Day3 Hymnus
+20	6	1960	Pent02	1			Day1 Hymnus
+25	6	1960	Pent02	6			Day6 Hymnus
+1	7	1960	Pent03	5			Day5 Hymnus
+5	7	1960	Pent04	2			Day2 Hymnus
+10	7	1960	Pent05	0			Day0 Hymnus
+15	7	1960	Pent05	5			Day5 Hymnus
+20	7	1960	Pent06	3			Day3 Hymnus
+25	7	1960	Pent07	1			Day1 Hymnus
+1	8	1960	Pent08	1		081-1	Day1 Hymnus
+5	8	1960	Pent08	5		081-5	Day5 Hymnus
+10	8	1960	Pent09	3		082-3	Day3 Hymnus
+15	8	1960	Pent10	1		083-1	Day1 Hymnus
+20	8	1960	Pent10	6		083-6	Day6 Hymnus
+25	8	1960	Pent11	4		084-4	Day4 Hymnus
+1	9	1960	Pent12	4		085-4	Day4 Hymnus
+5	9	1960	Pent13	1		091-1	Day1 Hymnus
+10	9	1960	Pent13	6		091-6	Day6 Hymnus
+15	9	1960	Pent14	4		092-4	Day4 Hymnus
+20	9	1960	Pent15	2		093-2	Day2 Hymnus
+25	9	1960	Pent16	0		094-0	Day0 Hymnus
+1	10	1960	Pent16	6		094-6	Day6 Hymnus
+5	10	1960	Pent17	3		101-3	Day3 Hymnus
+10	10	1960	Pent18	1		102-1	Day1 Hymnus
+15	10	1960	Pent18	6		102-6	Day6 Hymnus
+20	10	1960	Pent19	4		103-4	Day4 Hymnus
+25	10	1960	Pent20	2		104-2	Day2 Hymnus
+1	11	1960	Pent21	2		111-2	Day2 Hymnus
+5	11	1960	Pent21	6		111-6	Day6 Hymnus
+10	11	1960	Pent22	4		113-4	Day4 Hymnus
+15	11	1960	Pent23	2		114-2	Day2 Hymnus
+20	11	1960	Pent24	0		115-0	Day0 Hymnus1
+25	11	1960	Pent24	5		115-5	Day5 Hymnus
+1	12	1960	Adv1	4	Adv		Hymnus Adv
+5	12	1960	Adv2	1	Adv		Hymnus Adv
+10	12	1960	Adv2	6	Adv		Hymnus Adv
+15	12	1960	Adv3	4	Adv		Hymnus Adv
+20	12	1960	Adv4	2	Adv		Hymnus Adv
+25	12	1960	Nat25	0	Nat		Hymnus Nat
+1	1	1961	Nat01	0	Nat		Hymnus Nat
+5	1	1961	Nat05	4	Nat		Hymnus Nat
+10	1	1961	Epi1	2	Epi		Hymnus Epi
+15	1	1961	Epi2	0			Day0 Hymnus1
+20	1	1961	Epi2	5			Day5 Hymnus
+25	1	1961	Epi3	3			Day3 Hymnus
+1	2	1961	Quadp1	3			Day3 Hymnus
+5	2	1961	Quadp2	0			Day0 Hymnus1
+10	2	1961	Quadp2	5			Day5 Hymnus
+15	2	1961	Quadp3	3			Day3 Hymnus
+20	2	1961	Quad1	1	Quad		Hymnus Quad
+25	2	1961	Quad1	6	Quad		Hymnus Quad
+1	3	1961	Quad2	3	Quad		Hymnus Quad
+5	3	1961	Quad3	0	Quad		Hymnus Quad
+10	3	1961	Quad3	5	Quad		Hymnus Quad
+15	3	1961	Quad4	3	Quad		Hymnus Quad
+20	3	1961	Quad5	1	Quad5		Hymnus Quad5
+25	3	1961	Quad5	6	Quad5		Hymnus Quad5
+1	4	1961	Quad6	6	Quad5		Hymnus Quad5
+5	4	1961	Pasc0	3	Pasch		Hymnus Pasch
+10	4	1961	Pasc1	1	Pasch		Hymnus Pasch
+15	4	1961	Pasc1	6	Pasch		Hymnus Pasch
+20	4	1961	Pasc2	4	Pasch		Hymnus Pasch
+25	4	1961	Pasc3	2	Pasch		Hymnus Pasch
+1	5	1961	Pasc4	1	Pasch		Hymnus Pasch
+10	5	1961	Pasc5	3	Pasch		Hymnus Pasch
+15	5	1961	Pasc6	1	Pasch		Hymnus Pasch
+20	5	1961	Pasc6	6	Pasch		Hymnus Pasch
+25	5	1961	Pasc7	4	Pasch		Hymnus Pasch
+1	6	1961	Pent01	4			Day4 Hymnus
+5	6	1961	Pent02	1			Day1 Hymnus
+10	6	1961	Pent02	6			Day6 Hymnus
+15	6	1961	Pent03	4			Day4 Hymnus
+20	6	1961	Pent04	2			Day2 Hymnus
+25	6	1961	Pent05	0			Day0 Hymnus
+1	7	1961	Pent05	6			Day6 Hymnus
+5	7	1961	Pent06	3			Day3 Hymnus
+10	7	1961	Pent07	1			Day1 Hymnus
+15	7	1961	Pent07	6			Day6 Hymnus
+20	7	1961	Pent08	4			Day4 Hymnus
+25	7	1961	Pent09	2			Day2 Hymnus
+1	8	1961	Pent10	2		081-2	Day2 Hymnus
+5	8	1961	Pent10	6		081-6	Day6 Hymnus
+10	8	1961	Pent11	4		082-4	Day4 Hymnus
+15	8	1961	Pent12	2		083-2	Day2 Hymnus
+20	8	1961	Pent13	0		084-0	Day0 Hymnus
+25	8	1961	Pent13	5		084-5	Day5 Hymnus
+1	9	1961	Pent14	5		085-5	Day5 Hymnus
+5	9	1961	Pent15	2		091-2	Day2 Hymnus
+10	9	1961	Pent16	0		092-0	Day0 Hymnus
+15	9	1961	Pent16	5		092-5	Day5 Hymnus
+20	9	1961	Pent17	3		093-3	Day3 Hymnus
+25	9	1961	Pent18	1		094-1	Day1 Hymnus
+1	10	1961	Pent19	0		101-0	Day0 Hymnus1
+5	10	1961	Pent19	4		101-4	Day4 Hymnus
+10	10	1961	Pent20	2		102-2	Day2 Hymnus
+15	10	1961	Pent21	0		103-0	Day0 Hymnus1
+20	10	1961	Pent21	5		103-5	Day5 Hymnus
+25	10	1961	Pent22	3		104-3	Day3 Hymnus
+1	11	1961	Pent23	3		111-3	Day3 Hymnus
+5	11	1961	Epi4	0		112-0	Day0 Hymnus1
+10	11	1961	Epi4	5		112-5	Day5 Hymnus
+15	11	1961	Epi5	3		113-3	Day3 Hymnus
+20	11	1961	Epi6	1		114-1	Day1 Hymnus
+25	11	1961	Epi6	6		114-6	Day6 Hymnus
+1	12	1961	Pent24	5		115-5	Day5 Hymnus
+5	12	1961	Adv1	2	Adv		Hymnus Adv
+10	12	1961	Adv2	0	Adv		Hymnus Adv
+15	12	1961	Adv2	5	Adv		Hymnus Adv
+20	12	1961	Adv3	3	Adv		Hymnus Adv
+25	12	1961	Nat25	1	Nat		Hymnus Nat
+1	1	1962	Nat01	1	Nat		Hymnus Nat
+5	1	1962	Nat05	5	Nat		Hymnus Nat
+10	1	1962	Epi1	3	Epi		Hymnus Epi
+15	1	1962	Epi2	1			Day1 Hymnus
+20	1	1962	Epi2	6			Day6 Hymnus
+25	1	1962	Epi3	4			Day4 Hymnus
+1	2	1962	Epi4	4			Day4 Hymnus
+5	2	1962	Epi5	1			Day1 Hymnus
+10	2	1962	Epi5	6			Day6 Hymnus
+15	2	1962	Epi6	4			Day4 Hymnus
+20	2	1962	Quadp1	2			Day2 Hymnus
+25	2	1962	Quadp2	0			Day0 Hymnus1
+1	3	1962	Quadp2	4			Day4 Hymnus
+5	3	1962	Quadp3	1			Day1 Hymnus
+10	3	1962	Quadp3	6			Day6 Hymnus
+15	3	1962	Quad1	4	Quad		Hymnus Quad
+20	3	1962	Quad2	2	Quad		Hymnus Quad
+25	3	1962	Quad3	0	Quad		Hymnus Quad
+1	4	1962	Quad4	0	Quad		Hymnus Quad
+5	4	1962	Quad4	4	Quad		Hymnus Quad
+10	4	1962	Quad5	2	Quad5		Hymnus Quad5
+15	4	1962	Quad6	0	Quad5		Hymnus Quad5
+20	4	1962	Quad6	5	Quad5		Hymnus Quad5
+25	4	1962	Pasc0	3	Pasch		Hymnus Pasch
+1	5	1962	Pasc1	2	Pasch		Hymnus Pasch
+10	5	1962	Pasc2	4	Pasch		Hymnus Pasch
+15	5	1962	Pasc3	2	Pasch		Hymnus Pasch
+20	5	1962	Pasc4	0	Pasch		Hymnus Pasch
+25	5	1962	Pasc4	5	Pasch		Hymnus Pasch
+1	6	1962	Pasc5	5	Pasch		Hymnus Pasch
+5	6	1962	Pasc6	2	Pasch		Hymnus Pasch
+10	6	1962	Pasc7	0	Pasch		Hymnus Pasch
+15	6	1962	Pasc7	5	Pasch		Hymnus Pasch
+20	6	1962	Pent01	3			Day3 Hymnus
+25	6	1962	Pent02	1			Day1 Hymnus
+1	7	1962	Pent03	0			Day0 Hymnus
+5	7	1962	Pent03	4			Day4 Hymnus
+10	7	1962	Pent04	2			Day2 Hymnus
+15	7	1962	Pent05	0			Day0 Hymnus
+20	7	1962	Pent05	5			Day5 Hymnus
+25	7	1962	Pent06	3			Day3 Hymnus
+1	8	1962	Pent07	3		081-3	Day3 Hymnus
+5	8	1962	Pent08	0		082-0	Day0 Hymnus
+10	8	1962	Pent08	5		082-5	Day5 Hymnus
+15	8	1962	Pent09	3		083-3	Day3 Hymnus
+20	8	1962	Pent10	1		084-1	Day1 Hymnus
+25	8	1962	Pent10	6		084-6	Day6 Hymnus
+1	9	1962	Pent11	6		085-6	Day6 Hymnus
+5	9	1962	Pent12	3		091-3	Day3 Hymnus
+10	9	1962	Pent13	1		092-1	Day1 Hymnus
+15	9	1962	Pent13	6		092-6	Day6 Hymnus
+20	9	1962	Pent14	4		093-4	Day4 Hymnus
+25	9	1962	Pent15	2		094-2	Day2 Hymnus
+1	10	1962	Pent16	1		101-1	Day1 Hymnus
+5	10	1962	Pent16	5		101-5	Day5 Hymnus
+10	10	1962	Pent17	3		102-3	Day3 Hymnus
+15	10	1962	Pent18	1		103-1	Day1 Hymnus
+20	10	1962	Pent18	6		103-6	Day6 Hymnus
+25	10	1962	Pent19	4		104-4	Day4 Hymnus
+1	11	1962	Pent20	4		105-4	Day4 Hymnus
+5	11	1962	Pent21	1		111-1	Day1 Hymnus
+10	11	1962	Pent21	6		111-6	Day6 Hymnus
+15	11	1962	Pent22	4		113-4	Day4 Hymnus
+20	11	1962	Pent23	2		114-2	Day2 Hymnus
+25	11	1962	Pent24	0		115-0	Day0 Hymnus1
+1	12	1962	Pent24	6		115-6	Day6 Hymnus
+5	12	1962	Adv1	3	Adv		Hymnus Adv
+10	12	1962	Adv2	1	Adv		Hymnus Adv
+15	12	1962	Adv2	6	Adv		Hymnus Adv
+20	12	1962	Adv3	4	Adv		Hymnus Adv
+25	12	1962	Nat25	2	Nat		Hymnus Nat
