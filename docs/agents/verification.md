@@ -45,9 +45,9 @@
   detached worktree (`git worktree add --detach <dir> origin/<reference-branch>`) to run
   `EofficiumXhtml.pl` — never the checkout path after a mere fetch.
 - `breviarium/data/current.sqlite3` may drift from the checkout (upstream
-  calendar/rank editions). Refresh it (*Check for updates* menu, or
-  `fetch.update`) before any comparison: a stale SQLite produced several
-  false "bugs".
+  calendar/rank editions). Refresh it (*Renovare data (hodie parata)* menu
+  entry, or `fetch.update`) before any comparison: a stale SQLite produced
+  several false "bugs".
 
 ## Corpus
 

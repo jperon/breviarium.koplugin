@@ -29,29 +29,33 @@ Custom plugins live outside KOReader's `plugins/` directory:
 1. Copy the `breviarium.koplugin` folder into a `custom_plugins` folder.
 2. On the e-reader: *Menu → Settings → Plugin management → (long press) →
    additional plugin paths*.
-3. Add the `custom_plugins` folder, then enable *Breviary*.
+3. Add the `custom_plugins` folder, then enable *Breviarium*.
 
 For the sung Office, install `gabc.koplugin` the same way.
 
 ## Use
 
-- *Breviary → Download breviary data…* (or *Update data…* once data is
-  present) downloads the divinum-officium archive and builds the local
-  database. Updates are always manual.
-- *Breviary → Today's office…* (or *Yesterday's*, *Tomorrow's*, *Choose a
-  date…*) displays the day's Office.
+- *Breviarium → Depromere data…* (download data) downloads the
+  divinum-officium archive and builds the local database. Once data is
+  present, the entry reads *Renovare data (hodie parata)*, *Renovare data
+  (heri parata)* or *Renovare data (parata ante %1 dies)* (update data, with
+  the elapsed days). Updates are always manual.
+- *Breviarium → Officium…* (today's Office) or *Officium crastinum…*
+  (tomorrow's) displays the day's Office.
+- *Breviarium → Calendarium…* shows the liturgical calendar; picking a day
+  opens its Office.
 - With gabc: *Officium cum cantu…* for the sung version, *Cantus* for the
   chant settings, and a long press on a calendar cell opens the sung Office
   of that date.
-- *Calendarium…* shows the liturgical calendar.
 
 ## Settings
 
-- Data source URL (*Fons datorum…*): by default the divinum-officium archive;
-  can point to a fork or branch.
-- With gabc: which Hours get chant, the order of the chant-book versions
-  tried, and whether to chant the recitative pieces (versicles, chapter,
-  short lesson, Adjutorium).
+- Data source URL (*Fons datorum (repositorium/ramus)…*): by default the
+  divinum-officium archive; can point to a fork or branch.
+- With gabc: which Hours get chant (*Horæ cum cantu*), the order of the
+  chant-book versions tried (*Ordo versionum…*; *Ordinem restituere* resets
+  it), and whether to chant the recitative pieces (*Versus et recitativa
+  notare*: versicles, chapter, short lesson, Adjutorium).
 
 ## Limits
 

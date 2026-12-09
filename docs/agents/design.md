@@ -1410,9 +1410,10 @@ DataStorage:getDataDir!/breviarium/
 
 ### Menu
 
-A "Breviary" menu item with a "Check for updates" sub-item (manual download
-only, no automatic background task) showing the date of the last
-synchronization and triggering `fetch.update`.
+A *Breviarium* menu item with a data sub-item (*Depromere data…* when no
+data is present, then *Renovare data (hodie parata)* and its variants;
+manual download only, no automatic background task) showing the date of the
+last synchronization and triggering `fetch.update`.
 
 ### Tests
 

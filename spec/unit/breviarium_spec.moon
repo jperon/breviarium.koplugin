@@ -211,6 +211,8 @@ describe "Breviarium plugin", ->
                         assert.is_truthy sidecar, "sidecar absent pour #{path}"
                         recorded = sidecar\read "*a"
                         sidecar\close!
+                        assert.is_equal 64, #recorded,
+                            "sidecar non canonique (64 caractères attendus) pour #{path}"
                         assert.is_equal sha256(moon), recorded\match("^%x+"),
                             "sidecar périmé pour #{path}"
                         lua_path = path\gsub("%.moon$", ".lua")
