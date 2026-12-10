@@ -15,10 +15,12 @@
 --   hymne       : corps du bloc après le titre [Hymnus…] ou la ligne
 --                 « !Hymnus », moins la paire V./R. de verset finale.
 --   répons      : lignes « R.br./R. », « * », « V. », « _ » qui se suivent ;
---                 la ligne « V. Glória Patri… » (développement de &Gloria par
---                 le port) est EXCLUE du texte haché, parce que &Gloria est
---                 supprimé par la normalisation DO ; le « R. » final qui la
---                 suit (parfois dans le bloc suivant) est inclus.
+--                 un « R. » seul (grand répons de Matines) n'ouvre la pièce
+--                 que si la médiante « * » suit, sur la même ligne ou la
+--                 suivante ; la ligne « V. Glória Patri… » (développement de
+--                 &Gloria par le port) est EXCLUE du texte haché, parce que
+--                 &Gloria est supprimé par la normalisation DO ; le « R. »
+--                 final qui la suit (parfois dans le bloc suivant) est inclus.
 --
 -- Pour un répons, l'unité porte aussi `groups` (les lignes réelles groupées
 -- par partie liturgique : corps, verset, reprise, Gloria, corps final) et
@@ -65,18 +67,20 @@ resp_part = (line) ->
     return "sep" if line == "_"
     nil
 
--- Un répons commence à « R.br. » ou à « R. » suivi immédiatement de la
--- deuxième moitié « * … » ou d'un verset « V. … » : « R. Deo grátias. »,
--- « R. Amen. », « R. Et cum spíritu tuo. » ne sont pas des pièces.
+-- Un répons commence à « R.br. » ou à « R. » dont le corps porte la
+-- médiante « * » (seule sur la ligne suivante, ou sur la même ligne suivie
+-- du verset) : « R. Deo grátias. », « R. Amen. », « R. Et cum spíritu tuo. »
+-- ne sont pas des pièces, pas plus que le versicule d'ouverture
+-- (« R. Et os meum… / V. Deus… ») ou la réponse du Gloria (« R. Sicut erat… »).
 is_resp_start = (lines, i) ->
     line = lines[i]
     return false unless line
-    return false unless line\match "^R%.br?%."
+    return false unless line\match "^R%."
     return true if line\match "^R%.br%."
     nxt = lines[i + 1]
     return false unless nxt
     return true if nxt\sub(1, 1) == "*"
-    nxt\match "^V%. " != nil
+    (line\find "*", 1, true) and ((nxt\match "^V%. ") != nil)
 
 -- Collecte un répons à partir de la ligne i. Renvoie les lignes à hacher
 -- (sans le Gloria Patri), l'indice de reprise, les réponses « R. » déjà vues

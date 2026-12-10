@@ -218,8 +218,10 @@ toneHint = function(gabc, hit_mode)
   local reference = toneReference(gabc)
   difference = difference or reference.difference
   page = page or reference.page
+  local page_from_book = false
   if not (page) then
-    page = (head:match("book:[^\n]-p%.%s*([%dIVX]+)"))
+    page = head:match("book:[^\n]-p%.%s*([%dIVX]+)")
+    page_from_book = page ~= nil
   end
   if not (mode) then
     return nil
@@ -229,7 +231,8 @@ toneHint = function(gabc, hit_mode)
     code = code,
     variant = variant,
     difference = difference,
-    page = page
+    page = page,
+    page_from_book = page_from_book
   }
 end
 invitatorium.toneHint = toneHint
@@ -289,7 +292,7 @@ end
 local toneCandidates
 toneCandidates = function(tones, hint, ant_version, prefs)
   if not (tones and hint and hint.mode) then
-    return { }
+    return { }, false
   end
   local mode = tostring(hint.mode)
   local out = { }
@@ -323,17 +326,35 @@ toneCandidates = function(tones, hint, ant_version, prefs)
           break
         end
       end
-      if hint.page then
-        if not (tostring(tone.source_page or "") == tostring(hint.page)) then
-          _continue_0 = true
-          break
-        end
-      end
       out[#out + 1] = tone
       _continue_0 = true
     until true
     if not _continue_0 then
       break
+    end
+  end
+  local page_applied = false
+  if hint.page then
+    local wanted = tostring(hint.page)
+    local paged
+    do
+      local _accum_0 = { }
+      local _len_0 = 1
+      for _index_0 = 1, #out do
+        local tone = out[_index_0]
+        if tostring(tone.source_page or "") == wanted then
+          _accum_0[_len_0] = tone
+          _len_0 = _len_0 + 1
+        end
+      end
+      paged = _accum_0
+    end
+    if #paged > 0 then
+      out = paged
+      page_applied = true
+    elseif not hint.page_from_book then
+      out = { }
+      page_applied = true
     end
   end
   if #out > 1 and ant_version then
@@ -377,7 +398,7 @@ toneCandidates = function(tones, hint, ant_version, prefs)
       out = ranked
     end
   end
-  return out
+  return out, page_applied
 end
 invitatorium.toneCandidates = toneCandidates
 invitatorium.indicatedTone = function(indication)
@@ -407,7 +428,7 @@ chooseTone = function(tones, hint, ant_version, prefs, indication, matches)
     end
     return nil
   end
-  local candidates = toneCandidates(tones, hint, ant_version, prefs)
+  local candidates, page_applied = toneCandidates(tones, hint, ant_version, prefs)
   if matches then
     do
       local _accum_0 = { }
@@ -426,7 +447,7 @@ chooseTone = function(tones, hint, ant_version, prefs, indication, matches)
     return nil
   end
   if #candidates > 1 then
-    local decisive = hint.variant or hint.difference or hint.page or hint.code
+    local decisive = hint.variant or hint.difference or hint.code or (hint.page and page_applied)
     if not (decisive) then
       if prefRank(candidates[1].version, prefs) == prefRank(candidates[2].version, prefs) then
         return nil

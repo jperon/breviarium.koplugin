@@ -46,4 +46,18 @@ office_prefetch.secondsUntilMidnight = function(now)
   local elapsed = (now.hour or 0) * 3600 + (now.min or 0) * 60 + (now.sec or 0)
   return 86400 - elapsed
 end
+office_prefetch.keepNames = function(req)
+  local keep = { }
+  local name = req.path and req.path:match("[^/]+$")
+  if name then
+    keep[name] = true
+  end
+  if req.cantus_ctx and req.cantus_ctx.files_name then
+    keep[req.cantus_ctx.files_name] = true
+  end
+  if req.with_cantus and req.year and req.month and req.day then
+    keep[string.format("%04d-%02d-%02d.html", req.year, req.month, req.day)] = true
+  end
+  return keep
+end
 return office_prefetch

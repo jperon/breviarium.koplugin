@@ -110,15 +110,36 @@ LINK=$EMU/plugins/breviarium.koplugin
 GABC_LINK=$EMU/plugins/gabc.koplugin
 ORIG= LINK_NEW=0 GABC_NEW=0 PLUGINS_LINK_TARGET=
 
-cleanup() {
-    if [ -n "$EPID" ]; then
-        kill -- "-$EPID" 2>/dev/null
+# Tue le groupe de processus d'un lancement (setsid : EPID est le chef de
+# groupe) : TERM d'abord, puis KILL si des processus y survivent encore. Un
+# reader.lua qui ignore TERM ne doit jamais rester orphelin après un échec ou
+# un timeout. `kill -0 -PGID` teste le groupe entier, pas seulement son chef :
+# le chef peut être mort alors qu'un enfant tourne encore.
+kill_group() {
+    pid=${1:-}
+    [ -n "$pid" ] || return 0
+    kill -TERM "-$pid" 2>/dev/null
+    i=0
+    while kill -0 "-$pid" 2>/dev/null && [ "$i" -lt 10 ]; do
+        sleep 1
+        i=$((i + 1))
+    done
+    if kill -0 "-$pid" 2>/dev/null; then
+        kill -KILL "-$pid" 2>/dev/null
         i=0
-        while kill -0 "$EPID" 2>/dev/null && [ "$i" -lt 10 ]; do
+        while kill -0 "-$pid" 2>/dev/null && [ "$i" -lt 5 ]; do
             sleep 1
             i=$((i + 1))
         done
-        wait "$EPID" 2>/dev/null
+    fi
+    wait "$pid" 2>/dev/null
+    return 0
+}
+
+cleanup() {
+    if [ -n "$EPID" ]; then
+        kill_group "$EPID"
+        EPID=
     fi
     if [ "$LINK_NEW" = 1 ]; then
         rm -f -- "$LINK"
@@ -320,21 +341,29 @@ setsid env \
     FAKETIME="@$DATE 10:00:00" \
     FAKETIME_DONT_FAKE_MONOTONIC=1 \
     nice -n 19 ionice -c3 \
-    timeout 300 sh -c 'cd "$1" && exec ./luajit reader.lua -d "$2"' \
+    timeout -k 10 300 sh -c 'cd "$1" && exec ./luajit reader.lua -d "$2"' \
     sh "$EMU" "$HOMEDIR" >>"$LOG1" 2>&1 &
 EPID=$!
 
+# Seul le HTML cum cantu est attendu : c'est lui qui est capturé ensuite.
+# Le HTML texte n'est qu'un intermédiaire, et il peut disparaître avant même
+# que le cum cantu n'apparaisse : à la fin de la génération cantus,
+# fetch.purgeOldOffices compare les mtime réels des fichiers à os.time, que
+# libfaketime avance à la date demandée ; pour une date future, l'office
+# texte vient d'être écrit mais paraît vieux de plus de trois jours et est
+# supprimé (mesuré : texte présent de t=25 s à t=40 s, cum cantu écrit à
+# t=41 s). Exiger les deux simultanément ne réussissait donc jamais pour
+# une autre date que le jour réel.
 t0=$(date +%s)
 gen_ok=0
 while :; do
-    if [ -s "$TEXT" ] && [ -s "$CANTUS" ]; then gen_ok=1; break; fi
+    if [ -s "$CANTUS" ]; then gen_ok=1; break; fi
     if ! kill -0 "$EPID" 2>/dev/null; then break; fi
     if grep -q "generatio officii defecit\|luajit:" "$LOG1" 2>/dev/null; then break; fi
     if [ $(( $(date +%s) - t0 )) -ge 290 ]; then break; fi
     sleep 2
 done
-kill -- "-$EPID" 2>/dev/null
-wait "$EPID" 2>/dev/null
+kill_group "$EPID"
 EPID=
 
 if [ "$gen_ok" != 1 ]; then
@@ -362,7 +391,7 @@ setsid env \
     EMULATE_READER_W="$W" EMULATE_READER_H="$H" EMULATE_READER_DPI="$DPI" \
     LD_LIBRARY_PATH="$SDL_LIB/lib:${LD_LIBRARY_PATH:-}" \
     nice -n 19 ionice -c3 \
-    timeout 300 sh -c 'cd "$1" && exec ./luajit reader.lua -d "$2"' \
+    timeout -k 10 300 sh -c 'cd "$1" && exec ./luajit reader.lua -d "$2"' \
     sh "$EMU" "$CANTUS" >>"$LOG2" 2>&1 &
 EPID=$!
 
@@ -421,8 +450,7 @@ for p in $PAGES; do
     note "capturé $OUT/$shot"
 done
 
-kill -- "-$EPID" 2>/dev/null
-wait "$EPID" 2>/dev/null
+kill_group "$EPID"
 EPID=
 
 # Journal des deux lancements, pour le dossier de sortie.

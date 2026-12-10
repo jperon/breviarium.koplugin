@@ -57,4 +57,20 @@ office_prefetch.secondsUntilMidnight = (now) ->
     elapsed = (now.hour or 0) * 3600 + (now.min or 0) * 60 + (now.sec or 0)
     86400 - elapsed
 
+-- Noms du dossier office à ne jamais purger après une génération réussie :
+-- l'office qui vient d'être écrit, son dossier d'images cantus, et pour un
+-- office cum cantu l'office texte de la même date. Ce dernier est écrit juste
+-- avant par la génération texte ; sous une horloge en avance sur les mtime
+-- réels (libfaketime dans l'émulateur), la purge le croirait vieux de plus de
+-- trois jours et le supprimerait alors que le cum cantu vient d'être écrit.
+office_prefetch.keepNames = (req) ->
+    keep = {}
+    name = req.path and req.path\match "[^/]+$"
+    keep[name] = true if name
+    if req.cantus_ctx and req.cantus_ctx.files_name
+        keep[req.cantus_ctx.files_name] = true
+    if req.with_cantus and req.year and req.month and req.day
+        keep[string.format "%04d-%02d-%02d.html", req.year, req.month, req.day] = true
+    keep
+
 office_prefetch

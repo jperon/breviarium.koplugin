@@ -202,10 +202,13 @@ toneHint = (gabc, hit_mode) ->
     page = page or reference.page
     -- Sans renvoi au ton, le livre de l'antienne donne encore sa page :
     -- 13367 (LU p. 368) appelle le ton 13370 de la même page.
-    page = (head\match "book:[^\n]-p%.%s*([%dIVX]+)") unless page
+    page_from_book = false
+    unless page
+        page = head\match "book:[^\n]-p%.%s*([%dIVX]+)"
+        page_from_book = page != nil
     unless mode
         return nil
-    { :mode, :code, :variant, :difference, :page }
+    { :mode, :code, :variant, :difference, :page, :page_from_book }
 
 invitatorium.toneHint = toneHint
 
@@ -260,8 +263,14 @@ prefRank = (version, prefs) ->
 -- d'indication plus précise, la version de l'antienne puis les préférences
 -- de l'utilisateur départagent. Aucun hasard : plusieurs tons de rang égal
 -- sans indication décisive restent ambigus (chooseTone renvoie nil).
+--
+-- La page n'écarte un ton que si elle désigne réellement un ton du mode :
+-- « Ps. Veníte, p. 149 » ou « Tonus … p. XXXVI » sont des renvois au ton et
+-- restent impératifs ; la page du livre de l'antienne (16130, Liber Hymnarius
+-- p. 476, aucun ton à cette page) n'est qu'un indice faible et ne doit pas
+-- supprimer tous les candidats. Le second retour dit si la page a servi.
 toneCandidates = (tones, hint, ant_version, prefs) ->
-    return {} unless tones and hint and hint.mode
+    return {}, false unless tones and hint and hint.mode
     mode = tostring hint.mode
     out = {}
     for tone in *tones
@@ -276,9 +285,19 @@ toneCandidates = (tones, hint, ant_version, prefs) ->
         if hint.variant
             needle = (tostring hint.variant)\lower!
             continue unless label\find(needle, 1, true)
-        if hint.page
-            continue unless tostring(tone.source_page or "") == tostring hint.page
         out[#out + 1] = tone
+    page_applied = false
+    if hint.page
+        wanted = tostring hint.page
+        paged = [tone for tone in *out when tostring(tone.source_page or "") == wanted]
+        if #paged > 0
+            out = paged
+            page_applied = true
+        elseif not hint.page_from_book
+            -- Renvoi au ton écrit dans l'antienne mais absent de la base :
+            -- ne rien forcer, l'absence de ton laisse le texte intact.
+            out = {}
+            page_applied = true
     if #out > 1 and ant_version
         same = [t for t in *out when t.version == ant_version]
         out = same if #same > 0
@@ -288,7 +307,7 @@ toneCandidates = (tones, hint, ant_version, prefs) ->
             best = math.min best, prefRank(tone.version, prefs)
         ranked = [t for t in *out when prefRank(t.version, prefs) == best]
         out = ranked if #ranked > 0
-    out
+    out, page_applied
 
 invitatorium.toneCandidates = toneCandidates
 
@@ -319,12 +338,12 @@ chooseTone = (tones, hint, ant_version, prefs, indication, matches) ->
         return indicated unless matches
         return indicated if matches indicated
         return nil
-    candidates = toneCandidates tones, hint, ant_version, prefs
+    candidates, page_applied = toneCandidates tones, hint, ant_version, prefs
     if matches
         candidates = [tone for tone in *candidates when matches tone]
     return nil if #candidates == 0
     if #candidates > 1
-        decisive = hint.variant or hint.difference or hint.page or hint.code
+        decisive = hint.variant or hint.difference or hint.code or (hint.page and page_applied)
         unless decisive
             return nil if prefRank(candidates[1].version, prefs) == prefRank(candidates[2].version, prefs)
     candidates[1]

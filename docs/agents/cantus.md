@@ -106,8 +106,10 @@ cell, and the absence of callback when `on_hold` is nil).
 
 Recognized pieces: antiphon (`Ant.`), invitatory (first antiphon of an
 `Invitatorium` section), hymn (body after `[Hymnus…]` or `!Hymnus`),
-responsory (`R.br.`/`R.` followed by a `*` or a `V.`, which excludes
-`R. Deo grátias.`), final antiphon B.M.V.
+responsory (`R.br.`, or `R.` whose body carries the `*` mediant on the same
+line followed by a verse or on the next line, which excludes
+`R. Deo grátias.`, the opening versicle and the Gloria response), final
+antiphon B.M.V.
 
 Rendering: the first occurrence of an antiphon in an hour becomes the image;
 the following echoes (antiphon repeated after the psalm) are removed — the
@@ -171,8 +173,30 @@ Without the responsory tables (v1 database), `lookup_responsory` returns `nil`
 behaviour. Verified under Xvfb with the miniature
 `gabc.koplugin/test/fixtures/response_mini.sqlite`: 2026-12-25, Prime, page
 53, five scores in order (body, verse "Qui natus es de María Vírgine", repeat,
-Gloria, body), initial only on the two bodies; production databases do not yet
-have these tables (cf. Limits).
+Gloria, body), initial only on the two bodies; production databases did not
+yet have these tables on 06-12-2026 (cf. Limits), the exported database used
+here (08-12-2026) has them.
+
+### Great responsories of Matins
+
+A responsory of Matins starts with `R.` alone (the brief responsories of the
+little hours use `R.br.`), and its body is divided by the `*` mediant on the
+next line. `is_resp_start` used `^R%.br?%.`, which requires a `b` after the
+dot: no great responsory was ever cut, hence never noted (2026-12-13: 0 of 3).
+An `R.` now opens a responsory only when the mediant is present, so the
+opening versicle (`R. Et os meum… / V. Deus…`) and the Gloria response
+(`R. Sicut erat…`) are not pieces. With the response plan
+(`lookup_responsory`), the database engraves them part by part.
+
+Measured with `cantus_probe --audit` (six dates: 12-13, 12-25, 04-05, 02-18,
+07-15, 07-19, all hours): 20 great responsories, **17 noted**, 3 left in text.
+The three have a text entry but no scored segment for their body or verse
+(one, "Qui ventúrus est" of 12-13, is not even in `texts`): the piece has no
+score, the text rightly remains. 2026-12-13 alone: before the fix 0 of 3 cut
+and noted; after, 3 cut, 2 noted (the third responsory fully, #16484
+Sandhofe; the first on its verse only, #16108 having the only matching
+segment), 1 in text. Specs: `--filter="grand répons"` (cutting, Gloria and
+final `R.` in the next block) and `--filter="versicule d'ouverture"`.
 
 ## Settings
 
@@ -394,8 +418,9 @@ Shim for this machine (the emulator does not start as-is): copy
   not carry the day's words. Over the five measured dates, the 16 responsories
   expected in the database were in this case. The solution is now the
   splitting into parts ("Responsory in parts" above): the exported database
-  must still contain the segment tables, which is not the case of the two
-  production databases as of 06-12-2026.
+  must still contain the segment tables, which was not the case of the two
+  production databases as of 06-12-2026 (the exported database used on
+  08-12-2026 has them).
 - **Variants and rules**: `make office-day` lists the sections of the DO file
   (first *and* second Vespers, psalter antiphons that the "Antiphonas Horas"
   rule replaces, hymns omitted at Easter); the port renders only part of them.

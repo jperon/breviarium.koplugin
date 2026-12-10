@@ -415,6 +415,34 @@ describe "Breviarium plugin", ->
             assert.is_equal 55785, prefetch.secondsUntilMidnight { hour: 8, min: 30, sec: 15 }
             assert.is_equal "2026-12-09", prefetch.dayKey { year: 2026, month: 12, day: 9 }
 
+        -- La purge après génération ne doit pas emporter l'office texte de la
+        -- même date quand l'office cum cantu vient d'être écrit : sous une
+        -- horloge en avance sur les mtime (libfaketime de l'émulateur), il
+        -- paraît vieux de plus de trois jours et disparaissait aussitôt.
+        it "garde l'office écrit, ses images et l'office texte de la même date", ->
+            prefetch = require "breviarium.office_prefetch"
+            keep = prefetch.keepNames {
+                path: "/office/2026-12-13-cantus.html"
+                with_cantus: true
+                year: 2026, month: 12, day: 13
+                cantus_ctx: { files_name: "2026-12-13-cantus-abc.files" }
+            }
+            assert.is_true keep["2026-12-13-cantus.html"]
+            assert.is_true keep["2026-12-13-cantus-abc.files"]
+            assert.is_true keep["2026-12-13.html"]
+
+            -- Sans chant : l'office texte seul, pas de cum cantu gardé.
+            keep = prefetch.keepNames {
+                path: "/office/2026-12-13.html"
+                with_cantus: false
+                year: 2026, month: 12, day: 13
+            }
+            assert.is_true keep["2026-12-13.html"]
+            assert.is_nil keep["2026-12-13-cantus.html"]
+
+            -- Demande incomplète : table vide, jamais d'erreur.
+            assert.same {}, prefetch.keepNames {}
+
     -- File de génération de l'Office (plugin.moon) : le dédoublonnage se fait
     -- par (chemin, clé de cache). Une demande de même chemin mais d'autre clé
     -- (réglages changés) interrompt l'enfant en cours ; seule la nouvelle
@@ -686,6 +714,67 @@ R. Et líbera nos propter nomen tuum.
             assert.is_match "R%. Christe, Fili Dei vivi", units[5].text
             assert.is_match "Fílius meus es tu", units[3].text
             assert.is_equal 1, #units[5].extra
+
+        -- Grand répons de Matines (après chaque leçon) : le corps commence
+        -- par « R. » seul, pas « R.br. » comme les répons brefs des petites
+        -- heures, et la médiante « * » ouvre la ligne suivante. Sans cette
+        -- reconnaissance, aucun grand répons n'est découpé, donc jamais noté
+        -- (Matines du 2026-12-13 : trois répons, zéro unité).
+        it "découpe un grand répons de Matines commençant par R.", ->
+            cantus = modules!
+            text = [[
+--- Matutinum ---
+R. Docébit nos Dóminus vias suas, et ambulábimus in sémitis ejus:
+* Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Veníte, ascendámus ad montem Dómini, et ad domum Dei Jacob.
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+]]
+            units = cantus.units text
+            assert.is_equal 1, #units
+            assert.is_equal "responsorium", units[1].genre
+            assert.is_equal "Matutinum", units[1].hora
+            assert.is_match "Docébit nos Dóminus", units[1].text
+            assert.is_match "\n%* Quia de Sion", units[1].text
+            assert.is_match "V%. Veníte", units[1].text
+            assert.is_same { "corpus", "versus", "repetitio" },
+                [g.kind for g in *units[1].groups]
+
+        -- Le « R. » final après le Gloria, séparé par des lignes vides, est
+        -- rattaché à l'unité comme pour les répons brefs ; le Gloria
+        -- développé par le port reste hors du texte haché (marqueur &Gloria1
+        -- dans `raw`).
+        it "rattache le R. final d'un grand répons après le Gloria", ->
+            cantus = modules!
+            text = [[
+--- Matutinum ---
+R. Docébit nos Dóminus vias suas, et ambulábimus in sémitis ejus:
+* Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Veníte, ascendámus ad montem Dómini, et ad domum Dei Jacob.
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Glória Patri, et Fílio, et Spirítui Sancto.
+
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+]]
+            units = cantus.units text
+            assert.is_equal 1, #units
+            assert.is_equal 5, #units[1].groups
+            assert.is_equal 1, #units[1].extra
+            assert.is_nil units[1].text\find "Glória Patri", 1, true
+            assert.is_match "&Gloria1", units[1].raw
+
+        -- Versicule d'ouverture : « R. Et os meum… » est suivi de « V. Deus… »
+        -- mais n'a pas de médiante ; ce n'est pas un répons (sinon son texte
+        -- serait cherché dans la base et compté comme pièce).
+        it "ne prend pas le versicule d'ouverture pour un répons", ->
+            cantus = modules!
+            text = [[
+--- Matutinum ---
+V. Dómine, lábia ++ mea apéries.
+R. Et os meum annuntiábit laudem tuam.
+V. Deus + in adjutórium meum inténde.
+R. Dómine, ad adjuvándum me festína.
+]]
+            assert.is_equal 0, #cantus.units text
 
         it "garde les lignes-jetons de rendu hors du corps de l'hymne", ->
             cantus = modules!
@@ -2218,6 +2307,32 @@ Ve(h)ní(h)te.(hihs!hsfgf)
             prefs = { "Solesmes 1961", "Solesmes" }
             -- Sans différence ni page, la préférence Solesmes donnerait 10248.
             assert.is_equal 14097, (assert inv.chooseTone(tones, hint, nil, prefs)).chant_id
+
+        it "la page du livre de l'antienne n'écarte pas le ton du même livre (16130 -> 8218)", ->
+            inv, _ = mods!
+            -- GABC réel de l'antienne 16130 (2026-12-08, Solesmes 1983,
+            -- mode 2, Liber Hymnarius 1983 p. 476). Elle ne renvoie à aucun
+            -- ton : la seule page écrite est celle du livre de l'antienne,
+            -- où aucun ton ne se trouve.
+            gabc_16130 = [[name:Immaculátam Conceptiónem Vírginis;
+office-part:Antiphona;
+mode:2;
+book:Liber Hymnarius, 1983, p. 476;
+%%
+(f3)IM(e)ma(ef)cu(f)lá(f!ghf)tam(fe) Con(f)cep(fe)ti(f)ó(fg)nem(f) (,) Vír(f)gi(hg)nis(hfgff) Ma(ef)rí(f!ghf)æ(fe) ce(f)le(hg)bré(hiHG)mus:(g) (;) Chris(i)tum,(ij) e(kxj/kij>)ius(hg) Fí(hi)li(hvGF)um,(f!ghf/gf/fe) (,) a(h)do(gf)ré(fi/ih)mus(gf) Dó(ghf)mi(ef)num.(f) (::)]]
+            hint = inv.toneHint gabc_16130, "2"
+            assert.is_equal "2", hint.mode
+            assert.is_equal "476", hint.page
+            assert.is_true hint.page_from_book, "p. 476 est la page du livre, pas celle d'un ton"
+            -- Tons réels du mode 2 : 8218 (Solesmes, Liber Hymnarius p. 133),
+            -- 11319 (Sandhofe), 18576 (Cisterciensis, sans page).
+            tones = {
+                { chant_id: 8218, mode: "2", label: "Tonus II", version: "Solesmes", source_page: "133" }
+                { chant_id: 11319, mode: "2", label: "Tonus 2d", version: "Sandhofe", source_page: "XXII" }
+                { chant_id: 18576, mode: "2", label: "Tonus II", version: "Cisterciensis 1955", source_page: "" }
+            }
+            prefs = { "Solesmes 1961", "Solesmes", "Solesmes 1934", "Vatican" }
+            assert.is_equal 8218, (assert inv.chooseTone(tones, hint, "Solesmes 1983", prefs)).chant_id
 
         it "l'indication vient de l'antienne rendue et l'amorce confirme le ton (16903 -> texte, 16902 -> 14094, 13/12 -> 14095)", ->
             inv, html = mods!

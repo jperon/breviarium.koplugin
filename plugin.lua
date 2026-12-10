@@ -544,14 +544,7 @@ Breviarium.finishJob = function(self, job)
   if state == "OK" then
     office_cache.prepareSidecar(DocSettings, req.path, fetch.getLastOfficePath(req.with_cantus))
     fetch.setLastOfficePath(req.path, req.with_cantus)
-    local keep = { }
-    local name = req.path:match("[^/]+$")
-    if name then
-      keep[name] = true
-    end
-    if req.cantus_ctx and req.cantus_ctx.files_name then
-      keep[req.cantus_ctx.files_name] = true
-    end
+    local keep = office_prefetch.keepNames(req)
     fetch.purgeOldOffices(fetch.getOfficeDir(), os.time(), 3 * 24 * 3600, keep)
     self:onJobSuccess(req)
   else

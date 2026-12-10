@@ -46,7 +46,7 @@ is_resp_start = function(lines, i)
   if not (line) then
     return false
   end
-  if not (line:match("^R%.br?%.")) then
+  if not (line:match("^R%.")) then
     return false
   end
   if line:match("^R%.br%.") then
@@ -59,7 +59,7 @@ is_resp_start = function(lines, i)
   if nxt:sub(1, 1) == "*" then
     return true
   end
-  return nxt:match("^V%. " ~= nil)
+  return (line:find("*", 1, true)) and ((nxt:match("^V%. ")) ~= nil)
 end
 local collect_responsory
 collect_responsory = function(lines, i)

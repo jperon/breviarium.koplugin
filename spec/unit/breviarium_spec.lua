@@ -591,7 +591,7 @@ return describe("Breviarium plugin", function()
         cantus_fresh = true
       }))
     end)
-    return it("calcule le délai jusqu'à minuit et la clé du jour", function()
+    it("calcule le délai jusqu'à minuit et la clé du jour", function()
       local prefetch = require("breviarium.office_prefetch")
       assert.is_equal(86400, prefetch.secondsUntilMidnight({
         hour = 0,
@@ -618,6 +618,32 @@ return describe("Breviarium plugin", function()
         month = 12,
         day = 9
       }))
+    end)
+    return it("garde l'office écrit, ses images et l'office texte de la même date", function()
+      local prefetch = require("breviarium.office_prefetch")
+      local keep = prefetch.keepNames({
+        path = "/office/2026-12-13-cantus.html",
+        with_cantus = true,
+        year = 2026,
+        month = 12,
+        day = 13,
+        cantus_ctx = {
+          files_name = "2026-12-13-cantus-abc.files"
+        }
+      })
+      assert.is_true(keep["2026-12-13-cantus.html"])
+      assert.is_true(keep["2026-12-13-cantus-abc.files"])
+      assert.is_true(keep["2026-12-13.html"])
+      keep = prefetch.keepNames({
+        path = "/office/2026-12-13.html",
+        with_cantus = false,
+        year = 2026,
+        month = 12,
+        day = 13
+      })
+      assert.is_true(keep["2026-12-13.html"])
+      assert.is_nil(keep["2026-12-13-cantus.html"])
+      return assert.same({ }, prefetch.keepNames({ }))
     end)
   end)
   describe("file de génération (plugin.moon)", function()
@@ -951,6 +977,65 @@ R. Et líbera nos propter nomen tuum.
       assert.is_match("R%. Christe, Fili Dei vivi", units[5].text)
       assert.is_match("Fílius meus es tu", units[3].text)
       return assert.is_equal(1, #units[5].extra)
+    end)
+    it("découpe un grand répons de Matines commençant par R.", function()
+      local cantus = modules()
+      local text = [[--- Matutinum ---
+R. Docébit nos Dóminus vias suas, et ambulábimus in sémitis ejus:
+* Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Veníte, ascendámus ad montem Dómini, et ad domum Dei Jacob.
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+]]
+      local units = cantus.units(text)
+      assert.is_equal(1, #units)
+      assert.is_equal("responsorium", units[1].genre)
+      assert.is_equal("Matutinum", units[1].hora)
+      assert.is_match("Docébit nos Dóminus", units[1].text)
+      assert.is_match("\n%* Quia de Sion", units[1].text)
+      assert.is_match("V%. Veníte", units[1].text)
+      return assert.is_same({
+        "corpus",
+        "versus",
+        "repetitio"
+      }, (function()
+        local _accum_0 = { }
+        local _len_0 = 1
+        local _list_0 = units[1].groups
+        for _index_0 = 1, #_list_0 do
+          local g = _list_0[_index_0]
+          _accum_0[_len_0] = g.kind
+          _len_0 = _len_0 + 1
+        end
+        return _accum_0
+      end)())
+    end)
+    it("rattache le R. final d'un grand répons après le Gloria", function()
+      local cantus = modules()
+      local text = [[--- Matutinum ---
+R. Docébit nos Dóminus vias suas, et ambulábimus in sémitis ejus:
+* Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Veníte, ascendámus ad montem Dómini, et ad domum Dei Jacob.
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Glória Patri, et Fílio, et Spirítui Sancto.
+
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+]]
+      local units = cantus.units(text)
+      assert.is_equal(1, #units)
+      assert.is_equal(5, #units[1].groups)
+      assert.is_equal(1, #units[1].extra)
+      assert.is_nil(units[1].text:find("Glória Patri", 1, true))
+      return assert.is_match("&Gloria1", units[1].raw)
+    end)
+    it("ne prend pas le versicule d'ouverture pour un répons", function()
+      local cantus = modules()
+      local text = [[--- Matutinum ---
+V. Dómine, lábia ++ mea apéries.
+R. Et os meum annuntiábit laudem tuam.
+V. Deus + in adjutórium meum inténde.
+R. Dómine, ad adjuvándum me festína.
+]]
+      return assert.is_equal(0, #cantus.units(text))
     end)
     it("garde les lignes-jetons de rendu hors du corps de l'hymne", function()
       local cantus = modules()
@@ -3278,6 +3363,50 @@ Ve(h)ní(h)te.(hihs!hsfgf)
         "Solesmes"
       }
       return assert.is_equal(14097, (assert(inv.chooseTone(tones, hint, nil, prefs))).chant_id)
+    end)
+    it("la page du livre de l'antienne n'écarte pas le ton du même livre (16130 -> 8218)", function()
+      local _
+      inv, _ = mods()
+      local gabc_16130 = [[name:Immaculátam Conceptiónem Vírginis;
+office-part:Antiphona;
+mode:2;
+book:Liber Hymnarius, 1983, p. 476;
+%%
+(f3)IM(e)ma(ef)cu(f)lá(f!ghf)tam(fe) Con(f)cep(fe)ti(f)ó(fg)nem(f) (,) Vír(f)gi(hg)nis(hfgff) Ma(ef)rí(f!ghf)æ(fe) ce(f)le(hg)bré(hiHG)mus:(g) (;) Chris(i)tum,(ij) e(kxj/kij>)ius(hg) Fí(hi)li(hvGF)um,(f!ghf/gf/fe) (,) a(h)do(gf)ré(fi/ih)mus(gf) Dó(ghf)mi(ef)num.(f) (::)]]
+      local hint = inv.toneHint(gabc_16130, "2")
+      assert.is_equal("2", hint.mode)
+      assert.is_equal("476", hint.page)
+      assert.is_true(hint.page_from_book, "p. 476 est la page du livre, pas celle d'un ton")
+      local tones = {
+        {
+          chant_id = 8218,
+          mode = "2",
+          label = "Tonus II",
+          version = "Solesmes",
+          source_page = "133"
+        },
+        {
+          chant_id = 11319,
+          mode = "2",
+          label = "Tonus 2d",
+          version = "Sandhofe",
+          source_page = "XXII"
+        },
+        {
+          chant_id = 18576,
+          mode = "2",
+          label = "Tonus II",
+          version = "Cisterciensis 1955",
+          source_page = ""
+        }
+      }
+      local prefs = {
+        "Solesmes 1961",
+        "Solesmes",
+        "Solesmes 1934",
+        "Vatican"
+      }
+      return assert.is_equal(8218, (assert(inv.chooseTone(tones, hint, "Solesmes 1983", prefs))).chant_id)
     end)
     it("l'indication vient de l'antienne rendue et l'amorce confirme le ton (16903 -> texte, 16902 -> 14094, 13/12 -> 14095)", function()
       inv, html = mods()

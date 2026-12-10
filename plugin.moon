@@ -535,14 +535,11 @@ Breviarium.finishJob = (job) =>
         fetch.setLastOfficePath req.path, req.with_cantus
         -- Génération réussie : les offices générés depuis plus de trois jours
         -- (mtime des fichiers, jamais la date liturgique du nom) sont
-        -- supprimés. L'office qui vient d'être écrit et son dossier d'images
-        -- en sont exclus ; une erreur de suppression est seulement
-        -- journalisée (fetch.purgeOldOffices), jamais fatale.
-        keep = {}
-        name = req.path\match "[^/]+$"
-        keep[name] = true if name
-        if req.cantus_ctx and req.cantus_ctx.files_name
-            keep[req.cantus_ctx.files_name] = true
+        -- supprimés. L'office qui vient d'être écrit, son dossier d'images et
+        -- l'office texte de la même date en sont exclus
+        -- (office_prefetch.keepNames) ; une erreur de suppression est
+        -- seulement journalisée (fetch.purgeOldOffices), jamais fatale.
+        keep = office_prefetch.keepNames req
         fetch.purgeOldOffices fetch.getOfficeDir!, os.time!, 3 * 24 * 3600, keep
         @onJobSuccess req
     else
