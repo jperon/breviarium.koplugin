@@ -61,6 +61,7 @@ not tracked by koreader. Never commit from the koreader root.
 - docs/agents/mise-a-jour-amont.md — procedure to update from the Perl upstream: before any pull of divinum-officium.
 - docs/agents/separation-lib.md — library (Lua 5.1-5.5/LuaJIT, MoonScript) / KOReader UI separation, EPUB CLI, redbean: before any splitting work.
 - docs/agents/cantus.md — "Officium cum cantu": scores, cutting, psalmody (tone read in the antiphon, first verse chanted, rest pointed, fixed formulas), settings, cache, images, Xvfb tests, limits: before any work on chant.
+- docs/agents/cantus-todo.md — remaining sung-office defects (TODO list): before picking a chant task.
 - docs/agents/invitatorium.md — GregoBase/LU invitatory tones, matching to the antiphon's mode/variant, fully chanted rendering at Matins: before any work on the invitatory.
 - docs/agents/audit-annee.md — 2026 audit: chanted/text genres, top texts left in text and causes, re-run command: before working on the complete sung Office.
 - docs/agents/completorium.md — Compline: pieces, port and LU 1961 tones, fixed differences and corrections to carry into gabc: before touching Compline tones.

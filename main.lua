@@ -106,7 +106,8 @@ local lib_modules = {
     ["render/cantus"] = true,
     ["render/psalmodia"] = true,
     ["render/invitatorium"] = true,
-    cantus_context = true
+    cantus_context = true,
+    profil = true
 }
 
 local function paths(name)
@@ -136,6 +137,7 @@ local _list_0 = {
     "office_hours",
     "office_prefetch",
     "cantus_context",
+    "profil",
     "render/text",
     "render/html",
     "render/cantus",

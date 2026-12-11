@@ -12,12 +12,18 @@ lastNote = function(gabc)
   end
   return last
 end
+local modeKey
+modeKey = function(value)
+  local s = tostring(value or "")
+  return (s:match("^(%d)")) or ((s:match("^[Pp]")) and "per") or nil
+end
 local toneOf
 toneOf = function(gabc, hit_mode)
   if not (gabc) then
     return nil
   end
-  local mode = (gabc:match("mode:%s*(%d+)")) or (tostring(hit_mode or ""):match("^(%d)"))
+  local header = gabc:match("mode:%s*([%w%.%-]+)")
+  local mode = (modeKey(header)) or (modeKey(hit_mode))
   if not (mode) then
     return nil
   end
@@ -32,6 +38,7 @@ toneOf = function(gabc, hit_mode)
     tone = tostring(mode) .. tostring(diff)
   }
 end
+psalmodia.modeKey = modeKey
 local tone
 tone = function(tones, gabc, hit_mode, opts)
   local raw = toneOf(gabc, hit_mode)
@@ -548,6 +555,35 @@ joinFrom = function(tokens, first)
   end
   return table.concat(out, " ")
 end
+local textWords
+textWords = function(text)
+  local out = { }
+  local _list_0 = comparisonTokens(text)
+  for _index_0 = 1, #_list_0 do
+    local t = _list_0[_index_0]
+    if t.word then
+      out[#out + 1] = t.word
+    end
+  end
+  return table.concat(out, " ")
+end
+local MODE_BY_TEXT = { }
+MODE_BY_TEXT[textWords("Deus autem noster * in cælo: ómnia quæcúmque vóluit, fecit.")] = "per"
+local modeForText
+modeForText = function(text)
+  return MODE_BY_TEXT[textWords(text)]
+end
+local modeFor
+modeFor = function(hit_mode, antiphon)
+  if modeKey(hit_mode) then
+    return hit_mode
+  end
+  return modeForText(antiphon) or hit_mode
+end
+psalmodia.textWords = textWords
+psalmodia.MODE_BY_TEXT = MODE_BY_TEXT
+psalmodia.modeForText = modeForText
+psalmodia.modeFor = modeFor
 local psalmOpening
 psalmOpening = function(antiphon, verse, opts)
   if opts and opts.paschal then
@@ -1141,6 +1177,131 @@ end
 psalmodia.isBarGroup = isBarGroup
 psalmodia.findPaschalLabel = findPaschalLabel
 psalmodia.paschalTail = paschalTail
+local isDecorationGroup
+isDecorationGroup = function(group)
+  local content = group:match("^%((.*)%)$")
+  if not (content) then
+    return false
+  end
+  if isBarGroup(group) then
+    return true
+  end
+  if content:match("^%s*$") then
+    return true
+  end
+  if content:match("^%s*[cf]b?%d%s*$") then
+    return true
+  end
+  if content:match("^%s*[a-mA-M]%+%s*$") then
+    return true
+  end
+  return (content:match("^%s*[Zz]%s*$")) ~= nil
+end
+local stripLeadingDecoration
+stripLeadingDecoration = function(body)
+  body = body:gsub("^%s+", "")
+  while true do
+    local group, rest = body:match("^(%b())(.*)$")
+    if not (group and isDecorationGroup(group)) then
+      break
+    end
+    body = rest:gsub("^%s+", "")
+  end
+  return body
+end
+local stripTrailingDecoration
+stripTrailingDecoration = function(body)
+  body = body:gsub("%s+$", "")
+  while true do
+    local head, group = body:match("^(.-)%s*(%b())%s*$")
+    if not (group) then
+      break
+    end
+    local content = group:match("^%((.*)%)$")
+    if not (content and (content:match("^%s*$" or content:match("^%s*[Zz]%s*$" or content:match("^%s*[a-mA-M]%+%s*$"))))) then
+      break
+    end
+    body = head:gsub("%s+$", "")
+  end
+  return body
+end
+local endsWithBar
+endsWithBar = function(body)
+  local _, group = body:match("^(.-)%s*(%b())%s*$")
+  return group and isBarGroup(group)
+end
+local RESPONSORY_LABELS = {
+  versus = LABEL_V,
+  gloria = LABEL_V,
+  repetitio = LABEL_R,
+  corpus = LABEL_R
+}
+local stripJunctionStar
+stripJunctionStar = function(body)
+  body = body:gsub("%s*%*%s*$", "")
+  local head, group = body:match("^(.-)%s*%*%s*(%b())%s*$")
+  if group and isBarGroup(group) then
+    body = (head:gsub("%s+$", "")) .. " " .. group
+  end
+  if body:match("^%s*%*") then
+    body = stripLeadingDecoration((body:gsub("^%s*%*%s*", "")))
+  end
+  return body
+end
+local appendResponsoryPart
+appendResponsoryPart = function(out, gabc, label)
+  local _, body = headerAndBody(withoutInitial(gabc))
+  body = stripJunctionStar(stripTrailingDecoration(stripLeadingDecoration(body)))
+  if not (body:match("%S")) then
+    return false
+  end
+  if label and not hasOfficeLabel(body) then
+    body = label .. " " .. body
+  end
+  local last = out[#out]
+  if not (endsWithBar(last)) then
+    out[#out] = last .. " (::)"
+  end
+  out[#out + 1] = body
+  return true
+end
+local responsoryGabc
+responsoryGabc = function(parts)
+  if not (parts and #parts > 0) then
+    return nil
+  end
+  for _index_0 = 1, #parts do
+    local part = parts[_index_0]
+    if not (part.gabc and (tostring(part.gabc):match("%S"))) then
+      return nil
+    end
+  end
+  local header, body = headerAndBody(parts[1].gabc)
+  body = stripTrailingDecoration(body)
+  if not (body:match("%S")) then
+    return nil
+  end
+  local out = {
+    header,
+    body
+  }
+  local seen_corpus = false
+  for i, part in ipairs(parts) do
+    if i > 1 then
+      if not (appendResponsoryPart(out, part.gabc, RESPONSORY_LABELS[part.kind])) then
+        return nil
+      end
+    end
+    if part.kind == "corpus" and not seen_corpus then
+      seen_corpus = true
+      if not (appendResponsoryPart(out, part.gabc, LABEL_R)) then
+        return nil
+      end
+    end
+  end
+  return table.concat(out, " ")
+end
+psalmodia.responsoryGabc = responsoryGabc
 local is_plain_response
 is_plain_response = function(line)
   if (line:match("^R%. Deo grátias")) or (line:match("^R%. Amen")) or (line:match("^R%. Et cum spíritu tuo")) then
@@ -1786,22 +1947,188 @@ lessonGabc = function(text, tones)
   return gabc
 end
 psalmodia.lessonGabc = lessonGabc
-local flexCadence
-flexCadence = function(syls, first, last)
-  local n = last - first + 1
-  if n >= 3 then
-    syls[last - 1].notes = "f"
-    syls[last].notes = "f."
-  else
-    syls[last].notes = "f."
+local wordStart
+wordStart = function(syls, i)
+  local w = syls[i].word
+  if w ~= nil then
+    local first = i
+    while first > 1 and syls[first - 1].word == w do
+      first = first - 1
+    end
+    return first
   end
+  local first = i
+  while first > 1 do
+    if (tostring(syls[first - 1].tail or "")):match("%s") then
+      break
+    end
+    first = first - 1
+  end
+  return first
 end
-local punctumCadence
-punctumCadence = function(syls, last)
-  if last >= 2 then
-    syls[last - 1].notes = "f"
+local wordEnd
+wordEnd = function(syls, i)
+  local w = syls[i].word
+  if w ~= nil then
+    local last = i
+    while last < #syls and syls[last + 1].word == w do
+      last = last + 1
+    end
+    return last
   end
-  syls[last].notes = "e.f."
+  local last = i
+  while last < #syls and not ((tostring(syls[last].tail or "")):match("%s")) do
+    last = last + 1
+  end
+  return last
+end
+local wordAccent
+wordAccent = function(syls, first, last)
+  local found = nil
+  for i = first, last do
+    local s = syls[i]
+    if s.accent and not s.implicit then
+      if found then
+        return nil, "plusieurs accents dans le dernier mot"
+      end
+      found = i
+    end
+  end
+  if found then
+    return found, nil
+  end
+  return nil, "dernier mot sans accent déterminable"
+end
+local lastIctus
+lastIctus = function(syls, stop)
+  local first = wordStart(syls, stop)
+  local last = wordEnd(syls, first)
+  local accent, err = wordAccent(syls, first, last)
+  if accent then
+    return accent, nil
+  end
+  if last == first then
+    return last, nil
+  end
+  return nil, err
+end
+local chapterMetrum
+chapterMetrum = function(syls, pause, first)
+  local ictus, err = lastIctus(syls, pause)
+  if ictus and ictus - 2 >= first then
+    syls[ictus - 2].notes = "g"
+    syls[ictus - 1].notes = "f"
+    for i = ictus, pause do
+      syls[i].notes = "h"
+    end
+    syls[pause].notes = "h."
+    return nil
+  end
+  if not ictus then
+    if pause - 2 < first then
+      return "metrum impossible sur un membre trop court"
+    end
+    syls[pause - 2].notes = "g"
+    syls[pause - 1].notes = "f"
+    syls[pause].notes = "h."
+    return nil
+  end
+  return "metrum impossible sur un membre trop court"
+end
+local chapterPunctum
+chapterPunctum = function(syls, stop, first)
+  local ictus, err = lastIctus(syls, stop)
+  if ictus and ictus < stop then
+    syls[ictus].notes = "f"
+    for i = ictus + 1, stop - 1 do
+      syls[i].notes = "e"
+    end
+    syls[stop].notes = "e.f."
+    return nil
+  end
+  local start = math.max(first, stop - 2)
+  if start < stop then
+    syls[start].notes = "f"
+  end
+  if start + 1 < stop then
+    syls[start + 1].notes = "e"
+  end
+  syls[stop].notes = "e.f."
+  return nil
+end
+local chapterFlex
+chapterFlex = function(syls, pause)
+  local wfirst = wordStart(syls, pause)
+  local accent = wordAccent(syls, wfirst, pause)
+  if accent and accent < pause then
+    if pause - accent >= 2 then
+      syls[accent + 1].notes = "fr"
+    end
+    syls[pause].notes = "f."
+  else
+    syls[pause].notes = "f."
+  end
+  return nil
+end
+local placeFlex
+placeFlex = function(syls, first, main, stop)
+  local ranges = { }
+  if main then
+    ranges[1] = {
+      first,
+      main - 1
+    }
+    ranges[2] = {
+      main + 1,
+      stop - 1
+    }
+  else
+    ranges[1] = {
+      first,
+      stop - 1
+    }
+  end
+  for _index_0 = 1, #ranges do
+    local _continue_0 = false
+    repeat
+      local range = ranges[_index_0]
+      local lo, hi = range[1], range[2]
+      if not (hi - lo + 1 >= 8) then
+        _continue_0 = true
+        break
+      end
+      for i = hi, lo, -1 do
+        local _continue_1 = false
+        repeat
+          do
+            if not ((tailPunctuation(syls[i])):find(",", 1, true)) then
+              _continue_1 = true
+              break
+            end
+            if i - 1 < lo then
+              _continue_1 = true
+              break
+            end
+            if syls[i - 1].notes ~= "h" or syls[i].notes ~= "h" then
+              _continue_1 = true
+              break
+            end
+            chapterFlex(syls, i)
+            return nil
+          end
+          _continue_1 = true
+        until true
+        if not _continue_1 then
+          break
+        end
+      end
+      _continue_0 = true
+    until true
+    if not _continue_0 then
+      break
+    end
+  end
+  return nil
 end
 local deoGratiasCapitulum
 deoGratiasCapitulum = function(syls)
@@ -1852,31 +2179,54 @@ capitulumGabc = function(text, tones)
   end
   local syls = parsed.syls
   recite(syls)
-  local colons = { }
-  local periods = { }
+  local ends = { }
   for i, s in ipairs(syls) do
-    local punc = tailPunctuation(s)
-    if punc:find(":", 1, true) then
-      colons[#colons + 1] = i
-    end
-    if punc:find(".", 1, true) then
-      periods[#periods + 1] = i
+    local p = tailPunctuation(s)
+    if p:find(".", 1, true) then
+      local alone = #(s.text or "") <= 1 and wordStart(syls, i) == i and wordEnd(syls, i) == i
+      if not (alone and i < #syls) then
+        ends[#ends + 1] = i
+      end
+    elseif i == #syls and ((p:find("?", 1, true)) or (p:find("!", 1, true))) then
+      ends[#ends + 1] = i
     end
   end
-  if #colons > 0 then
-    local last = colons[#colons]
-    metrumCadence(syls, last)
-    for c = 1, #colons - 1 do
-      local idx = colons[c]
-      local first = (colons[c - 1] or 0) + 1
-      if idx - first + 1 >= 3 then
-        flexCadence(syls, first, idx)
+  if #ends == 0 or ends[#ends] ~= #syls then
+    return nil, "point final absent"
+  end
+  local previous = 0
+  for _index_0 = 1, #ends do
+    local stop = ends[_index_0]
+    local first = previous + 1
+    local colon, semicolon = nil, nil
+    for i = first, stop - 1 do
+      local p = tailPunctuation(syls[i])
+      if p:find(":", 1, true) then
+        colon = i
+      end
+      if p:find(";", 1, true) then
+        semicolon = i
       end
     end
-  end
-  for _index_0 = 1, #periods do
-    local period = periods[_index_0]
-    punctumCadence(syls, period)
+    local main = math.max(colon or 0, semicolon or 0)
+    if main == 0 then
+      main = nil
+    end
+    if main then
+      local err = chapterMetrum(syls, main, first)
+      if err then
+        return nil, err
+      end
+    end
+    local err = chapterPunctum(syls, stop, first)
+    if err then
+      return nil, err
+    end
+    err = placeFlex(syls, first, main, stop)
+    if err then
+      return nil, err
+    end
+    previous = stop
   end
   local gabc = "(c3) " .. gabcSyllables(syls) .. " (::) "
   if deo then

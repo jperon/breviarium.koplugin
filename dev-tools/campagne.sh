@@ -41,8 +41,10 @@ command -v ionice >/dev/null 2>&1 && LOWP+=(ionice -c3)
 # --- Arguments : racine, sélection des années -------------------------------
 [[ $# -ge 1 ]] || die "usage : dev-tools/campagne.sh <racine> [nb_annees|all] [annee...]"
 ROOT=$(realpath -m -- "$1")
+# La racine des travaux doit rester sous /home : /tmp est plein sur la machine.
+HOME_PREFIX=/home
 case "$ROOT" in
-  /home/*) ;;
+  "$HOME_PREFIX"/*) ;;
   *) die "la racine doit être sous /home (pas $ROOT) : /tmp est plein" ;;
 esac
 shift

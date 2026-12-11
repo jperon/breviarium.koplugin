@@ -28,6 +28,12 @@
 # du plugin ; à renseigner depuis un worktree, où ce défaut ne pointe pas sur
 # koreader).
 #
+# GABC : dossier d'un gabc.koplugin, ajouté en fin de LUA_PATH (après les
+# chemins du plugin, que le spec ajoute en tête) avec son sous-dossier
+# engine/ s'il existe. Sert à éprouver les specs cantus/psalmodia contre un
+# gabc donné, ancien (modules à la racine) ou récent (cœur dans engine/) :
+#   GABC=<gabc.koplugin> dev-tools/runspec.sh --filter="render cantus"
+#
 # Rappel : après édition de spec/unit/breviarium_spec.moon, recompiler
 #   moonc -p spec/unit/breviarium_spec.moon > spec/unit/breviarium_spec.lua
 # sans quoi busted charge le .lua commité et fait tourner les anciennes
@@ -107,7 +113,10 @@ done
 run_busted() {
     local -a extra=()
     local -a lowpri=(nice -n 19)
-    local arg
+    local arg gabc_path=
+    if [ -n "${GABC:-}" ]; then
+        gabc_path="$GABC/?.lua;$GABC/?/init.lua;$GABC/engine/?.lua;$GABC/engine/?/init.lua"
+    fi
     if command -v ionice >/dev/null 2>&1; then
         lowpri=(nice -n 19 ionice -c3)
     fi
@@ -120,7 +129,7 @@ run_busted() {
     "${lowpri[@]}" xvfb-run -a env \
         LD_LIBRARY_PATH="$SDL/lib" \
         LUA_CPATH='?.so;common/?.so;spec/rocks/lib/lua/5.1/?.so' \
-        LUA_PATH='?.lua;common/?.lua;frontend/?.lua;spec/rocks/share/lua/5.1/?.lua;spec/rocks/share/lua/5.1/?/init.lua' \
+        LUA_PATH="?.lua;common/?.lua;frontend/?.lua;spec/rocks/share/lua/5.1/?.lua;spec/rocks/share/lua/5.1/?/init.lua${gabc_path:+;$gabc_path}" \
         TESSDATA_PREFIX="$EMU/data" \
         KO_HOME="$F/kohome" \
         ./luajit -e 'require "busted.runner" {standalone = false}' /dev/null \

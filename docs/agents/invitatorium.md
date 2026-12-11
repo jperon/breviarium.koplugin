@@ -281,3 +281,60 @@ without unknown Lua error. The document grows to 95 pages; `01-office.png`
 partial repeat), `03-matin-suite.png` (p. 3, verses 3-4), `04-gloria.png`
 (p. 4, verse 5, Gloria and repeats chanted, then the hymn). No invitatory line
 was left in text.
+
+## J6 — 32-date campaign (2026-12-11): diagnosis and fix
+
+Measurement: `dev-tools/campagne_cantus.moon` on the 32 dates of the previous
+campaign (same command), before (`camp4.tsv`) and after (`camp-invit.tsv`).
+Invitatory lines: **479, 284 chanted / 195 text before; 368 chanted / 111
+text after**. The other genres do not move at all (6,056 chanted, 1,277
+psalmodied, 268 text, 47 absent from the database).
+
+Before the fix, 14 dates had only their antiphon chanted and every other
+invitatory line in text. Exact causes, by class:
+
+| dates | antiphon / mode | cause |
+|---|---|---|
+| 2026-12-24 | 2345 / 8 | the exported database has **no mode-8 invitatory tone** (0 candidate) |
+| 2026-12-26 | 16527 / 4 | `commentary: Sar.56 -- LH478` was read as code **H478**; no tone carries it |
+| 2027-02-02 | 17598 / 4 | `H115`, carried by no tone of the mode |
+| 2027-02-10 | 14212 / 4 | `H449`, carried by no tone of the mode |
+| 2027-07-11 | 8170 / 5 | `H447`, carried by no tone of the mode |
+| 2027-01-10 | 15762 / 4 | `%Psalmus Venite p. 597` (Antiphonale Romanum I) read as a tone page; no tone at 597 |
+| 2027-07-10 | 10558 / 4 | `Ps. Veníte, p. 141` (Liber Hymnarius): no mode-4 tone at page 141 |
+| 2027-01-24, 2027-06-04, 2027-08-15 | 18814, 10171, 15774 / 4 | no notated incipit, no code or page; several mode-4 tones of equal rank |
+| 2027-03-14, 2027-03-21 | 14114 / 3 | `H143` resolves to 14097 (**mode 5g**) while the antiphon is mode 3; the mode-3 incipit matches 13366 and 11718 equally |
+| 2027-05-06 | 10234 / 5 | `H261` resolves to 14097, but its `Veníte` has one extra repeated note, so the strict incipit comparison rejected it |
+
+Fixes (plugin only, no liturgical rule invented):
+
+1. `incipitRun` searches `venite` in the accumulated letters instead of
+   requiring the run to start exactly on it: an unset rubric word (`Ps.` of
+   `<c><i>Ps.</i></c>`) attached to the first syllable no longer hides the
+   incipit (15714, 15762, 10558).
+2. `toneHint` reads `H###` as a tone code only when it is detached from
+   letters (word frontier, same rule as `gabc_tones.indication_of`):
+   `LH478` is a Liber Hymnarius page, not code 478 (16527).
+3. `incipitMatches` collapses consecutive repeated notes: a repercussion on
+   one syllable is a notation detail, not another note (8225 then matches
+   both 10248 and 14097, and page 146 still decides; 10234 keeps H261's
+   14097; 8170 keeps 14097 by antiphon version).
+4. When the antiphon carries an incipit, `toneCandidates` filters by it
+   before the edition codes and pages and before the version preferences;
+   an `H###`/difference/variant that no tone carries is ignored instead of
+   emptying the set. Without an incipit, the previous strict order is
+   unchanged (the H450 fixture still yields text).
+
+After: **6 dates fully chanted** (2026-12-26, 2027-02-02, 2027-02-10,
+2027-05-06, 2027-07-11, 2027-11-02). On 2027-11-02 one line stays in text,
+`Et lux perpetua luceat eis`, a versicle of the Office of the Dead, not a
+verse of psalm 94.
+
+Still in text, with no safe tone: 2026-12-24 (mode 8 absent from the
+database); 2027-01-10 and 2027-07-10 (tone page absent from the database);
+2027-01-24, 2027-06-04, 2027-08-15 (no incipit, equal-rank tones);
+2027-03-14 and 2027-03-21 (indication points to a tone of another mode and
+the incipit is ambiguous).
+
+Targeted specs: `render invitatorium` **14/14**, `render cantus` **54/54**,
+`fingerprint` **2/2**.

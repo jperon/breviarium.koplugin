@@ -447,7 +447,9 @@ audit_date = (opts, modules, date, stats) ->
 
 opts = parse_args!
 
-package.path = need(opts.gabc, "--gabc / GABC_SRC") .. "/?.lua;" .. opts.gabc .. "/?/init.lua;" .. package.path
+gabc_dir = need opts.gabc, "--gabc / GABC_SRC"
+package.path = gabc_dir .. "/?.lua;" .. gabc_dir .. "/?/init.lua;" ..
+    gabc_dir .. "/engine/?.lua;" .. gabc_dir .. "/engine/?/init.lua;" .. package.path
 
 modules = {}
 modules.tones = require "gabc_tones"

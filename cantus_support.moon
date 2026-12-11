@@ -21,6 +21,7 @@ import htmlEscape from require "breviarium.render.text"
 cantus = require "breviarium.render.cantus"
 psalmodia = require "breviarium.render.psalmodia"
 invitatorium = require "breviarium.render.invitatorium"
+profil = require "breviarium.profil"
 
 PLUGIN_DIR = (debug.getinfo(1, "S").source\match "@(.*/)") or "./"
 
@@ -149,10 +150,15 @@ loaded_api = nil
 -- n'est fait qu'une fois : `available()` charge le moteur de gravure.
 loadApi = (dir) ->
     return loaded_api if loaded_api
-    package.path = dir .. "/?.lua;" .. dir .. "/?/init.lua;" .. package.path
+    handle = profil.start "modules", "gabc_api"
+    package.path = dir .. "/?.lua;" .. dir .. "/?/init.lua;" ..
+        dir .. "/engine/?.lua;" .. dir .. "/engine/?/init.lua;" .. package.path
     ok, api = pcall require, "gabc_api"
+    profil.stop handle, ok and "ok" or tostring(api) if handle
     return nil unless ok and api
+    handle = profil.start "modules", "gabc_engine"
     ok, available = pcall api.available
+    profil.stop handle, (ok and available) and "ok" or tostring(available) if handle
     return nil unless ok and available
     loaded_api = api
     api
@@ -430,7 +436,12 @@ faceKey = (family, faces) ->
 -- le rendu.
 cantus_support.fontFace = (DocSettings, path, last_path) ->
     family = fontFaceName DocSettings, path, last_path
+    handle = profil.start "fonts", "resolve"
     faces = resolveFontFaces family
+    if handle
+        count = 0
+        count += 1 for _ in pairs faces
+        profil.stop handle, "#{family} : #{count} visages"
     { :family, :faces, key: faceKey family, faces }
 
 scaleOf = (key, default) ->
@@ -583,6 +594,8 @@ renderPng = (api, gabc, opts) ->
 -- échec, image non écrite) reste en TEXTE : elle ne doit jamais faire
 -- échouer tout l'office. Toute erreur est journalisée, jamais avalée.
 renderUnit = (log, ctx, files_dir, files_name, hit, unit, extra_class) ->
+    handle = nil
+    handle = profil.start("render", "#{unit.hora or '?'} #{unit.genre or '?'}") if profil.enabled
     -- Queue pascale « T. P. Allelúia » : hors du temps pascal elle est omise
     -- (l'antienne s'arrête à la barre qui précède), au temps pascal elle est
     -- chantée sans le libellé (psalmodia.paschalTail). Appliqué ici, toutes
@@ -614,6 +627,7 @@ renderUnit = (log, ctx, files_dir, files_name, hit, unit, extra_class) ->
     }
     unless result
         log.warn "breviarium cantus: pièce laissée en texte (#{unit.hora} #{unit.genre}) : #{render_err}"
+        profil.stop handle, "échec : #{tostring render_err}" if handle
         return nil
     -- Ancien gabc_api (ou autre implémentation) : un seul chemin, pas une
     -- liste. Le rendu reste correct, simplement non découpé.
@@ -623,7 +637,9 @@ renderUnit = (log, ctx, files_dir, files_name, hit, unit, extra_class) ->
         name = file\match "([^/]+)$"
         continue unless name
         blocks[#blocks + 1] = "<img src=\"#{files_name}/#{name}\" style=\"width:100%\"/>"
-    return nil if #blocks == 0
+    if #blocks == 0
+        profil.stop handle, "aucune image" if handle
+        return nil
     -- Bloc `.cantus` : la partition ne doit subir aucun retrait. Rendue
     -- seule dans un <div> de la largeur de la colonne (OFFICE_CSS neutralise
     -- text-indent et marges ; htm.css indente les <p> de 1.2em et l'image,
@@ -633,13 +649,41 @@ renderUnit = (log, ctx, files_dir, files_name, hit, unit, extra_class) ->
     -- prend pas l'interligne qui sépare les pièces (OFFICE_CSS).
     cls = "cantus"
     cls ..= " #{extra_class}" if extra_class
+    if handle
+        detail = "#{#blocks} image(s)"
+        detail ..= " id=#{hit.id}" if hit.id
+        detail ..= " #{hit.kind}" if hit.kind
+        profil.stop handle, detail
     "<div class=\"#{cls}\">" .. table.concat(blocks) .. "</div>"
+
+-- Connexions gabc_lookup partagées par les trois passes d'un office : chacune
+-- en ouvrait une (plus une par chant résolu par identifiant), avec leurs
+-- requêtes préparées et leur cache de pages SQLite. Le contexte de l'office les
+-- porte ; plugin.moon les ferme après le rendu (closeLookup), et le processus
+-- fils les libère de toute façon en sortant.
+cantus_support.openLookup = (ctx) ->
+    return ctx.lookup_db if ctx.lookup_db
+    ok, lookup = pcall require, "gabc_lookup"
+    return nil unless ok and lookup
+    ctx.lookup_db = lookup.open ctx.base
+    ctx.lookup_db
+
+cantus_support.closeLookup = (ctx) ->
+    if ctx.lookup_db
+        ctx.lookup_db\close!
+        ctx.lookup_db = nil
+    if ctx.by_id_db
+        ctx.by_id_db\close!
+        ctx.by_id_db = nil
+    ctx.by_id_stmt = nil
 
 -- Résolution d'un chant par identifiant GregoBase dans la base ouverte par
 -- gabc_lookup : certaines pièces n'ont pas de condition d'usage qui les
 -- distingue (mélodies saisonnières des hymnes, pièces de Complies), le port
 -- les choisit donc lui-même par identifiant. `ctx.chantById` permet aux specs
--- d'injecter la résolution sans SQLite ; sinon lecture seule de la base.
+-- d'injecter la résolution sans SQLite ; sinon lecture seule de la base, avec
+-- une seule connexion et une seule requête préparée pour tout l'office
+-- (fermées par closeLookup), au lieu d'un open/prepare par identifiant.
 chantByIdResolver = (ctx) ->
     by_id_cache = {}
     chantById = ctx.chantById
@@ -651,15 +695,56 @@ chantByIdResolver = (ctx) ->
         if chantById
             hit = chantById id
         else
-            SQ3 = require "lua-ljsqlite3/init"
-            raw = SQ3.open ctx.base
-            stmt = raw\prepare "SELECT gabc, version, mode FROM chants WHERE id = ?"
-            row = stmt\reset!\bind(id)\step!
-            stmt\close!
-            raw\close!
+            handle = profil.start "sqlite", "chant_by_id"
+            unless ctx.by_id_db
+                SQ3 = require "lua-ljsqlite3/init"
+                ctx.by_id_db = SQ3.open ctx.base
+                ctx.by_id_stmt = ctx.by_id_db\prepare "SELECT gabc, version, mode FROM chants WHERE id = ?"
+            row = ctx.by_id_stmt\reset!\bind(id)\step!
             hit = { id: id, gabc: row[1], version: row[2], mode: row[3] } if row
+            profil.stop handle, "id=#{id} #{row and 'trouvé' or 'absent'}" if handle
         by_id_cache[id] = hit or false
         hit or nil
+
+-- Écrit `value` dans un pseudo-fichier (ou fichier) ; true si l'écriture a
+-- réussi, false sinon (fichier absent, droits, noyau sans ce réglage).
+writeProcFile = (path, value) ->
+    f = io.open path, "w"
+    return false unless f
+    ok = f\write value
+    f\close!
+    ok and true or false
+
+-- Le fils de génération de l'office cum cantu doit être la PREMIÈRE victime de
+-- l'OOM killer : sinon le noyau tue aussi le processus d'entrée tactile de
+-- KOReader et l'écran ne répond plus (constaté sur Kobo 255 Mo). Score OOM
+-- maximal (1000) ; les noyaux Kobo anciens n'ont pas oom_score_adj, d'où le
+-- repli historique oom_adj = 15 (même maximum). Toute erreur est ignorée :
+-- un noyau qui refuse le réglage ne doit jamais empêcher la génération.
+-- `dir` n'existe que pour la spec (dossier temporaire à la place de /proc/self).
+cantus_support.protectFromOom = (dir) ->
+    dir or= "/proc/self"
+    return true if writeProcFile dir .. "/oom_score_adj", "1000"
+    writeProcFile dir .. "/oom_adj", "15"
+
+-- État d'une pièce rendue, pour le profil : image gravée, texte laissé,
+-- pièce retirée, ou nombre de parties d'un répons. Appelé seulement quand le
+-- profilage est actif.
+pieceDetail = (value) ->
+    return "nil" if value == nil
+    if type(value) == "table"
+        return "#{#value} parties"
+    s = tostring value
+    return "retirée" if s == ""
+    return "image" if s\find "<div class=\"cantus\"", 1, true
+    "texte"
+
+-- Fréquence d'une collecte complète dans le fils de génération : le rendu
+-- alloue beaucoup d'objets éphémères (SVG, tracés, tables d'exsurge) que le GC
+-- incrémental de LuaJIT laisse sinon s'accumuler. Sur ~12 Mo de vivant une
+-- collecte coûte quelques millisecondes ; toutes les 50 pièces elle borne le
+-- pic sans peser sur la durée.
+MEMORY_GC_INTERVAL = 50
 
 -- Enveloppe les trois callbacks de rendu d'un office cum cantu pour rapporter
 -- l'avancement : « fait / total » d'unités découpables, écrit par l'enfant sur
@@ -667,20 +752,32 @@ chantByIdResolver = (ctx) ->
 -- texte d'origine, en additionnant les unités des trois passes (invitatoire,
 -- psalmodie, cantus) : les passes suivantes peuvent retirer des unités, donc
 -- le dernier « fait » peut rester sous le total -- le pourcentage est borné.
+--
+-- Une collecte complète a lieu toutes les MEMORY_GC_INTERVAL pièces : c'est le
+-- seul endroit qui voit passer toutes les pièces des trois passes.
 cantus_support.wrapProgress = (text, callbacks, report) ->
     total = #invitatorium.units(text) + #psalmodia.units(text) + #cantus.units(text)
     done = 0
-    wrap = (fn) ->
+    wrap = (fn, pass) ->
         return fn unless fn
         (unit) ->
             done += 1
             report done, total if report
-            fn unit
+            handle = nil
+            if profil.enabled
+                handle = profil.start "piece", "#{pass} #{unit.hora or '?'} #{unit.genre or unit.kind or '?'}"
+            value = fn unit
+            if handle
+                profil.stop handle, pieceDetail value
+                loaded = profil.newModules!
+                profil.event "modules", "loaded", loaded if loaded != ""
+            collectgarbage "collect" if done % MEMORY_GC_INTERVAL == 0
+            value
     {
         :total
-        invitatoriumChant: wrap callbacks.invitatoriumChant
-        psalmChant: wrap callbacks.psalmChant
-        chant: wrap callbacks.chant
+        invitatoriumChant: wrap callbacks.invitatoriumChant, "invit"
+        psalmChant: wrap callbacks.psalmChant, "psalm"
+        chant: wrap callbacks.chant, "cantus"
     }
 
 -- Callback de rendu, exécuté DANS le sous-processus (la base gabc y est
@@ -714,7 +811,11 @@ cantus_support.makeChant = (ctx, files_dir, files_name) ->
     unless ok and lookup
         log.warn "breviarium cantus: recherche gabc absente : #{tostring lookup}"
         return -> nil
-    db, err = lookup.open ctx.base
+    handle = profil.start "sqlite", "open cantus"
+    db = ctx.lookup_db
+    unless db
+        db, err = lookup.open ctx.base
+        profil.stop handle, db and "ok" or tostring(err) if handle
     unless db
         log.warn "breviarium cantus: base cantus illisible : #{tostring err}"
         return -> nil
@@ -728,6 +829,26 @@ cantus_support.makeChant = (ctx, files_dir, files_name) ->
     -- gabc_lookup, en lecture seule ; `ctx.chantById` permet aux specs de
     -- l'injecter sans SQLite.
     getById = chantByIdResolver ctx
+
+    -- Mémo des lookups : l'écho d'une antienne (même texte normalisé, avec
+    -- l'astérisque ou l'EUOUAE en plus) et les pièces répétées d'un office
+    -- refont sinon la même normalisation et la même requête SQL. gabc_norm
+    -- donne la clé exacte de la base quand il est chargé (c'est le cas via
+    -- gabc_lookup) ; sinon le texte brut sert de clé, ce qui reste correct et
+    -- regroupe seulement moins de pièces.
+    ok_norm, norm = pcall require, "gabc_norm"
+    norm = nil unless ok_norm and norm
+    lookup_cache = {}
+    cachedLookup = (text, genre) ->
+        key = if norm
+            "#{genre or ''}\0#{norm.text_key norm.normalize_text text}"
+        else
+            "#{genre or ''}\0#{tostring text}"
+        cached = lookup_cache[key]
+        return cached.value if cached
+        hit = db\lookup text, genre, ctx.prefs, ctx.conditions
+        lookup_cache[key] = { value: hit or false }
+        hit or nil
 
     -- Une pièce chantable absente de la base restait en texte sans aucune
     -- trace : impossible de distinguer « pas de partition dans GregoBase »
@@ -762,6 +883,28 @@ cantus_support.makeChant = (ctx, files_dir, files_name) ->
         -- sur le texte DO avec son marqueur &Gloria1 (cantus.moon le garde).
         parts = db\lookup_responsory unit.raw, ctx.prefs, ctx.conditions
         return nil unless parts and #parts > 0
+        -- Garde anti-faux-appariement : la doxologie et l'Amen sont des
+        -- formules communes, dont le ton dépend du répons entier (gabc :
+        -- « le ton du Gloria dépend du répons (mode) : une clé globale ferait
+        -- servir n'importe quel chant à n'importe quel répons »). Un chant
+        -- qui ne couvre qu'elles (aucun corps ni verset) n'est donc pas
+        -- identifié : le répons entier reste en texte, comme si rien n'avait
+        -- été trouvé, au lieu de graver une formule empruntée à un autre chant.
+        proper = false
+        for part in *parts
+            if part.gabc and (part.kind == "corpus" or part.kind == "versus")
+                proper = true
+                break
+        return nil unless proper
+        -- Répons bref : une seule pièce continue, comme In manus tuas aux
+        -- Complies (LU 1961 pp. 269-270). Les Complies gardent leur rendu
+        -- (le chant entier y est déjà résolu par identifiant ou par lookup).
+        if unit.hora != "Completorium" and ((unit.raw or "")\match "^R%.br%.")
+            whole = psalmodia.responsoryGabc parts
+            if whole
+                html = renderUnit log, ctx, files_dir, files_name,
+                    { kind: "responsorium", text: unit.text, gabc: whole }, unit
+                return html if html
         out = {}
         for i, part in ipairs parts
             continue unless part.gabc
@@ -812,8 +955,8 @@ cantus_support.makeChant = (ctx, files_dir, files_name) ->
         if unit.genre == "responsorium"
             parts_html = chantResponsory unit
             return parts_html if parts_html
-        hit = db\lookup unit.text, unit.genre, ctx.prefs, ctx.conditions
-        hit = db\lookup unit.text, nil, ctx.prefs, ctx.conditions unless hit
+        hit = cachedLookup unit.text, unit.genre
+        hit = cachedLookup unit.text, nil unless hit
         unless hit
             logMissing unit
             return nil
@@ -832,7 +975,9 @@ cantus_support.makeChant = (ctx, files_dir, files_name) ->
 -- `require` met déjà le module en cache : ne pas en garder une copie locale,
 -- sinon un module injecté plus tard (specs, autre adaptateur) serait ignoré.
 loadTones = ->
+    handle = profil.start "modules", "gabc_tones"
     ok, tones = pcall require, "gabc_tones"
+    profil.stop handle, ok and "ok" or tostring(tones) if handle
     return nil unless ok and tones
     tones
 
@@ -860,7 +1005,11 @@ cantus_support.makePsalmChant = (ctx, files_dir, files_name) ->
     unless ok and lookup
         log.warn "breviarium cantus: recherche gabc absente : #{tostring lookup}"
         return -> nil
-    db, err = lookup.open ctx.base
+    handle = profil.start "sqlite", "open psalm"
+    db = ctx.lookup_db
+    unless db
+        db, err = lookup.open ctx.base
+        profil.stop handle, db and "ok" or tostring(err) if handle
     unless db
         log.warn "breviarium cantus: base cantus illisible : #{tostring err}"
         return -> nil
@@ -873,7 +1022,11 @@ cantus_support.makePsalmChant = (ctx, files_dir, files_name) ->
         return tones_cache[key] if tones_cache[key] != nil
         hit = db\lookup u.antiphon, "antiphona", ctx.prefs, ctx.conditions
         hit = db\lookup u.antiphon, nil, ctx.prefs, ctx.conditions unless hit
-        tone = hit and psalmodia.tone(tones, hit.gabc, hit.mode,
+        -- Mode absent du GABC et de la colonne mode de la base : mode lu dans
+        -- une source qui fait foi (psalmodia.MODE_BY_TEXT, p. ex. le ton
+        -- peregrinus de « Deus autem noster », LU 1961 p. 254).
+        mode = psalmodia.modeFor((hit and hit.mode), u.antiphon)
+        tone = hit and psalmodia.tone(tones, hit.gabc, mode,
             { hora: u.hora, day_name: u.day_name })
         if tone and tone.euouae_unmatched
             -- EUOUAE présente mais aucune terminaison imprimée ne coïncide :
@@ -1110,7 +1263,11 @@ cantus_support.makeInvitatoriumChant = (ctx, files_dir, files_name) ->
     unless ok and lookup
         log.warn "breviarium cantus: recherche gabc absente : #{tostring lookup}"
         return -> nil
-    db, err = lookup.open ctx.base
+    handle = profil.start "sqlite", "open invitatorium"
+    db = ctx.lookup_db
+    unless db
+        db, err = lookup.open ctx.base
+        profil.stop handle, db and "ok" or tostring(err) if handle
     unless db
         log.warn "breviarium cantus: base cantus illisible : #{tostring err}"
         return -> nil

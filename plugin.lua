@@ -31,6 +31,7 @@ local calendarium = require("breviarium_calendarium")
 local cantus_support = require("breviarium_cantus_support")
 local cantus_context = require("breviarium.cantus_context")
 local office_prefetch = require("breviarium.office_prefetch")
+local profil = require("breviarium.profil")
 local splitAll, rtrim
 do
   local _obj_0 = require("breviarium_fileutil")
@@ -401,6 +402,8 @@ Breviarium.startJob = function(self, req)
   os.remove(req.path .. ".tmp")
   local child
   child = function(pid, child_write_fd)
+    profil.event("worker", "fork", "pid=" .. tostring(pid))
+    pcall(cantus_support.protectFromOom)
     pcall(function()
       pcall(ffi.cdef, "int setpriority(int which, int who, int prio);")
       return ffi.C.setpriority(0, 0, 10)
@@ -414,19 +417,36 @@ Breviarium.startJob = function(self, req)
       return write(office_prefetch.formatLine(phase, done, total) .. "\n")
     end
     local ok, value = xpcall((function()
+      local handle = profil.start("worker", "sqlite-open")
       local data = sqlite.sqlite(req.db_path)
+      if handle then
+        profil.stop(handle, req.db_path)
+      end
       local latin = store.sub(data, "web/www/horas/Latin")
       local tabulae = store.sub(data, "web/www/Tabulae")
       local progress
       progress = function(done, total)
         return report("text", done, total)
       end
+      handle = profil.start("worker", "office-text")
       local sections = office.office(req.year, req.month, req.day, {
         latin = latin,
         tabulae = tabulae,
         version = VERSION,
         progress = progress
       })
+      if handle then
+        profil.stop(handle, tostring(#sections) .. " sections")
+      end
+      local rank = nil
+      if req.cantus_ctx then
+        local day_ok, day_info = pcall(occurrence.today, latin, VERSION, req.day, req.month, req.year, "Laudes")
+        if day_ok then
+          rank = day_info and day_info.rank or nil
+        else
+          logger.warn("breviarium: rang du jour non résolu : " .. tostring(tostring(day_info)))
+        end
+      end
       data:close()
       if not (#sections > 0) then
         error("nulla sectio officii")
@@ -435,9 +455,13 @@ Breviarium.startJob = function(self, req)
       local office_text = table.concat(sections, "\n\n")
       local opts = nil
       if req.cantus_ctx then
-        local day_ok, day_info = pcall(occurrence.today, latin, VERSION, req.day, req.month, req.year, "Laudes")
-        local rank = day_ok and day_info and day_info.rank or nil
+        handle = profil.start("worker", "conditions")
         req.cantus_ctx.conditions = cantus_context.forOffice(office_text, req.day, req.month, req.year, rank)
+        if handle then
+          profil.stop(handle, "rang=" .. tostring(tostring(rank)))
+        end
+        handle = profil.start("worker", "cantus-setup")
+        cantus_support.openLookup(req.cantus_ctx)
         local callbacks = {
           chant = cantus_support.makeChant(req.cantus_ctx, req.cantus_ctx.files_dir, req.cantus_ctx.files_name),
           psalmChant = cantus_support.makePsalmChant(req.cantus_ctx, req.cantus_ctx.files_dir, req.cantus_ctx.files_name),
@@ -451,8 +475,19 @@ Breviarium.startJob = function(self, req)
           psalmChant = counted.psalmChant,
           invitatoriumChant = counted.invitatoriumChant
         }
+        if handle then
+          profil.stop(handle, tostring(counted.total) .. " unités")
+        end
       end
+      handle = profil.start("worker", "htmlize")
       local html = buildOfficeHtmlDocument(doc_title, htmlizeOffice(office_text, opts), req.cache_key)
+      if handle then
+        profil.stop(handle, tostring(#html) .. " octets")
+      end
+      if req.cantus_ctx then
+        cantus_support.closeLookup(req.cantus_ctx)
+      end
+      handle = profil.start("worker", "write")
       local tmp = req.path .. ".tmp"
       local f, ferr = io.open(tmp, "w")
       if not (f) then
@@ -464,9 +499,14 @@ Breviarium.startJob = function(self, req)
         os.remove(tmp)
         error("Nequit renominari " .. tostring(tmp))
       end
+      if handle then
+        profil.stop(handle)
+      end
       if req.cantus_ctx then
         cantus_support.purgeStaleFiles(fetch.getOfficeDir(), req.day, req.month, req.year, req.cantus_ctx.files_name)
       end
+      profil.event("worker", "done", "pic RSS " .. tostring(profil.peakRssKb()) .. " Ko")
+      profil.finish()
       return true
     end), function(err)
       return debug.traceback(tostring(err), 2)
@@ -474,6 +514,8 @@ Breviarium.startJob = function(self, req)
     if ok then
       return write("OK\n")
     else
+      profil.event("worker", "error", value)
+      profil.finish()
       return write("ERR\n" .. tostring(value) .. "\n")
     end
   end

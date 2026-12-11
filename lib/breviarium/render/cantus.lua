@@ -138,7 +138,19 @@ collect_responsory = function(lines, i)
         group_first = j
       end
       parts[#parts + 1] = line
-      raw_lines[#raw_lines + 1] = line
+      if kind == "star" and #raw_lines > 0 then
+        local target = #raw_lines
+        while target > 0 and raw_lines[target] == "_" do
+          target = target - 1
+        end
+        if target > 0 then
+          raw_lines[target] = raw_lines[target] .. " " .. line
+        else
+          raw_lines[#raw_lines + 1] = line
+        end
+      else
+        raw_lines[#raw_lines + 1] = line
+      end
       if kind == "r" or kind == "rbr" then
         responses[line] = true
       end
@@ -327,11 +339,32 @@ cantus.units = function(text)
             _continue_1 = true
             break
           end
+          if line == "!Te Deum" then
+            local body = { }
+            for k = i + 1, #lines do
+              body[#body + 1] = lines[k]
+            end
+            if #body > 0 then
+              units[#units + 1] = {
+                hora = hora,
+                genre = "hymnus",
+                text = table.concat(body, "\n"),
+                block = bi,
+                first = i + 1,
+                last = #lines
+              }
+            end
+            i = #lines + 1
+            _continue_1 = true
+            break
+          end
           if section == "Antiphona finalis B.M.V." then
             local body = { }
             local k = i
-            while k <= #lines and lines[k] ~= "_" do
-              body[#body + 1] = lines[k]
+            while k <= #lines and not (lines[k]:match("^[VRvr]%. ")) do
+              if not (lines[k] == "_") then
+                body[#body + 1] = lines[k]
+              end
               k = k + 1
             end
             if #body > 0 then

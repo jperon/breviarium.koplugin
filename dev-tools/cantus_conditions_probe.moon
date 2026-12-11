@@ -22,7 +22,8 @@ GABC_SRC = os.getenv("GABC_SRC") or
     error("GABC_SRC manquant : dossier de gabc.koplugin")
 GABC_DB = os.getenv("GABC_DB") or
     error("GABC_DB manquant : base gregobase-office.sqlite")
-package.path = "#{GABC_SRC}/?.lua;#{GABC_SRC}/?/init.lua;" .. package.path
+package.path = "#{GABC_SRC}/?.lua;#{GABC_SRC}/?/init.lua;" ..
+    "#{GABC_SRC}/engine/?.lua;#{GABC_SRC}/engine/?/init.lua;" .. package.path
 
 office_hours = require "breviarium.office_hours"
 occurrence = require "breviarium.occurrence"

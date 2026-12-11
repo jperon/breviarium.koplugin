@@ -40,14 +40,24 @@ lastNote = (gabc) ->
 -- { mode, difference ( lettre lue ), tone (nom lisible par gabc_tones ) }.
 -- `hit_mode` est la colonne `mode` du chant gabc, plus fiable qu'un en-tête
 -- absent. L'annotation `8g`, quand elle existe, est prioritaire.
+--
+-- Mode lisible par gabc_tones : chiffre initial (8, 4…), ou peregrinus (p,
+-- per, peregrinus : gabc_tones « per », LU p. 117, ton de psalmodie romaine).
+modeKey = (value) ->
+    s = tostring(value or "")
+    (s\match "^(%d)") or ((s\match "^[Pp]") and "per") or nil
+
 toneOf = (gabc, hit_mode) ->
     return nil unless gabc
-    mode = (gabc\match "mode:%s*(%d+)") or (tostring(hit_mode or "")\match "^(%d)")
+    header = gabc\match "mode:%s*([%w%.%-]+)"
+    mode = (modeKey header) or (modeKey hit_mode)
     return nil unless mode
     _, ann = gabc\match "annotation:%s*(%d)([a-zA-Z%*]+)"
     diff = ann or lastNote gabc
     return nil unless diff
     { :mode, difference: diff, tone: "#{mode}#{diff}" }
+
+psalmodia.modeKey = modeKey
 
 -- Adapte la différence lue aux clés réellement présentes dans la table du ton
 -- ( Transcription « 8g » vs clé « G » ; différence hors table -> finale du
@@ -488,6 +498,37 @@ joinFrom = (tokens, first) ->
     for i = first, #tokens
         out[#out + 1] = tokens[i].raw
     table.concat out, " "
+
+-- Mots seuls d'un texte, repliés (mêmes jetons que psalmOpening).
+textWords = (text) ->
+    out = {}
+    for t in *comparisonTokens text
+        out[#out + 1] = t.word if t.word
+    table.concat out, " "
+
+-- Mode d'une antienne que ni son GABC ni la colonne `mode` de la base ne
+-- portent, mais qu'une source qui fait foi donne. Clé : mots repliés de
+-- l'antienne. Un seul cas mesuré :
+--   « Deus autem noster in cælo… » (chant 2882, dimanches à Vêpres) :
+--   LU 1961 p. 254, « Pereg. T. » (ton peregrinus) ; les versions 7702 et
+--   12366 de la base portent mode p ; l'EUOUAE de 2882 (g g g d f ed) ne
+--   coïncide qu'avec la terminaison du ton peregrinus (LU p. 117, gabc_tones).
+MODE_BY_TEXT = {}
+MODE_BY_TEXT[textWords "Deus autem noster * in cælo: ómnia quæcúmque vóluit, fecit."] = "per"
+
+modeForText = (text) -> MODE_BY_TEXT[textWords text]
+
+-- Mode effectif d'un chant : celui du GABC ou de la colonne mode s'il est
+-- lisible (chiffre, peregrinus), sinon celui que la source qui fait foi donne
+-- pour l'antienne. Jamais inventé : sans entrée, hit_mode est rendu tel quel.
+modeFor = (hit_mode, antiphon) ->
+    return hit_mode if modeKey hit_mode
+    modeForText(antiphon) or hit_mode
+
+psalmodia.textWords = textWords
+psalmodia.MODE_BY_TEXT = MODE_BY_TEXT
+psalmodia.modeForText = modeForText
+psalmodia.modeFor = modeFor
 
 -- Décision d'entrée du verset 1 : nil si l'antienne ne commence pas le verset
 -- (ou au temps pascal), sinon
@@ -958,6 +999,116 @@ paschalTail = (gabc, paschal) ->
 psalmodia.isBarGroup = isBarGroup
 psalmodia.findPaschalLabel = findPaschalLabel
 psalmodia.paschalTail = paschalTail
+
+-- ---------------------------------------------------------------------------
+-- Répons brefs : un seul GABC à partir des segments de lookup_responsory
+-- ---------------------------------------------------------------------------
+-- Un répons bref (R.br.) se grave d'un seul tenant, comme In manus tuas aux
+-- Complies (LU 1961 pp. 269-270) : corps avec sa médiante, reprise du chœur,
+-- verset, reprise de la seconde moitié, Gloria, reprise du corps. La base le
+-- découpe en parties (response_parts/segments) ; gravées séparément, elles
+-- donnent une portée par partie, chacune avec sa clef et sa demi-barre
+-- initiale, et sans signe ℣./℟. On les recolle ici en un seul GABC :
+--   * la première partie garde seule l'en-tête et la clef ;
+--   * chaque partie suivante perd sa clef, sa barre de tête et sa marque de
+--     fin ;
+--   * une barre (::) sépare deux parties ;
+--   * le signe d'office de chaque partie est celui de sa ligne DO (℣ pour le
+--     verset et le Gloria, ℟ pour les reprises).
+-- Aucune mélodie n'est inventée : chaque partie grave son segment. La
+-- première reprise du corps n'a pas d'entrée propre au plan (le R. qui suit
+-- le R.br. appartient au groupe « corpus ») : elle réemploie le segment du
+-- corps, comme la reprise finale.
+
+-- Groupe GABC sans parole : clef, barre, custos, groupe vide ou marque de fin.
+isDecorationGroup = (group) ->
+    content = group\match "^%((.*)%)$"
+    return false unless content
+    return true if isBarGroup group
+    return true if content\match "^%s*$"
+    return true if content\match "^%s*[cf]b?%d%s*$"
+    return true if content\match "^%s*[a-mA-M]%+%s*$"
+    (content\match "^%s*[Zz]%s*$") != nil
+
+stripLeadingDecoration = (body) ->
+    body = body\gsub "^%s+", ""
+    while true
+        group, rest = body\match "^(%b())(.*)$"
+        break unless group and isDecorationGroup group
+        body = rest\gsub "^%s+", ""
+    body
+
+stripTrailingDecoration = (body) ->
+    body = body\gsub "%s+$", ""
+    while true
+        head, group = body\match "^(.-)%s*(%b())%s*$"
+        break unless group
+        content = group\match "^%((.*)%)$"
+        break unless content and (content\match "^%s*$" or
+            content\match "^%s*[Zz]%s*$" or content\match "^%s*[a-mA-M]%+%s*$")
+        body = head\gsub "%s+$", ""
+    body
+
+endsWithBar = (body) ->
+    _, group = body\match "^(.-)%s*(%b())%s*$"
+    group and isBarGroup group
+
+RESPONSORY_LABELS =
+    versus: LABEL_V
+    gloria: LABEL_V
+    repetitio: LABEL_R
+    corpus: LABEL_R
+
+-- L'astérisque de médiante n'a de sens qu'à l'intérieur du corps : à la
+-- jonction entre deux parties, celui que la base laisse en tête ou en queue
+-- de segment part (« *(::) » à la fin du verset de Prime du 2026-12-14,
+-- « Christe, Fili Dei vivi », gravé avant le ℟. de la reprise ; « *() » au
+-- début de certaines reprises). En queue, la barre qui le suit reste le
+-- séparateur (::) de la jonction ; en tête, elle part avec lui. Seule la
+-- médiante intérieure du corps et de sa reprise complète est conservée.
+stripJunctionStar = (body) ->
+    body = body\gsub "%s*%*%s*$", ""
+    head, group = body\match "^(.-)%s*%*%s*(%b())%s*$"
+    if group and isBarGroup group
+        body = (head\gsub "%s+$", "") .. " " .. group
+    if body\match "^%s*%*"
+        body = stripLeadingDecoration (body\gsub "^%s*%*%s*", "")
+    body
+
+-- Ajoute une partie au GABC en cours ; false si son corps est vide.
+appendResponsoryPart = (out, gabc, label) ->
+    _, body = headerAndBody withoutInitial gabc
+    body = stripJunctionStar stripTrailingDecoration stripLeadingDecoration body
+    return false unless body\match "%S"
+    if label and not hasOfficeLabel body
+        body = label .. " " .. body
+    last = out[#out]
+    out[#out] = last .. " (::)" unless endsWithBar last
+    out[#out + 1] = body
+    true
+
+-- Assemble les parties d'un répons bref rendues par lookup_responsory en un
+-- seul GABC continu. Renvoie nil si une partie manque : une pièce incomplète
+-- ne doit pas faire disparaître les lignes qu'elle ne grave pas (elles
+-- restent en texte par le chemin partie par partie).
+responsoryGabc = (parts) ->
+    return nil unless parts and #parts > 0
+    for part in *parts
+        return nil unless part.gabc and (tostring(part.gabc)\match "%S")
+    header, body = headerAndBody parts[1].gabc
+    body = stripTrailingDecoration body
+    return nil unless body\match "%S"
+    out = { header, body }
+    seen_corpus = false
+    for i, part in ipairs parts
+        if i > 1
+            return nil unless appendResponsoryPart out, part.gabc, RESPONSORY_LABELS[part.kind]
+        if part.kind == "corpus" and not seen_corpus
+            seen_corpus = true
+            return nil unless appendResponsoryPart out, part.gabc, LABEL_R
+    table.concat out, " "
+
+psalmodia.responsoryGabc = responsoryGabc
 
 -- Lignes V./R. qui ne sont PAS des versicules à noter : répons courts,
 -- oraisons, leçons et capitules restent en texte (recit.md, « Restent en
@@ -1523,33 +1674,166 @@ lessonGabc = (text, tones) ->
 psalmodia.lessonGabc = lessonGabc
 
 -- ---------------------------------------------------------------------------
--- Capitule : ton du chapitre (LU p. 123), transcrit dans
--- complies-melodies.md (« Formule exacte du capitule ») :
+-- Capitule : ton du chapitre (LU 1961 pp. 123-124, « Tone for the Chapter »),
+-- formulae transcrites dans gabc/docs/complies-melodies.md (« Formule exacte
+-- du capitule ») d'après MRoth1910/Vesperale-Romanum :
 --   * récitation h ;
---   * flexe sur un membre avant le dernier deux-points : h … f f sur les
---     deux dernières syllabes (h f, ou f quand la finale est courte) ;
---   * metrum au dernier deux-points : g f h, puis h jusqu'à la fin du
---     membre (même ancrage que la leçon brève) ;
---   * point et conclusion : pénultième f, finale e f ;
+--   * flexe sur une pause secondaire d'un membre long (virgule), avant le
+--     metrum ou entre le metrum et le point : l'accent du dernier mot reste
+--     sur h, la finale prend f., et la première de deux post-toniques
+--     (proparoxyton) prend la note creuse fr ; f. seule quand la finale est
+--     monosyllabique ou sans accent déterminable (mot hébreu non résolu) ;
+--   * metrum à la pause principale (deux-points, sinon point-virgule) : h sur
+--     l'ictus du dernier mot, f et g sur les deux syllabes qui précèdent, puis
+--     h jusqu'à la pause, h. sur la pause ; pour une finale monosyllabique ou
+--     hébraïque (accent non déterminable), formule B ancrée sur la fin du
+--     membre : g et f sur les deux syllabes avant la pause, h. sur la pause ;
+--   * point : f sur l'ictus, e sur les syllabes suivantes, e.f. sur la finale ;
+--     finale monosyllabique ou hébraïque : cadence ordinaire du point (f e f
+--     ancrés sur la fin) ; interrogation ou exclamation finale : même cadence
+--     de fin (LU p. 123, « unless it occurs at the ending ») ;
 --   * réponse « Deo grátias » : h h f e e f.
--- Le ton est celui du chapitre à toutes les Heures (LU p. 123) ; le texte
--- et sa réponse forment une seule pièce, comme la leçon brève.
+-- Sans pause principale, la phrase est récitée et ne reçoit que son point (le
+-- metrum n'a pas de place), comme une phrase courte. Le ton est celui du
+-- chapitre à toutes les Heures (LU p. 123) ; le texte et sa réponse forment
+-- une seule pièce, comme la leçon brève. Ce qui ne peut pas être calé de
+-- façon sûre (accent indéterminable, point final absent) renvoie nil et une
+-- raison : la pièce reste en texte.
 -- ---------------------------------------------------------------------------
 
--- Flexe du capitule : descente sur la fin du membre (LU p. 123).
-flexCadence = (syls, first, last) ->
-    n = last - first + 1
-    if n >= 3
-        syls[last - 1].notes = "f"
-        syls[last].notes = "f."
-    else
-        syls[last].notes = "f."
+-- Bornes du mot d'une syllabe. gabc_latin fournit `word` (même numéro pour
+-- toutes les syllabes d'un mot) ; un texte de test peut l'omettre : on
+-- retombe alors sur les blancs de `tail`, qui terminent chaque mot.
+wordStart = (syls, i) ->
+    w = syls[i].word
+    if w != nil
+        first = i
+        while first > 1 and syls[first - 1].word == w
+            first -= 1
+        return first
+    first = i
+    while first > 1
+        break if (tostring syls[first - 1].tail or "")\match "%s"
+        first -= 1
+    first
 
--- Point du capitule : … f e f (finale e f, pénultième f ou e).
-punctumCadence = (syls, last) ->
-    if last >= 2
-        syls[last - 1].notes = "f"
-    syls[last].notes = "e.f."
+wordEnd = (syls, i) ->
+    w = syls[i].word
+    if w != nil
+        last = i
+        while last < #syls and syls[last + 1].word == w
+            last += 1
+        return last
+    last = i
+    while last < #syls and not ((tostring syls[last].tail or "")\match "%s")
+        last += 1
+    last
+
+-- Accent tonique d'un mot : accent explicite du texte ou défaut calculé par
+-- gabc_latin. Les accents implicites (« tous les deux ») sont une convention
+-- mélodique, pas un accent de mot : jamais retenus. Un mot sans accent
+-- déterminable échoue (le capitule reste en texte).
+wordAccent = (syls, first, last) ->
+    found = nil
+    for i = first, last
+        s = syls[i]
+        if s.accent and not s.implicit
+            return nil, "plusieurs accents dans le dernier mot" if found
+            found = i
+    return found, nil if found
+    nil, "dernier mot sans accent déterminable"
+
+-- Ictus du dernier mot du membre : son accent ; pour un monosyllabe, sa
+-- syllabe unique (règle du Liber pour les finales monosyllabiques ou
+-- hébraïques). Un mot polysyllabique sans accent (hébreu non résolu) échoue.
+lastIctus = (syls, stop) ->
+    first = wordStart syls, stop
+    last = wordEnd syls, first
+    accent, err = wordAccent syls, first, last
+    return accent, nil if accent
+    return last, nil if last == first
+    nil, err
+
+-- Metrum du chapitre (LU p. 123) : h sur l'ictus, f et g avant, puis h
+-- jusqu'à la pause, h. sur la pause (formule A). Pour une finale
+-- monosyllabique ou hébraïque, le Liber donne aussi la formule B, ancrée sur
+-- la fin du membre : g à la pause moins deux, f à la pause moins un, h. sur la
+-- pause (l'ictus est alors la syllabe finale, l'accent du mot hébreu n'étant
+-- pas déterminable). Sans place pour la formule A ni pour la B, le capitule
+-- reste en texte.
+chapterMetrum = (syls, pause, first) ->
+    ictus, err = lastIctus syls, pause
+    if ictus and ictus - 2 >= first
+        syls[ictus - 2].notes = "g"
+        syls[ictus - 1].notes = "f"
+        for i = ictus, pause
+            syls[i].notes = "h"
+        syls[pause].notes = "h."
+        return nil
+    -- Formule B : mot hébreu sans accent résolu (lastIctus n'a pas d'ictus).
+    if not ictus
+        return "metrum impossible sur un membre trop court" if pause - 2 < first
+        syls[pause - 2].notes = "g"
+        syls[pause - 1].notes = "f"
+        syls[pause].notes = "h."
+        return nil
+    "metrum impossible sur un membre trop court"
+
+-- Point du chapitre : f sur l'ictus, e ensuite, e.f. sur la finale. Finale
+-- monosyllabique ou sans accent résolu (mot hébreu) : cadence ordinaire du
+-- point, ancrée sur la fin (f e f), comme le Liber (LU p. 123 : « With
+-- monosyllabic or Hebrew endings, the ordinary cadence for the full stop is
+-- used »).
+chapterPunctum = (syls, stop, first) ->
+    ictus, err = lastIctus syls, stop
+    if ictus and ictus < stop
+        syls[ictus].notes = "f"
+        for i = ictus + 1, stop - 1
+            syls[i].notes = "e"
+        syls[stop].notes = "e.f."
+        return nil
+    start = math.max first, stop - 2
+    syls[start].notes = "f" if start < stop
+    syls[start + 1].notes = "e" if start + 1 < stop
+    syls[stop].notes = "e.f."
+    nil
+
+-- Flexe du chapitre (LU p. 123) : l'accent du dernier mot reste sur la
+-- récitation h ; seules les syllabes post-toniques descendent. La finale
+-- prend f. ; quand il y a deux post-toniques (proparoxyton), la première
+-- prend la note creuse fr. Monosyllabe ou mot hébreu sans accent résolu :
+-- f. seule (comme « Jacob. », « est. »). La flexe est facultative : jamais
+-- d'erreur, une flexe impossible est simplement omise.
+chapterFlex = (syls, pause) ->
+    wfirst = wordStart syls, pause
+    accent = wordAccent syls, wfirst, pause
+    if accent and accent < pause
+        syls[accent + 1].notes = "fr" if pause - accent >= 2
+        syls[pause].notes = "f."
+    else
+        syls[pause].notes = "f."
+    nil
+
+-- Flexe : sur la dernière pause secondaire d'un membre long (8 syllabes au
+-- moins), d'abord avant le metrum, sinon entre le metrum et le point. Une
+-- seule flexe par phrase, et jamais sur des notes déjà posées.
+placeFlex = (syls, first, main, stop) ->
+    ranges = {}
+    if main
+        ranges[1] = { first, main - 1 }
+        ranges[2] = { main + 1, stop - 1 }
+    else
+        ranges[1] = { first, stop - 1 }
+    for range in *ranges
+        lo, hi = range[1], range[2]
+        continue unless hi - lo + 1 >= 8
+        for i = hi, lo, -1
+            continue unless (tailPunctuation syls[i])\find ",", 1, true
+            continue if i - 1 < lo
+            continue if syls[i - 1].notes != "h" or syls[i].notes != "h"
+            chapterFlex syls, i
+            return nil
+    nil
 
 -- « R. Deo grátias » du capitule : h h f e e f.
 deoGratiasCapitulum = (syls) ->
@@ -1566,9 +1850,9 @@ deoGratiasCapitulum = (syls) ->
         syls[n].notes = "e.f."
 
 -- GABC du capitule (texte multi-lignes : chapitre, « R. Deo grátias »).
--- Renvoie nil, raison si le texte ne peut pas être syllabé : la pièce reste
--- alors en texte, jamais une formule inventée. `tones` est gabc_tones (API
--- publique : parse_verse).
+-- Renvoie nil, raison si le texte ne peut pas être noté de façon fiable :
+-- la pièce reste alors en texte, jamais une formule inventée. `tones` est
+-- gabc_tones (API publique : parse_verse).
 capitulumGabc = (text, tones) ->
     return nil, "gabc_tones sans parse_verse" unless tones and type(tones.parse_verse) == "function"
     body, deo = nil, nil
@@ -1584,22 +1868,41 @@ capitulumGabc = (text, tones) ->
     return nil, "capitule non syllabé" unless parsed and parsed.syls and #parsed.syls > 0
     syls = parsed.syls
     recite syls
-    colons = {}
-    periods = {}
+    -- Fins de phrase : le point. Une lettre seule ponctuée (« S. » d'un nom
+    -- de saint) n'en est pas une.
+    ends = {}
     for i, s in ipairs syls
-        punc = tailPunctuation s
-        colons[#colons + 1] = i if punc\find ":", 1, true
-        periods[#periods + 1] = i if punc\find ".", 1, true
-    if #colons > 0
-        last = colons[#colons]
-        metrumCadence syls, last
-        for c = 1, #colons - 1
-            idx = colons[c]
-            first = (colons[c - 1] or 0) + 1
-            if idx - first + 1 >= 3
-                flexCadence syls, first, idx
-    for period in *periods
-        punctumCadence syls, period
+        p = tailPunctuation s
+        if p\find ".", 1, true
+            alone = #(s.text or "") <= 1 and wordStart(syls, i) == i and wordEnd(syls, i) == i
+            ends[#ends + 1] = i unless alone and i < #syls
+        elseif i == #syls and ((p\find "?", 1, true) or (p\find "!", 1, true))
+            -- Interrogation ou exclamation finale : la cadence ordinaire de la
+            -- fin est employée (LU p. 123, « unless it occurs at the ending »).
+            ends[#ends + 1] = i
+    return nil, "point final absent" if #ends == 0 or ends[#ends] != #syls
+    previous = 0
+    for stop in *ends
+        first = previous + 1
+        -- Pause principale : la dernière de la phrase, deux-points ou
+        -- point-virgule (le Liber chante le metrum sur l'un comme sur l'autre,
+        -- p. ex. Antiphonale Romanum 1912, p. 192 : « Jacob, †; … ejus, *; »,
+        -- puis « est: *; »).
+        colon, semicolon = nil, nil
+        for i = first, stop - 1
+            p = tailPunctuation syls[i]
+            colon = i if p\find ":", 1, true
+            semicolon = i if p\find ";", 1, true
+        main = math.max(colon or 0, semicolon or 0)
+        main = nil if main == 0
+        if main
+            err = chapterMetrum syls, main, first
+            return nil, err if err
+        err = chapterPunctum syls, stop, first
+        return nil, err if err
+        err = placeFlex syls, first, main, stop
+        return nil, err if err
+        previous = stop
     gabc = "(c3) " .. gabcSyllables(syls) .. " (::) "
     if deo
         d = tones.parse_verse deo

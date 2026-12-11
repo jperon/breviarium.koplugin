@@ -116,6 +116,11 @@ if [ "${SMOKE_GABC:-}" = 1 ]; then
         [ "$base" = data ] && continue
         ln -sfn -- "$(readlink -f -- "$entry")" "$GABC_LINK/$base"
     done
+    # gabc.koplugin récent : son cœur vit dans engine/ ; la copie doit le
+    # lier aussi (l'ancien gabc n'en a pas, un chemin absent est ignoré).
+    if [ -d "$GABC_SRC/engine" ] && [ ! -e "$GABC_LINK/engine" ]; then
+        die "engine/ non lié dans la copie de gabc.koplugin ($GABC_SRC)"
+    fi
     ln -sfn -- "$GABC_DB" "$GABC_LINK/data/gregobase-office.sqlite"
     ln -sfn -- "$GABC_LINK" "$EMU_COPY/plugins/gabc.koplugin"
     echo "smoke_ui: gabc.koplugin lié ($GABC_SRC, base $GABC_DB)" >&2

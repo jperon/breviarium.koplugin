@@ -39,6 +39,7 @@ calendarium = require "breviarium_calendarium"
 cantus_support = require "breviarium_cantus_support"
 cantus_context = require "breviarium.cantus_context"
 office_prefetch = require "breviarium.office_prefetch"
+profil = require "breviarium.profil"
 import splitAll, rtrim from require "breviarium_fileutil"
 
 -- Rite/rubrics this plugin targets — see the design doc: 1960/1962 only,
@@ -399,6 +400,13 @@ Breviarium.startJob = (req) =>
     -- atomiquement -- jamais transmis par le tuyau, qu'un gros document
     -- remplirait au-delà de sa capacité.
     child = (pid, child_write_fd) ->
+        -- Profilage optionnel (BREVIARIUM_PROFIL=fichier) : sans la variable,
+        -- chaque relevé est un simple test de booléen.
+        profil.event "worker", "fork", "pid=#{pid}"
+        -- OOM : ce fils doit être tué avant l'entrée tactile de KOReader. Le
+        -- garde-fou est posé dès le fork, avant tout travail lourd ; une
+        -- erreur (noyau sans ce réglage) est ignorée.
+        pcall cantus_support.protectFromOom
         -- Priorité basse : ffiutil le fait déjà sur les KOReader récents
         -- (SCHED_BATCH + nice 5) ; on l'abaisse encore si le symbole existe,
         -- sinon rien. Toujours sous pcall : une absence de setpriority ne
@@ -410,11 +418,29 @@ Breviarium.startJob = (req) =>
         report = (phase, done, total) ->
             write office_prefetch.formatLine(phase, done, total) .. "\n"
         ok, value = xpcall (->
+            handle = profil.start "worker", "sqlite-open"
             data = sqlite.sqlite req.db_path
+            profil.stop handle, req.db_path if handle
             latin = store.sub data, "web/www/horas/Latin"
             tabulae = store.sub data, "web/www/Tabulae"
             progress = (done, total) -> report "text", done, total
+            handle = profil.start "worker", "office-text"
             sections = office.office req.year, req.month, req.day, { :latin, :tabulae, version: VERSION, :progress }
+            profil.stop handle, "#{#sections} sections" if handle
+
+            -- Rang du jour résolu TANT QUE la base est ouverte :
+            -- occurrence.today relit les stores Latin/Tabulae, et après
+            -- data\close! il échoue (« object is closed »). Le pcall n'est
+            -- là que pour un office qui ne se résout pas : l'échec est
+            -- journalisé, jamais avalé en silence.
+            rank = nil
+            if req.cantus_ctx
+                day_ok, day_info = pcall occurrence.today, latin, VERSION,
+                    req.day, req.month, req.year, "Laudes"
+                if day_ok
+                    rank = day_info and day_info.rank or nil
+                else
+                    logger.warn "breviarium: rang du jour non résolu : #{tostring day_info}"
             data\close!
             error "nulla sectio officii" unless #sections > 0
 
@@ -426,16 +452,17 @@ Breviarium.startJob = (req) =>
             opts = nil
             if req.cantus_ctx
                 -- Conditions d'usage du jour : calculées dans le module pur
-                -- à partir du texte de l'office et du rang résolu par le
-                -- moteur. Le rang numérique vient d'une résolution
-                -- supplémentaire du même jour (déjà faite sept fois pour
-                -- le texte) ; le titre « III. classis » seul ne distingue
-                -- pas un semiduplex d'un duplex.
-                day_ok, day_info = pcall occurrence.today, latin, VERSION,
-                    req.day, req.month, req.year, "Laudes"
-                rank = day_ok and day_info and day_info.rank or nil
+                -- à partir du texte de l'office et du rang résolu ci-dessus
+                -- par le moteur (une résolution supplémentaire du même
+                -- jour, déjà faite sept fois pour le texte ; le titre
+                -- « III. classis » seul ne distingue pas un semiduplex
+                -- d'un duplex).
+                handle = profil.start "worker", "conditions"
                 req.cantus_ctx.conditions = cantus_context.forOffice office_text,
                     req.day, req.month, req.year, rank
+                profil.stop handle, "rang=#{tostring rank}" if handle
+                handle = profil.start "worker", "cantus-setup"
+                cantus_support.openLookup req.cantus_ctx
                 callbacks = {
                     chant: cantus_support.makeChant req.cantus_ctx, req.cantus_ctx.files_dir, req.cantus_ctx.files_name
                     psalmChant: cantus_support.makePsalmChant req.cantus_ctx, req.cantus_ctx.files_dir, req.cantus_ctx.files_name
@@ -448,11 +475,16 @@ Breviarium.startJob = (req) =>
                     psalmChant: counted.psalmChant
                     invitatoriumChant: counted.invitatoriumChant
                 }
+                profil.stop handle, "#{counted.total} unités" if handle
+            handle = profil.start "worker", "htmlize"
             html = buildOfficeHtmlDocument doc_title, htmlizeOffice(office_text, opts), req.cache_key
+            profil.stop handle, "#{#html} octets" if handle
+            cantus_support.closeLookup req.cantus_ctx if req.cantus_ctx
 
             -- Écriture atomique : le parent ne lit le fichier qu'après la
             -- mort de l'enfant, mais une coupure laisserait sinon un office
             -- tronqué que la clé de cache ferait passer pour valide.
+            handle = profil.start "worker", "write"
             tmp = req.path .. ".tmp"
             f, ferr = io.open tmp, "w"
             error "Nequit scribi #{tmp}: #{tostring ferr}" unless f
@@ -461,6 +493,7 @@ Breviarium.startJob = (req) =>
             unless os.rename tmp, req.path
                 os.remove tmp
                 error "Nequit renominari #{tmp}"
+            profil.stop handle if handle
 
             -- Génération réussie : les dossiers d'images de la même date qui
             -- ne correspondent plus à l'empreinte courante (ancienne
@@ -470,11 +503,15 @@ Breviarium.startJob = (req) =>
             if req.cantus_ctx
                 cantus_support.purgeStaleFiles fetch.getOfficeDir!, req.day, req.month, req.year,
                     req.cantus_ctx.files_name
+            profil.event "worker", "done", "pic RSS #{profil.peakRssKb!} Ko"
+            profil.finish!
             true
         ), (err) -> debug.traceback tostring(err), 2
         if ok
             write "OK\n"
         else
+            profil.event "worker", "error", value
+            profil.finish!
             write "ERR\n#{value}\n"
 
     pid, read_fd = ffiutil.runInSubProcess child, true

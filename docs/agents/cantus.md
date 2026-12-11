@@ -64,7 +64,12 @@ Real examples supporting each rule:
   est…`, Tertia case), is attached by comparing its text with the responses
   already seen.
 - **Final antiphon B.M.V.** — section `[Antiphona finalis B.M.V.]`: body up
-  to the first `_` (the corpus chops it entirely, `target_cle=entier`).
+  to the versicle (`V.`/`R.`/`v.`) that follows it; its internal `_` lines
+  separate stanzas and are skipped (the corpus chops it entirely,
+  `target_cle=entier`). Cutting at the first `_` only hashed the first half of
+  the "Ave Regina cælorum" (key `72adea95f8e37641` instead of
+  `39cf56762d9b2a5d`, absent from the base at Compline on 2027-02-02); the
+  versicle itself is said, not noted (LU pp. 273-275).
 
 ## Architecture
 
@@ -177,6 +182,33 @@ Gloria, body), initial only on the two bodies; production databases did not
 yet have these tables on 06-12-2026 (cf. Limits), the exported database used
 here (08-12-2026) has them.
 
+### Short responsories engraved as one piece
+
+A short responsory (`R.br.`) of Prime, Terce, Sext, None, Lauds and Vespers is
+engraved as a single continuous piece, like `In manus tuas` at Compline (LU
+1961 pp. 269-270): body with its mediant, choir repeat, verse, repeat of the
+second half, Gloria, repeat of the body. `lookup_responsory` returns the
+ordered parts; engraved separately they gave one staff per part, each with
+its own clef and leading half bar, and no ℣/℟. `psalmodia.responsoryGabc` joins
+them into one GABC: the first part keeps the header and the clef, the following
+ones lose their clef, leading bar and end mark, `(::)` separates two parts, and
+each part takes the office sign of its DO line (℣ for the verse and the
+Gloria, ℟ for the repeats). No melody is invented: each part engraves its
+segment; the first repeat of the body has no part of its own in the plan (the
+`R.` after `R.br.` belongs to the `corpus` group), so it reuses the body
+segment, like the final repeat. When a part has no segment the assembly is
+abandoned and the previous part-by-part rendering keeps that line in text.
+Compline is unchanged (its `In manus tuas` is already a whole chant, resolved
+by identifier or by lookup), and a great responsory of Matins (`R.`) keeps its
+parts.
+
+Measured on 2026-12-14: Sext `Osténde nobis` (#3070) and Terce `Veni ad
+liberándum` (#3159), five staves before, a single piece after, with ℣/℟ and no
+leading half bar. The responsory engravings of six dates (2026-12-14, 12-25,
+04-05, 02-18, 04-21, 05-05; 121 pieces or parts, Matins included) are engraved
+without error by the real gabc engine. Specs: `--filter="pièce continue"`,
+`--filter="garde les parties d'un grand répons"`.
+
 ### Great responsories of Matins
 
 A responsory of Matins starts with `R.` alone (the brief responsories of the
@@ -197,6 +229,78 @@ and noted; after, 3 cut, 2 noted (the third responsory fully, #16484
 Sandhofe; the first on its verse only, #16108 having the only matching
 segment), 1 in text. Specs: `--filter="grand répons"` (cutting, Gloria and
 final `R.` in the next block) and `--filter="versicule d'ouverture"`.
+
+### Grands répons restés en texte : classement (2026-12-11)
+
+Campagne du 2026-12-11 (36 dates) : 18 lignes « grand répons » non notées,
+pour 11 textes distincts (« Et lux perpétua » revient aux huit heures de
+l'office des morts). Chaque texte a été croisé avec `response_parts`,
+`segments`, `segment_matches` de la base exportée et avec les paroles des
+chants de la base de travail. Deux classes :
+
+1. **Aucun chant exact (9 textes, 9 lignes)** : le corps du répons n'existe
+   dans aucun chant ; la garde de `build_segments` refuse de plus les parties
+   communes d'un chant qui ne porte pas le corps. Meilleur chant du même
+   répons cité par son titre, Dice sur les ensembles de mots :
+
+   | date | incipit | meilleur chant | Dice | écart |
+   |---|---|---|---|---|
+   | 2026-12-26 | Stéphanus autem… | #16528 Sandhofe | 0.962 | GABC « ueritate », DO « fortitudine » |
+   | 2026-12-26 | Lapidábant Stéphanum… | #16531 Sandhofe | 0.870 | GABC « ad Stéphanus orabat », DO « clamávit voce magna » |
+   | 2026-12-26 | Impetum fecérunt… | #16532 Sandhofe | 0.909 | GABC « unanimes uocatur », DO « unanimiter Iesu uocabatur » |
+   | 2027-01-01 | Confirmátum est cor Vírginis… | #15298 Dominican | 0.937 | GABC « uiscerribus » (coquille), DO « uisceribus » ; « tunc » manque au GABC |
+   | 2027-01-24 | In princípio creávit Deus… | #14259 Sandhofe | 0.939 | GABC « simiilitudinem » (coquille), DO « similitúdinem » ; verset DO « Deus », GABC « Dóminus » |
+   | 2027-01-24 | Formávit Dóminus hóminem… | #14261 Sandhofe | 0.862 | GABC « ígitur » en plus et paroles « key change » (rubrique anglaise) |
+   | 2027-02-02 | Símeon justus… | #17253 Sandhofe | 0.863 | GABC « exspectans acceperat prius dóminum », DO « exspectábat accépit Dómini » |
+   | 2027-03-29 | Surréxit pastor bonus… | #10063 Sandhofe | 0.898 | ordre « pósuit ánimam »/« ánimam pósuit », « pro suo grege »/« pro grege suo » |
+   | 2027-11-01 | Isti sunt qui vivéntes… | #16640 Sandhofe | 0.702 | GABC a en plus « non de terris córpora… » et omet « cálicem Dómini bibérunt, amíci Dei facti » |
+
+   Aucune correction de breviarium n'est possible sans forcer un appariement :
+   la clé exacte n'existe pas. Corrections de données à porter côté
+   gabc/GregoBase, jamais faites ici : corriger les coquilles de paroles de
+   #15298 (« uiscerribus »), #14259 (« simiilitudinem ») et retirer la
+   rubrique « key change » des paroles de #14261 ; les autres écarts sont de
+   vraies variantes d'édition (mots ou ordre différents), à traiter par une
+   édition exacte ou un `match_overrides.tsv` après vérification au Liber.
+
+2. **Formule commune seule (2 textes, 9 lignes)** : le chant apparié ne
+   couvre que la doxologie ou l'Amen.
+   - « Móvens Abram… » (2027-02-10) : seule la Gloria a un segment, celui de
+     **#10045** « Expurgate vetus fermentum » (Pâques) ; le ton du Gloria
+     dépend du répons (gabc, `gloriaPartKey`).
+   - « Et lux perpétua… » (2027-11-02, 8 heures) : seul l'Amen a un segment,
+     celui de **#14335** « Dómine puer meus ». Le LU 1961 p. 1737 imprime
+     « Et lux perpétua * lúceat eis » comme verset final des psaumes et
+     « Requiéscant in pace. ℟. Amen » à genoux, sans notes : l'Amen n'est
+     même pas chanté.
+
+   **Correction (breviarium)** : `cantus_support.chantResponsory` n'accepte
+   les parties que si le chant couvre au moins le corps ou le verset du
+   répons. Un chant qui ne couvre que la doxologie ou l'Amen n'est pas
+   identifié : le répons entier reste en texte au lieu de graver une formule
+   empruntée à un autre chant. Un verset couvert reste gravé (le chant peut
+   n'avoir qu'un corps variant : Signum magnum, Senex Púerum…). Spec :
+   `--filter="doxologie"`.
+
+   Effet sur la campagne : aucune pièce notée ne change (6 433 avant et
+   après) ; les 9 lignes de la classe 1 passent de « texte seul » à
+   « absente de la base », la garde rendant la main au lookup entier qui ne
+   trouve rien : c'est le classement exact, auparavant masqué par la table de
+   parties vide (toujours vraie en Lua). Les 9 lignes de la classe 2 restent
+   « texte seul » ; le TSV y garde le `chant_id` de la tentative, mais rien
+   n'est gravé.
+
+### Te Deum at Matins
+
+`!Te Deum` followed by the fixed text (`occurrence.TE_DEUM_TEXT`,
+`occurrence.moon`) is cut as a `hymnus` unit, like any hymn: the rubric label
+stays displayed, and the body is replaced by the score image when the
+database has one. The hashed text is exactly the body that gabc extracts (the
+port's text, line by line); with `gabc_norm.normalize_text`/`text_key` its key
+is **`ba9df264b2c40869`**, the key the gabc extraction indexes. No other unit
+changes: compared before/after on the text office of 2026-12-11 (Te Deum
+present) and 2026-03-02 (none), only the Te Deum unit appears. Spec:
+`--filter="Te Deum"`.
 
 ## Settings
 
@@ -382,6 +486,165 @@ the beginning of the `xpcall` of `plugin.moon`; to simulate a native crash,
 wait indefinitely). A real failed rendering produces one warning per piece;
 `smoke_ui.sh` then reports a Lua error because of the logged traceback, but the
 text office must open (verified: 80 pages, no image).
+
+## Memory of the generation child (Kobo, 255 MB)
+
+Symptom on a Kobo with 255 MB of RAM: during "Officium cum cantu" the forked
+generation child grows by about 2 MB every 10 s up to ~80 MB while the main
+process climbs from 85 to 125 MB; the OOM killer then kills both the child and
+KOReader's touch-input child, so the screen stops responding and the office
+fails with "Officium huius diei definiri non potuit".
+
+Measurement: the emulator under Xvfb, one run at a time (the script's flock),
+started under `sh -c 'ulimit -v 3000000; exec dev-tools/emulateur_office.sh
+2026-12-10 <out>'`, sampling `VmRSS` of every descendant from
+`/proc/<pid>/status` every 0.5 s (1072x1448, `GABC_DB` = the exported database).
+The generation child is the `luajit` process whose parent is the `reader.lua`
+one; the office of 2026-12-10 has 679 units over the three passes.
+
+| generation child, RSS (MB) | start | 25% | 50% | 75% | max | Lua heap after `collectgarbage()`, start → max |
+|---|---|---|---|---|---|---|
+| before | 57 | 110 | 132 | 157 | **187** | 12 → 45 |
+| after (cache released; gabc `90ddea8`) | 78 | 84 | 87 | 90 | **91** | ~12, flat |
+
+The absolute start varies between runs (it includes the parent's
+copy-on-write pages), hence the plateau after warm-up matters more than the
+first sample: after the fix the child stays at ~88-91 MB. With per-piece
+logging and a forced collection, the after-GC Lua heap stays at ~12 MB and
+RSS at 84-88 MB from unit 40 to the end (under 5 MB of growth). The remaining
+growth is C memory (MuPDF's store cache, capped at 32 MB, and glibc arenas),
+not Lua garbage.
+
+Cause corrected in gabc `90ddea8` (`lineLayoutInputs` is now carried by the
+score instead of a module-level strong table).
+
+Breviarium-side measures kept here:
+
+- a full `collectgarbage()` every 50 units (`MEMORY_GC_INTERVAL`).
+- OOM guard: `cantus_support.protectFromOom` is called first in the forked
+  child; it writes 1000 to `/proc/self/oom_score_adj`, or 15 to
+  `/proc/self/oom_adj` on old Kobo kernels without the former. Errors are
+  ignored. The generation child is then the first OOM victim, before the
+  touch-input process.
+- parent check: during the generation the main process's RSS stays flat
+  (166.6 MB constant before the fork, +5 MB at the fork for page tables); it
+  only holds the request/cantus context and the small progress buffer, never
+  the office text or HTML.
+
+Spec: `--filter="OOM"` (score, fallback, both impossible).
+
+## Campaign against the authority sources
+
+`dev-tools/campagne_cantus.moon` is the sung-office counterpart of the
+porting campaign: for each date and every hour it generates the office like
+the plugin and runs the same three rendering passes as `cantus_probe --audit`
+(invitatory, psalmody, cantus), so the rows are what the user sees, then
+writes one TSV line per singable piece. Psalm and canticle verses are grouped:
+one line per psalm or canticle, not one per verse (see below).
+
+    LD_LIBRARY_PATH=<sqlite nix>/lib KOREADER_DIR=<koreader> \
+      BREVIARIUM_DB=<current.sqlite3> GABC_SRC=<gabc.koplugin> \
+      GABC_DB=<gregobase-office.sqlite> \
+      dev-tools/moonrun dev-tools/campagne_cantus.moon \
+      [--dates 2026-12-08,2027-03-28] [--dates-file F] [--out office.tsv]
+
+`--dates` takes a comma-separated list; `--dates-file` takes one date per
+line (`#` starts a comment) and defaults to
+`dev-tools/campagne_cantus_dates.txt` (the 36 significant days of 2026-2027).
+The TSV goes to stdout or `--out`; the per-date and global summary goes to
+stderr. `GABC_WORK` (required, no default; e.g.
+`<gabc repo>/data/gregobase.sqlite`) is the working
+GregoBase database, opened read-only: it provides the `chants.sources`
+column (LU 1961 page) and `chant_lyrics` for the similarity. All other
+databases are read-only too.
+
+Columns: `date`, `hora`, `genre` (antienne, hymne, répons bref, grand répons,
+invitatoire, versicule, capitule, leçon brève, psaume/cantique, formules),
+`incipit` (60 characters of the normalized DO text; the first verse for a
+psalm/canticle), `statut` (`notée`, `texte seul`, `absente de la base`; for a
+psalm/canticle line, `psalmodié` or `texte seul`), `chant_id`, `version`,
+`mode`, `ton_psalmique` (the tone actually rendered for the antiphon
+governing a psalm, e.g. `8G`), `similarite` (0-1: Dice coefficient of the
+sets of normalized words of the DO text and of the GABC lyrics, duplicates
+removed; for responsories, the coverage of the distinct GABC words by the DO
+text too, and the best of the two measures is kept; empty where no
+independent GABC text exists) and `lu_1961` (page read from `chants.sources`,
+empty when absent).
+
+Psalm and canticle verses are not counted one by one: they are sung on the
+antiphon's tone, not noted individually. For each psalm or canticle the
+campaign writes ONE line, genre `psaume/cantique`, incipit the first verse,
+status `psalmodié` when a tone was actually rendered (non-empty
+`ton_psalmique`) and `texte seul` otherwise, with a single flag only when no
+tone was rendered. The summary counts these lines apart from the pieces.
+
+Summary flags, one line each with its motive:
+
+- `texte seul` or `absente de la base`;
+- the retained version is neither Solesmes 1961 nor Solesmes while another
+  version of the same DO text key, with an LU 1961 page, exists in the
+  working database (`do_matches` joined to `chants`);
+- text similarity below 0.9 (EUOUAE stripped from the GABC lyrics first;
+  sets of words without duplicates, best of Dice and, for responsories, of
+  the GABC-lyrics coverage), printing the words missing on each side (at
+  most 10 each);
+- no LU 1961 page for the retained piece (information, not an error);
+- the antiphon mode disagrees with the rendered psalm tone, or the antiphon
+  used by a psalm has no resolved tone;
+- a psalm/canticle without a rendered psalm tone (one flag per psalm, never
+  one per verse).
+
+Status flags are repeated per rendered unit (as in the audit); a psalm line
+carries only its no-tone flag; the other flags are attached once per piece
+(date, hour, chant, text key).
+
+Targeted run on 2026-12-08 (under `ulimit -v 4000000`, nice): 217 pieces
+(211 noted, 6 in text) plus 37 psalm/canticle lines, all `psalmodié`;
+summary flags: 22 without an LU 1961 page, 6 similarity, 6 text only. The
+pieces and their statuses are the same as before the psalm verses were
+grouped (740 rendered units, 523 of them psalm verses).
+
+### Psalms without a tone: campaign of 2026-12-11 (36 dates)
+
+The campaign left 37 psalm/canticle lines `texte seul` (1 277 `psalmodié`
+out of 1 314). Each line was crossed with the real `makePsalmChant`
+callback (one line per psalm group) and with its antiphon lookups; three
+classes come out, each checked against the exported database:
+
+1. **Measurement artifact, 9 psalms** (fixed in `campagne_cantus.moon`):
+   when the antiphon covers the whole first verse, `makeP` does the tone
+   lookup and then returns `""` for that verse; the following verses
+   inherit the plugin's tone cache and produce no lookup event, so the
+   campaign recorded no tone. The tone is now remembered before the early
+   return of a non-emitted verse. Example: 2027-01-24, Vespers, "Donec
+   ponam" (Ps 109) was `texte seul`, now `psalmodié` (tone 7c2). The 9
+   cases are exactly the psalms whose verse 1 is skipped (Ps 109 at Sunday
+   Vespers, Ps 68 at Matins of 12-17/12-24, Ps 145 at Vespers of 07-10…).
+2. **Antiphon absent from the exported database, 20 psalms** (not fixable
+   in the plugin): the exact text key is not in `texts`, and no chant of
+   the 8 206 comes close (Dice over normalized lyrics < 0.55) for these 16
+   antiphons. Example: 2026-11-29, Terce, "Jucundáre, * fília Sion…" (key
+   `40242b10dd94b9f5`) governs three psalms under one antiphon (Ps
+   118:33-48, 49-64, 65-80): one missing antiphon costs three psalms.
+   Same at Matins of 08-15 for "Gloriósa…", "Cæli annúntiant…", "Cantáte
+   Dómino…". Without a score no tone can be read; the psalms rightly stay
+   in text.
+3. **Antiphon present but no mode, 8 psalms** (4 chants):
+   - chant **2882** ("Deus autem noster", Sunday Vespers, 5 psalms):
+     **fixed**. Neither the GABC nor the `mode` column gives a mode; the
+     Liber Usualis 1961 p. 254 prints "Pereg. T." (Tonus peregrinus), the
+     two other versions of the same text (7702, 12366) carry `mode = p`,
+     and the EUOUAE of 2882 matches only the peregrine termination.
+     `psalmodia` now reads `p`/`per`/`peregrinus` as the `per` tone (LU
+     p. 117) and `MODE_BY_TEXT` carries this documented case.
+   - chants **8274** ("Ímmola Deo", Sandhofe), **7735** ("Dum anxiarétur")
+     and **7734** ("Dedísti hereditátem"): **left in text**. No mode is
+     printed anywhere; their EUOUAE gives modes 2 and 4 (8274), 5 alone
+     (7735), 2, 4 and 8 (7734), and none of them is in the LU. Nothing can
+     be chosen safely.
+
+After the two fixes the campaign gives 23 `texte seul` (1 291
+`psalmodié`) instead of 37.
 
 ## Tests
 
@@ -814,6 +1077,39 @@ emulator of the main checkout has an outdated glibc interpreter: shim
 `KOROOT=/tmp/psalmi-emu` (luajit patchelf'ed to glibc 2.42) and explicit
 `GABC_SRC`; `dev-tools/smoke_ui.sh` touches neither the e-reader nor the
 installed gabc/breviarium repositories.
+
+### Chapter tone (capitule): LU 1961 p. 123
+
+`psalmodia.capitulumGabc` follows the whole page:
+
+- **Metrum A**: `g f` on the two syllables before the ictus (accent of the
+  last word), `h` on the ictus and the following ones, `h.` on the pause.
+  Confirmed by the Antiphonale Romanum 1912 p. 192 (chant 4672):
+  `sé(hr0)mi(g)tis(f) e(h)jus,(h)`.
+- **Metrum B**: for a monosyllabic ending or a Hebrew word whose accent is
+  not determinable, the cadence is anchored at the end of the member: `g`
+  and `f` on the two syllables before the pause, `h.` on the pause (ictus =
+  last syllable). Read on the page: column A is `h g f h h h`, column B
+  `h h h g f h`; the AR p. 192 gives the monosyllabic case
+  `mit(hr0)tén(g)dus(f) est:(h)`. If the member is too short even for B,
+  the capitule stays in text: the page gives no formula for a short
+  accented Latin word, and that fallback is wanted.
+- **Full stop**: for monosyllabic/Hebrew endings, the ordinary ending
+  cadence `f e f`, anchored at the end (`chapterPunctum`); same for a final
+  `?`/`!` ("the ordinary modulation ... unless it occurs at the ending").
+- **Principal pause**: the last colon or semicolon of the sentence (the AR
+  p. 192 puts the metrum on semicolons: `Jacob, †;`, `ejus, *;`, then
+  `est: *;`); a later semicolon is no longer masked by an earlier colon.
+- **Flex**: omitted when it cannot be placed (unchanged).
+
+Classification of the 18 capitules left in text by the 2026-12-11 campaign
+(36 dates), after these rules: **8 noted**, **10 still in text**. Noted:
+"O Altitúdo…!" (2027-05-23 ×3, 2027-07-10), "Si enim sanguis… vivénti?"
+(2027-03-14), "Fratres: Mihi… Christi; …" (2027-06-04 ×3; the metrum moves
+to the semicolon). Still in text: 2026-12-19 Vespers, 2027-01-24 ×3,
+2027-02-14 ×3, 2027-10-31 ×3, all "Fratres: …" (or "Ait enim: …"): the only
+principal pause is the colon after the first word, a 2-syllable member
+where neither A nor B fits.
 
 ## Pointing of the verses: measured difference against jgabc (2026-12-07)
 

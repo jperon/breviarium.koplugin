@@ -31,8 +31,9 @@
 -- chaque partie séparément ; l'affichage garde les lignes originales (jamais
 -- le texte normalisé renvoyé par l'API) là où il n'y a pas de segment.
 --   antienne finale B.M.V. : corps de la section [Antiphona finalis B.M.V.]
---                 jusqu'au premier « _ » (le corpus la hache en entier,
---                 target_cle=entier).
+--                 jusqu'au versicule (V./R./v.) qui la suit ; les « _ »
+--                 internes séparent ses stances (le corpus la hache en
+--                 entier, target_cle=entier).
 
 cantus = {}
 
@@ -147,7 +148,22 @@ collect_responsory = (lines, i) ->
             state = "final"
             group_first = j
         parts[#parts + 1] = line
-        raw_lines[#raw_lines + 1] = line
+        -- Ligne de continuation « * … » : parseResponseParts (gabc) l'ajoute
+        -- à la partie précédente, alors que raw_parts ignore une ligne « * »
+        -- restée seule. On la colle donc à la dernière ligne réelle de
+        -- `raw` (jamais au séparateur « _ ») : sans cela la clé du corps
+        -- diffère du plan response_parts et le corps n'est jamais noté
+        -- (Matines du 2026-12-13, « Qui ventúrus est »).
+        if kind == "star" and #raw_lines > 0
+            target = #raw_lines
+            while target > 0 and raw_lines[target] == "_"
+                target -= 1
+            if target > 0
+                raw_lines[target] = raw_lines[target] .. " " .. line
+            else
+                raw_lines[#raw_lines + 1] = line
+        else
+            raw_lines[#raw_lines + 1] = line
         responses[line] = true if kind == "r" or kind == "rbr"
         j += 1
     close_group state, j - 1
@@ -290,12 +306,40 @@ cantus.units = (text) ->
                 i = #lines + 1
                 continue
 
-            -- Antienne finale B.M.V. : corps jusqu'au premier « _ ».
+            -- Te Deum de Matines : le bloc « !Te Deum » suivi du texte fixe
+            -- (occurrence.TE_DEUM_TEXT). C'est une hymne comme les autres :
+            -- la rubrique « Te Deum » reste affichée, le corps est remplacé
+            -- par la partition s'il en a une. Le texte haché est exactement
+            -- celui que gabc extrait, sans le label.
+            if line == "!Te Deum"
+                body = {}
+                for k = i + 1, #lines
+                    body[#body + 1] = lines[k]
+                if #body > 0
+                    units[#units + 1] = {
+                        hora: hora
+                        genre: "hymnus"
+                        text: table.concat body, "\n"
+                        block: bi
+                        first: i + 1
+                        last: #lines
+                    }
+                i = #lines + 1
+                continue
+
+            -- Antienne finale B.M.V. : corps de la section jusqu'au versicule
+            -- (V./R./v.) qui la suit. Un « _ » n'est pas une fin de pièce : il
+            -- sépare les stances de l'antienne (« Ave Regina cælorum » a un
+            -- « _ » entre ses deux moitiés, et le couper là ne hashait que la
+            -- première : clé 72adea95f8e37641 au lieu de 39cf56762d9b2a5d,
+            -- pièce introuvable). Les « _ » sont sautés dans le texte haché,
+            -- mais couverts par le remplacement (first..last) ; le versicule
+            -- et l'oraison qui suivent restent en texte (LU pp. 273-275).
             if section == "Antiphona finalis B.M.V."
                 body = {}
                 k = i
-                while k <= #lines and lines[k] != "_"
-                    body[#body + 1] = lines[k]
+                while k <= #lines and not (lines[k]\match "^[VRvr]%. ")
+                    body[#body + 1] = lines[k] unless lines[k] == "_"
                     k += 1
                 if #body > 0
                     units[#units + 1] = {

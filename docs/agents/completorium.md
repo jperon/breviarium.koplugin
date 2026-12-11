@@ -172,11 +172,21 @@ pp. 147-148, no Lua error. Specs: `--filter="render psalmodia"` 28/28 and
 - **Chapter**: `psalmodia.units` recognizes, in a `[Capitulum…]` section, the
   chapter line (with or without `v.`) followed by `R. Deo grátias`, at all
   Hours except Matins (Codex n. 240). `psalmodia.capitulumGabc` generates the
-  GABC on the chapter tone (LU p. 123, transcribed in complies-melodies.md §
-  "Exact chapter formula"): recitation `h`, flex on the members before the last
-  colon, metrum `g f h h h.`, punctum/conclusion `… f e f`, response
-  `h h f e e f`. Without syllabification, the piece stays in text with a
-  warning.
+  GABC on the chapter tone (LU 1961 pp. 123-124, formulae transcribed in
+  gabc's complies-melodies.md § "Exact chapter formula"): recitation `h`;
+  metrum at the main pause (last colon, else semicolon), `h` on the tonic
+  accent of the last word (a monosyllable takes its own syllable), `g f`
+  before and `h` up to the pause (`h.`); the alternative formula B of the
+  Liber for monosyllabic or Hebrew endings is not placed (its anchor is not
+  fixed safely), so a member too short for A leaves the chapter in text;
+  flex on the last comma of a long member, before the metrum or between
+  metrum and point (the accent stays on `h`; the final takes `f.`; the first
+  of two post-tonics takes the hollow `fr`; `f.` alone for a monosyllabic or
+  unresolved final; an impossible flex never sends the chapter back to
+  text); point `f e f` anchored on the last
+  word's accent; response `h h f e e f`. Without a main pause: recitation and
+  point only. A text that cannot be placed reliably (undeterminable accent,
+  missing final period, no syllabification) stays in text with a warning.
 - **Custódi nos**: the Roman GABC 900203/900204 chants the V. but leaves the
   response "Sub umbra…" without notes. `psalmodia.completeCustodi` chants it
   in memory on the V.'s formula (recitation `f`, final cadence of the V.),

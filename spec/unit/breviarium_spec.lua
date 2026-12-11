@@ -28,7 +28,8 @@ return describe("Breviarium plugin", function()
       ["render/cantus"] = true,
       ["render/psalmodia"] = true,
       ["render/invitatorium"] = true,
-      cantus_context = true
+      cantus_context = true,
+      profil = true
     }
     local _list_0 = {
       "net",
@@ -56,7 +57,8 @@ return describe("Breviarium plugin", function()
       "render/cantus",
       "render/psalmodia",
       "render/invitatorium",
-      "cantus_context"
+      "cantus_context",
+      "profil"
     }
     for _index_0 = 1, #_list_0 do
       local name = _list_0[_index_0]
@@ -803,6 +805,175 @@ return describe("Breviarium plugin", function()
       return assert.is_nil(work.wait)
     end)
   end)
+  describe("rang du jour (plugin.moon)", function()
+    local runChild
+    runChild = function(today)
+      local plugin = dofile(plugin_path .. "/main.lua")
+      local ffiutil = require("ffi/util")
+      local UIManager = require("ui/uimanager")
+      local logger = require("logger")
+      local cantus = require("breviarium_cantus_support")
+      local ctxmod = require("breviarium.cantus_context")
+      local hours = require("breviarium.office_hours")
+      local saved = {
+        sqlite = sqlite.sqlite,
+        sub = store.sub,
+        office = hours.office,
+        today = occurrence.today,
+        for_office = ctxmod.forOffice,
+        open_lookup = cantus.openLookup,
+        close_lookup = cantus.closeLookup,
+        make_chant = cantus.makeChant,
+        make_psalm = cantus.makePsalmChant,
+        make_invit = cantus.makeInvitatoriumChant,
+        wrap = cantus.wrapProgress,
+        purge = cantus.purgeStaleFiles,
+        office_dir = fetch.getOfficeDir,
+        run = ffiutil.runInSubProcess,
+        write = ffiutil.writeToFD,
+        schedule = UIManager.scheduleIn,
+        warn = logger.warn
+      }
+      local closed, recorded, warnings, captured = false, nil, { }, nil
+      local data = {
+        close = function()
+          closed = true
+        end
+      }
+      local latin = {
+        isClosed = function()
+          return closed
+        end
+      }
+      sqlite.sqlite = function()
+        return data
+      end
+      store.sub = function()
+        return latin
+      end
+      hours.office = function()
+        return {
+          "--- Laudes ---\nDominica II Adventus ~ I. classis"
+        }
+      end
+      occurrence.today = today
+      ctxmod.forOffice = function(text, day, month, year, rank)
+        recorded = rank
+        return { }
+      end
+      local noop
+      noop = function() end
+      cantus.openLookup = function() end
+      cantus.closeLookup = function() end
+      cantus.makeChant = function()
+        return noop
+      end
+      cantus.makePsalmChant = function()
+        return noop
+      end
+      cantus.makeInvitatoriumChant = function()
+        return noop
+      end
+      cantus.wrapProgress = function(text, callbacks)
+        local _scrap_0 = {
+          total = 0
+        }
+        _scrap_0 = {
+          chant = callbacks.chant
+        }
+        _scrap_0 = {
+          psalmChant = callbacks.psalmChant
+        }
+        return {
+          invitatoriumChant = callbacks.invitatoriumChant
+        }
+      end
+      cantus.purgeStaleFiles = function() end
+      fetch.getOfficeDir = function()
+        return "/tmp"
+      end
+      ffiutil.runInSubProcess = function(child, redirect)
+        captured = child
+        return 123, 4
+      end
+      ffiutil.writeToFD = function() end
+      UIManager.scheduleIn = function() end
+      logger.warn = function(msg)
+        return table.insert(warnings, tostring(msg))
+      end
+      local path = os.tmpname()
+      local req = {
+        db_path = "fake.sqlite",
+        day = 10,
+        month = 12,
+        year = 2026,
+        title = "Officium",
+        path = path,
+        cache_key = "K",
+        cantus_ctx = {
+          files_dir = "/tmp",
+          files_name = "files"
+        }
+      }
+      local work = setmetatable({
+        updateProgressDialog = function() end
+      }, {
+        __index = plugin
+      })
+      local ok, err = pcall(function()
+        plugin.startJob(work, req)
+        if captured then
+          return captured(123, 4)
+        end
+      end)
+      sqlite.sqlite = saved.sqlite
+      store.sub = saved.sub
+      hours.office = saved.office
+      occurrence.today = saved.today
+      ctxmod.forOffice = saved.for_office
+      cantus.openLookup = saved.open_lookup
+      cantus.closeLookup = saved.close_lookup
+      cantus.makeChant = saved.make_chant
+      cantus.makePsalmChant = saved.make_psalm
+      cantus.makeInvitatoriumChant = saved.make_invit
+      cantus.wrapProgress = saved.wrap
+      cantus.purgeStaleFiles = saved.purge
+      fetch.getOfficeDir = saved.office_dir
+      ffiutil.runInSubProcess = saved.run
+      ffiutil.writeToFD = saved.write
+      UIManager.scheduleIn = saved.schedule
+      logger.warn = saved.warn
+      os.remove(path)
+      assert.is_true(ok, tostring(err))
+      assert.is_function(captured)
+      return {
+        recorded = recorded,
+        warnings = warnings,
+        closed = closed
+      }
+    end
+    it("résout le rang avant de fermer la base et le transmet aux conditions", function()
+      local result = runChild(function(latin, version, day, month, year, hora)
+        if latin:isClosed() then
+          error("object is closed")
+        end
+        return {
+          rank = 6.01,
+          winner = "Tempora/Adv2-0"
+        }
+      end)
+      assert.is_true(result.closed)
+      return assert.is_equal(6.01, result.recorded)
+    end)
+    return it("journalise l'échec de la résolution du rang", function()
+      local result = runChild(function()
+        return error("resolutio fracta")
+      end)
+      assert.is_equal(1, #result.warnings)
+      assert.is_truthy(result.warnings[1]:find("rang", 1, true))
+      return assert.is_truthy(result.warnings[1]:find("resolutio fracta", 1, true))
+    end)
+  end)
   describe("préparation quotidienne (plugin.moon)", function()
     it("onResume : même jour, rien ; jour changé, lancement", function()
       local plugin = dofile(plugin_path .. "/main.lua")
@@ -1009,6 +1180,35 @@ R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
         return _accum_0
       end)())
     end)
+    it("recolle la médiante de continuation à la ligne précédente dans raw", function()
+      local cantus = modules()
+      local text = [[--- Matutinum ---
+R. Qui ventúrus est, véniet, et non tardábit: et jam non erit timor in fínibus nostris:
+* Quóniam ipse est Salvátor noster.
+V. Depónet omnes iniquitátes nostras.
+R. Quóniam ipse est Salvátor noster.
+]]
+      local units = cantus.units(text)
+      assert.is_equal(1, #units)
+      assert.is_match("\n%* Quóniam", units[1].text)
+      assert.is_nil(units[1].raw:find("\n%*", 1))
+      assert.is_match("in fínibus nostris: %* Quóniam ipse est Salvátor noster%.", units[1].raw)
+      return assert.is_same({
+        "corpus",
+        "versus",
+        "repetitio"
+      }, (function()
+        local _accum_0 = { }
+        local _len_0 = 1
+        local _list_0 = units[1].groups
+        for _index_0 = 1, #_list_0 do
+          local g = _list_0[_index_0]
+          _accum_0[_len_0] = g.kind
+          _len_0 = _len_0 + 1
+        end
+        return _accum_0
+      end)())
+    end)
     it("rattache le R. final d'un grand répons après le Gloria", function()
       local cantus = modules()
       local text = [[--- Matutinum ---
@@ -1065,6 +1265,68 @@ R. Dómine, ad adjuvándum me festína.
         end
       end)
       return assert.is_truthy(replaced.text:find("/:Prima stropha", 1, true))
+    end)
+    it("garde l'antienne finale B.M.V. entière malgré ses stances", function()
+      local cantus = modules()
+      local text = [[--- Completorium ---
+[Antiphona finalis B.M.V.]
+{:S-AveRegina:}v. Ave, Regína cælórum,
+Ave, Dómina Angelórum:
+Salve radix, salve porta,
+Ex qua mundo lux est orta:
+_
+Gaude, Virgo gloriósa,
+Super omnes speciósa,
+Vale, o valde decóra,
+Et pro nobis Christum exóra.
+_
+V. {::}Dignáre me laudáre te, Virgo sacráta.
+R. Da mihi virtútem contra hostes tuos.
+_
+v. Orémus.
+]]
+      local units = cantus.units(text)
+      assert.is_equal(1, #units)
+      assert.is_equal("antiphona", units[1].genre)
+      assert.is_equal("Completorium", units[1].hora)
+      assert.is_match("Ex qua mundo lux est orta", units[1].text)
+      assert.is_match("Et pro nobis Christum exóra", units[1].text)
+      assert.is_nil(units[1].text:find("Dignáre", 1, true))
+      local replaced = cantus.replace(text, function(u)
+        if u.genre == "antiphona" then
+          return img("ave-regina")
+        end
+      end)
+      assert.is_nil(replaced.text:find("Gaude", 1, true))
+      return assert.is_truthy(replaced.text:find("Dignáre", 1, true))
+    end)
+    it("découpe le Te Deum de Matines comme une hymne", function()
+      local cantus = modules()
+      local text = [[--- Matutinum ---
+!Te Deum
+Te Deum laudámus: * te Dóminum confitémur.
+Te ætérnum Patrem * omnis terra venerátur.
+Fit reverentia Sanctus, Sanctus, Sanctus * Dóminus Deus Sábaoth.
+
+!Reliqua omittuntur, nisi Laudes separandæ sint.
+]]
+      local units = cantus.units(text)
+      assert.is_equal(1, #units)
+      assert.is_equal("hymnus", units[1].genre)
+      assert.is_equal("Matutinum", units[1].hora)
+      return assert.is_equal("Te Deum laudámus: * te Dóminum confitémur.\n" .. "Te ætérnum Patrem * omnis terra venerátur.\n" .. "Fit reverentia Sanctus, Sanctus, Sanctus * Dóminus Deus Sábaoth.", units[1].text)
+    end)
+    it("remplace le Te Deum par l'image en gardant la rubrique", function()
+      local cantus = modules()
+      local text = "--- Matutinum ---\n!Te Deum\nTe Deum laudámus: * te Dóminum confitémur.\n" .. "Te ætérnum Patrem * omnis terra venerátur."
+      local replaced = cantus.replace(text, function(u)
+        if u.genre == "hymnus" then
+          return img("te-deum")
+        end
+      end)
+      assert.is_truthy(replaced.text:find("!Te Deum", 1, true))
+      assert.is_nil(replaced.text:find("laudámus", 1, true))
+      return assert.is_truthy(next(replaced.tokens))
     end)
     it("laisse le texte intact quand le callback ne rend rien", function()
       local cantus = modules()
@@ -1288,6 +1550,120 @@ R. Dómine, ad adjuvándum me festína.
       package.loaded["gabc_lookup"] = saved_lookup
       package.preload["gabc_lookup"] = saved_preload
     end)
+    it("ne grave pas une doxologie ou un Amen seuls : sans corps ni verset, le répons reste en texte", function()
+      local support = require("breviarium_cantus_support")
+      local files_dir = fetch.getBaseDir() .. "/cache-cantus-resp-garde-test"
+      local saved_lookup = package.loaded["gabc_lookup"]
+      local saved_preload = package.preload["gabc_lookup"]
+      local plans = {
+        gloria = {
+          {
+            kind = "corpus",
+            text = "corps"
+          },
+          {
+            kind = "versus",
+            text = "verset"
+          },
+          {
+            kind = "gloria",
+            text = "gloria patri et filio et spiritui sancto",
+            gabc = "gloria-gabc",
+            chant_id = 10045
+          }
+        },
+        amen = {
+          {
+            kind = "corpus",
+            text = "corps"
+          },
+          {
+            kind = "versus",
+            text = "verset"
+          },
+          {
+            kind = "repetitio",
+            text = "amen",
+            gabc = "amen-gabc",
+            chant_id = 14335
+          }
+        },
+        verset = {
+          {
+            kind = "corpus",
+            text = "corps"
+          },
+          {
+            kind = "versus",
+            text = "verset",
+            gabc = "versus-gabc",
+            chant_id = 11374
+          }
+        }
+      }
+      package.loaded["gabc_lookup"] = nil
+      package.preload["gabc_lookup"] = function()
+        return {
+          open = function(path)
+            return {
+              lookup_responsory = function(self, text, prefs)
+                return plans[text]
+              end,
+              lookup = function(self, text, genre, prefs)
+                return nil
+              end
+            }
+          end
+        }
+      end
+      local api = {
+        render_png = function(gabc, opts)
+          return opts.cache_dir .. "/" .. gabc .. ".png"
+        end
+      }
+      local ctx = {
+        api = api,
+        base = "peu-importe",
+        hours = {
+          Matutinum = true
+        },
+        prefs = {
+          "Solesmes"
+        },
+        width = 772,
+        note = 1,
+        text = 1,
+        nabc = 1
+      }
+      local chant = support.makeChant(ctx, files_dir, "cache-cantus-resp-garde-test.files")
+      local unit
+      unit = function(raw)
+        return {
+          hora = "Matutinum",
+          genre = "responsorium",
+          text = "texte haché",
+          raw = raw,
+          groups = {
+            {
+              kind = "corpus"
+            },
+            {
+              kind = "versus"
+            },
+            {
+              kind = "repetitio"
+            }
+          }
+        }
+      end
+      assert.is_nil(chant(unit("gloria"), "Gloria seul : aucun appariement"))
+      assert.is_nil(chant(unit("amen"), "Amen seul : aucun appariement"))
+      local got = chant(unit("verset"))
+      assert.is_table(got)
+      assert.is_truthy(got[2]:find("versus-gabc.png", 1, true))
+      package.loaded["gabc_lookup"] = saved_lookup
+      package.preload["gabc_lookup"] = saved_preload
+    end)
     it("abaisse la lettrine des parties de répons gravées sans lettrine", function()
       local support = require("breviarium_cantus_support")
       local files_dir = fetch.getBaseDir() .. "/cache-cantus-resp-lettrine-test"
@@ -1437,6 +1813,320 @@ transcriber:Andrew Hinkley;
       package.loaded["gabc_lookup"] = saved_lookup
       package.preload["gabc_lookup"] = saved_preload
     end)
+    local responsoryChant
+    responsoryChant = function(hora, parts, engraved)
+      local saved_lookup = package.loaded["gabc_lookup"]
+      local saved_preload = package.preload["gabc_lookup"]
+      package.loaded["gabc_lookup"] = nil
+      package.preload["gabc_lookup"] = function()
+        return {
+          open = function(path)
+            return {
+              lookup_responsory = function(self, text, prefs)
+                return parts
+              end,
+              lookup = function(self, text, genre, prefs)
+                return nil
+              end
+            }
+          end
+        }
+      end
+      local support = require("breviarium_cantus_support")
+      local api = {
+        render_png = function(gabc, opts)
+          engraved[#engraved + 1] = gabc
+          return opts.cache_dir .. "/img" .. tostring(#engraved) .. ".png"
+        end
+      }
+      local ctx = {
+        api = api,
+        base = "peu-importe",
+        hours = {
+          [hora] = true
+        },
+        prefs = {
+          "Solesmes"
+        },
+        width = 772,
+        note = 1,
+        text = 1,
+        nabc = 1
+      }
+      local chant = support.makeChant(ctx, fetch.getBaseDir() .. "/cache-cantus-resp-continu", "cache-cantus-resp-continu.files")
+      local restore
+      restore = function()
+        package.loaded["gabc_lookup"] = saved_lookup
+        package.preload["gabc_lookup"] = saved_preload
+      end
+      return chant, restore
+    end
+    local countTokens
+    countTokens = function(tokens)
+      local n = 0
+      for _ in pairs(tokens) do
+        n = n + 1
+      end
+      return n
+    end
+    it("grave un répons bref en une pièce continue : Sexte, Osténde nobis", function()
+      local cantus = modules()
+      local corpus = [[name:Ostende nobis;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 243 & Liber antiphonarius, 1960, p. 36;
+transcriber:Andrew Hinkley;
+%%
+(f3) OS(h)tén(h)de(h) no(h)bis(hf) Dó(g')mi(h)ne(i.) *(;) Mi(i)se(g')ri(h)cór(fe~)di(f')am(h) tu(h)am.(g.) (::) ]]
+      local versus = [[name:Ostende nobis;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 243 & Liber antiphonarius, 1960, p. 36;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)Et(e) sa(fh)lu(h)tá(h)re(h) tu(h')um(h) (,) da(hf) no(gh)bis.(i.) (::) ]]
+      local repetitio = [[name:Ostende nobis;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 243 & Liber antiphonarius, 1960, p. 36;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)(;) Mi(i)se(g')ri(h)cór(fe~)di(f')am(h) tu(h)am.(g.) (::) ]]
+      local gloria = [[name:Ostende nobis;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 243 & Liber antiphonarius, 1960, p. 36;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)Gló(i)ri(i)a(i) Pa(ij)tri,(j'_) (,) et(j) Fí(i)li(j)o,(g'_[oh:h]) (,) et(h) Spi(h)rí(h)tu(h)i(hf) San(gh)cto.(i.) (::)]]
+      local engraved = { }
+      local chant, restore = responsoryChant("Sexta", {
+        {
+          kind = "corpus",
+          text = "ostende nobis domine misericordiam tuam",
+          gabc = corpus
+        },
+        {
+          kind = "versus",
+          text = "et salutare tuum da nobis",
+          gabc = versus
+        },
+        {
+          kind = "repetitio",
+          text = "misericordiam tuam",
+          gabc = repetitio
+        },
+        {
+          kind = "gloria",
+          text = "gloria patri",
+          gabc = gloria
+        },
+        {
+          kind = "corpus",
+          text = "ostende nobis domine misericordiam tuam",
+          gabc = corpus
+        }
+      }, engraved)
+      local text = [[--- Sexta ---
+R.br. Osténde nobis, Dómine, * Misericórdiam tuam.
+R. Osténde nobis, Dómine, * Misericórdiam tuam.
+V. Et salutáre tuum da nobis.
+R. Misericórdiam tuam.
+V. Glória Patri, et Fílio, * et Spirítui Sancto.
+
+R. Osténde nobis, Dómine, * Misericórdiam tuam.
+]]
+      local replaced = cantus.replace(text, chant)
+      restore()
+      assert.is_equal(1, #engraved, "une seule pièce gravée, pas une par partie")
+      local piece = engraved[1]
+      assert.is_equal(1, select(2, piece:gsub("%([cf]%d%)", "")))
+      assert.is_nil(piece:find("(f3)(;)", 1, true))
+      assert.is_truthy(piece:find("<sp>R/</sp>. Os(h)tén", 1, true))
+      assert.is_truthy(piece:find("<sp>V/</sp>. Et(e)", 1, true))
+      assert.is_truthy(piece:find("<sp>R/</sp>. Mi(i)se", 1, true))
+      assert.is_truthy(piece:find("<sp>V/</sp>. Gló(i)", 1, true))
+      assert.is_truthy(piece:find("(::) <sp>R/</sp>. Os(h)tén", 1, true))
+      assert.is_equal(1, countTokens(replaced.tokens))
+      return assert.is_nil(replaced.text:find("Et salutáre", 1, true))
+    end)
+    it("grave aussi un répons bref de Tierce en une pièce continue", function()
+      local cantus = modules()
+      local corpus = [[name:Veni ad liberandum;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 238 & Liber antiphonarius, 1960, p. 30;
+transcriber:Andrew Hinkley;
+%%
+(f3) VE(h)ni(h) ad(h) li(h)be(hf)rán(g')dum(h) nos,(i.) *(;) Dó(i)mi(g')ne(h) De(fe)us(f') vir(h)tú(h)tum.(g.) (::) ]]
+      local versus = [[name:Veni ad liberandum;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 238 & Liber antiphonarius, 1960, p. 30;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)Os(e)tén(fh)de(h) fá(h)ci(h)em(h) tu(gh)am,(h'_) (,) et(h) sal(h)vi(hf) é(g')ri(h)mus.(i.) (::) ]]
+      local repetitio = [[name:Veni ad liberandum;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 238 & Liber antiphonarius, 1960, p. 30;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)(;) Dó(i)mi(g')ne(h) De(fe)us(f') vir(h)tú(h)tum.(g.) (::) ]]
+      local gloria = [[name:Veni ad liberandum;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 238 & Liber antiphonarius, 1960, p. 30;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)Gló(i)ri(i)a(i) Pa(ij)tri,(j'_) (,) et(j) Fí(i)li(j)o,(g'_[oh:h]) (,) et(h) Spi(h)rí(h)tu(h)i(hf) San(gh)cto.(i.) (::)]]
+      local engraved = { }
+      local chant, restore = responsoryChant("Tertia", {
+        {
+          kind = "corpus",
+          text = "ueni ad liberandum nos domine deus uirtutum",
+          gabc = corpus
+        },
+        {
+          kind = "versus",
+          text = "ostende faciem tuam et salui erimus",
+          gabc = versus
+        },
+        {
+          kind = "repetitio",
+          text = "domine deus uirtutum",
+          gabc = repetitio
+        },
+        {
+          kind = "gloria",
+          text = "gloria patri",
+          gabc = gloria
+        },
+        {
+          kind = "corpus",
+          text = "ueni ad liberandum nos domine deus uirtutum",
+          gabc = corpus
+        }
+      }, engraved)
+      local text = [[--- Tertia ---
+R.br. Veni ad liberándum nos, * Dómine, Deus virtútum.
+R. Veni ad liberándum nos, * Dómine, Deus virtútum.
+V. Osténde fáciem tuam, et salvi érimus.
+R. Dómine, Deus virtútum.
+V. Glória Patri, et Fílio, * et Spirítui Sancto.
+
+R. Veni ad liberándum nos, * Dómine, Deus virtútum.
+]]
+      local replaced = cantus.replace(text, chant)
+      restore()
+      assert.is_equal(1, #engraved, "une seule pièce gravée, pas une par partie")
+      local piece = engraved[1]
+      assert.is_equal(1, select(2, piece:gsub("%([cf]%d%)", "")))
+      assert.is_nil(piece:find("(f3)(;)", 1, true))
+      assert.is_truthy(piece:find("<sp>R/</sp>. Ve(h)ni", 1, true))
+      assert.is_truthy(piece:find("<sp>V/</sp>. Os(e)tén", 1, true))
+      assert.is_truthy(piece:find("<sp>R/</sp>. Dó(i)mi", 1, true))
+      assert.is_truthy(piece:find("<sp>V/</sp>. Gló(i)", 1, true))
+      assert.is_truthy(piece:find("(::) <sp>R/</sp>. Ve(h)ni", 1, true))
+      assert.is_equal(1, countTokens(replaced.tokens))
+      return assert.is_nil(replaced.text:find("Osténde fáciem", 1, true))
+    end)
+    it("répons continu : pas d'astérisque de médiante à la jonction", function()
+      local psalmodia = require("breviarium.render.psalmodia")
+      local corpus = [[name:Christe Fili Dei vivi (Tempore Adventus);
+office-part:Responsorium breve;
+mode:8;
+book:Liber antiphonarius, 1960, p. 20;
+transcriber:Andrew Hinkley;
+%%
+(f3) CHri(h)ste(h) Fi(h)li(h) De(h)i(hf) vi(gh)vi,(i.) *(;) Mi(g)se(h)ré(fe)re(fh) no(h)bis.(g.) (::) ]]
+      local versus = [[name:Christe Fili Dei vivi (Tempore Adventus);
+office-part:Responsorium breve;
+mode:8;
+book:Liber antiphonarius, 1960, p. 20;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)(::) Qui(e) ven(fh)tú(h)rus(h) es(h) in(hf) mun(gh)dum.(i.) *(::) ]]
+      local repetitio = [[name:Christe Fili Dei vivi (Tempore Adventus);
+office-part:Responsorium breve;
+mode:8;
+book:Liber antiphonarius, 1960, p. 20;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3) Mi(g)se(h)ré(fe)re(fh) no(h)bis.(g.) ]]
+      local piece = psalmodia.responsoryGabc({
+        {
+          kind = "corpus",
+          gabc = corpus
+        },
+        {
+          kind = "versus",
+          gabc = versus
+        },
+        {
+          kind = "repetitio",
+          gabc = repetitio
+        },
+        {
+          kind = "corpus",
+          gabc = corpus
+        }
+      })
+      assert.is_truthy(piece)
+      assert.is_truthy(piece:find("dum.(i.) (::) <sp>R/</sp>. Mi(g)se", 1, true))
+      assert.is_nil(piece:find("dum.(i.) *", 1, true))
+      return assert.is_equal(3, select(2, piece:gsub("%*%(", "")))
+    end)
+    it("garde les parties d'un grand répons de Matines", function()
+      local cantus = modules()
+      local engraved = { }
+      local chant, restore = responsoryChant("Matutinum", {
+        {
+          kind = "corpus",
+          text = "corps",
+          gabc = "name:x;\n%%\n(f3) Cor(h)pus.(g.) (::)"
+        },
+        {
+          kind = "versus",
+          text = "versus",
+          gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Ver(h)sus.(g.) (::)"
+        },
+        {
+          kind = "gloria",
+          text = "gloria",
+          gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Gló(h)ri(h)a.(g.) (::)"
+        },
+        {
+          kind = "corpus",
+          text = "corps",
+          gabc = "name:x;\ninitial-style: 0;\n%%\n(f3) Cor(h)pus.(g.) (::)"
+        }
+      }, engraved)
+      local unit = {
+        hora = "Matutinum",
+        genre = "responsorium",
+        text = "texte",
+        raw = "R. Corps. * Versus.\n&Gloria1\nR. Corps.",
+        groups = {
+          {
+            kind = "corpus"
+          },
+          {
+            kind = "versus"
+          },
+          {
+            kind = "gloria"
+          },
+          {
+            kind = "corpus"
+          }
+        }
+      }
+      local got = chant(unit)
+      restore()
+      assert.is_table(got)
+      return assert.is_equal(4, #engraved)
+    end)
     it("htmlizeOffice remplace la pièce et laisse le reste à l'identique", function()
       local _, html = modules()
       local plain = html.htmlizeOffice(sample)
@@ -1526,6 +2216,107 @@ transcriber:Andrew Hinkley;
       assert.is_equal("<div class=\"cantus\"><img src=\"cache-cantus-lignes.files/ligne-1.png\" style=\"width:100%\"/><img src=\"cache-cantus-lignes.files/ligne-2.png\" style=\"width:100%\"/></div>", got)
       package.loaded["gabc_lookup"] = saved_lookup
       package.preload["gabc_lookup"] = nil
+    end)
+    it("makeChant ne cherche qu'une fois le même texte", function()
+      local support = require("breviarium_cantus_support")
+      local saved_lookup = package.loaded["gabc_lookup"]
+      local saved_preload = package.preload["gabc_lookup"]
+      package.loaded["gabc_lookup"] = nil
+      local asked = 0
+      package.preload["gabc_lookup"] = function()
+        return {
+          open = function(path)
+            return {
+              lookup = function(self, text, genre, prefs)
+                asked = asked + 1
+                return {
+                  id = 1,
+                  gabc = "gabc-1"
+                }
+              end
+            }
+          end
+        }
+      end
+      local api = {
+        render_png = function(gabc, opts)
+          return opts.cache_dir .. "/piece.png"
+        end
+      }
+      local ctx = {
+        api = api,
+        base = "peu-importe",
+        hours = {
+          Vespera = true
+        },
+        prefs = { },
+        width = 772,
+        note = 1,
+        text = 1,
+        nabc = 1
+      }
+      local files_dir = fetch.getBaseDir() .. "/cache-cantus-memo"
+      local chant = support.makeChant(ctx, files_dir, "cache-cantus-memo.files")
+      local unit = {
+        hora = "Vespera",
+        genre = "antiphona",
+        text = "Ant. Dóminus dixit * ad me."
+      }
+      chant(unit)
+      chant(unit)
+      assert.is_equal(1, asked)
+      package.loaded["gabc_lookup"] = saved_lookup
+      package.preload["gabc_lookup"] = saved_preload
+    end)
+    it("les trois passes partagent la connexion gabc_lookup du contexte", function()
+      local support = require("breviarium_cantus_support")
+      local saved_lookup = package.loaded["gabc_lookup"]
+      local saved_preload = package.preload["gabc_lookup"]
+      package.loaded["gabc_lookup"] = nil
+      local opened = 0
+      local shared = {
+        lookup = function(self, text, genre, prefs)
+          return {
+            id = 1,
+            gabc = "gabc"
+          }
+        end,
+        lookup_responsory = function(self, text, prefs)
+          return nil
+        end
+      }
+      package.preload["gabc_lookup"] = function()
+        return {
+          open = function(path)
+            opened = opened + 1
+            return shared
+          end
+        }
+      end
+      local api = {
+        render_png = function(gabc, opts)
+          return opts.cache_dir .. "/piece.png"
+        end
+      }
+      local ctx = {
+        api = api,
+        base = "peu-importe",
+        lookup_db = shared,
+        hours = {
+          Vespera = true
+        },
+        prefs = { },
+        width = 772,
+        note = 1,
+        text = 1,
+        nabc = 1
+      }
+      support.makeChant(ctx, "d", "f")
+      support.makePsalmChant(ctx, "d", "f")
+      support.makeInvitatoriumChant(ctx, "d", "f")
+      assert.is_equal(0, opened)
+      package.loaded["gabc_lookup"] = saved_lookup
+      package.preload["gabc_lookup"] = saved_preload
     end)
     it("makeChant laisse en texte une pièce dont le rendu échoue", function()
       local support = require("breviarium_cantus_support")
@@ -1806,7 +2597,7 @@ transcriber:Andrew Hinkley;
         }))
       end
     end)
-    return it("rapporte la progression des trois passes de rendu", function()
+    it("rapporte la progression des trois passes de rendu", function()
       local support = require("breviarium_cantus_support")
       local text = "--- Laudes ---\n\n[Ant Laudes]\nAnt. Dóminus dixit * ad me.\n\nPsalmus\n"
       local calls = { }
@@ -1841,6 +2632,35 @@ transcriber:Andrew Hinkley;
       assert.is_equal(1, calls[1][1])
       assert.is_equal(wrapped.total, calls[1][2])
       return assert.is_equal(2, calls[2][1])
+    end)
+    return it("protège l'entrée tactile de l'OOM : score maximal du fils, repli oom_adj", function()
+      local support = require("breviarium_cantus_support")
+      local dir = os.tmpname()
+      os.remove(dir)
+      lfs.mkdir(dir)
+      local read
+      read = function(path)
+        local f = io.open(path, "r")
+        if not (f) then
+          return nil
+        end
+        local content = f:read("*a")
+        f:close()
+        return content
+      end
+      assert.is_true(support.protectFromOom(dir))
+      assert.is_equal("1000", read(dir .. "/oom_score_adj"))
+      assert.is_nil(read(dir .. "/oom_adj"))
+      os.remove(dir .. "/oom_score_adj")
+      lfs.mkdir(dir .. "/oom_score_adj")
+      assert.is_true(support.protectFromOom(dir))
+      assert.is_equal("15", read(dir .. "/oom_adj"))
+      os.remove(dir .. "/oom_adj")
+      lfs.mkdir(dir .. "/oom_adj")
+      assert.is_false(support.protectFromOom(dir))
+      os.remove(dir .. "/oom_adj")
+      lfs.rmdir(dir .. "/oom_score_adj")
+      return lfs.rmdir(dir)
     end)
   end)
   describe("render cantus conditions", function()
@@ -3212,7 +4032,35 @@ Ve(g)ní(e)te,(fvED) ad(deDC)o(d!ewf)ré(fe)mus.(e)
         -3,
         -2
       }, am_c4)
-      return assert.is_true(inv.incipitMatches(am_c4, "mode:3;\n%%\n(c3) VE(b)NI(e)TE,(f) (::)"))
+      assert.is_true(inv.incipitMatches(am_c4, "mode:3;\n%%\n(c3) VE(b)NI(e)TE,(f) (::)"))
+      local am_rubric = inv.incipitOf("mode:4;\n%%\n(c4) VE(c)ní(c!dwe!fv)te,(ed) ad(-dfe)o(fg)ré(ghGFg)mus.(fe) (::) <c><i>Ps.</i></c> Ve(dh)ní(gh)te(gf/gffe) (::)")
+      assert.is_same({
+        -6,
+        -2,
+        -3,
+        -2,
+        -3,
+        -4,
+        -3,
+        -4,
+        -4,
+        -5
+      }, am_rubric)
+      local am_8225 = inv.incipitOf("mode:5;\n%%\n(c3) Re(f)gem(d) (::) V{e}(h)ní(h)t{e}, <i>p. 146.</i>(hi/hshsfgf) (::)")
+      assert.is_same({
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -2,
+        -1,
+        -2
+      }, am_8225)
+      assert.is_true(inv.incipitMatches(am_8225, "mode:5;\n%%\n(c3) VE(h)NI(h)TE,(hi/hssfgf) (::)"))
+      assert.is_true(inv.incipitMatches(am_8225, "mode:5;\n%%\n(c3) VE(h)NI(h)TE,(hihs!hs/0fgf) (::)"))
+      return assert.is_false(inv.incipitMatches(am_8225, "mode:5;\n%%\n(c3) VE(h)NI(e)TE,(f) (::)"))
     end)
     it("choisit le ton par mode + indication + préférences (4 dates réelles)", function()
       local _
@@ -3273,9 +4121,62 @@ Ve(g)ní(e)te,(fvED) ad(deDC)o(d!ewf)ré(fe)mus.(e)
       local confessors = inv.toneHint("mode:4;\ncommentary:{\\bfseries H450};\n%%\n(c4) Re(c)gem con(fes)só(rum) Dó(e)mi(num),<sp>*</sp>(fg) (;) (::)", "4")
       assert.is_equal("450", confessors.code)
       assert.is_nil(inv.chooseTone(tones, confessors, "Sandhofe", prefs))
-      return assert.is_nil(inv.chooseTone(tones, {
+      assert.is_nil(inv.chooseTone(tones, {
         mode = "4"
       }, "Solesmes 1961", prefs))
+      local lh = inv.toneHint("mode:4;\ncommentary:{\\bfseries Sar.56 -- LH478};\n%%\n(c4) Chri(d)stum(dfd) (::)", "4")
+      assert.is_nil(lh.code)
+      local h115 = inv.toneHint("mode:4;\ncommentary:{\\bfseries H115};\n%%\n(c4) Ec(d)ce(dfe) (::)", "4")
+      return assert.is_equal("115", h115.code)
+    end)
+    it("l'amorce passe avant la préférence de version et un code sans ton est ignoré", function()
+      local _
+      inv, _ = mods()
+      local prefs = {
+        "Solesmes 1961",
+        "Solesmes"
+      }
+      local tones = {
+        {
+          chant_id = 14095,
+          mode = "4",
+          label = "Tonus 4d solemnis",
+          version = "Sandhofe"
+        },
+        {
+          chant_id = 13370,
+          mode = "4",
+          label = "Tonus 4",
+          version = "Solesmes 1961"
+        },
+        {
+          chant_id = 14096,
+          mode = "4",
+          label = "Tonus 4g festivus",
+          version = "Sandhofe"
+        },
+        {
+          chant_id = 16356,
+          mode = "4",
+          label = "Tonus IV**",
+          version = "Solesmes 1983"
+        }
+      }
+      local only
+      only = function(id)
+        return function(tone)
+          return tone.chant_id == id
+        end
+      end
+      assert.is_equal(14095, (assert(inv.chooseTone(tones, {
+        mode = "4"
+      }, nil, prefs, nil, only(14095)))).chant_id)
+      local hint = {
+        mode = "4",
+        code = "115"
+      }
+      assert.is_equal(14096, (assert(inv.chooseTone(tones, hint, "Sandhofe", prefs, nil, only(14096)))).chant_id)
+      return assert.is_nil(inv.chooseTone(tones, hint, "Sandhofe", prefs))
     end)
     it("lit la page du ton dans l'antienne (« Ps. Veníte, p. 149 ») avant celle du livre", function()
       local _
@@ -3826,10 +4727,17 @@ R. Deo grátias.
             D = { }
           },
           final = "D"
+        },
+        ["per"] = {
+          terminations = {
+            [""] = { }
+          },
+          final = ""
         }
       }
       t.resolve = function(name)
-        return t.TONES[(tostring(name)):match("^(%d)")]
+        local s = tostring(name)
+        return t.TONES[s:match("^(%d)")] or ((s:match("^[Pp]")) and t.TONES.per) or nil
       end
       t.psalm_verse = function(text, tone, opts)
         t.asked = {
@@ -3878,6 +4786,23 @@ R. Deo grátias.
       local other = psalmodia.tone(fakeTones(), other_gabc, "1")
       assert.is_true(other.fallback)
       return assert.is_equal(other_gabc, other.antiphon_gabc, "aussi dans la branche de repli")
+    end)
+    it("lit le mode peregrinus (p) et le rend avec le ton peregrinus", function()
+      local psalmodia = mods()
+      local no_mode = [[(c4) DE(c)us(d) au(f')tem(e) no(fg)ster(g.) *()
+in(gh) cae(fe)lo :(d.) (;) ó(f')mni(g)a(h') quae(ixi)cúm(h)que(gf) vó(g')lu(f)it,(gh)
+fe(g.)cit.(g.) (::) <eu>E(g) u(g) o(g) u(d) a(f) e.</eu>(e[ll:1]d..) (::)]]
+      local raw = psalmodia.toneOf(no_mode, "p")
+      assert.is_equal("per", raw.mode)
+      assert.is_equal("g", raw.difference)
+      local tone = psalmodia.tone(fakeTones(), no_mode, "p")
+      assert.is_equal("per", tone.name)
+      return assert.is_equal("", tone.difference)
+    end)
+    it("connaît le mode peregrinus de « Deus autem noster » (LU p. 254)", function()
+      local psalmodia = mods()
+      assert.is_equal("per", psalmodia.modeForText("Deus autem noster * in cælo: ómnia quæcúmque vóluit, fecit."))
+      return assert.is_nil(psalmodia.modeForText("Ecce in núbibus cæli * Dóminus véniet."))
     end)
     local euTones
     euTones = function()
@@ -4512,6 +5437,51 @@ R. Deo grátias.]]
         return nil
       end).text)
     end)
+    local chapterSyls
+    chapterSyls = function(s)
+      local out = { }
+      local word = 0
+      for raw in s:gmatch("%S+") do
+        word = word + 1
+        local w, p = raw:match("^(.-)([%p]*)$")
+        local parts
+        do
+          local _accum_0 = { }
+          local _len_0 = 1
+          for part in (w:gsub("%+", "+-")):gmatch("[^-]+") do
+            _accum_0[_len_0] = part
+            _len_0 = _len_0 + 1
+          end
+          parts = _accum_0
+        end
+        local first_syl = #out + 1
+        for n, part in ipairs(parts) do
+          local acc = (part:match("[áéíóúÁÉÍÓÚ]")) ~= nil
+          if part:sub(-1) == "+" then
+            acc = true
+            part = part:sub(1, -2)
+          end
+          out[#out + 1] = {
+            text = part,
+            tail = (n == #parts) and (p .. " ") or "",
+            word = word,
+            word_count = #parts,
+            index = n,
+            accent = acc
+          }
+        end
+        local accented = false
+        for i = first_syl, #out do
+          if out[i].accent then
+            accented = true
+          end
+        end
+        if not accented and #parts == 2 then
+          out[first_syl].accent = true
+        end
+      end
+      return out
+    end
     it("génère le capitule sur le ton du chapitre (LU p. 123)", function()
       local psalmodia = mods()
       local parse
@@ -4519,9 +5489,11 @@ R. Deo grátias.]]
         local syls = { }
         for word in text:gmatch("%S+") do
           local w, p = word:match("^(.-)([%p]*)$")
+          local acc = (w:match("[áéíóúÁÉÍÓÚ]")) ~= nil
           syls[#syls + 1] = {
             text = w,
-            tail = p .. " "
+            tail = p .. " ",
+            accent = acc
           }
         end
         return {
@@ -4531,18 +5503,158 @@ R. Deo grátias.]]
       local gabc = psalmodia.capitulumGabc("Tu autem in nobis es, Dómine: ne derelínquas nos.\nR. Deo grátias.", {
         parse_verse = parse
       })
-      assert.is_truthy(gabc:find("autem(g)", 1, true))
-      assert.is_truthy(gabc:find("in(f)", 1, true))
-      assert.is_truthy(gabc:find("Dómine:(h.)", 1, true))
-      assert.is_truthy(gabc:find("derelínquas(f) nos.(e.f.)", 1, true))
+      assert.is_truthy(gabc:find("nobis(g) es,(f) Dómine:(h.)", 1, true))
+      assert.is_truthy(gabc:find("ne(f) derelínquas(e) nos.(e.f.)", 1, true))
       assert.is_truthy(gabc:find("Deo(e) grátias.(e.f.)", 1, true))
-      local flex = psalmodia.capitulumGabc("a b c d: e f g h i j k l m n:", {
-        parse_verse = parse
-      })
-      assert.is_truthy(flex:find("c(f) d:(f.)", 1, true))
       local g, err = psalmodia.capitulumGabc("Tu autem in nobis es.", { })
       assert.is_nil(g)
       return assert.is_truthy(err:find("parse_verse", 1, true))
+    end)
+    it("note le capitule de Complies sur le ton du chapitre", function()
+      local psalmodia = mods()
+      local compline = "Tu au-tem in no-bis es, Dó-mi-ne, et no-men sanc-tum " .. "tu-um in-vo-cá-tum est su-per nos: ne de-re-lín-quas nos, " .. "Dó-mi-ne, De-us nos-ter."
+      local parse
+      parse = function(text)
+        if text:find("Tu au", 1, true) then
+          return {
+            syls = chapterSyls(compline)
+          }
+        else
+          return {
+            syls = chapterSyls("De-o grá-ti-as.")
+          }
+        end
+      end
+      local gabc = psalmodia.capitulumGabc(compline .. "\nR. Deo grátias.", {
+        parse_verse = parse
+      })
+      assert.is_truthy(gabc:find("Dó(h)mi(fr)ne,(f.)", 1, true))
+      assert.is_truthy(gabc:find("su(g)per(f) nos:(h.)", 1, true))
+      assert.is_truthy(gabc:find("nos(f)ter.(e.f.)", 1, true))
+      return assert.is_truthy(gabc:find("De(h)o(h) grá(f)ti(e)as.(e.f.)", 1, true))
+    end)
+    it("note la flexe sur les seules syllabes post-toniques (súrgere)", function()
+      local psalmodia = mods()
+      local text = "In di-é-bus il-lis de sóm-no súr-ge-re, grá-ti-a et for-ti-tú-di-ne: Dó-mi-nus."
+      local gabc = psalmodia.capitulumGabc(text, {
+        parse_verse = function(t)
+          return {
+            syls = chapterSyls(t)
+          }
+        end
+      })
+      assert.is_truthy(gabc)
+      assert.is_truthy(gabc:find("súr(h)ge(fr)re,(f.)", 1, true))
+      assert.is_truthy(gabc:find("for(g)ti(f)tú(h)di(h)ne:(h.)", 1, true))
+      return assert.is_truthy(gabc:find("Dó(f)mi(e)nus.(e.f.)", 1, true))
+    end)
+    it("omet la flexe impossible sans replier le capitule en texte", function()
+      local psalmodia = mods()
+      local text = "Nos, in mul-ti-tú-di-ne mi-se-ri-cór-di-ae tu-ae: con-fír-ma nos."
+      local gabc = psalmodia.capitulumGabc(text, {
+        parse_verse = function(t)
+          return {
+            syls = chapterSyls(t)
+          }
+        end
+      })
+      assert.is_truthy(gabc)
+      assert.is_truthy(gabc:find("Nos,(h) in(h)", 1, true))
+      assert.is_truthy(gabc:find("di(g)ae(f) tu(h)ae:(h.)", 1, true))
+      return assert.is_truthy(gabc:find("fír(f)ma(e) nos.(e.f.)", 1, true))
+    end)
+    it("cale le point sur l'accent d'un mot final proparoxyton", function()
+      local psalmodia = mods()
+      local text = "Grá-ti-a et for-ti-tú-di-ne: Dó-mi-nus."
+      local gabc = psalmodia.capitulumGabc(text, {
+        parse_verse = function(t)
+          return {
+            syls = chapterSyls(t)
+          }
+        end
+      })
+      assert.is_truthy(gabc:find("for(g)ti(f)tú(h)di(h)ne:(h.)", 1, true))
+      return assert.is_truthy(gabc:find("Dó(f)mi(e)nus.(e.f.)", 1, true))
+    end)
+    it("donne l'ictus au monosyllabe final", function()
+      local psalmodia = mods()
+      local text = "De+us nos+ter: Dó-mi-nus est."
+      local gabc = psalmodia.capitulumGabc(text, {
+        parse_verse = function(t)
+          return {
+            syls = chapterSyls(t)
+          }
+        end
+      })
+      assert.is_truthy(gabc:find("De(g)us(f) nos(h)ter:(h.)", 1, true))
+      return assert.is_truthy(gabc:find("mi(f)nus(e) est.(e.f.)", 1, true))
+    end)
+    it("laisse le capitule en texte quand la notation n'est pas sûre", function()
+      local psalmodia = mods()
+      local parse
+      parse = function(text)
+        return {
+          syls = chapterSyls(text)
+        }
+      end
+      local g, err = psalmodia.capitulumGabc("De-us nos+ter: Dó-mi-nus", {
+        parse_verse = parse
+      })
+      assert.is_nil(g)
+      assert.is_truthy(err:find("point final", 1, true))
+      g, err = psalmodia.capitulumGabc("De-us: Dó-mi-nus.", {
+        parse_verse = parse
+      })
+      assert.is_nil(g)
+      return assert.is_truthy(err:find("metrum", 1, true))
+    end)
+    it("note une finale hébraïque sans accent sur la formule B", function()
+      local psalmodia = mods()
+      local parse
+      parse = function(text)
+        return {
+          syls = chapterSyls(text)
+        }
+      end
+      local gabc = psalmodia.capitulumGabc("Em-ma-nu-el: Dó-mi-nus.", {
+        parse_verse = parse
+      })
+      assert.is_truthy(gabc)
+      assert.is_truthy(gabc:find("Em(h)ma(g)nu(f)el:(h.)", 1, true))
+      return assert.is_truthy(gabc:find("Dó(f)mi(e)nus.(e.f.)", 1, true))
+    end)
+    it("note une exclamation ou une interrogation finale", function()
+      local psalmodia = mods()
+      local parse
+      parse = function(text)
+        return {
+          syls = chapterSyls(text)
+        }
+      end
+      local gabc = psalmodia.capitulumGabc("O Al-ti-tú-do: in-ves-ti-gá-bi-les vi-æ e-jus!", {
+        parse_verse = parse
+      })
+      assert.is_truthy(gabc)
+      assert.is_truthy(gabc:find("e(f)jus!(e.f.)", 1, true))
+      gabc = psalmodia.capitulumGabc("O Al-ti-tú-do: in-ves-ti-gá-bi-les vi-æ e-jus?", {
+        parse_verse = parse
+      })
+      assert.is_truthy(gabc)
+      return assert.is_truthy(gabc:find("e(f)jus?(e.f.)", 1, true))
+    end)
+    it("prend la dernière pause principale, deux-points ou point-virgule", function()
+      local psalmodia = mods()
+      local parse
+      parse = function(text)
+        return {
+          syls = chapterSyls(text)
+        }
+      end
+      local gabc = psalmodia.capitulumGabc("Fra+tres: sic nos ex-ís-ti-met ho-mo; Dó-mi-nus.", {
+        parse_verse = parse
+      })
+      assert.is_truthy(gabc)
+      return assert.is_truthy(gabc:find("ís(h)ti(g)met(f) ho(h)mo;(h.)", 1, true))
     end)
     it("complète la réponse de Custódi nos sur la formule du verset", function()
       local psalmodia = mods()
@@ -4577,7 +5689,7 @@ R. Deo grátias.]]
           local w, p = word:match("^(.-)([%p]*)$")
           syls[#syls + 1] = {
             text = w,
-            tail = p
+            tail = p .. " "
           }
         end
         return {
@@ -5440,6 +6552,70 @@ Kýrie, eléison. Christe, eléison. Kýrie, eléison.]]
         text = "V. Benedicámus Dómino."
       })
       assert.is_truthy(benedictus:find("FIXED-benedicamus_advent", 1, true))
+      package.loaded["gabc_lookup"] = saved_lookup
+      package.preload["gabc_lookup"] = saved_preload
+      package.loaded["gabc_tones"] = saved_tones
+      package.preload["gabc_tones"] = saved_tones_preload
+    end)
+    it("makePsalmChant rend le ton peregrinus d'une antienne sans mode", function()
+      local support = require("breviarium_cantus_support")
+      local saved_lookup, saved_preload = package.loaded["gabc_lookup"], package.preload["gabc_lookup"]
+      local saved_tones, saved_tones_preload = package.loaded["gabc_tones"], package.preload["gabc_tones"]
+      local deus_gabc = [[(c4) DE(c)us(d) au(f')tem(e) no(fg)ster(g.) *() in(gh) cae(fe)lo :(d.) (;)
+ó(f')mni(g)a(h') quae(ixi)cúm(h)que(gf) vó(g')lu(f)it,(gh) fe(g.)cit.(g.) (::)
+<eu>E(g) u(g) o(g) u(d) a(f) e.</eu>(e[ll:1]d..) (::)]]
+      package.loaded["gabc_lookup"] = nil
+      package.preload["gabc_lookup"] = function()
+        return {
+          open = function(path)
+            return {
+              lookup = function(self, text, genre, prefs)
+                if not ((text:find("Deus autem noster", 1, true))) then
+                  return nil
+                end
+                return {
+                  id = 2882,
+                  mode = "",
+                  gabc = deus_gabc
+                }
+              end
+            }
+          end
+        }
+      end
+      local tones = fakeTones()
+      package.loaded["gabc_tones"] = tones
+      package.preload["gabc_tones"] = function()
+        return tones
+      end
+      local api = {
+        render_png = function(gabc, opts)
+          return opts.cache_dir .. "/" .. gabc .. ".png"
+        end
+      }
+      local ctx = {
+        api = api,
+        base = "peu-importe",
+        hours = {
+          Vespera = true
+        },
+        prefs = { },
+        width = 772,
+        note = 1,
+        text = 1,
+        nabc = 1
+      }
+      local chant = support.makePsalmChant(ctx, "tmp/psalmi-spec", "psalmi-spec.files")
+      local first = chant({
+        hora = "Vespera",
+        genre = "psalm_versus",
+        verse_index = 1,
+        canticle = false,
+        text = "/:113:1:/ In éxitu Israël de Ægýpto, * domus Jacob de pópulo bárbaro.",
+        antiphon = "Deus autem noster * in cælo: ómnia quæcúmque vóluit, fecit."
+      })
+      assert.is_truthy(first:find("GABC-per-intone", 1, true))
+      assert.is_equal("per", tones.asked.tone)
       package.loaded["gabc_lookup"] = saved_lookup
       package.preload["gabc_lookup"] = saved_preload
       package.loaded["gabc_tones"] = saved_tones

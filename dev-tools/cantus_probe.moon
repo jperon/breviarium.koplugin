@@ -78,15 +78,18 @@ DEFAULT_DERIVED = os.getenv("GABC_DERIVED") or ""
 DEFAULT_OFFICE = DEFAULT_DERIVED ~= "" and DEFAULT_DERIVED .. "/do_office_bc75a8e76032.jsonl.gz" or ""
 DEFAULT_REFS = DEFAULT_DERIVED ~= "" and DEFAULT_DERIVED .. "/do_refs_bc75a8e76032.jsonl.gz" or ""
 
-need = (value, what) ->
-    unless value and value != ""
-        error "#{what} manquant : le passer en option ou par variable d'environnement"
-    value
+-- Socle partagé avec campagne_cantus ; MOONRUN_DIR est posé par moonrun.
+do
+    dir = os.getenv "MOONRUN_DIR"
+    if dir
+        package.moonpath = "#{dir}/?.moon;" .. (package.moonpath or "")
+common = require "cantus_common"
 
-VERSION = "Rubrics 1960 - 1960"
+need = common.need
+VERSION = common.VERSION
 
 -- Versions préférées par défaut (ordre demandé pour l'interface J3).
-PREFS = { "Solesmes 1961", "Solesmes", "Solesmes 1934", "Vatican" }
+PREFS = common.PREFS
 
 GENRES = { antiphona: true, hymnus: true, responsorium: true, invitatorium: true }
 GENRE_ORDER = { "antiphona", "hymnus", "responsorium", "invitatorium" }
@@ -122,7 +125,7 @@ cantus = require "breviarium.render.cantus"
 -- ---------------------------------------------------------------------------
 -- Entrées/sorties et rapport.
 
-trim = (s) -> (s\gsub "^%s+", "")\gsub "%s+$", ""
+trim = common.trim
 
 -- Lit un JSONL éventuellement gzippé, ligne par ligne.
 each_jsonl = (path, fn) ->
@@ -245,16 +248,7 @@ parse_args = ->
     opts
 
 -- Charge l'office du jour comme plugin.moon, à partir de la base du plugin.
-office_text = (db_path, year, month, day) ->
-    store_sqlite = require "store_sqlite"
-    office_hours = require "breviarium.office_hours"
-    store = require "breviarium.store"
-    data = store_sqlite.sqlite db_path
-    latin = store.sub data, "web/www/horas/Latin"
-    tabulae = store.sub data, "web/www/Tabulae"
-    sections = office_hours.office year, month, day, { :latin, :tabulae, version: VERSION }
-    data\close!
-    table.concat sections, "\n\n"
+office_text = common.office_text
 
 -- ---------------------------------------------------------------------------
 -- Audit annuel : compte, pour chaque heure de chaque jour, les pièces
@@ -286,29 +280,8 @@ yearDates = (year) ->
             out[#out + 1] = string.format "%04d-%02d-%02d", year, m, d
     out
 
-labelOf = (u, pass) ->
-    return "invitatoire" if pass == "invit"
-    if pass == "psalm"
-        g = u.genre
-        return "psaume/cantique" if g == "psalm_versus" or g == "canticle_versus" or g == "gloria"
-        return "versicule" if g == "versicle" or g == "versicle_response"
-        if g == "fixed"
-            return "versicule" if u.key == "jube_domne" or u.key == "converte_nos" or u.key == "domine_exaudi"
-            return "formules"
-        return "versicule"
-    g = u.genre
-    return "antienne" if g == "antiphona"
-    return "invitatoire" if g == "invitatorium"
-    return "hymne" if g == "hymnus"
-    if g == "responsorium"
-        return "répons bref" if (((u.raw or u.text or "")\find "R.br.", 1, true) != nil)
-        return "répons long"
-    "formules"
-
-incipitOf = (norm, text) ->
-    s = norm.normalize_text tostring(text or "")
-    s = (s\gsub "%s+", " ")\gsub "^%s+", ""
-    (s\sub 1, 90)
+labelOf = common.labelOf
+incipitOf = common.incipitOf
 
 causeOf = (norm, db, prefs, u, pass, cache) ->
     inBase = (text) ->
@@ -358,28 +331,7 @@ printTop = (title, rows, limit) ->
             r.count, dominant(r.causes)
 
 audit = (opts) ->
-    package.path = need(opts.gabc, "--gabc / GABC_SRC") .. "/?.lua;" .. opts.gabc .. "/?/init.lua;" .. package.path
-    norm = require "gabc_norm"
-    lookup = require "gabc_lookup"
-    psalmodia = require "breviarium.render.psalmodia"
-    invit = require "breviarium.render.invitatorium"
-
-    db, err = lookup.open need(opts.gregobase, "--gregobase / GABC_DB")
-    unless db
-        io.stderr\write "base GregoBase illisible : #{tostring err}\n"
-        os.exit 2
-
-    -- L'adaptateur KOReader n'est utilisé que pour ses trois callbacks : on
-    -- remplace ses dépendances d'interface par des bouchons, sans toucher à
-    -- sa logique de décision ni aux modules purs de rendu.
-    stubs = {
-        ["libs/libkoreader-lfs"]: -> { attributes: -> nil, mkdir: -> true }
-        logger: -> { warn: -> }
-        gettext: -> (s) -> s
-    }
-    for name, make in pairs stubs
-        package.loaded[name] = make!
-    support = require "cantus_support"
+    { :norm, :psalmodia, :invit, :db, :support } = common.openAuditDeps opts
 
     hours = {}
     for entry in *support.HOURS
@@ -515,7 +467,9 @@ audit = (opts) ->
     db\close!
 
 report = (opts) ->
-    package.path = need(opts.gabc, "--gabc / GABC_SRC") .. "/?.lua;" .. opts.gabc .. "/?/init.lua;" .. package.path
+    gabc_dir = need opts.gabc, "--gabc / GABC_SRC"
+    package.path = gabc_dir .. "/?.lua;" .. gabc_dir .. "/?/init.lua;" ..
+        gabc_dir .. "/engine/?.lua;" .. gabc_dir .. "/engine/?/init.lua;" .. package.path
     norm = require "gabc_norm"
     lookup = require "gabc_lookup"
 

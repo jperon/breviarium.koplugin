@@ -33,6 +33,7 @@
 #   EMU_W, EMU_H     taille de l'écran simulé (défaut 1072x1448, proche de la
 #                    HiBreak). Taille Kobo en portrait : EMU_W=608 EMU_H=1792.
 #   EMU_DPI          dpi simulés (défaut 160).
+#   EMU_RECITATIVA   si 1, note les pièces récitées (réglage cantus_recitativa).
 #   KOROOT           racine du checkout KOReader (déduite du dépôt sinon).
 #   EMULATEUR        dossier de l'émulateur (déduit de KOROOT sinon).
 #   SDL_LIB          dossier lib de SDL3 (résolu par nix build sinon).
@@ -260,6 +261,11 @@ if [ "$gabc_ready" = 0 ]; then
         [ "$base" = data ] && continue
         ln -sfn -- "$(readlink -f -- "$entry")" "$TMP/gabc.koplugin/$base"
     done
+    # gabc.koplugin récent : son cœur vit dans engine/ ; la copie doit le
+    # lier aussi (l'ancien gabc n'en a pas, un chemin absent est ignoré).
+    if [ -d "$GABC_SRC/engine" ] && [ ! -e "$TMP/gabc.koplugin/engine" ]; then
+        die "engine/ non lié dans la copie de gabc.koplugin ($GABC_SRC)"
+    fi
     ln -sfn -- "$GABC_DB" "$TMP/gabc.koplugin/data/gregobase-office.sqlite"
     ln -sfn -- "$TMP/gabc.koplugin" "$GABC_LINK"
     GABC_NEW=1
@@ -295,6 +301,14 @@ language=$(grep -o '\["language"\] = "[^"]*"' "$EMU/settings.reader.lua" 2>/dev/
     echo '    },'
     echo '}'
 } >"$HOMEDIR/settings.reader.lua"
+
+# Réglages du plugin (LuaSettings, lu par fetch.getSettings) : avec
+# EMU_RECITATIVA=1, les pièces récitées sont notées comme le ferait le menu
+# « Versus et recitativa notare ».
+if [ "${EMU_RECITATIVA:-}" = 1 ]; then
+    printf 'return { ["cantus_recitativa"] = true, }\n' \
+        >"$HOMEDIR/breviarium/settings.lua"
+fi
 
 export KO_HOME="$HOMEDIR"
 export HOME="$HOMEDIR"

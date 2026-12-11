@@ -17,8 +17,9 @@ describe "Breviarium plugin", ->
             office_prefetch: true
             ["render/text"]: true, ["render/html"]: true, ["render/cantus"]: true
             ["render/psalmodia"]: true, ["render/invitatorium"]: true, cantus_context: true
+            profil: true
         }
-        for name in *{ "net", "fetch", "office_cache", "cantus_support", "date", "fileutil", "store", "store_sqlite", "directorium", "office", "condition", "processconditional", "setupstring", "occurrence", "concurrence", "transfers", "i18n", "calendarium", "office_hours", "office_prefetch", "render/text", "render/html", "render/cantus", "render/psalmodia", "render/invitatorium", "cantus_context" }
+        for name in *{ "net", "fetch", "office_cache", "cantus_support", "date", "fileutil", "store", "store_sqlite", "directorium", "office", "condition", "processconditional", "setupstring", "occurrence", "concurrence", "transfers", "i18n", "calendarium", "office_hours", "office_prefetch", "render/text", "render/html", "render/cantus", "render/psalmodia", "render/invitatorium", "cantus_context", "profil" }
             if lib_modules[name]
                 dotted = "breviarium." .. (name\gsub "/", ".")
                 package.preload[dotted] = package.preload[dotted] or loadmoonfile(plugin_path .. "/lib/breviarium/" .. name .. ".moon")
@@ -543,6 +544,121 @@ describe "Breviarium plugin", ->
             assert.is_equal "P", opened[1]
             assert.is_nil work.wait
 
+    -- Rang du jour dans le fils de génération (plugin.moon) : occurrence.today
+    -- relit les stores Latin/Tabulae déjà ouverts par office.office et échoue
+    -- après data\close! (« object is closed ») ; le rang restait alors nil
+    -- sans bruit, et les conditions d'usage (simplex/minor/major) ne
+    -- s'appliquaient jamais au choix des mélodies. Un pcall qui échoue pour
+    -- une autre raison doit journaliser, jamais avaler.
+    describe "rang du jour (plugin.moon)", ->
+        runChild = (today) ->
+            plugin = dofile plugin_path .. "/main.lua"
+            ffiutil = require "ffi/util"
+            UIManager = require "ui/uimanager"
+            logger = require "logger"
+            cantus = require "breviarium_cantus_support"
+            ctxmod = require "breviarium.cantus_context"
+            hours = require "breviarium.office_hours"
+
+            saved =
+                sqlite: sqlite.sqlite
+                sub: store.sub
+                office: hours.office
+                today: occurrence.today
+                for_office: ctxmod.forOffice
+                open_lookup: cantus.openLookup
+                close_lookup: cantus.closeLookup
+                make_chant: cantus.makeChant
+                make_psalm: cantus.makePsalmChant
+                make_invit: cantus.makeInvitatoriumChant
+                wrap: cantus.wrapProgress
+                purge: cantus.purgeStaleFiles
+                office_dir: fetch.getOfficeDir
+                run: ffiutil.runInSubProcess
+                write: ffiutil.writeToFD
+                schedule: UIManager.scheduleIn
+                warn: logger.warn
+
+            closed, recorded, warnings, captured = false, nil, {}, nil
+            data = { close: -> closed = true }
+            latin = { isClosed: -> closed }
+            sqlite.sqlite = -> data
+            store.sub = -> latin
+            hours.office = -> { "--- Laudes ---\nDominica II Adventus ~ I. classis" }
+            occurrence.today = today
+            ctxmod.forOffice = (text, day, month, year, rank) ->
+                recorded = rank
+                {}
+            noop = ->
+            cantus.openLookup = ->
+            cantus.closeLookup = ->
+            cantus.makeChant = -> noop
+            cantus.makePsalmChant = -> noop
+            cantus.makeInvitatoriumChant = -> noop
+            cantus.wrapProgress = (text, callbacks) ->
+                total: 0
+                chant: callbacks.chant
+                psalmChant: callbacks.psalmChant
+                invitatoriumChant: callbacks.invitatoriumChant
+            cantus.purgeStaleFiles = ->
+            fetch.getOfficeDir = -> "/tmp"
+            ffiutil.runInSubProcess = (child, redirect) ->
+                captured = child
+                123, 4
+            ffiutil.writeToFD = ->
+            UIManager.scheduleIn = ->
+            logger.warn = (msg) -> table.insert warnings, tostring msg
+
+            path = os.tmpname!
+            req = {
+                db_path: "fake.sqlite"
+                day: 10, month: 12, year: 2026
+                title: "Officium"
+                :path
+                cache_key: "K"
+                cantus_ctx: { files_dir: "/tmp", files_name: "files" }
+            }
+            work = setmetatable { updateProgressDialog: -> }, { __index: plugin }
+            ok, err = pcall ->
+                plugin.startJob work, req
+                captured 123, 4 if captured
+
+            sqlite.sqlite = saved.sqlite
+            store.sub = saved.sub
+            hours.office = saved.office
+            occurrence.today = saved.today
+            ctxmod.forOffice = saved.for_office
+            cantus.openLookup = saved.open_lookup
+            cantus.closeLookup = saved.close_lookup
+            cantus.makeChant = saved.make_chant
+            cantus.makePsalmChant = saved.make_psalm
+            cantus.makeInvitatoriumChant = saved.make_invit
+            cantus.wrapProgress = saved.wrap
+            cantus.purgeStaleFiles = saved.purge
+            fetch.getOfficeDir = saved.office_dir
+            ffiutil.runInSubProcess = saved.run
+            ffiutil.writeToFD = saved.write
+            UIManager.scheduleIn = saved.schedule
+            logger.warn = saved.warn
+            os.remove path
+
+            assert.is_true ok, tostring err
+            assert.is_function captured
+            { :recorded, :warnings, :closed }
+
+        it "résout le rang avant de fermer la base et le transmet aux conditions", ->
+            result = runChild (latin, version, day, month, year, hora) ->
+                error "object is closed" if latin\isClosed!
+                { rank: 6.01, winner: "Tempora/Adv2-0" }
+            assert.is_true result.closed
+            assert.is_equal 6.01, result.recorded
+
+        it "journalise l'échec de la résolution du rang", ->
+            result = runChild -> error "resolutio fracta"
+            assert.is_equal 1, #result.warnings
+            assert.is_truthy result.warnings[1]\find("rang", 1, true)
+            assert.is_truthy result.warnings[1]\find("resolutio fracta", 1, true)
+
     -- Préparation quotidienne (plugin.moon) : à minuit et à la reprise après
     -- veille, elle ne relance la génération que si le jour a changé ; la
     -- minuterie est réarmée à chaque reprise et désarmée si le réglage est
@@ -739,6 +855,32 @@ R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
             assert.is_same { "corpus", "versus", "repetitio" },
                 [g.kind for g in *units[1].groups]
 
+        -- Le corps d'un grand répons peut être coupé par la médiante seule
+        -- sur la ligne suivante (« * Quóniam… »). raw_parts (gabc_lookup)
+        -- ignore une telle ligne restée seule : `raw` la recolle donc à la
+        -- ligne du corps, comme parseResponseParts (gabc). Sans cela la clé
+        -- du corps diffère du plan response_parts et le corps n'est jamais
+        -- noté (Matines du 2026-12-13, « Qui ventúrus est »).
+        it "recolle la médiante de continuation à la ligne précédente dans raw", ->
+            cantus = modules!
+            text = [[
+--- Matutinum ---
+R. Qui ventúrus est, véniet, et non tardábit: et jam non erit timor in fínibus nostris:
+* Quóniam ipse est Salvátor noster.
+V. Depónet omnes iniquitátes nostras.
+R. Quóniam ipse est Salvátor noster.
+]]
+            units = cantus.units text
+            assert.is_equal 1, #units
+            -- Le texte affiché garde les deux lignes…
+            assert.is_match "\n%* Quóniam", units[1].text
+            -- …mais la ligne de recherche n'a plus la médiante isolée.
+            assert.is_nil units[1].raw\find "\n%*", 1
+            assert.is_match "in fínibus nostris: %* Quóniam ipse est Salvátor noster%.",
+                units[1].raw
+            assert.is_same { "corpus", "versus", "repetitio" },
+                [g.kind for g in *units[1].groups]
+
         -- Le « R. » final après le Gloria, séparé par des lignes vides, est
         -- rattaché à l'unité comme pour les répons brefs ; le Gloria
         -- développé par le port reste hors du texte haché (marqueur &Gloria1
@@ -809,6 +951,77 @@ R. Dómine, ad adjuvándum me festína.
             assert.is_nil units[1].text\find "Prima stropha", 1, true
             replaced = cantus.replace text, (u) -> img("hymn") if u.genre == "hymnus"
             assert.is_truthy replaced.text\find "/:Prima stropha", 1, true
+
+        -- Complies : l'antienne finale B.M.V. est suivie de son versicule
+        -- (V. Dignáre… / R. Da mihi…), dit et non noté (LU pp. 273-275).
+        -- L'« Ave Regina cælorum » a un « _ » entre ses deux moitiés :
+        -- couper au premier « _ » ne hashait que la première (clé
+        -- 72adea95f8e37641 au lieu de 39cf56762d9b2a5d, pièce introuvable
+        -- dans la base le 2027-02-02).
+        it "garde l'antienne finale B.M.V. entière malgré ses stances", ->
+            cantus = modules!
+            text = [[
+--- Completorium ---
+[Antiphona finalis B.M.V.]
+{:S-AveRegina:}v. Ave, Regína cælórum,
+Ave, Dómina Angelórum:
+Salve radix, salve porta,
+Ex qua mundo lux est orta:
+_
+Gaude, Virgo gloriósa,
+Super omnes speciósa,
+Vale, o valde decóra,
+Et pro nobis Christum exóra.
+_
+V. {::}Dignáre me laudáre te, Virgo sacráta.
+R. Da mihi virtútem contra hostes tuos.
+_
+v. Orémus.
+]]
+            units = cantus.units text
+            assert.is_equal 1, #units
+            assert.is_equal "antiphona", units[1].genre
+            assert.is_equal "Completorium", units[1].hora
+            -- Les deux moitiés sont dans la pièce, le versicule n'y est pas.
+            assert.is_match "Ex qua mundo lux est orta", units[1].text
+            assert.is_match "Et pro nobis Christum exóra", units[1].text
+            assert.is_nil units[1].text\find "Dignáre", 1, true
+            -- Le remplacement couvre le « _ » qui précède le versicule :
+            -- l'antienne entière devient l'image, le versicule reste en texte.
+            replaced = cantus.replace text, (u) -> img("ave-regina") if u.genre == "antiphona"
+            assert.is_nil replaced.text\find "Gaude", 1, true
+            assert.is_truthy replaced.text\find "Dignáre", 1, true
+
+        -- Te Deum de Matines : « !Te Deum » ouvre une hymne (genre hymnus)
+        -- dont le corps est le texte fixe qui suit ; le label reste dehors.
+        it "découpe le Te Deum de Matines comme une hymne", ->
+            cantus = modules!
+            text = [[
+--- Matutinum ---
+!Te Deum
+Te Deum laudámus: * te Dóminum confitémur.
+Te ætérnum Patrem * omnis terra venerátur.
+Fit reverentia Sanctus, Sanctus, Sanctus * Dóminus Deus Sábaoth.
+
+!Reliqua omittuntur, nisi Laudes separandæ sint.
+]]
+            units = cantus.units text
+            assert.is_equal 1, #units
+            assert.is_equal "hymnus", units[1].genre
+            assert.is_equal "Matutinum", units[1].hora
+            assert.is_equal "Te Deum laudámus: * te Dóminum confitémur.\n" ..
+                "Te ætérnum Patrem * omnis terra venerátur.\n" ..
+                "Fit reverentia Sanctus, Sanctus, Sanctus * Dóminus Deus Sábaoth.",
+                units[1].text
+
+        it "remplace le Te Deum par l'image en gardant la rubrique", ->
+            cantus = modules!
+            text = "--- Matutinum ---\n!Te Deum\nTe Deum laudámus: * te Dóminum confitémur.\n" ..
+                "Te ætérnum Patrem * omnis terra venerátur."
+            replaced = cantus.replace text, (u) -> img("te-deum") if u.genre == "hymnus"
+            assert.is_truthy replaced.text\find "!Te Deum", 1, true
+            assert.is_nil replaced.text\find "laudámus", 1, true
+            assert.is_truthy next replaced.tokens
 
         it "laisse le texte intact quand le callback ne rend rien", ->
             cantus = modules!
@@ -935,6 +1148,58 @@ R. Dómine, ad adjuvándum me festína.
             package.loaded["gabc_lookup"] = saved_lookup
             package.preload["gabc_lookup"] = saved_preload
 
+        -- Garde anti-faux-appariement : la doxologie et l'Amen sont des
+        -- formules communes, dont le ton dépend du répons entier (gabc :
+        -- « le ton du Gloria dépend du répons (mode) : une clé globale ferait
+        -- servir n'importe quel chant à n'importe quel répons »). Un chant qui
+        -- ne couvre qu'elles n'est pas identifié. Mesuré le 2026-12-11 :
+        -- « Movens Abram » recevait le Gloria de #10045 (« Expurgate vetus
+        -- fermentum », Pâques) et « Et lux perpetua » l'Amen de #14335
+        -- (« Domine puer meus »), deux chants étrangers au répons. Un verset
+        -- couvert reste rendu : c'est le texte propre du répons, et le chant
+        -- peut n'avoir qu'un corps variant (Signum magnum, Senex Puerum…).
+        it "ne grave pas une doxologie ou un Amen seuls : sans corps ni verset, le répons reste en texte", ->
+            support = require "breviarium_cantus_support"
+            files_dir = fetch.getBaseDir! .. "/cache-cantus-resp-garde-test"
+            saved_lookup = package.loaded["gabc_lookup"]
+            saved_preload = package.preload["gabc_lookup"]
+            plans = {
+                gloria: {
+                    { kind: "corpus", text: "corps" }
+                    { kind: "versus", text: "verset" }
+                    { kind: "gloria", text: "gloria patri et filio et spiritui sancto", gabc: "gloria-gabc", chant_id: 10045 }
+                }
+                amen: {
+                    { kind: "corpus", text: "corps" }
+                    { kind: "versus", text: "verset" }
+                    { kind: "repetitio", text: "amen", gabc: "amen-gabc", chant_id: 14335 }
+                }
+                verset: {
+                    { kind: "corpus", text: "corps" }
+                    { kind: "versus", text: "verset", gabc: "versus-gabc", chant_id: 11374 }
+                }
+            }
+            package.loaded["gabc_lookup"] = nil
+            package.preload["gabc_lookup"] = -> {
+                open: (path) -> {
+                    lookup_responsory: (text, prefs) => plans[text]
+                    lookup: (text, genre, prefs) => nil
+                }
+            }
+            api = { render_png: (gabc, opts) -> opts.cache_dir .. "/" .. gabc .. ".png" }
+            ctx = { :api, base: "peu-importe", hours: { Matutinum: true },
+                prefs: { "Solesmes" }, width: 772, note: 1, text: 1, nabc: 1 }
+            chant = support.makeChant ctx, files_dir, "cache-cantus-resp-garde-test.files"
+            unit = (raw) -> { hora: "Matutinum", genre: "responsorium", text: "texte haché",
+                :raw, groups: { { kind: "corpus" }, { kind: "versus" }, { kind: "repetitio" } } }
+            assert.is_nil chant unit("gloria"), "Gloria seul : aucun appariement"
+            assert.is_nil chant unit("amen"), "Amen seul : aucun appariement"
+            got = chant unit("verset")
+            assert.is_table got
+            assert.is_truthy got[2]\find "versus-gabc.png", 1, true
+            package.loaded["gabc_lookup"] = saved_lookup
+            package.preload["gabc_lookup"] = saved_preload
+
         -- Reprise d'un répons bref : gabc_lookup retire la lettrine des
         -- parties qui suivent la première (initial-style: 0) mais garde les
         -- capitales de la syllabe de lettrine (« CHri », « VE », « OS »,
@@ -1032,6 +1297,231 @@ transcriber:Andrew Hinkley;
             package.loaded["gabc_lookup"] = saved_lookup
             package.preload["gabc_lookup"] = saved_preload
 
+        -- Répons brefs : les parties rendues par lookup_responsory sont
+        -- recollées en UNE pièce continue, comme In manus tuas aux Complies
+        -- (LU 1961 pp. 269-270). Les GABC sont ceux de la base exportée
+        -- (office du 2026-12-14), recopiés avec leur en-tête comme plus haut :
+        -- pas des chaînes inventées pour le test.
+        --
+        -- `parts` est la liste ordonnée du plan (corps, verset, reprise,
+        -- Gloria, corps) ; `engraved` reçoit chaque GABC passé au moteur.
+        responsoryChant = (hora, parts, engraved) ->
+            saved_lookup = package.loaded["gabc_lookup"]
+            saved_preload = package.preload["gabc_lookup"]
+            package.loaded["gabc_lookup"] = nil
+            package.preload["gabc_lookup"] = -> {
+                open: (path) -> {
+                    lookup_responsory: (text, prefs) => parts
+                    lookup: (text, genre, prefs) => nil
+                }
+            }
+            support = require "breviarium_cantus_support"
+            api = { render_png: (gabc, opts) ->
+                engraved[#engraved + 1] = gabc
+                opts.cache_dir .. "/img#{#engraved}.png"
+            }
+            ctx = { :api, base: "peu-importe", hours: { [hora]: true },
+                prefs: { "Solesmes" }, width: 772, note: 1, text: 1, nabc: 1 }
+            chant = support.makeChant ctx,
+                fetch.getBaseDir! .. "/cache-cantus-resp-continu",
+                "cache-cantus-resp-continu.files"
+            restore = ->
+                package.loaded["gabc_lookup"] = saved_lookup
+                package.preload["gabc_lookup"] = saved_preload
+            chant, restore
+
+        countTokens = (tokens) ->
+            n = 0
+            n += 1 for _ in pairs tokens
+            n
+
+        it "grave un répons bref en une pièce continue : Sexte, Osténde nobis", ->
+            cantus = modules!
+            corpus = [[name:Ostende nobis;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 243 & Liber antiphonarius, 1960, p. 36;
+transcriber:Andrew Hinkley;
+%%
+(f3) OS(h)tén(h)de(h) no(h)bis(hf) Dó(g')mi(h)ne(i.) *(;) Mi(i)se(g')ri(h)cór(fe~)di(f')am(h) tu(h)am.(g.) (::) ]]
+            versus = [[name:Ostende nobis;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 243 & Liber antiphonarius, 1960, p. 36;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)Et(e) sa(fh)lu(h)tá(h)re(h) tu(h')um(h) (,) da(hf) no(gh)bis.(i.) (::) ]]
+            repetitio = [[name:Ostende nobis;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 243 & Liber antiphonarius, 1960, p. 36;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)(;) Mi(i)se(g')ri(h)cór(fe~)di(f')am(h) tu(h)am.(g.) (::) ]]
+            gloria = [[name:Ostende nobis;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 243 & Liber antiphonarius, 1960, p. 36;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)Gló(i)ri(i)a(i) Pa(ij)tri,(j'_) (,) et(j) Fí(i)li(j)o,(g'_[oh:h]) (,) et(h) Spi(h)rí(h)tu(h)i(hf) San(gh)cto.(i.) (::)]]
+            engraved = {}
+            chant, restore = responsoryChant "Sexta", {
+                { kind: "corpus", text: "ostende nobis domine misericordiam tuam", gabc: corpus }
+                { kind: "versus", text: "et salutare tuum da nobis", gabc: versus }
+                { kind: "repetitio", text: "misericordiam tuam", gabc: repetitio }
+                { kind: "gloria", text: "gloria patri", gabc: gloria }
+                { kind: "corpus", text: "ostende nobis domine misericordiam tuam", gabc: corpus }
+            }, engraved
+            text = [[--- Sexta ---
+R.br. Osténde nobis, Dómine, * Misericórdiam tuam.
+R. Osténde nobis, Dómine, * Misericórdiam tuam.
+V. Et salutáre tuum da nobis.
+R. Misericórdiam tuam.
+V. Glória Patri, et Fílio, * et Spirítui Sancto.
+
+R. Osténde nobis, Dómine, * Misericórdiam tuam.
+]]
+            replaced = cantus.replace text, chant
+            restore!
+            assert.is_equal 1, #engraved, "une seule pièce gravée, pas une par partie"
+            piece = engraved[1]
+            -- Une seule clef, au début : les segments suivants la perdent.
+            assert.is_equal 1, select 2, piece\gsub "%([cf]%d%)", ""
+            -- Aucune demi-barre en tête de partie : le segment « repetitio »
+            -- commence par (;) dans la base.
+            assert.is_nil piece\find "(f3)(;)", 1, true
+            -- Corps, reprise du chœur, verset, reprise de la seconde moitié,
+            -- Gloria, reprise du corps.
+            assert.is_truthy piece\find "<sp>R/</sp>. Os(h)tén", 1, true
+            assert.is_truthy piece\find "<sp>V/</sp>. Et(e)", 1, true
+            assert.is_truthy piece\find "<sp>R/</sp>. Mi(i)se", 1, true
+            assert.is_truthy piece\find "<sp>V/</sp>. Gló(i)", 1, true
+            assert.is_truthy piece\find "(::) <sp>R/</sp>. Os(h)tén", 1, true
+            assert.is_equal 1, countTokens replaced.tokens
+            assert.is_nil replaced.text\find "Et salutáre", 1, true
+
+        it "grave aussi un répons bref de Tierce en une pièce continue", ->
+            cantus = modules!
+            corpus = [[name:Veni ad liberandum;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 238 & Liber antiphonarius, 1960, p. 30;
+transcriber:Andrew Hinkley;
+%%
+(f3) VE(h)ni(h) ad(h) li(h)be(hf)rán(g')dum(h) nos,(i.) *(;) Dó(i)mi(g')ne(h) De(fe)us(f') vir(h)tú(h)tum.(g.) (::) ]]
+            versus = [[name:Veni ad liberandum;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 238 & Liber antiphonarius, 1960, p. 30;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)Os(e)tén(fh)de(h) fá(h)ci(h)em(h) tu(gh)am,(h'_) (,) et(h) sal(h)vi(hf) é(g')ri(h)mus.(i.) (::) ]]
+            repetitio = [[name:Veni ad liberandum;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 238 & Liber antiphonarius, 1960, p. 30;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)(;) Dó(i)mi(g')ne(h) De(fe)us(f') vir(h)tú(h)tum.(g.) (::) ]]
+            gloria = [[name:Veni ad liberandum;
+office-part:Responsorium breve;
+book:The Liber Usualis, 1961, p. 238 & Liber antiphonarius, 1960, p. 30;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)Gló(i)ri(i)a(i) Pa(ij)tri,(j'_) (,) et(j) Fí(i)li(j)o,(g'_[oh:h]) (,) et(h) Spi(h)rí(h)tu(h)i(hf) San(gh)cto.(i.) (::)]]
+            engraved = {}
+            chant, restore = responsoryChant "Tertia", {
+                { kind: "corpus", text: "ueni ad liberandum nos domine deus uirtutum", gabc: corpus }
+                { kind: "versus", text: "ostende faciem tuam et salui erimus", gabc: versus }
+                { kind: "repetitio", text: "domine deus uirtutum", gabc: repetitio }
+                { kind: "gloria", text: "gloria patri", gabc: gloria }
+                { kind: "corpus", text: "ueni ad liberandum nos domine deus uirtutum", gabc: corpus }
+            }, engraved
+            text = [[--- Tertia ---
+R.br. Veni ad liberándum nos, * Dómine, Deus virtútum.
+R. Veni ad liberándum nos, * Dómine, Deus virtútum.
+V. Osténde fáciem tuam, et salvi érimus.
+R. Dómine, Deus virtútum.
+V. Glória Patri, et Fílio, * et Spirítui Sancto.
+
+R. Veni ad liberándum nos, * Dómine, Deus virtútum.
+]]
+            replaced = cantus.replace text, chant
+            restore!
+            assert.is_equal 1, #engraved, "une seule pièce gravée, pas une par partie"
+            piece = engraved[1]
+            assert.is_equal 1, select 2, piece\gsub "%([cf]%d%)", ""
+            assert.is_nil piece\find "(f3)(;)", 1, true
+            assert.is_truthy piece\find "<sp>R/</sp>. Ve(h)ni", 1, true
+            assert.is_truthy piece\find "<sp>V/</sp>. Os(e)tén", 1, true
+            assert.is_truthy piece\find "<sp>R/</sp>. Dó(i)mi", 1, true
+            assert.is_truthy piece\find "<sp>V/</sp>. Gló(i)", 1, true
+            assert.is_truthy piece\find "(::) <sp>R/</sp>. Ve(h)ni", 1, true
+            assert.is_equal 1, countTokens replaced.tokens
+            assert.is_nil replaced.text\find "Osténde fáciem", 1, true
+
+        -- L'astérisque de médiante n'a de sens que dans le corps : à la
+        -- jonction des parties, la base laisse « *(::) » en fin de verset
+        -- (Prime du 2026-12-14, « Christe, Fili Dei vivi »), et l'astérisque
+        -- se gravait avant le ℟. de la reprise. La médiante du corps et de
+        -- sa reprise complète, elle, reste.
+        it "répons continu : pas d'astérisque de médiante à la jonction", ->
+            psalmodia = require "breviarium.render.psalmodia"
+            corpus = [[name:Christe Fili Dei vivi (Tempore Adventus);
+office-part:Responsorium breve;
+mode:8;
+book:Liber antiphonarius, 1960, p. 20;
+transcriber:Andrew Hinkley;
+%%
+(f3) CHri(h)ste(h) Fi(h)li(h) De(h)i(hf) vi(gh)vi,(i.) *(;) Mi(g)se(h)ré(fe)re(fh) no(h)bis.(g.) (::) ]]
+            versus = [[name:Christe Fili Dei vivi (Tempore Adventus);
+office-part:Responsorium breve;
+mode:8;
+book:Liber antiphonarius, 1960, p. 20;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3)(::) Qui(e) ven(fh)tú(h)rus(h) es(h) in(hf) mun(gh)dum.(i.) *(::) ]]
+            repetitio = [[name:Christe Fili Dei vivi (Tempore Adventus);
+office-part:Responsorium breve;
+mode:8;
+book:Liber antiphonarius, 1960, p. 20;
+transcriber:Andrew Hinkley;
+initial-style: 0;
+%%
+(f3) Mi(g)se(h)ré(fe)re(fh) no(h)bis.(g.) ]]
+            piece = psalmodia.responsoryGabc {
+                { kind: "corpus", gabc: corpus }
+                { kind: "versus", gabc: versus }
+                { kind: "repetitio", gabc: repetitio }
+                { kind: "corpus", gabc: corpus }
+            }
+            assert.is_truthy piece
+            -- La barre du verset reste, sans l'astérisque devant elle.
+            assert.is_truthy piece\find "dum.(i.) (::) <sp>R/</sp>. Mi(g)se", 1, true
+            assert.is_nil piece\find "dum.(i.) *", 1, true
+            -- Médiante du corps et de ses deux reprises : intactes.
+            assert.is_equal 3, select 2, piece\gsub "%*%(", ""
+
+        -- Un grand répons de Matines (R. seul) garde le rendu partie par
+        -- partie : seule la première partie du GABC entier est changée.
+        it "garde les parties d'un grand répons de Matines", ->
+            cantus = modules!
+            engraved = {}
+            chant, restore = responsoryChant "Matutinum", {
+                { kind: "corpus", text: "corps", gabc: "name:x;\n%%\n(f3) Cor(h)pus.(g.) (::)" }
+                { kind: "versus", text: "versus", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Ver(h)sus.(g.) (::)" }
+                { kind: "gloria", text: "gloria", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Gló(h)ri(h)a.(g.) (::)" }
+                { kind: "corpus", text: "corps", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3) Cor(h)pus.(g.) (::)" }
+            }, engraved
+            unit = { hora: "Matutinum", genre: "responsorium", text: "texte",
+                raw: "R. Corps. * Versus.\n&Gloria1\nR. Corps.",
+                groups: { { kind: "corpus" }, { kind: "versus" }, { kind: "gloria" }, { kind: "corpus" } } }
+            got = chant unit
+            restore!
+            assert.is_table got
+            assert.is_equal 4, #engraved
+
         it "htmlizeOffice remplace la pièce et laisse le reste à l'identique", ->
             _, html = modules!
             plain = html.htmlizeOffice sample
@@ -1101,6 +1591,63 @@ transcriber:Andrew Hinkley;
                 got
             package.loaded["gabc_lookup"] = saved_lookup
             package.preload["gabc_lookup"] = nil
+
+        -- Le même texte normalisé n'est cherché qu'une fois : l'écho d'une
+        -- antienne (même clé en base, astérisque en plus) ne refait pas la
+        -- normalisation ni la requête SQL du premier chant.
+        it "makeChant ne cherche qu'une fois le même texte", ->
+            support = require "breviarium_cantus_support"
+            saved_lookup = package.loaded["gabc_lookup"]
+            saved_preload = package.preload["gabc_lookup"]
+            package.loaded["gabc_lookup"] = nil
+            asked = 0
+            package.preload["gabc_lookup"] = -> {
+                open: (path) -> {
+                    lookup: (text, genre, prefs) =>
+                        asked += 1
+                        { id: 1, gabc: "gabc-1" }
+                }
+            }
+            api = { render_png: (gabc, opts) -> opts.cache_dir .. "/piece.png" }
+            ctx = { :api, base: "peu-importe", hours: { Vespera: true }, prefs: {},
+                width: 772, note: 1, text: 1, nabc: 1 }
+            files_dir = fetch.getBaseDir! .. "/cache-cantus-memo"
+            chant = support.makeChant ctx, files_dir, "cache-cantus-memo.files"
+            unit = { hora: "Vespera", genre: "antiphona",
+                text: "Ant. Dóminus dixit * ad me." }
+            chant unit
+            chant unit
+            assert.is_equal 1, asked
+            package.loaded["gabc_lookup"] = saved_lookup
+            package.preload["gabc_lookup"] = saved_preload
+
+        -- Une seule connexion gabc_lookup pour les trois passes : le contexte
+        -- de l'office la porte (openLookup), les fabriques ne rouvrent pas.
+        it "les trois passes partagent la connexion gabc_lookup du contexte", ->
+            support = require "breviarium_cantus_support"
+            saved_lookup = package.loaded["gabc_lookup"]
+            saved_preload = package.preload["gabc_lookup"]
+            package.loaded["gabc_lookup"] = nil
+            opened = 0
+            shared = {
+                lookup: (text, genre, prefs) => { id: 1, gabc: "gabc" }
+                lookup_responsory: (text, prefs) => nil
+            }
+            package.preload["gabc_lookup"] = -> {
+                open: (path) ->
+                    opened += 1
+                    shared
+            }
+            api = { render_png: (gabc, opts) -> opts.cache_dir .. "/piece.png" }
+            ctx = { :api, base: "peu-importe", lookup_db: shared,
+                hours: { Vespera: true }, prefs: {}, width: 772, note: 1,
+                text: 1, nabc: 1 }
+            support.makeChant ctx, "d", "f"
+            support.makePsalmChant ctx, "d", "f"
+            support.makeInvitatoriumChant ctx, "d", "f"
+            assert.is_equal 0, opened
+            package.loaded["gabc_lookup"] = saved_lookup
+            package.preload["gabc_lookup"] = saved_preload
 
         -- Le rendu d'une seule pièce ne doit jamais faire échouer l'office
         -- entier : toute erreur (recherche, moteur, écriture) la laisse en
@@ -1289,6 +1836,36 @@ transcriber:Andrew Hinkley;
             assert.is_equal 1, calls[1][1]
             assert.is_equal wrapped.total, calls[1][2]
             assert.is_equal 2, calls[2][1]
+
+        -- OOM : le fils de génération doit être choisi avant l'entrée tactile
+        -- de KOReader. Score maximal sur noyau récent, repli oom_adj (anciens
+        -- noyaux Kobo). Le dossier est injecté : jamais /proc réel en spec.
+        it "protège l'entrée tactile de l'OOM : score maximal du fils, repli oom_adj", ->
+            support = require "breviarium_cantus_support"
+            dir = os.tmpname!
+            os.remove dir
+            lfs.mkdir dir
+            read = (path) ->
+                f = io.open path, "r"
+                return nil unless f
+                content = f\read "*a"
+                f\close!
+                content
+            assert.is_true support.protectFromOom dir
+            assert.is_equal "1000", read dir .. "/oom_score_adj"
+            assert.is_nil read dir .. "/oom_adj"
+            -- oom_score_adj impossible (un dossier) : repli historique.
+            os.remove dir .. "/oom_score_adj"
+            lfs.mkdir dir .. "/oom_score_adj"
+            assert.is_true support.protectFromOom dir
+            assert.is_equal "15", read dir .. "/oom_adj"
+            -- Aucun des deux réglages : false, sans erreur.
+            os.remove dir .. "/oom_adj"
+            lfs.mkdir dir .. "/oom_adj"
+            assert.is_false support.protectFromOom dir
+            os.remove dir .. "/oom_adj"
+            lfs.rmdir dir .. "/oom_score_adj"
+            lfs.rmdir dir
 
     -- Conditions d'usage transmises à gabc_lookup : le même texte peut porter
     -- une mélodie dominicale ou fériale. Les titres et les rangs ci-dessous
@@ -2224,6 +2801,22 @@ Ve(g)ní(e)te,(fvED) ad(deDC)o(d!ewf)ré(fe)mus.(e)
             assert.is_same { -6, -3, -2 }, am_c4
             assert.is_true inv.incipitMatches am_c4, "mode:3;\n%%\n(c3) VE(b)NI(e)TE,(f) (::)"
 
+            -- Rubrique non chantée avant l'amorce : « Ps. » de
+            -- `<c><i>Ps.</i></c> Ve-ní-te` (GABC réel 15762) ne doit pas
+            -- empêcher de lire l'incipit.
+            am_rubric = inv.incipitOf "mode:4;\n%%\n(c4) VE(c)ní(c!dwe!fv)te,(ed) ad(-dfe)o(fg)ré(ghGFg)mus.(fe) (::) <c><i>Ps.</i></c> Ve(dh)ní(gh)te(gf/gffe) (::)"
+            assert.is_same { -6, -2, -3, -2, -3, -4, -3, -4, -4, -5 }, am_rubric
+
+            -- Répercussion : une même note répétée sur une syllabe ne change
+            -- pas l'identité de l'incipit. L'antienne 8225 (h h h i h h f g f)
+            -- coïncide donc avec 10248 (hi/hssfgf) comme avec 14097
+            -- (hihs!hs/0fgf), et la page 146 départage.
+            am_8225 = inv.incipitOf "mode:5;\n%%\n(c3) Re(f)gem(d) (::) V{e}(h)ní(h)t{e}, <i>p. 146.</i>(hi/hshsfgf) (::)"
+            assert.is_same { 0, 0, 0, 1, 0, 0, -2, -1, -2 }, am_8225
+            assert.is_true inv.incipitMatches am_8225, "mode:5;\n%%\n(c3) VE(h)NI(h)TE,(hi/hssfgf) (::)"
+            assert.is_true inv.incipitMatches am_8225, "mode:5;\n%%\n(c3) VE(h)NI(h)TE,(hihs!hs/0fgf) (::)"
+            assert.is_false inv.incipitMatches am_8225, "mode:5;\n%%\n(c3) VE(h)NI(e)TE,(f) (::)"
+
         it "choisit le ton par mode + indication + préférences (4 dates réelles)", ->
             inv, _ = mods!
             tones = {
@@ -2255,6 +2848,32 @@ Ve(g)ní(e)te,(fvED) ad(deDC)o(d!ewf)ré(fe)mus.(e)
             assert.is_nil inv.chooseTone(tones, confessors, "Sandhofe", prefs)
             -- Un mode seul laisse plusieurs tons de même rang : pas de hasard.
             assert.is_nil inv.chooseTone(tones, { mode: "4" }, "Solesmes 1961", prefs)
+            -- « Sar.56 -- LH478 » (16527) renvoie au Liber Hymnarius, pas à un
+            -- code de ton : seul un H### détaché des lettres compte.
+            lh = inv.toneHint "mode:4;\ncommentary:{\\bfseries Sar.56 -- LH478};\n%%\n(c4) Chri(d)stum(dfd) (::)", "4"
+            assert.is_nil lh.code
+            h115 = inv.toneHint "mode:4;\ncommentary:{\\bfseries H115};\n%%\n(c4) Ec(d)ce(dfe) (::)", "4"
+            assert.is_equal "115", h115.code
+
+        it "l'amorce passe avant la préférence de version et un code sans ton est ignoré", ->
+            inv, _ = mods!
+            prefs = { "Solesmes 1961", "Solesmes" }
+            tones = {
+                { chant_id: 14095, mode: "4", label: "Tonus 4d solemnis", version: "Sandhofe" }
+                { chant_id: 13370, mode: "4", label: "Tonus 4", version: "Solesmes 1961" }
+                { chant_id: 14096, mode: "4", label: "Tonus 4g festivus", version: "Sandhofe" }
+                { chant_id: 16356, mode: "4", label: "Tonus IV**", version: "Solesmes 1983" }
+            }
+            only = (id) -> (tone) -> tone.chant_id == id
+            -- Sans version d'antienne, la préférence Solesmes 1961 écarterait
+            -- 14095 avant que l'amorce ne le désigne : l'amorce passe d'abord.
+            assert.is_equal 14095, (assert inv.chooseTone(tones, { mode: "4" }, nil, prefs, nil, only 14095)).chant_id
+            -- H115 n'est porté par aucun ton : il ne supprime pas celui que
+            -- l'amorce désigne.
+            hint = { mode: "4", code: "115" }
+            assert.is_equal 14096, (assert inv.chooseTone(tones, hint, "Sandhofe", prefs, nil, only 14096)).chant_id
+            -- Sans amorce, le code reste strict (comportement d'avant).
+            assert.is_nil inv.chooseTone(tones, hint, "Sandhofe", prefs)
 
         it "lit la page du ton dans l'antienne (« Ps. Veníte, p. 149 ») avant celle du livre", ->
             inv, _ = mods!
@@ -2653,8 +3272,15 @@ R. Deo grátias.
 
         fakeTones = ->
             t = {}
-            t.TONES = { ["1"]: { terminations: { D: {} }, final: "D" } }
-            t.resolve = (name) -> t.TONES[(tostring name)\match "^(%d)"]
+            t.TONES = {
+                ["1"]: { terminations: { D: {} }, final: "D" }
+                -- Ton peregrinus (gabc_tones « per », LU p. 117) : une seule
+                -- terminaison, sans nom.
+                ["per"]: { terminations: { [""]: {} }, final: "" }
+            }
+            t.resolve = (name) ->
+                s = tostring name
+                t.TONES[s\match "^(%d)"] or ((s\match "^[Pp]") and t.TONES.per) or nil
             t.psalm_verse = (text, tone, opts) ->
                 t.asked = { :text, :tone, :opts }
                 "GABC-#{tone}-#{opts and opts.intone and "intone" or "suite"}#{opts and opts.solemn and "-solemn" or ""}"
@@ -2683,6 +3309,29 @@ R. Deo grátias.
             other = psalmodia.tone fakeTones!, other_gabc, "1"
             assert.is_true other.fallback
             assert.is_equal other_gabc, other.antiphon_gabc, "aussi dans la branche de repli"
+
+        -- Mode peregrinus : « p » dans la base (p. ex. chant 2882, Deus autem
+        -- noster), ton « per » de gabc_tones (LU p. 117).
+        it "lit le mode peregrinus (p) et le rend avec le ton peregrinus", ->
+            psalmodia = mods!
+            no_mode = [[(c4) DE(c)us(d) au(f')tem(e) no(fg)ster(g.) *()
+in(gh) cae(fe)lo :(d.) (;) ó(f')mni(g)a(h') quae(ixi)cúm(h)que(gf) vó(g')lu(f)it,(gh)
+fe(g.)cit.(g.) (::) <eu>E(g) u(g) o(g) u(d) a(f) e.</eu>(e[ll:1]d..) (::)]]
+            raw = psalmodia.toneOf no_mode, "p"
+            assert.is_equal "per", raw.mode
+            assert.is_equal "g", raw.difference
+            tone = psalmodia.tone fakeTones!, no_mode, "p"
+            assert.is_equal "per", tone.name
+            assert.is_equal "", tone.difference
+
+        -- Mode absent du GABC et de la base : « Deus autem noster » est noté
+        -- peregrinus par le Liber (p. 254, « Pereg. T. ») et par les autres
+        -- versions de la base (mode p).
+        it "connaît le mode peregrinus de « Deus autem noster » (LU p. 254)", ->
+            psalmodia = mods!
+            assert.is_equal "per", psalmodia.modeForText(
+                "Deus autem noster * in cælo: ómnia quæcúmque vóluit, fecit.")
+            assert.is_nil psalmodia.modeForText "Ecce in núbibus cæli * Dóminus véniet."
 
         -- gabc récent expose l'EUOUAE : sa correspondance passe avant
         -- l'annotation et la dernière note du corps.
@@ -3162,33 +3811,180 @@ R. Deo grátias.]]
             -- Sans gravure, la réponse reste dans le texte.
             assert.is_equal text, psalmodia.replace(text, -> nil).text
 
-        -- Ton du capitule (LU p. 123, transcrit dans complies-melodies.md) :
-        -- flexe, metrum, point, conclusion et « Deo grátias », réutilisant
-        -- les cadences de la leçon brève.
+        -- Syllabes d'un texte de capitule pour le ton du chapitre : mots
+        -- séparés par des espaces, syllabes d'un mot par « - ». Un aigu
+        -- (á…) ou un « + » final marque l'accent tonique ; la ponctuation
+        -- du mot va sur sa dernière syllabe, suivie d'un espace.
+        chapterSyls = (s) ->
+            out = {}
+            word = 0
+            for raw in s\gmatch "%S+"
+                word += 1
+                w, p = raw\match "^(.-)([%p]*)$"
+                -- « + » ferme la syllabe qu'il suit et la marque accentuée.
+                parts = [part for part in (w\gsub "%+", "+-")\gmatch "[^-]+"]
+                first_syl = #out + 1
+                for n, part in ipairs parts
+                    acc = (part\match "[áéíóúÁÉÍÓÚ]") != nil
+                    if part\sub(-1) == "+"
+                        acc = true
+                        part = part\sub 1, -2
+                    out[#out + 1] = {
+                        text: part
+                        tail: (n == #parts) and (p .. " ") or ""
+                        word: word
+                        word_count: #parts
+                        index: n
+                        accent: acc
+                    }
+                -- Défaut de gabc_latin pour un mot de deux syllabes sans
+                -- accent écrit : la première.
+                accented = false
+                for i = first_syl, #out
+                    accented = true if out[i].accent
+                if not accented and #parts == 2
+                    out[first_syl].accent = true
+            out
+
+        -- Ton du capitule (LU pp. 123-124) : metrum à la pause principale,
+        -- point à la fin, réponse « Deo grátias » ; sans syllabisation, la
+        -- pièce reste en texte avec une raison.
         it "génère le capitule sur le ton du chapitre (LU p. 123)", ->
             psalmodia = mods!
             parse = (text) ->
                 syls = {}
                 for word in text\gmatch "%S+"
                     w, p = word\match "^(.-)([%p]*)$"
-                    syls[#syls + 1] = { text: w, tail: p .. " " }
+                    acc = (w\match "[áéíóúÁÉÍÓÚ]") != nil
+                    syls[#syls + 1] = { text: w, tail: p .. " ", accent: acc }
                 { :syls }
             gabc = psalmodia.capitulumGabc "Tu autem in nobis es, Dómine: ne derelínquas nos.\nR. Deo grátias.", { parse_verse: parse }
-            -- Metrum : g f h h h. ancré sur la fin du membre.
-            assert.is_truthy gabc\find "autem(g)", 1, true
-            assert.is_truthy gabc\find "in(f)", 1, true
-            assert.is_truthy gabc\find "Dómine:(h.)", 1, true
-            -- Point : pénultième f, finale e f.
-            assert.is_truthy gabc\find "derelínquas(f) nos.(e.f.)", 1, true
+            -- Metrum : ictus sur la seule syllabe du dernier mot (sans
+            -- découpage interne, Dómine est ici un monosyllabe), g f avant.
+            assert.is_truthy gabc\find "nobis(g) es,(f) Dómine:(h.)", 1, true
+            -- Point : finale monosyllabique, cadence ordinaire ancrée.
+            assert.is_truthy gabc\find "ne(f) derelínquas(e) nos.(e.f.)", 1, true
             -- Réponse : h h f e e f (ici deux syllabes : e, puis e f).
             assert.is_truthy gabc\find "Deo(e) grátias.(e.f.)", 1, true
-            -- Flexe : descente sur les deux dernières syllabes du membre.
-            flex = psalmodia.capitulumGabc "a b c d: e f g h i j k l m n:", { parse_verse: parse }
-            assert.is_truthy flex\find "c(f) d:(f.)", 1, true
             -- Sans parse_verse, le capitule reste en texte avec une raison.
             g, err = psalmodia.capitulumGabc "Tu autem in nobis es.", {}
             assert.is_nil g
             assert.is_truthy err\find "parse_verse", 1, true
+
+        -- Capitule de Complies (Jer 14:9), réel : flexe sur la dernière
+        -- virgule du membre, metrum à la pause principale, point final.
+        it "note le capitule de Complies sur le ton du chapitre", ->
+            psalmodia = mods!
+            compline = "Tu au-tem in no-bis es, Dó-mi-ne, et no-men sanc-tum " ..
+                "tu-um in-vo-cá-tum est su-per nos: ne de-re-lín-quas nos, " ..
+                "Dó-mi-ne, De-us nos-ter."
+            parse = (text) ->
+                if text\find "Tu au", 1, true
+                    { syls: chapterSyls compline }
+                else
+                    { syls: chapterSyls "De-o grá-ti-as." }
+            gabc = psalmodia.capitulumGabc compline .. "\nR. Deo grátias.", { parse_verse: parse }
+            -- Flexe sur la dernière virgule avant le metrum : l'accent de
+            -- Dómine reste sur h, mi (première post-tonique) est creuse,
+            -- ne prend f.
+            assert.is_truthy gabc\find "Dó(h)mi(fr)ne,(f.)", 1, true
+            -- Metrum : la pause est monosyllabique, l'ictus est sa syllabe.
+            assert.is_truthy gabc\find "su(g)per(f) nos:(h.)", 1, true
+            -- Point : ictus du dernier mot (nos-ter), finale e f.
+            assert.is_truthy gabc\find "nos(f)ter.(e.f.)", 1, true
+            -- Réponse : h h f e e f.
+            assert.is_truthy gabc\find "De(h)o(h) grá(f)ti(e)as.(e.f.)", 1, true
+
+        -- Flexe du Liber avec note ajoutée : « de sómno súrgere » →
+        -- súr(h) ge(fr) re(f.).
+        it "note la flexe sur les seules syllabes post-toniques (súrgere)", ->
+            psalmodia = mods!
+            text = "In di-é-bus il-lis de sóm-no súr-ge-re, grá-ti-a et for-ti-tú-di-ne: Dó-mi-nus."
+            gabc = psalmodia.capitulumGabc text, { parse_verse: (t) -> { syls: chapterSyls t } }
+            assert.is_truthy gabc
+            assert.is_truthy gabc\find "súr(h)ge(fr)re,(f.)", 1, true
+            -- Metrum et point intacts.
+            assert.is_truthy gabc\find "for(g)ti(f)tú(h)di(h)ne:(h.)", 1, true
+            assert.is_truthy gabc\find "Dó(f)mi(e)nus.(e.f.)", 1, true
+
+        -- Flexe facultative (LU p. 123 : « omitted if the sentence is very
+        -- short or if the sense does not allow it ») : une flexe impossible
+        -- est omise, jamais une raison de replier le capitule en texte.
+        it "omet la flexe impossible sans replier le capitule en texte", ->
+            psalmodia = mods!
+            text = "Nos, in mul-ti-tú-di-ne mi-se-ri-cór-di-ae tu-ae: con-fír-ma nos."
+            gabc = psalmodia.capitulumGabc text, { parse_verse: (t) -> { syls: chapterSyls t } }
+            assert.is_truthy gabc
+            -- Virgule sur la première syllabe du membre : pas de place.
+            assert.is_truthy gabc\find "Nos,(h) in(h)", 1, true
+            assert.is_truthy gabc\find "di(g)ae(f) tu(h)ae:(h.)", 1, true
+            assert.is_truthy gabc\find "fír(f)ma(e) nos.(e.f.)", 1, true
+
+        it "cale le point sur l'accent d'un mot final proparoxyton", ->
+            psalmodia = mods!
+            text = "Grá-ti-a et for-ti-tú-di-ne: Dó-mi-nus."
+            gabc = psalmodia.capitulumGabc text, { parse_verse: (t) -> { syls: chapterSyls t } }
+            -- Metrum : h sur tú (ictus), g f avant, h jusqu'à la pause.
+            assert.is_truthy gabc\find "for(g)ti(f)tú(h)di(h)ne:(h.)", 1, true
+            -- Point : f sur l'antépénultième accentuée Dó, e, e f final.
+            assert.is_truthy gabc\find "Dó(f)mi(e)nus.(e.f.)", 1, true
+
+        it "donne l'ictus au monosyllabe final", ->
+            psalmodia = mods!
+            text = "De+us nos+ter: Dó-mi-nus est."
+            gabc = psalmodia.capitulumGabc text, { parse_verse: (t) -> { syls: chapterSyls t } }
+            -- Metrum : noster est paroxyton, h sur nos.
+            assert.is_truthy gabc\find "De(g)us(f) nos(h)ter:(h.)", 1, true
+            -- Point : finale monosyllabique, cadence ordinaire ancrée.
+            assert.is_truthy gabc\find "mi(f)nus(e) est.(e.f.)", 1, true
+
+        it "laisse le capitule en texte quand la notation n'est pas sûre", ->
+            psalmodia = mods!
+            parse = (text) -> { syls: chapterSyls text }
+            -- Point final absent.
+            g, err = psalmodia.capitulumGabc "De-us nos+ter: Dó-mi-nus", { parse_verse: parse }
+            assert.is_nil g
+            assert.is_truthy err\find "point final", 1, true
+            -- Membre trop court pour le metrum, même avec la formule B.
+            g, err = psalmodia.capitulumGabc "De-us: Dó-mi-nus.", { parse_verse: parse }
+            assert.is_nil g
+            assert.is_truthy err\find "metrum", 1, true
+
+        -- Fin hébraïque : pas d'accent latin déterminable. Le metrum prend la
+        -- formule B du Liber (ancrée sur la fin du membre) et le point sa
+        -- cadence ordinaire (LU p. 123).
+        it "note une finale hébraïque sans accent sur la formule B", ->
+            psalmodia = mods!
+            parse = (text) -> { syls: chapterSyls text }
+            gabc = psalmodia.capitulumGabc "Em-ma-nu-el: Dó-mi-nus.", { parse_verse: parse }
+            assert.is_truthy gabc
+            -- Formule B : g et f avant la pause, h. sur la pause.
+            assert.is_truthy gabc\find "Em(h)ma(g)nu(f)el:(h.)", 1, true
+            -- Point : cadence ordinaire ancrée sur la fin.
+            assert.is_truthy gabc\find "Dó(f)mi(e)nus.(e.f.)", 1, true
+
+        -- Interrogation ou exclamation finale : cadence ordinaire de la fin
+        -- (LU p. 123, « unless it occurs at the ending »).
+        it "note une exclamation ou une interrogation finale", ->
+            psalmodia = mods!
+            parse = (text) -> { syls: chapterSyls text }
+            gabc = psalmodia.capitulumGabc "O Al-ti-tú-do: in-ves-ti-gá-bi-les vi-æ e-jus!", { parse_verse: parse }
+            assert.is_truthy gabc
+            assert.is_truthy gabc\find "e(f)jus!(e.f.)", 1, true
+            gabc = psalmodia.capitulumGabc "O Al-ti-tú-do: in-ves-ti-gá-bi-les vi-æ e-jus?", { parse_verse: parse }
+            assert.is_truthy gabc
+            assert.is_truthy gabc\find "e(f)jus?(e.f.)", 1, true
+
+        -- Pause principale : la DERNIÈRE de la phrase, deux-points ou
+        -- point-virgule (Antiphonale Romanum 1912, p. 192 : metrum sur « ; »).
+        -- Le deux-points initial trop court ne doit pas replier le capitule.
+        it "prend la dernière pause principale, deux-points ou point-virgule", ->
+            psalmodia = mods!
+            parse = (text) -> { syls: chapterSyls text }
+            gabc = psalmodia.capitulumGabc "Fra+tres: sic nos ex-ís-ti-met ho-mo; Dó-mi-nus.", { parse_verse: parse }
+            assert.is_truthy gabc
+            -- Metrum au point-virgule, sur l'accent de homo (ho).
+            assert.is_truthy gabc\find "ís(h)ti(g)met(f) ho(h)mo;(h.)", 1, true
 
         -- Custódi nos : le GABC romain 900203 note le V. mais laisse la
         -- réponse sans notes ; elle est complétée sur la même formule,
@@ -3219,7 +4015,7 @@ R. Deo grátias.]]
                 syls = {}
                 for word in text\gmatch "%S+"
                     w, p = word\match "^(.-)([%p]*)$"
-                    syls[#syls + 1] = { text: w, tail: p }
+                    syls[#syls + 1] = { text: w, tail: p .. " " }
                 { :syls }
             tones = fakeTones!
             tones.fixed = (key) -> nil
@@ -3726,6 +4522,41 @@ Kýrie, eléison. Christe, eléison. Kýrie, eléison.]]
             benedictus = chant { hora: "Vespera", genre: "fixed", key: "benedicamus_advent",
                 text: "V. Benedicámus Dómino." }
             assert.is_truthy benedictus\find "FIXED-benedicamus_advent", 1, true
+            package.loaded["gabc_lookup"] = saved_lookup
+            package.preload["gabc_lookup"] = saved_preload
+            package.loaded["gabc_tones"] = saved_tones
+            package.preload["gabc_tones"] = saved_tones_preload
+
+        -- Mode absent du GABC et de la base : la source qui fait foi
+        -- (psalmodia.MODE_BY_TEXT) donne le ton peregrinus de « Deus autem
+        -- noster » (LU 1961 p. 254) au lieu de laisser le psaume en texte.
+        it "makePsalmChant rend le ton peregrinus d'une antienne sans mode", ->
+            support = require "breviarium_cantus_support"
+            saved_lookup, saved_preload = package.loaded["gabc_lookup"], package.preload["gabc_lookup"]
+            saved_tones, saved_tones_preload = package.loaded["gabc_tones"], package.preload["gabc_tones"]
+            deus_gabc = [[(c4) DE(c)us(d) au(f')tem(e) no(fg)ster(g.) *() in(gh) cae(fe)lo :(d.) (;)
+ó(f')mni(g)a(h') quae(ixi)cúm(h)que(gf) vó(g')lu(f)it,(gh) fe(g.)cit.(g.) (::)
+<eu>E(g) u(g) o(g) u(d) a(f) e.</eu>(e[ll:1]d..) (::)]]
+            package.loaded["gabc_lookup"] = nil
+            package.preload["gabc_lookup"] = -> {
+                open: (path) -> {
+                    lookup: (text, genre, prefs) =>
+                        return nil unless (text\find "Deus autem noster", 1, true)
+                        { id: 2882, mode: "", gabc: deus_gabc }
+                }
+            }
+            tones = fakeTones!
+            package.loaded["gabc_tones"] = tones
+            package.preload["gabc_tones"] = -> tones
+            api = { render_png: (gabc, opts) -> opts.cache_dir .. "/" .. gabc .. ".png" }
+            ctx = { :api, base: "peu-importe", hours: { Vespera: true }, prefs: {},
+                width: 772, note: 1, text: 1, nabc: 1 }
+            chant = support.makePsalmChant ctx, "tmp/psalmi-spec", "psalmi-spec.files"
+            first = chant { hora: "Vespera", genre: "psalm_versus", verse_index: 1,
+                canticle: false, text: "/:113:1:/ In éxitu Israël de Ægýpto, * domus Jacob de pópulo bárbaro.",
+                antiphon: "Deus autem noster * in cælo: ómnia quæcúmque vóluit, fecit." }
+            assert.is_truthy first\find "GABC-per-intone", 1, true
+            assert.is_equal "per", tones.asked.tone
             package.loaded["gabc_lookup"] = saved_lookup
             package.preload["gabc_lookup"] = saved_preload
             package.loaded["gabc_tones"] = saved_tones

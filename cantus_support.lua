@@ -7,6 +7,7 @@ htmlEscape = require("breviarium.render.text").htmlEscape
 local cantus = require("breviarium.render.cantus")
 local psalmodia = require("breviarium.render.psalmodia")
 local invitatorium = require("breviarium.render.invitatorium")
+local profil = require("breviarium.profil")
 local PLUGIN_DIR = (debug.getinfo(1, "S").source:match("@(.*/)")) or "./"
 local BASE_RELATIVE = "data/gregobase-office.sqlite"
 local HOURS = {
@@ -212,13 +213,21 @@ loadApi = function(dir)
   if loaded_api then
     return loaded_api
   end
-  package.path = dir .. "/?.lua;" .. dir .. "/?/init.lua;" .. package.path
+  local handle = profil.start("modules", "gabc_api")
+  package.path = dir .. "/?.lua;" .. dir .. "/?/init.lua;" .. dir .. "/engine/?.lua;" .. dir .. "/engine/?/init.lua;" .. package.path
   local ok, api = pcall(require, "gabc_api")
+  if handle then
+    profil.stop(handle, ok and "ok" or tostring(api))
+  end
   if not (ok and api) then
     return nil
   end
+  handle = profil.start("modules", "gabc_engine")
   local available
   ok, available = pcall(api.available)
+  if handle then
+    profil.stop(handle, (ok and available) and "ok" or tostring(available))
+  end
   if not (ok and available) then
     return nil
   end
@@ -618,7 +627,15 @@ faceKey = function(family, faces)
 end
 cantus_support.fontFace = function(DocSettings, path, last_path)
   local family = fontFaceName(DocSettings, path, last_path)
+  local handle = profil.start("fonts", "resolve")
   local faces = resolveFontFaces(family)
+  if handle then
+    local count = 0
+    for _ in pairs(faces) do
+      count = count + 1
+    end
+    profil.stop(handle, tostring(family) .. " : " .. tostring(count) .. " visages")
+  end
   return {
     family = family,
     faces = faces,
@@ -775,6 +792,10 @@ renderPng = function(api, gabc, opts)
 end
 local renderUnit
 renderUnit = function(log, ctx, files_dir, files_name, hit, unit, extra_class)
+  local handle = nil
+  if profil.enabled then
+    handle = profil.start("render", tostring(unit.hora or '?') .. " " .. tostring(unit.genre or '?'))
+  end
   local gabc = psalmodia.paschalTail(hit.gabc, ctx.conditions and ctx.conditions.tempus_paschale)
   gabc = psalmodia.normalizeOfficeLabels(gabc)
   local result, render_err = renderPng(ctx.api, gabc, {
@@ -789,6 +810,9 @@ renderUnit = function(log, ctx, files_dir, files_name, hit, unit, extra_class)
   })
   if not (result) then
     log.warn("breviarium cantus: pièce laissée en texte (" .. tostring(unit.hora) .. " " .. tostring(unit.genre) .. ") : " .. tostring(render_err))
+    if handle then
+      profil.stop(handle, "échec : " .. tostring(tostring(render_err)))
+    end
     return nil
   end
   local images
@@ -817,13 +841,48 @@ renderUnit = function(log, ctx, files_dir, files_name, hit, unit, extra_class)
     end
   end
   if #blocks == 0 then
+    if handle then
+      profil.stop(handle, "aucune image")
+    end
     return nil
   end
   local cls = "cantus"
   if extra_class then
     cls = cls .. " " .. tostring(extra_class)
   end
+  if handle then
+    local detail = tostring(#blocks) .. " image(s)"
+    if hit.id then
+      detail = detail .. " id=" .. tostring(hit.id)
+    end
+    if hit.kind then
+      detail = detail .. " " .. tostring(hit.kind)
+    end
+    profil.stop(handle, detail)
+  end
   return ("<div class=\"" .. tostring(cls) .. "\">") .. table.concat(blocks) .. "</div>"
+end
+cantus_support.openLookup = function(ctx)
+  if ctx.lookup_db then
+    return ctx.lookup_db
+  end
+  local ok, lookup = pcall(require, "gabc_lookup")
+  if not (ok and lookup) then
+    return nil
+  end
+  ctx.lookup_db = lookup.open(ctx.base)
+  return ctx.lookup_db
+end
+cantus_support.closeLookup = function(ctx)
+  if ctx.lookup_db then
+    ctx.lookup_db:close()
+    ctx.lookup_db = nil
+  end
+  if ctx.by_id_db then
+    ctx.by_id_db:close()
+    ctx.by_id_db = nil
+  end
+  ctx.by_id_stmt = nil
 end
 local chantByIdResolver
 chantByIdResolver = function(ctx)
@@ -841,12 +900,13 @@ chantByIdResolver = function(ctx)
     if chantById then
       hit = chantById(id)
     else
-      local SQ3 = require("lua-ljsqlite3/init")
-      local raw = SQ3.open(ctx.base)
-      local stmt = raw:prepare("SELECT gabc, version, mode FROM chants WHERE id = ?")
-      local row = stmt:reset():bind(id):step()
-      stmt:close()
-      raw:close()
+      local handle = profil.start("sqlite", "chant_by_id")
+      if not (ctx.by_id_db) then
+        local SQ3 = require("lua-ljsqlite3/init")
+        ctx.by_id_db = SQ3.open(ctx.base)
+        ctx.by_id_stmt = ctx.by_id_db:prepare("SELECT gabc, version, mode FROM chants WHERE id = ?")
+      end
+      local row = ctx.by_id_stmt:reset():bind(id):step()
       if row then
         hit = {
           id = id,
@@ -855,16 +915,54 @@ chantByIdResolver = function(ctx)
           mode = row[3]
         }
       end
+      if handle then
+        profil.stop(handle, "id=" .. tostring(id) .. " " .. tostring(row and 'trouvé' or 'absent'))
+      end
     end
     by_id_cache[id] = hit or false
     return hit or nil
   end
 end
+local writeProcFile
+writeProcFile = function(path, value)
+  local f = io.open(path, "w")
+  if not (f) then
+    return false
+  end
+  local ok = f:write(value)
+  f:close()
+  return ok and true or false
+end
+cantus_support.protectFromOom = function(dir)
+  dir = dir or "/proc/self"
+  if writeProcFile(dir .. "/oom_score_adj", "1000") then
+    return true
+  end
+  return writeProcFile(dir .. "/oom_adj", "15")
+end
+local pieceDetail
+pieceDetail = function(value)
+  if value == nil then
+    return "nil"
+  end
+  if type(value) == "table" then
+    return tostring(#value) .. " parties"
+  end
+  local s = tostring(value)
+  if s == "" then
+    return "retirée"
+  end
+  if s:find("<div class=\"cantus\"", 1, true) then
+    return "image"
+  end
+  return "texte"
+end
+local MEMORY_GC_INTERVAL = 50
 cantus_support.wrapProgress = function(text, callbacks, report)
   local total = #invitatorium.units(text) + #psalmodia.units(text) + #cantus.units(text)
   local done = 0
   local wrap
-  wrap = function(fn)
+  wrap = function(fn, pass)
     if not (fn) then
       return fn
     end
@@ -873,14 +971,29 @@ cantus_support.wrapProgress = function(text, callbacks, report)
       if report then
         report(done, total)
       end
-      return fn(unit)
+      local handle = nil
+      if profil.enabled then
+        handle = profil.start("piece", tostring(pass) .. " " .. tostring(unit.hora or '?') .. " " .. tostring(unit.genre or unit.kind or '?'))
+      end
+      local value = fn(unit)
+      if handle then
+        profil.stop(handle, pieceDetail(value))
+        local loaded = profil.newModules()
+        if loaded ~= "" then
+          profil.event("modules", "loaded", loaded)
+        end
+      end
+      if done % MEMORY_GC_INTERVAL == 0 then
+        collectgarbage("collect")
+      end
+      return value
     end
   end
   return {
     total = total,
-    invitatoriumChant = wrap(callbacks.invitatoriumChant),
-    psalmChant = wrap(callbacks.psalmChant),
-    chant = wrap(callbacks.chant)
+    invitatoriumChant = wrap(callbacks.invitatoriumChant, "invit"),
+    psalmChant = wrap(callbacks.psalmChant, "psalm"),
+    chant = wrap(callbacks.chant, "cantus")
   }
 end
 cantus_support.makeChant = function(ctx, files_dir, files_name)
@@ -892,7 +1005,15 @@ cantus_support.makeChant = function(ctx, files_dir, files_name)
       return nil
     end
   end
-  local db, err = lookup.open(ctx.base)
+  local handle = profil.start("sqlite", "open cantus")
+  local db = ctx.lookup_db
+  if not (db) then
+    local err
+    db, err = lookup.open(ctx.base)
+    if handle then
+      profil.stop(handle, db and "ok" or tostring(err))
+    end
+  end
   if not (db) then
     log.warn("breviarium cantus: base cantus illisible : " .. tostring(tostring(err)))
     return function()
@@ -903,6 +1024,29 @@ cantus_support.makeChant = function(ctx, files_dir, files_name)
   local seen = { }
   local seen_hora = nil
   local getById = chantByIdResolver(ctx)
+  local ok_norm, norm = pcall(require, "gabc_norm")
+  if not (ok_norm and norm) then
+    norm = nil
+  end
+  local lookup_cache = { }
+  local cachedLookup
+  cachedLookup = function(text, genre)
+    local key
+    if norm then
+      key = tostring(genre or '') .. "\0" .. tostring(norm.text_key(norm.normalize_text(text)))
+    else
+      key = tostring(genre or '') .. "\0" .. tostring(tostring(text))
+    end
+    local cached = lookup_cache[key]
+    if cached then
+      return cached.value
+    end
+    local hit = db:lookup(text, genre, ctx.prefs, ctx.conditions)
+    lookup_cache[key] = {
+      value = hit or false
+    }
+    return hit or nil
+  end
   local missing_key
   missing_key = function(text)
     local s = tostring(text or ""):lower()
@@ -933,6 +1077,30 @@ cantus_support.makeChant = function(ctx, files_dir, files_name)
     local parts = db:lookup_responsory(unit.raw, ctx.prefs, ctx.conditions)
     if not (parts and #parts > 0) then
       return nil
+    end
+    local proper = false
+    for _index_0 = 1, #parts do
+      local part = parts[_index_0]
+      if part.gabc and (part.kind == "corpus" or part.kind == "versus") then
+        proper = true
+        break
+      end
+    end
+    if not (proper) then
+      return nil
+    end
+    if unit.hora ~= "Completorium" and ((unit.raw or ""):match("^R%.br%.")) then
+      local whole = psalmodia.responsoryGabc(parts)
+      if whole then
+        local html = renderUnit(log, ctx, files_dir, files_name, {
+          kind = "responsorium",
+          text = unit.text,
+          gabc = whole
+        }, unit)
+        if html then
+          return html
+        end
+      end
     end
     local out = { }
     for i, part in ipairs(parts) do
@@ -1006,9 +1174,9 @@ cantus_support.makeChant = function(ctx, files_dir, files_name)
         return parts_html
       end
     end
-    local hit = db:lookup(unit.text, unit.genre, ctx.prefs, ctx.conditions)
+    local hit = cachedLookup(unit.text, unit.genre)
     if not (hit) then
-      hit = db:lookup(unit.text, nil, ctx.prefs, ctx.conditions)
+      hit = cachedLookup(unit.text, nil)
     end
     if not (hit) then
       logMissing(unit)
@@ -1035,7 +1203,11 @@ cantus_support.makeChant = function(ctx, files_dir, files_name)
 end
 local loadTones
 loadTones = function()
+  local handle = profil.start("modules", "gabc_tones")
   local ok, tones = pcall(require, "gabc_tones")
+  if handle then
+    profil.stop(handle, ok and "ok" or tostring(tones))
+  end
   if not (ok and tones) then
     return nil
   end
@@ -1057,7 +1229,15 @@ cantus_support.makePsalmChant = function(ctx, files_dir, files_name)
       return nil
     end
   end
-  local db, err = lookup.open(ctx.base)
+  local handle = profil.start("sqlite", "open psalm")
+  local db = ctx.lookup_db
+  if not (db) then
+    local err
+    db, err = lookup.open(ctx.base)
+    if handle then
+      profil.stop(handle, db and "ok" or tostring(err))
+    end
+  end
   if not (db) then
     log.warn("breviarium cantus: base cantus illisible : " .. tostring(tostring(err)))
     return function()
@@ -1076,7 +1256,8 @@ cantus_support.makePsalmChant = function(ctx, files_dir, files_name)
     if not (hit) then
       hit = db:lookup(u.antiphon, nil, ctx.prefs, ctx.conditions)
     end
-    local tone = hit and psalmodia.tone(tones, hit.gabc, hit.mode, {
+    local mode = psalmodia.modeFor((hit and hit.mode), u.antiphon)
+    local tone = hit and psalmodia.tone(tones, hit.gabc, mode, {
       hora = u.hora,
       day_name = u.day_name
     })
@@ -1309,7 +1490,15 @@ cantus_support.makeInvitatoriumChant = function(ctx, files_dir, files_name)
       return nil
     end
   end
-  local db, err = lookup.open(ctx.base)
+  local handle = profil.start("sqlite", "open invitatorium")
+  local db = ctx.lookup_db
+  if not (db) then
+    local err
+    db, err = lookup.open(ctx.base)
+    if handle then
+      profil.stop(handle, db and "ok" or tostring(err))
+    end
+  end
   if not (db) then
     log.warn("breviarium cantus: base cantus illisible : " .. tostring(tostring(err)))
     return function()

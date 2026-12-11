@@ -206,7 +206,7 @@ toneHint = function(gabc, hit_mode)
   end
   local head, body = splitHeader(gabc)
   local mode = (head:match("mode:%s*(%d)")) or (tostring(hit_mode or ""):match("^(%d)"))
-  local code = (head:match("H%s*(%d+)")) or (body:match("H%s*(%d+)"))
+  local code = (head:match("%f[%w][HhWw]%s*(%d+)")) or (body:match("%f[%w][HhWw]%s*(%d+)"))
   local pattern = "Tonus%s+([%a]+)%s*([IVX]+)%.?([a-z]?)%s+p%.%s*([%dXVI]+)"
   local variant, roman, difference, page = head:match(pattern)
   if not (variant) then
@@ -289,51 +289,89 @@ prefRank = function(version, prefs)
   end
   return math.huge
 end
+local narrow
+narrow = function(tones, pred, strict)
+  local kept
+  do
+    local _accum_0 = { }
+    local _len_0 = 1
+    for _index_0 = 1, #tones do
+      local tone = tones[_index_0]
+      if pred(tone) then
+        _accum_0[_len_0] = tone
+        _len_0 = _len_0 + 1
+      end
+    end
+    kept = _accum_0
+  end
+  if strict then
+    return kept, true
+  end
+  if #kept == 0 or #kept == #tones then
+    return tones, false
+  end
+  return kept, true
+end
 local toneCandidates
-toneCandidates = function(tones, hint, ant_version, prefs)
+toneCandidates = function(tones, hint, ant_version, prefs, matches)
   if not (tones and hint and hint.mode) then
-    return { }, false
+    return { }, { }
   end
   local mode = tostring(hint.mode)
-  local out = { }
-  for _index_0 = 1, #tones do
-    local _continue_0 = false
-    repeat
+  local out
+  do
+    local _accum_0 = { }
+    local _len_0 = 1
+    for _index_0 = 1, #tones do
       local tone = tones[_index_0]
-      if not (tostring(tone.mode) == mode) then
-        _continue_0 = true
-        break
+      if tostring(tone.mode) == mode then
+        _accum_0[_len_0] = tone
+        _len_0 = _len_0 + 1
       end
+    end
+    out = _accum_0
+  end
+  if matches then
+    local kept
+    do
+      local _accum_0 = { }
+      local _len_0 = 1
+      for _index_0 = 1, #out do
+        local tone = out[_index_0]
+        if matches(tone) then
+          _accum_0[_len_0] = tone
+          _len_0 = _len_0 + 1
+        end
+      end
+      kept = _accum_0
+    end
+    if #kept == 0 then
+      return { }, { }
+    end
+    out = kept
+  end
+  local applied = { }
+  local strict = not matches
+  if hint.code then
+    local needle = (tostring(hint.code)):lower()
+    out, applied.code = narrow(out, (function(tone)
       local label = (tostring(tone.label or "")):lower()
       local note = (tostring(tone.note or "")):lower()
-      if hint.code then
-        local needle = (tostring(hint.code)):lower()
-        if not (label:find(needle, 1, true) or note:find(needle, 1, true)) then
-          _continue_0 = true
-          break
-        end
-      end
-      if hint.difference then
-        if not (label:find(tostring(mode) .. tostring(tostring(hint.difference)), 1, true)) then
-          _continue_0 = true
-          break
-        end
-      end
-      if hint.variant then
-        local needle = (tostring(hint.variant)):lower()
-        if not (label:find(needle, 1, true)) then
-          _continue_0 = true
-          break
-        end
-      end
-      out[#out + 1] = tone
-      _continue_0 = true
-    until true
-    if not _continue_0 then
-      break
-    end
+      return label:find(needle, 1, true) or note:find(needle, 1, true)
+    end), strict)
   end
-  local page_applied = false
+  if hint.difference then
+    local needle = tostring(mode) .. tostring(tostring(hint.difference))
+    out, applied.difference = narrow(out, (function(tone)
+      return ((tostring(tone.label or "")):lower()):find(needle, 1, true)
+    end), strict)
+  end
+  if hint.variant then
+    local needle = (tostring(hint.variant)):lower()
+    out, applied.variant = narrow(out, (function(tone)
+      return ((tostring(tone.label or "")):lower()):find(needle, 1, true)
+    end), strict)
+  end
   if hint.page then
     local wanted = tostring(hint.page)
     local paged
@@ -351,10 +389,10 @@ toneCandidates = function(tones, hint, ant_version, prefs)
     end
     if #paged > 0 then
       out = paged
-      page_applied = true
+      applied.page = true
     elseif not hint.page_from_book then
       out = { }
-      page_applied = true
+      applied.page = true
     end
   end
   if #out > 1 and ant_version then
@@ -398,7 +436,7 @@ toneCandidates = function(tones, hint, ant_version, prefs)
       out = ranked
     end
   end
-  return out, page_applied
+  return out, applied
 end
 invitatorium.toneCandidates = toneCandidates
 invitatorium.indicatedTone = function(indication)
@@ -428,26 +466,12 @@ chooseTone = function(tones, hint, ant_version, prefs, indication, matches)
     end
     return nil
   end
-  local candidates, page_applied = toneCandidates(tones, hint, ant_version, prefs)
-  if matches then
-    do
-      local _accum_0 = { }
-      local _len_0 = 1
-      for _index_0 = 1, #candidates do
-        local tone = candidates[_index_0]
-        if matches(tone) then
-          _accum_0[_len_0] = tone
-          _len_0 = _len_0 + 1
-        end
-      end
-      candidates = _accum_0
-    end
-  end
+  local candidates, applied = toneCandidates(tones, hint, ant_version, prefs, matches)
   if #candidates == 0 then
     return nil
   end
   if #candidates > 1 then
-    local decisive = hint.variant or hint.difference or hint.code or (hint.page and page_applied)
+    local decisive = applied.variant or applied.difference or applied.code or applied.page
     if not (decisive) then
       if prefRank(candidates[1].version, prefs) == prefRank(candidates[2].version, prefs) then
         return nil
@@ -830,34 +854,42 @@ local incipitRun
 incipitRun = function(gabc, after_bar, last)
   local syllables = gabcSyllables(gabc)
   local expected = "venite"
+  local letters = ""
+  local owner = { }
+  for i, syllable in ipairs(syllables) do
+    for _ = 1, #syllable.text do
+      owner[#owner + 1] = i
+    end
+    letters = letters .. syllable.text
+  end
   local found = nil
-  local i = 1
-  while i <= #syllables do
-    local inspect = (not after_bar) or syllables[i].after_bar
-    if inspect then
-      local letters = ""
+  local start = 1
+  while true do
+    local pos = letters:find(expected, start, true)
+    if not (pos) then
+      break
+    end
+    local first = owner[pos]
+    if (not after_bar) or syllables[first].after_bar then
       local notes = { }
-      local j = i
-      while j <= #syllables do
-        letters = letters .. syllables[j].text
-        local _list_0 = syllables[j].notes
-        for _index_0 = 1, #_list_0 do
-          local note = _list_0[_index_0]
-          notes[#notes + 1] = note
+      local seen = { }
+      for k = pos, pos + #expected - 1 do
+        local i = owner[k]
+        if not (seen[i]) then
+          seen[i] = true
+          local _list_0 = syllables[i].notes
+          for _index_0 = 1, #_list_0 do
+            local note = _list_0[_index_0]
+            notes[#notes + 1] = note
+          end
         end
-        if #letters >= #expected then
-          break
-        end
-        j = j + 1
       end
-      if letters == expected then
-        found = notes
-        if not (last) then
-          break
-        end
+      found = notes
+      if not (last) then
+        break
       end
     end
-    i = i + 1
+    start = pos + 1
   end
   return found
 end
@@ -867,6 +899,17 @@ end
 invitatorium.toneIncipit = function(gabc)
   return incipitRun(gabc, false, false)
 end
+local collapse
+collapse = function(notes)
+  local out = { }
+  for _index_0 = 1, #notes do
+    local note = notes[_index_0]
+    if #out == 0 or out[#out] ~= note then
+      out[#out + 1] = note
+    end
+  end
+  return out
+end
 invitatorium.incipitMatches = function(incipit, tone_gabc)
   if not (incipit) then
     return true
@@ -875,6 +918,8 @@ invitatorium.incipitMatches = function(incipit, tone_gabc)
   if not (notes) then
     return false
   end
+  incipit = collapse(incipit)
+  notes = collapse(notes)
   if not (#notes >= #incipit) then
     return false
   end

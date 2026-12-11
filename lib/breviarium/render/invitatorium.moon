@@ -190,7 +190,10 @@ toneHint = (gabc, hit_mode) ->
     return nil unless gabc
     head, body = splitHeader gabc
     mode = (head\match "mode:%s*(%d)") or (tostring(hit_mode or "")\match "^(%d)")
-    code = (head\match "H%s*(%d+)") or (body\match "H%s*(%d+)")
+    -- Un H### n'est un code de ton que détaché des lettres : « H115 » oui,
+    -- « LH478 » (Liber Hymnarius p. 478) non. Même règle que
+    -- gabc_tones.indication_of.
+    code = (head\match "%f[%w][HhWw]%s*(%d+)") or (body\match "%f[%w][HhWw]%s*(%d+)")
     pattern = "Tonus%s+([%a]+)%s*([IVX]+)%.?([a-z]?)%s+p%.%s*([%dXVI]+)"
     variant, roman, difference, page = head\match pattern
     unless variant
@@ -268,36 +271,59 @@ prefRank = (version, prefs) ->
 -- « Ps. Veníte, p. 149 » ou « Tonus … p. XXXVI » sont des renvois au ton et
 -- restent impératifs ; la page du livre de l'antienne (16130, Liber Hymnarius
 -- p. 476, aucun ton à cette page) n'est qu'un indice faible et ne doit pas
--- supprimer tous les candidats. Le second retour dit si la page a servi.
-toneCandidates = (tones, hint, ant_version, prefs) ->
-    return {}, false unless tones and hint and hint.mode
+-- supprimer tous les candidats. Le second retour dit quels indices ont été
+-- décisifs (`code`, `difference`, `variant`, `page`).
+-- Filtre d'un indice écrit. Sans amorce (`strict`), un indice qui ne désigne
+-- aucun ton laisse la liste vide, comme avant : l'invitatoire reste en texte.
+-- Avec une amorce, un indice que nul ton ne porte n'apporte aucune information
+-- et ne doit pas supprimer les tons qui chantent cette amorce. Le second
+-- retour dit si l'indice est décisif.
+narrow = (tones, pred, strict) ->
+    kept = [tone for tone in *tones when pred tone]
+    if strict
+        return kept, true
+    return tones, false if #kept == 0 or #kept == #tones
+    kept, true
+
+-- `matches` (facultatif) est l'amorce notée de l'antienne : elle désigne la
+-- mélodie du ton, donc elle passe avant les codes H###/W### et les renvois de
+-- page, qui sont des indications d'édition. Si aucun ton du mode ne la chante,
+-- rien n'est deviné : la liste vide laisse l'invitatoire en texte.
+toneCandidates = (tones, hint, ant_version, prefs, matches) ->
+    return {}, {} unless tones and hint and hint.mode
     mode = tostring hint.mode
-    out = {}
-    for tone in *tones
-        continue unless tostring(tone.mode) == mode
-        label = (tostring(tone.label or ""))\lower!
-        note = (tostring(tone.note or ""))\lower!
-        if hint.code
-            needle = (tostring hint.code)\lower!
-            continue unless label\find(needle, 1, true) or note\find(needle, 1, true)
-        if hint.difference
-            continue unless label\find "#{mode}#{tostring hint.difference}", 1, true
-        if hint.variant
-            needle = (tostring hint.variant)\lower!
-            continue unless label\find(needle, 1, true)
-        out[#out + 1] = tone
-    page_applied = false
+    out = [tone for tone in *tones when tostring(tone.mode) == mode]
+    if matches
+        kept = [tone for tone in *out when matches tone]
+        return {}, {} if #kept == 0
+        out = kept
+    applied = {}
+    strict = not matches
+    if hint.code
+        needle = (tostring hint.code)\lower!
+        out, applied.code = narrow out, ((tone) ->
+            label = (tostring tone.label or "")\lower!
+            note = (tostring tone.note or "")\lower!
+            label\find(needle, 1, true) or note\find(needle, 1, true)), strict
+    if hint.difference
+        needle = "#{mode}#{tostring hint.difference}"
+        out, applied.difference = narrow out, ((tone) ->
+            ((tostring tone.label or "")\lower!)\find needle, 1, true), strict
+    if hint.variant
+        needle = (tostring hint.variant)\lower!
+        out, applied.variant = narrow out, ((tone) ->
+            ((tostring tone.label or "")\lower!)\find needle, 1, true), strict
     if hint.page
         wanted = tostring hint.page
         paged = [tone for tone in *out when tostring(tone.source_page or "") == wanted]
         if #paged > 0
             out = paged
-            page_applied = true
+            applied.page = true
         elseif not hint.page_from_book
             -- Renvoi au ton écrit dans l'antienne mais absent de la base :
             -- ne rien forcer, l'absence de ton laisse le texte intact.
             out = {}
-            page_applied = true
+            applied.page = true
     if #out > 1 and ant_version
         same = [t for t in *out when t.version == ant_version]
         out = same if #same > 0
@@ -307,7 +333,7 @@ toneCandidates = (tones, hint, ant_version, prefs) ->
             best = math.min best, prefRank(tone.version, prefs)
         ranked = [t for t in *out when prefRank(t.version, prefs) == best]
         out = ranked if #ranked > 0
-    out, page_applied
+    out, applied
 
 invitatorium.toneCandidates = toneCandidates
 
@@ -338,12 +364,10 @@ chooseTone = (tones, hint, ant_version, prefs, indication, matches) ->
         return indicated unless matches
         return indicated if matches indicated
         return nil
-    candidates, page_applied = toneCandidates tones, hint, ant_version, prefs
-    if matches
-        candidates = [tone for tone in *candidates when matches tone]
+    candidates, applied = toneCandidates tones, hint, ant_version, prefs, matches
     return nil if #candidates == 0
     if #candidates > 1
-        decisive = hint.variant or hint.difference or hint.code or (hint.page and page_applied)
+        decisive = applied.variant or applied.difference or applied.code or applied.page
         unless decisive
             return nil if prefRank(candidates[1].version, prefs) == prefRank(candidates[2].version, prefs)
     candidates[1]
@@ -603,30 +627,41 @@ gabcSyllables = (gabc) ->
     out
 
 -- Suite de syllabes qui épelle « venite » et les hauteurs de ses notes.
--- Avec `after_bar`, seules les syllabes suivant la première barre double sont
--- examinées ; avec `last`, la dernière suite trouvée l'emporte (l'amorce est en
--- fin d'antienne), sinon la première (le ton commence par Veníte).
+-- Le texte d'une syllabe peut précéder l'incipit de mots de rubrique non
+-- chantés (« Ps. » de `<c><i>Ps.</i></c> Ve-ní-te`) : on cherche « venite »
+-- dans les lettres accumulées et on garde les notes des syllabes qui couvrent
+-- ces six lettres. Avec `after_bar`, la syllabe où commence la correspondance
+-- doit suivre la première barre double ; avec `last`, la dernière
+-- correspondance l'emporte (l'amorce est en fin d'antienne), sinon la première
+-- (le ton commence par Veníte).
 incipitRun = (gabc, after_bar, last) ->
     syllables = gabcSyllables gabc
     expected = "venite"
+    -- Lettres accumulées, et syllabe d'origine de chacune.
+    letters = ""
+    owner = {}
+    for i, syllable in ipairs syllables
+        for _ = 1, #syllable.text
+            owner[#owner + 1] = i
+        letters ..= syllable.text
     found = nil
-    i = 1
-    while i <= #syllables
-        inspect = (not after_bar) or syllables[i].after_bar
-        if inspect
-            letters = ""
+    start = 1
+    while true
+        pos = letters\find expected, start, true
+        break unless pos
+        first = owner[pos]
+        if (not after_bar) or syllables[first].after_bar
             notes = {}
-            j = i
-            while j <= #syllables
-                letters ..= syllables[j].text
-                for note in *syllables[j].notes
-                    notes[#notes + 1] = note
-                break if #letters >= #expected
-                j += 1
-            if letters == expected
-                found = notes
-                break unless last
-        i += 1
+            seen = {}
+            for k = pos, pos + #expected - 1
+                i = owner[k]
+                unless seen[i]
+                    seen[i] = true
+                    for note in *syllables[i].notes
+                        notes[#notes + 1] = note
+            found = notes
+            break unless last
+        start = pos + 1
     found
 
 -- Amorce « Veníte » notée en fin d'antienne, après `(::)` : liste de hauteurs
@@ -637,13 +672,25 @@ invitatorium.incipitOf = (gabc) -> incipitRun gabc, true, true
 -- réelles, ou nil si le ton ne les chante pas en tête.
 invitatorium.toneIncipit = (gabc) -> incipitRun gabc, false, false
 
+-- Suite de hauteurs sans répétition consécutive : une même note répétée sur
+-- une syllabe est une répercussion de notation, pas une autre note. Deux
+-- tons qui ne diffèrent que par elle gardent la même identité mélodique.
+collapse = (notes) ->
+    out = {}
+    for note in *notes
+        out[#out + 1] = note if #out == 0 or out[#out] != note
+    out
+
 -- Un ton ne coïncide avec l'amorce que si les hauteurs de l'amorce sont, dans
 -- le même ordre, les notes initiales de ses syllabes Ve-ní-te (chaque GABC
--- étant lu avec sa propre clef). Sans amorce, il n'y a rien à vérifier.
+-- étant lu avec sa propre clef, et les répercussions étant ramenées à une
+-- seule note). Sans amorce, il n'y a rien à vérifier.
 invitatorium.incipitMatches = (incipit, tone_gabc) ->
     return true unless incipit
     notes = invitatorium.toneIncipit tone_gabc
     return false unless notes
+    incipit = collapse incipit
+    notes = collapse notes
     return false unless #notes >= #incipit
     for i = 1, #incipit
         return false unless notes[i] == incipit[i]
