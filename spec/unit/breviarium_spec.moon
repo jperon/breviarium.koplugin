@@ -372,6 +372,20 @@ describe "Breviarium plugin", ->
             assert.is_equal 8, #seen
             assert.is_equal 8, seen[8]
 
+        it "garde l'office a solo intact après un appel in communi sur le même store", ->
+            hours = require "breviarium.office_hours"
+            latin = store.fs fixtures_path .. "/Latin"
+            tabulae = store.fs fixtures_path .. "/Tabulae"
+            opts = { :latin, :tabulae, version: "Rubrics 1960 - 1960" }
+            solo1 = table.concat hours.office(2027, 4, 5, opts), "\n"
+            communi = table.concat hours.office(2027, 4, 5,
+                { :latin, :tabulae, version: "Rubrics 1960 - 1960", in_communi: true }), "\n"
+            solo2 = table.concat hours.office(2027, 4, 5, opts), "\n"
+            assert.is_equal solo1, solo2
+            assert.is_true solo1 != communi
+            assert.is_truthy communi\find "V. Dóminus vobíscum.", 1, true
+            assert.is_truthy solo1\find "V. Dómine, exáudi oratiónem meam.", 1, true
+
     -- Décision et progression de la génération en fond (plugin.moon).
     describe "lib office_prefetch", ->
         it "borne le pourcentage à 0..100", ->
@@ -2692,6 +2706,18 @@ Commemoratio: S. Pauli a Cruce
             restore!
             assert.is_true ok, tostring err
 
+        it "note Dóminus vobíscum à Vêpres et le laisse en texte aux Complies", ->
+            chant, restore = setupPsalmchant true
+            ok, err = pcall ->
+                vespers = chant { hora: "Vespera", genre: "fixed", key: "dominus_vobiscum",
+                    text: "V. Dóminus vobíscum." }
+                assert.is_truthy vespers
+                compline = chant { hora: "Completorium", genre: "fixed", key: "dominus_vobiscum",
+                    text: "V. Dóminus vobíscum." }
+                assert.is_nil compline
+            restore!
+            assert.is_true ok, tostring err
+
         it "cacheKey distingue Versus et recitativa notare", ->
             support = require "breviarium_cantus_support"
             ctx = { base: "peu-importe", hours: { Prima: true }, prefs: { "Solesmes" },
@@ -3565,6 +3591,32 @@ fe(g.)cit.(g.) (::) <eu>E(g) u(g) o(g) u(d) a(f) e.</eu>(e[ll:1]d..) (::)]]
             gabc, id = psalmodia.fixed "benedicamus_1"
             assert.is_equal 4567, id, "Benedicamus I classe, GregoBase 4567 (LU p. 124)"
             assert.is_match "Dó", gabc
+
+        it "reconnaît les trois écritures de Jube et Dóminus vobíscum", ->
+            psalmodia = mods!
+            ctx = psalmodia.context vesperae
+            ctx.hora = "Vespera"
+            assert.is_equal "jube_domne", psalmodia.fixedKey "V. Jube, Dómine, benedícere.", ctx
+            assert.is_equal "jube_domne", psalmodia.fixedKey "V. Jube Dómine, benedícere.", ctx
+            assert.is_equal "jube_domne", psalmodia.fixedKey "V. Jube, domne, benedícere.", ctx
+            assert.is_equal "dominus_vobiscum", psalmodia.fixedKey "V. Dóminus vobíscum.", ctx
+
+        it "unite Dóminus vobíscum à sa réponse sans créer de seconde unité", ->
+            psalmodia = mods!
+            text = [[--- Vesperæ ---
+Dominica II Adventus ~ I. classis
+
+[Oratio]
+V. Dóminus vobíscum.
+R. Et cum spíritu tuo.
+Orémus.
+Deus, qui nos in communi oratione docuisti.]]
+            units = psalmodia.units text
+            assert.is_equal 1, #units
+            assert.is_equal "fixed", units[1].genre
+            assert.is_equal "dominus_vobiscum", units[1].key
+            assert.is_equal 1, #units[1].extra
+            assert.is_equal units[1].first + 1, units[1].extra[1].first
 
         -- L'Adjutorium nostrum est une formule connue ; aux Complies, le rendu
         -- le note sur la forme donnée par l'utilisateur (2026-12-08),
@@ -4807,6 +4859,63 @@ Kýrie, eléison. Christe, eléison. Kýrie, eléison.]]
             package.loaded["gabc_tones"] = saved_tones
             package.preload["gabc_tones"] = saved_tones_preload
 
+        -- Versicule solennel (LU p. 119) : le texte transmis porte sa césure
+        -- ` | ` ; un moteur ancien qui rend nil pour « solemnis » retombe sur
+        -- « festivus » avec le texte sans césure, sans avertissement.
+        it "transmet la césure au ton solemnis, avec repli festivus sans avertissement", ->
+            support = require "breviarium_cantus_support"
+            saved_lookup, saved_preload = package.loaded["gabc_lookup"], package.preload["gabc_lookup"]
+            saved_tones, saved_tones_preload = package.loaded["gabc_tones"], package.preload["gabc_tones"]
+            package.loaded["gabc_lookup"] = nil
+            package.preload["gabc_lookup"] = -> {
+                open: (path) -> { lookup: (text, genre, prefs) => nil }
+            }
+            tones = fakeTones!
+            asked = {}
+            tones.versicle = (text, kind) ->
+                asked[#asked + 1] = { :text, :kind }
+                "VERS-#{kind}"
+            package.loaded["gabc_tones"] = tones
+            package.preload["gabc_tones"] = -> tones
+            api = { render_png: (gabc, opts) -> opts.cache_dir .. "/" .. gabc .. ".png" }
+            ctx = { :api, base: "peu-importe", hours: { Vespera: true }, prefs: {},
+                width: 772, note: 1, text: 1, nabc: 1, recitativa: true }
+            chant = support.makePsalmChant ctx, "tmp/psalmi-spec", "psalmi-spec.files"
+            unit = { hora: "Vespera", genre: "versicle", key: "versicle",
+                section: "Capitulum Hymnus Versus{ex Proprio de Tempore}",
+                rank_name: "In Nativitate Domini ~ I. classis", day_name: "In Nativitate Domini",
+                text: "V. Crástina die delébitur iníquitas terræ." }
+            got = chant unit
+            assert.is_truthy got\find "VERS-solemnis", 1, true
+            assert.is_equal 1, #asked
+            assert.is_equal "solemnis", asked[1].kind
+            assert.is_equal "Crástina die delébitur | iníquitas terræ.", asked[1].text
+            -- Moteur ancien : nil pour solemnis -> festivus, texte sans césure.
+            asked = {}
+            logger = require "logger"
+            saved_warn = logger.warn
+            warnings = {}
+            logger.warn = (msg) -> warnings[#warnings + 1] = msg
+            tones.versicle = (text, kind) ->
+                asked[#asked + 1] = { :text, :kind }
+                if kind == "solemnis"
+                    nil, "ton inconnu"
+                else
+                    "VERS-#{kind}"
+            fallback = chant unit
+            assert.is_truthy fallback\find "VERS-festivus", 1, true
+            assert.is_equal 2, #asked
+            assert.is_equal "solemnis", asked[1].kind
+            assert.is_equal "Crástina die delébitur | iníquitas terræ.", asked[1].text
+            assert.is_equal "festivus", asked[2].kind
+            assert.is_equal "Crástina die delébitur iníquitas terræ", asked[2].text
+            assert.is_equal 0, #warnings
+            logger.warn = saved_warn
+            package.loaded["gabc_lookup"] = saved_lookup
+            package.preload["gabc_lookup"] = saved_preload
+            package.loaded["gabc_tones"] = saved_tones
+            package.preload["gabc_tones"] = saved_tones_preload
+
         -- Mode absent du GABC et de la base : la source qui fait foi
         -- (psalmodia.MODE_BY_TEXT) donne le ton peregrinus de « Deus autem
         -- noster » (LU 1961 p. 254) au lieu de laisser le psaume en texte.
@@ -5551,6 +5660,105 @@ R. Dóminus procédens de thálamo suo.
             assert.is_equal "I. classis", units[1].rank_name
             assert.is_equal "festivus", psalmodia.versicleTone units[1],
                 { rank: units[1].rank_name, day_name: units[1].day_name }
+
+        -- Quatrième ton du versicule, aux Vêpres de neuf fêtes de plus grande
+        -- solennité (LU 1961 p. 119) : table fermée, tous les textes du Liber.
+        it "choisit le ton solennel aux Vêpres des neuf fêtes de la table", ->
+            psalmodia = mods!
+            cases = {
+                { day: "In Nativitate Domini", rank: "I. classis", texts: {
+                    "Crástina die delébitur | iníquitas terræ."
+                    "Et regnábit super nos | Salvátor mundi."
+                    "Notum fecit Dóminus, | allelúja."
+                    "Salutáre suum, | allelúja."
+                } }
+                { day: "In Epiphania Domini", rank: "I. classis", texts: {
+                    "Reges Tharsis et ínsulæ | múnera ófferent."
+                    "Reges Arabum et Saba | dona addúcent."
+                } }
+                { day: "S. Joseph Opificis", rank: "I. classis", texts: {
+                    "Solémnitas est hódie sancti Joseph, | allelúja."
+                    "Qui mánibus suis Fílio Dei ministrávit, | allelúja."
+                    "Ora pro nobis, sancte Joseph, | allelúja."
+                    "Labórum nostrórum protéctor fidélis, | allelúja."
+                } }
+                { day: "In Ascensione Domini", rank: "I. classis", texts: {
+                    "Ascéndit Deus in jubilatióne, | allelúja."
+                    "Et Dóminus in voce tubæ, | allelúja."
+                } }
+                { day: "Dominica Pentecostes", rank: "I. classis", texts: {
+                    "Repléti sunt omnes Spíritu Sancto, | allelúja."
+                    "Et cœpérunt loqui, | allelúja."
+                    "Loquebántur váriis linguis Apóstoli, | allelúja."
+                    "Magnália Dei, | allelúja."
+                } }
+                { day: "Festum Sanctissimi Corporis Christi", rank: "I. classis", texts: {
+                    "Panem de cælo præstitísti eis, | allelúja."
+                    "Omne delectaméntum in se habéntem, | allelúja."
+                } }
+                { day: "Sacratissimi Cordis Domini Nostri Jesu Christi", rank: "I. classis", texts: {
+                    "Tóllite jugum meum super vos | et díscite a me."
+                    "Quia mitis sum | et húmilis Corde."
+                    "Hauriétis | aquas in gáudio."
+                    "De fóntibus | Salvatóris."
+                } }
+                { day: "In Assumptione Beatæ Mariæ Virginis", rank: "I. classis", texts: {
+                    "Exaltáta est | sancta Dei Génetrix."
+                    "Super choros Angelórum | ad cæléstia regna."
+                } }
+                { day: "Omnium Sanctorum", rank: "I. classis", texts: {
+                    "Lætámini in Dómino, | et exsultáte justi."
+                    "Et gloriámini | omnes recti corde."
+                    "Exsultábunt Sancti | in glória."
+                    "Lætabúntur | in cubílibus suis."
+                } }
+            }
+            assert.is_equal 9, #cases
+            for c in *cases
+                toned = false
+                for entry in *c.texts
+                    label = toned and "R." or "V."
+                    toned = not toned
+                    plain = entry\gsub " | ", " "
+                    u = { hora: "Vespera", genre: "versicle",
+                        section: "Capitulum Hymnus Versus{ex Proprio de Tempore}",
+                        text: "#{label} #{plain}" }
+                    ctx = { day_name: c.day, rank: c.rank }
+                    assert.is_equal entry, psalmodia.solemnVersicle(u, ctx),
+                        "#{c.day} / #{u.text}"
+                    assert.is_equal "solemnis", psalmodia.versicleTone(u, ctx),
+                        "#{c.day} / #{u.text}"
+            -- La comparaison ignore « V./R. », ponctuation, espaces multiples,
+            -- césure, allelúia/allelúja, et les espaces de bord du jour.
+            assert.is_equal "Notum fecit Dóminus, | allelúja.", psalmodia.solemnVersicle({
+                hora: "Vespera", genre: "versicle",
+                section: "Capitulum Hymnus Versus{ex Proprio de Tempore}",
+                text: "  R.   Notum fecit Dóminus allelúia  "
+            }, { rank: "I. classis", day_name: " In Nativitate Domini " })
+
+        it "garde le ton ordinaire hors des neuf fêtes ou hors des Vêpres", ->
+            psalmodia = mods!
+            cases = {
+                { day: "In Nativitate Domini", rank: "I. classis", hora: "Laudes",
+                    section: "Capitulum Hymnus Versus{ex Proprio de Tempore}",
+                    text: "V. Crástina die delébitur iníquitas terræ.", want: "festivus" }
+                { day: "Diei II infra Octavam Nativitatis", rank: "II. classis", hora: "Vespera",
+                    section: "Capitulum Hymnus Versus{ex Proprio de Tempore}",
+                    text: "V. Notum fecit Dóminus, allelúja.", want: "festivus" }
+                { day: "Domini Nostri Jesu Christi Regis", rank: "I. classis", hora: "Vespera",
+                    section: "Capitulum Hymnus Versus{ex Proprio de Tempore}",
+                    text: "V. Multiplicábitur ejus impérium.", want: "festivus" }
+                { day: "In Nativitate Domini", rank: "I. classis", hora: "Vespera",
+                    section: "Oratio",
+                    text: "V. Crástina die delébitur iníquitas terræ.", want: "simplex" }
+            }
+            for c in *cases
+                u = { hora: c.hora, genre: "versicle", section: c.section, text: c.text }
+                ctx = { day_name: c.day, rank: c.rank }
+                assert.is_nil psalmodia.solemnVersicle(u, ctx),
+                    "#{c.day} / #{c.hora} / #{c.section} / #{c.text}"
+                assert.is_equal c.want, psalmodia.versicleTone(u, ctx),
+                    "#{c.day} / #{c.hora} / #{c.section} / #{c.text}"
 
         -- LU p. 113 : la médiation ornée n'est que pour Benedictus et
         -- Magnificat, aux fêtes de 1re et 2e classe ; la classe est celle du
@@ -9277,6 +9485,42 @@ Ant. Dóminus dixit * ad me.
             assert.is_true (text\find "V. Dómine, salvum fac regem.", 1, true) != nil
             assert.is_true (text\find "V. Dómine, exáudi oratiónem meam.\nR. Et clamor meus ad te véniat.", 1, true) != nil
             assert.is_nil (text\find "&psalm", 1, true)
+
+    describe "occurrence in communi", ->
+        latin_dir = -> store.fs fixtures_path .. "/Latin"
+        ctxFor = (in_communi) ->
+            {
+                version: "Rubrics 1960 - 1960", day: 25, month: 12, year: 2026,
+                dayofweek: 5, hora: "Laudes", missa: false,
+                dayname: { "Nat1", "", "" }, :in_communi
+            }
+
+        it "choisit les lignes de [Dominus] selon in_communi et said", ->
+            latin = latin_dir!
+            a = ctxFor false
+            c = ctxFor true
+            assert.is_equal "V. Dómine, exáudi oratiónem meam.\nR. Et clamor meus ad te véniat.",
+                occurrence.dominusVobiscum latin, a, false
+            assert.is_equal "/:secunda «Domine, exaudi» omittitur:/",
+                occurrence.dominusVobiscum latin, a, true
+            assert.is_equal "V. Dóminus vobíscum.\nR. Et cum spíritu tuo.",
+                occurrence.dominusVobiscum latin, c, false
+            assert.is_equal "V. Dóminus vobíscum.\nR. Et cum spíritu tuo.",
+                occurrence.dominusVobiscum latin, c, true
+
+        it "rend prayer Domine exaudi et Jube selon in_communi", ->
+            latin = latin_dir!
+            a = ctxFor false
+            c = ctxFor true
+            assert.is_equal "V. Dómine, exáudi oratiónem meam.\nR. Et clamor meus ad te véniat.",
+                occurrence.prayer latin, a, "Domine exaudi"
+            assert.is_equal "V. Dóminus vobíscum.\nR. Et cum spíritu tuo.",
+                occurrence.prayer latin, c, "Domine exaudi"
+            solo_jube = occurrence.prayer latin, a, "benedictio Completorium"
+            communi_jube = occurrence.prayer latin, c, "benedictio Completorium"
+            assert.is_truthy solo_jube\find "Jube, Dómine, benedícere.", 1, true
+            assert.is_truthy communi_jube\find "Jube, domne, benedícere.", 1, true
+            assert.is_nil communi_jube\find "Jube, Dómine, benedícere.", 1, true
 
     describe "occurrence.previewInvitatorium", ->
         it "returns nil when neither the proper nor the fallback antiphon is found", ->

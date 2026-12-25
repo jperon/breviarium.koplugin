@@ -193,6 +193,97 @@ classOf = function(rank_name)
   local roman = tostring(rank_name or ""):match("([IVX]+)%.%s*classis")
   return roman and CLASS_RANK[roman] or nil
 end
+local SOLEMN_VERSICLES = {
+  ["In Nativitate Domini"] = {
+    "Crástina die delébitur | iníquitas terræ.",
+    "Et regnábit super nos | Salvátor mundi.",
+    "Notum fecit Dóminus, | allelúja.",
+    "Salutáre suum, | allelúja."
+  },
+  ["In Epiphania Domini"] = {
+    "Reges Tharsis et ínsulæ | múnera ófferent.",
+    "Reges Arabum et Saba | dona addúcent."
+  },
+  ["S. Joseph Opificis"] = {
+    "Solémnitas est hódie sancti Joseph, | allelúja.",
+    "Qui mánibus suis Fílio Dei ministrávit, | allelúja.",
+    "Ora pro nobis, sancte Joseph, | allelúja.",
+    "Labórum nostrórum protéctor fidélis, | allelúja."
+  },
+  ["In Ascensione Domini"] = {
+    "Ascéndit Deus in jubilatióne, | allelúja.",
+    "Et Dóminus in voce tubæ, | allelúja."
+  },
+  ["Dominica Pentecostes"] = {
+    "Repléti sunt omnes Spíritu Sancto, | allelúja.",
+    "Et cœpérunt loqui, | allelúja.",
+    "Loquebántur váriis linguis Apóstoli, | allelúja.",
+    "Magnália Dei, | allelúja."
+  },
+  ["Festum Sanctissimi Corporis Christi"] = {
+    "Panem de cælo præstitísti eis, | allelúja.",
+    "Omne delectaméntum in se habéntem, | allelúja."
+  },
+  ["Sacratissimi Cordis Domini Nostri Jesu Christi"] = {
+    "Tóllite jugum meum super vos | et díscite a me.",
+    "Quia mitis sum | et húmilis Corde.",
+    "Hauriétis | aquas in gáudio.",
+    "De fóntibus | Salvatóris."
+  },
+  ["In Assumptione Beatæ Mariæ Virginis"] = {
+    "Exaltáta est | sancta Dei Génetrix.",
+    "Super choros Angelórum | ad cæléstia regna."
+  },
+  ["Omnium Sanctorum"] = {
+    "Lætámini in Dómino, | et exsultáte justi.",
+    "Et gloriámini | omnes recti corde.",
+    "Exsultábunt Sancti | in glória.",
+    "Lætabúntur | in cubílibus suis."
+  }
+}
+local normalizeVersicle
+normalizeVersicle = function(text)
+  local s = tostring(text or "")
+  s = (s:gsub("^%s+", ""))
+  s = (s:gsub("%s+$", ""))
+  s = (s:gsub("^[VvRr]%.%s*", ""))
+  s = (s:gsub("allelúja", "allelúia"))
+  s = (s:gsub("[,.;:]", ""))
+  s = (s:gsub("|", " "))
+  s = (s:gsub("%s+", " "))
+  s = (s:gsub("^%s+", "")):gsub("%s+$", "")
+  return s
+end
+local solemnVersicle
+solemnVersicle = function(u, ctx)
+  if not (u) then
+    return nil
+  end
+  if not (u.hora == "Vespera") then
+    return nil
+  end
+  local section = tostring(u.section or "")
+  if not ((section:find("Capitulum Hymnus Versus", 1, true)) == 1) then
+    return nil
+  end
+  if not (u.genre == "versicle") then
+    return nil
+  end
+  local raw_day = ctx and ctx.day_name or ""
+  local day = (tostring(raw_day)):match("^%s*(.-)%s*$")
+  local list = SOLEMN_VERSICLES[day]
+  if not (list) then
+    return nil
+  end
+  local want = normalizeVersicle(u.text)
+  for _index_0 = 1, #list do
+    local entry = list[_index_0]
+    if normalizeVersicle(entry) == want then
+      return entry
+    end
+  end
+  return nil
+end
 local versicleTone
 versicleTone = function(u, ctx)
   if not (u) then
@@ -227,6 +318,9 @@ versicleTone = function(u, ctx)
   ctx = ctx or { }
   local day = tostring(ctx.day_name or "")
   local rank = tostring(ctx.rank or "")
+  if solemnVersicle(u, ctx) then
+    return "solemnis"
+  end
   if (day:find("Defunctorum", 1, true)) or (day:find("in Cena Domini", 1, true)) or (day:find("in Parasceve", 1, true)) or (day:find("Sabbato Sancto", 1, true)) then
     return "funebris"
   end
@@ -255,9 +349,11 @@ solemnCanticle = function(section, rank_name)
   return n ~= nil and n <= 2
 end
 psalmodia.GOSPEL_CANTICLES = GOSPEL_CANTICLES
+psalmodia.SOLEMN_VERSICLES = SOLEMN_VERSICLES
 psalmodia.canticleName = canticleName
 psalmodia.isGospelCanticle = isGospelCanticle
 psalmodia.classOf = classOf
+psalmodia.solemnVersicle = solemnVersicle
 psalmodia.versicleTone = versicleTone
 psalmodia.solemnCanticle = solemnCanticle
 local benedicamusKey
@@ -310,6 +406,9 @@ fixedKey = function(line, ctx)
     return "converte_nos"
   end
   if (plain:match("^V%.? Jube, Dómine, benedícere")) or (plain:match("^V%.? Jube Dómine, benedícere")) then
+    return "jube_domne"
+  end
+  if (plain:match("^V%.? [JI]ube,? domne, benedícere")) or (plain:match("^V%.? [JI]ube, Dómine, benedícere")) then
     return "jube_domne"
   end
   if (plain:match("^Benedictio%.%s*Noctem")) then

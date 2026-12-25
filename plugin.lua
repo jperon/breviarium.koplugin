@@ -433,6 +433,7 @@ Breviarium.startJob = function(self, req)
         latin = latin,
         tabulae = tabulae,
         version = VERSION,
+        in_communi = req.with_cantus and true or false,
         progress = progress
       })
       if handle then

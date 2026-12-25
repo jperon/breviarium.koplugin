@@ -1362,7 +1362,7 @@ cantus_support.makePsalmChant = function(ctx, files_dir, files_name)
     if not (ctx.hours[u.hora]) then
       return nil
     end
-    if u.hora == "Completorium" and u.key == "domine_exaudi" then
+    if u.hora == "Completorium" and (u.key == "domine_exaudi" or u.key == "dominus_vobiscum") then
       return nil
     end
     if u.key == "adjutorium_nostrum" then
@@ -1456,12 +1456,21 @@ cantus_support.makePsalmChant = function(ctx, files_dir, files_name)
       if not (recitativa) then
         return nil
       end
-      local kind = psalmodia.versicleTone(u, {
+      local versicle_ctx = {
         rank = u.rank_name,
         day_name = u.day_name
-      })
+      }
+      local kind = psalmodia.versicleTone(u, versicle_ctx)
       if kind and tones.versicle then
-        local gabc, err = tones.versicle(songText(u.text, true), kind)
+        local gabc, err = nil, nil
+        if kind == "solemnis" then
+          gabc, err = tones.versicle(psalmodia.solemnVersicle(u, versicle_ctx), "solemnis")
+          if not (gabc) then
+            gabc, err = tones.versicle(songText(u.text, true), "festivus")
+          end
+        else
+          gabc, err = tones.versicle(songText(u.text, true), kind)
+        end
         if not (gabc) then
           log.warn("breviarium cantus: versicule laissé en texte (" .. tostring(u.hora) .. " " .. tostring(u.genre) .. ") : " .. tostring(tostring(err)))
           return nil

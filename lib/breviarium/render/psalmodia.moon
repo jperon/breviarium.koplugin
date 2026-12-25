@@ -191,9 +191,98 @@ classOf = (rank_name) ->
     roman = tostring(rank_name or "")\match "([IVX]+)%.%s*classis"
     roman and CLASS_RANK[roman] or nil
 
--- Ton d'un versicule (LU p. 118-119 ; trois tons : festivus, simplex,
--- funebris). Rend le `kind` attendu par gabc_tones.versicle, ou nil pour
--- garder l'ancien ton in directum :
+-- Versicules solennels : quatrième ton du versicule, chanté aux Vêpres de
+-- certaines fêtes de plus grande solennité (LU 1961 p. 119 : « On certain
+-- feasts of greater solemnity, the Versicle at Vespers is sung in a more
+-- ornate tone, as noted in the respective places »). Table fermée : les
+-- textes sont ceux du Liber (la césure du texte noté est marquée ` | `), et
+-- le jour est exactement celui de la fête, jamais son octave.
+SOLEMN_VERSICLES = {
+    ["In Nativitate Domini"]: {
+        "Crástina die delébitur | iníquitas terræ."
+        "Et regnábit super nos | Salvátor mundi."
+        "Notum fecit Dóminus, | allelúja."
+        "Salutáre suum, | allelúja."
+    }
+    ["In Epiphania Domini"]: {
+        "Reges Tharsis et ínsulæ | múnera ófferent."
+        "Reges Arabum et Saba | dona addúcent."
+    }
+    ["S. Joseph Opificis"]: {
+        "Solémnitas est hódie sancti Joseph, | allelúja."
+        "Qui mánibus suis Fílio Dei ministrávit, | allelúja."
+        "Ora pro nobis, sancte Joseph, | allelúja."
+        "Labórum nostrórum protéctor fidélis, | allelúja."
+    }
+    ["In Ascensione Domini"]: {
+        "Ascéndit Deus in jubilatióne, | allelúja."
+        "Et Dóminus in voce tubæ, | allelúja."
+    }
+    ["Dominica Pentecostes"]: {
+        "Repléti sunt omnes Spíritu Sancto, | allelúja."
+        "Et cœpérunt loqui, | allelúja."
+        "Loquebántur váriis linguis Apóstoli, | allelúja."
+        "Magnália Dei, | allelúja."
+    }
+    ["Festum Sanctissimi Corporis Christi"]: {
+        "Panem de cælo præstitísti eis, | allelúja."
+        "Omne delectaméntum in se habéntem, | allelúja."
+    }
+    ["Sacratissimi Cordis Domini Nostri Jesu Christi"]: {
+        "Tóllite jugum meum super vos | et díscite a me."
+        "Quia mitis sum | et húmilis Corde."
+        "Hauriétis | aquas in gáudio."
+        "De fóntibus | Salvatóris."
+    }
+    ["In Assumptione Beatæ Mariæ Virginis"]: {
+        "Exaltáta est | sancta Dei Génetrix."
+        "Super choros Angelórum | ad cæléstia regna."
+    }
+    ["Omnium Sanctorum"]: {
+        "Lætámini in Dómino, | et exsultáte justi."
+        "Et gloriámini | omnes recti corde."
+        "Exsultábunt Sancti | in glória."
+        "Lætabúntur | in cubílibus suis."
+    }
+}
+
+-- Forme comparable d'un versicule : sans « V. »/« R. » initial, sans la
+-- ponctuation ASCII `, . ; :`, sans espaces multiples ni la césure ` | `, et
+-- avec l'orthographe allelúia/allelúja unifiée. Les lettres accentuées sont
+-- de l'UTF-8 : on ne retire que ces signes ASCII.
+normalizeVersicle = (text) ->
+    s = tostring text or ""
+    s = (s\gsub "^%s+", "")
+    s = (s\gsub "%s+$", "")
+    s = (s\gsub "^[VvRr]%.%s*", "")
+    s = (s\gsub "allelúja", "allelúia")
+    s = (s\gsub "[,.;:]", "")
+    s = (s\gsub "|", " ")
+    s = (s\gsub "%s+", " ")
+    s = (s\gsub "^%s+", "")\gsub "%s+$", ""
+    s
+
+-- Texte à césure du versicule solennel de cette unité, ou nil. Conditions :
+-- Vêpres, section `Capitulum Hymnus Versus…`, genre versicule, jour exact de
+-- la table, texte égal (à la forme comparable près) à une entrée.
+solemnVersicle = (u, ctx) ->
+    return nil unless u
+    return nil unless u.hora == "Vespera"
+    section = tostring u.section or ""
+    return nil unless (section\find "Capitulum Hymnus Versus", 1, true) == 1
+    return nil unless u.genre == "versicle"
+    raw_day = ctx and ctx.day_name or ""
+    day = (tostring raw_day)\match "^%s*(.-)%s*$"
+    list = SOLEMN_VERSICLES[day]
+    return nil unless list
+    want = normalizeVersicle u.text
+    for entry in *list
+        return entry if normalizeVersicle(entry) == want
+    nil
+
+-- Ton d'un versicule (LU p. 118-119 ; quatre tons : festivus, simplex,
+-- funebris, solemnis). Rend le `kind` attendu par gabc_tones.versicle, ou nil
+-- pour garder l'ancien ton in directum :
 --   - un texte à médiane ` * ` (p. ex. « V. Réquiem ætérnam * dona eis,
 --     Dómine. ») n'est pas un versicule ;
 --   - une réponse, « Dómine, exáudi », « Et ne nos indúcas… » / « Sed líbera
@@ -201,10 +290,11 @@ classOf = (rank_name) ->
 --   - hors d'une place de versicule (commémoration sous « Oratio »,
 --     antienne finale B.M.V., Prime après le martyrologe, preces, Complies),
 --     ton simple ;
---   - à une place de versicule : jours funebres (défunts, Cène, Vendredi
---     saint, Samedi saint) sur le ton funebre ; octave de Pâques (Dies
---     Octavæ) festif ; férie, vigile et samedi simple ; dimanches et fêtes
---     de 1re à 3e classe festif.
+--   - à une place de versicule : versicule solennel des Vêpres d'une fête de
+--     la table (LU p. 119) ; jours funebres (défunts, Cène, Vendredi saint,
+--     Samedi saint) sur le ton funebre ; octave de Pâques (Dies Octavæ)
+--     festif ; férie, vigile et samedi simple ; dimanches et fêtes de 1re à
+--     3e classe festif.
 -- `u` porte genre, key, hora, section, text (et rank_name/day_name), `ctx`
 -- le contexte de l'heure (day_name, rank).
 versicleTone = (u, ctx) ->
@@ -233,6 +323,8 @@ versicleTone = (u, ctx) ->
     ctx or= {}
     day = tostring ctx.day_name or ""
     rank = tostring ctx.rank or ""
+    if solemnVersicle u, ctx
+        return "solemnis"
     if (day\find "Defunctorum", 1, true) or (day\find "in Cena Domini", 1, true) or
         (day\find "in Parasceve", 1, true) or (day\find "Sabbato Sancto", 1, true)
         return "funebris"
@@ -257,9 +349,11 @@ solemnCanticle = (section, rank_name) ->
     n != nil and n <= 2
 
 psalmodia.GOSPEL_CANTICLES = GOSPEL_CANTICLES
+psalmodia.SOLEMN_VERSICLES = SOLEMN_VERSICLES
 psalmodia.canticleName = canticleName
 psalmodia.isGospelCanticle = isGospelCanticle
 psalmodia.classOf = classOf
+psalmodia.solemnVersicle = solemnVersicle
 psalmodia.versicleTone = versicleTone
 psalmodia.solemnCanticle = solemnCanticle
 
@@ -325,6 +419,8 @@ fixedKey = (line, ctx) ->
     if (plain\match "^V%.? Convérte nos")
         return "converte_nos"
     if (plain\match "^V%.? Jube, Dómine, benedícere") or (plain\match "^V%.? Jube Dómine, benedícere")
+        return "jube_domne"
+    if (plain\match "^V%.? [JI]ube,? domne, benedícere") or (plain\match "^V%.? [JI]ube, Dómine, benedícere")
         return "jube_domne"
     -- Bénédiction du lecteur aux Complies : le GABC de la base porte aussi
     -- la réponse « R. Amen. » (GregoBase 900207), retirée du texte par

@@ -511,7 +511,7 @@ return describe("Breviarium plugin", function()
         assert.is_equal(8, entry[2])
       end
     end)
-    return it("avance la progression même quand une heure échoue", function()
+    it("avance la progression même quand une heure échoue", function()
       local hours = require("breviarium.office_hours")
       local latin = store.fs(fixtures_path .. "/Latin")
       local tabulae = store.fs(fixtures_path .. "/Tabulae")
@@ -537,6 +537,28 @@ return describe("Breviarium plugin", function()
       })
       assert.is_equal(8, #seen)
       return assert.is_equal(8, seen[8])
+    end)
+    return it("garde l'office a solo intact après un appel in communi sur le même store", function()
+      local hours = require("breviarium.office_hours")
+      local latin = store.fs(fixtures_path .. "/Latin")
+      local tabulae = store.fs(fixtures_path .. "/Tabulae")
+      local opts = {
+        latin = latin,
+        tabulae = tabulae,
+        version = "Rubrics 1960 - 1960"
+      }
+      local solo1 = table.concat(hours.office(2027, 4, 5, opts), "\n")
+      local communi = table.concat(hours.office(2027, 4, 5, {
+        latin = latin,
+        tabulae = tabulae,
+        version = "Rubrics 1960 - 1960",
+        in_communi = true
+      }), "\n")
+      local solo2 = table.concat(hours.office(2027, 4, 5, opts), "\n")
+      assert.is_equal(solo1, solo2)
+      assert.is_true(solo1 ~= communi)
+      assert.is_truthy(communi:find("V. Dóminus vobíscum.", 1, true))
+      return assert.is_truthy(solo1:find("V. Dómine, exáudi oratiónem meam.", 1, true))
     end)
   end)
   describe("lib office_prefetch", function()
@@ -3881,6 +3903,27 @@ Commemoratio: S. Pauli a Cruce
       restore()
       return assert.is_true(ok, tostring(err))
     end)
+    it("note Dóminus vobíscum à Vêpres et le laisse en texte aux Complies", function()
+      local chant, restore = setupPsalmchant(true)
+      local ok, err = pcall(function()
+        local vespers = chant({
+          hora = "Vespera",
+          genre = "fixed",
+          key = "dominus_vobiscum",
+          text = "V. Dóminus vobíscum."
+        })
+        assert.is_truthy(vespers)
+        local compline = chant({
+          hora = "Completorium",
+          genre = "fixed",
+          key = "dominus_vobiscum",
+          text = "V. Dóminus vobíscum."
+        })
+        return assert.is_nil(compline)
+      end)
+      restore()
+      return assert.is_true(ok, tostring(err))
+    end)
     it("cacheKey distingue Versus et recitativa notare", function()
       local support = require("breviarium_cantus_support")
       local ctx = {
@@ -5158,6 +5201,32 @@ fe(g.)cit.(g.) (::) <eu>E(g) u(g) o(g) u(d) a(f) e.</eu>(e[ll:1]d..) (::)]]
       local gabc, id = psalmodia.fixed("benedicamus_1")
       assert.is_equal(4567, id, "Benedicamus I classe, GregoBase 4567 (LU p. 124)")
       return assert.is_match("Dó", gabc)
+    end)
+    it("reconnaît les trois écritures de Jube et Dóminus vobíscum", function()
+      local psalmodia = mods()
+      local ctx = psalmodia.context(vesperae)
+      ctx.hora = "Vespera"
+      assert.is_equal("jube_domne", psalmodia.fixedKey("V. Jube, Dómine, benedícere.", ctx))
+      assert.is_equal("jube_domne", psalmodia.fixedKey("V. Jube Dómine, benedícere.", ctx))
+      assert.is_equal("jube_domne", psalmodia.fixedKey("V. Jube, domne, benedícere.", ctx))
+      return assert.is_equal("dominus_vobiscum", psalmodia.fixedKey("V. Dóminus vobíscum.", ctx))
+    end)
+    it("unite Dóminus vobíscum à sa réponse sans créer de seconde unité", function()
+      local psalmodia = mods()
+      local text = [[--- Vesperæ ---
+Dominica II Adventus ~ I. classis
+
+[Oratio]
+V. Dóminus vobíscum.
+R. Et cum spíritu tuo.
+Orémus.
+Deus, qui nos in communi oratione docuisti.]]
+      local units = psalmodia.units(text)
+      assert.is_equal(1, #units)
+      assert.is_equal("fixed", units[1].genre)
+      assert.is_equal("dominus_vobiscum", units[1].key)
+      assert.is_equal(1, #units[1].extra)
+      return assert.is_equal(units[1].first + 1, units[1].extra[1].first)
     end)
     it("reconnaît l'Adjutorium nostrum comme formule", function()
       local psalmodia = mods()
@@ -7026,6 +7095,100 @@ Kýrie, eléison. Christe, eléison. Kýrie, eléison.]]
       package.loaded["gabc_tones"] = saved_tones
       package.preload["gabc_tones"] = saved_tones_preload
     end)
+    it("transmet la césure au ton solemnis, avec repli festivus sans avertissement", function()
+      local support = require("breviarium_cantus_support")
+      local saved_lookup, saved_preload = package.loaded["gabc_lookup"], package.preload["gabc_lookup"]
+      local saved_tones, saved_tones_preload = package.loaded["gabc_tones"], package.preload["gabc_tones"]
+      package.loaded["gabc_lookup"] = nil
+      package.preload["gabc_lookup"] = function()
+        return {
+          open = function(path)
+            return {
+              lookup = function(self, text, genre, prefs)
+                return nil
+              end
+            }
+          end
+        }
+      end
+      local tones = fakeTones()
+      local asked = { }
+      tones.versicle = function(text, kind)
+        asked[#asked + 1] = {
+          text = text,
+          kind = kind
+        }
+        return "VERS-" .. tostring(kind)
+      end
+      package.loaded["gabc_tones"] = tones
+      package.preload["gabc_tones"] = function()
+        return tones
+      end
+      local api = {
+        render_png = function(gabc, opts)
+          return opts.cache_dir .. "/" .. gabc .. ".png"
+        end
+      }
+      local ctx = {
+        api = api,
+        base = "peu-importe",
+        hours = {
+          Vespera = true
+        },
+        prefs = { },
+        width = 772,
+        note = 1,
+        text = 1,
+        nabc = 1,
+        recitativa = true
+      }
+      local chant = support.makePsalmChant(ctx, "tmp/psalmi-spec", "psalmi-spec.files")
+      local unit = {
+        hora = "Vespera",
+        genre = "versicle",
+        key = "versicle",
+        section = "Capitulum Hymnus Versus{ex Proprio de Tempore}",
+        rank_name = "In Nativitate Domini ~ I. classis",
+        day_name = "In Nativitate Domini",
+        text = "V. Crástina die delébitur iníquitas terræ."
+      }
+      local got = chant(unit)
+      assert.is_truthy(got:find("VERS-solemnis", 1, true))
+      assert.is_equal(1, #asked)
+      assert.is_equal("solemnis", asked[1].kind)
+      assert.is_equal("Crástina die delébitur | iníquitas terræ.", asked[1].text)
+      asked = { }
+      local logger = require("logger")
+      local saved_warn = logger.warn
+      local warnings = { }
+      logger.warn = function(msg)
+        warnings[#warnings + 1] = msg
+      end
+      tones.versicle = function(text, kind)
+        asked[#asked + 1] = {
+          text = text,
+          kind = kind
+        }
+        if kind == "solemnis" then
+          return nil, "ton inconnu"
+        else
+          return "VERS-" .. tostring(kind)
+        end
+      end
+      local fallback = chant(unit)
+      assert.is_truthy(fallback:find("VERS-festivus", 1, true))
+      assert.is_equal(2, #asked)
+      assert.is_equal("solemnis", asked[1].kind)
+      assert.is_equal("Crástina die delébitur | iníquitas terræ.", asked[1].text)
+      assert.is_equal("festivus", asked[2].kind)
+      assert.is_equal("Crástina die delébitur iníquitas terræ", asked[2].text)
+      assert.is_equal(0, #warnings)
+      logger.warn = saved_warn
+      package.loaded["gabc_lookup"] = saved_lookup
+      package.preload["gabc_lookup"] = saved_preload
+      package.loaded["gabc_tones"] = saved_tones
+      package.preload["gabc_tones"] = saved_tones_preload
+    end)
     it("makePsalmChant rend le ton peregrinus d'une antienne sans mode", function()
       local support = require("breviarium_cantus_support")
       local saved_lookup, saved_preload = package.loaded["gabc_lookup"], package.preload["gabc_lookup"]
@@ -8317,6 +8480,178 @@ R. Dóminus procédens de thálamo suo.
         rank = units[1].rank_name,
         day_name = units[1].day_name
       }))
+    end)
+    it("choisit le ton solennel aux Vêpres des neuf fêtes de la table", function()
+      local psalmodia = mods()
+      local cases = {
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          texts = {
+            "Crástina die delébitur | iníquitas terræ.",
+            "Et regnábit super nos | Salvátor mundi.",
+            "Notum fecit Dóminus, | allelúja.",
+            "Salutáre suum, | allelúja."
+          }
+        },
+        {
+          day = "In Epiphania Domini",
+          rank = "I. classis",
+          texts = {
+            "Reges Tharsis et ínsulæ | múnera ófferent.",
+            "Reges Arabum et Saba | dona addúcent."
+          }
+        },
+        {
+          day = "S. Joseph Opificis",
+          rank = "I. classis",
+          texts = {
+            "Solémnitas est hódie sancti Joseph, | allelúja.",
+            "Qui mánibus suis Fílio Dei ministrávit, | allelúja.",
+            "Ora pro nobis, sancte Joseph, | allelúja.",
+            "Labórum nostrórum protéctor fidélis, | allelúja."
+          }
+        },
+        {
+          day = "In Ascensione Domini",
+          rank = "I. classis",
+          texts = {
+            "Ascéndit Deus in jubilatióne, | allelúja.",
+            "Et Dóminus in voce tubæ, | allelúja."
+          }
+        },
+        {
+          day = "Dominica Pentecostes",
+          rank = "I. classis",
+          texts = {
+            "Repléti sunt omnes Spíritu Sancto, | allelúja.",
+            "Et cœpérunt loqui, | allelúja.",
+            "Loquebántur váriis linguis Apóstoli, | allelúja.",
+            "Magnália Dei, | allelúja."
+          }
+        },
+        {
+          day = "Festum Sanctissimi Corporis Christi",
+          rank = "I. classis",
+          texts = {
+            "Panem de cælo præstitísti eis, | allelúja.",
+            "Omne delectaméntum in se habéntem, | allelúja."
+          }
+        },
+        {
+          day = "Sacratissimi Cordis Domini Nostri Jesu Christi",
+          rank = "I. classis",
+          texts = {
+            "Tóllite jugum meum super vos | et díscite a me.",
+            "Quia mitis sum | et húmilis Corde.",
+            "Hauriétis | aquas in gáudio.",
+            "De fóntibus | Salvatóris."
+          }
+        },
+        {
+          day = "In Assumptione Beatæ Mariæ Virginis",
+          rank = "I. classis",
+          texts = {
+            "Exaltáta est | sancta Dei Génetrix.",
+            "Super choros Angelórum | ad cæléstia regna."
+          }
+        },
+        {
+          day = "Omnium Sanctorum",
+          rank = "I. classis",
+          texts = {
+            "Lætámini in Dómino, | et exsultáte justi.",
+            "Et gloriámini | omnes recti corde.",
+            "Exsultábunt Sancti | in glória.",
+            "Lætabúntur | in cubílibus suis."
+          }
+        }
+      }
+      assert.is_equal(9, #cases)
+      for _index_0 = 1, #cases do
+        local c = cases[_index_0]
+        local toned = false
+        local _list_0 = c.texts
+        for _index_1 = 1, #_list_0 do
+          local entry = _list_0[_index_1]
+          local label = toned and "R." or "V."
+          toned = not toned
+          local plain = entry:gsub(" | ", " ")
+          local u = {
+            hora = "Vespera",
+            genre = "versicle",
+            section = "Capitulum Hymnus Versus{ex Proprio de Tempore}",
+            text = tostring(label) .. " " .. tostring(plain)
+          }
+          local ctx = {
+            day_name = c.day,
+            rank = c.rank
+          }
+          assert.is_equal(entry, psalmodia.solemnVersicle(u, ctx), tostring(c.day) .. " / " .. tostring(u.text))
+          assert.is_equal("solemnis", psalmodia.versicleTone(u, ctx), tostring(c.day) .. " / " .. tostring(u.text))
+        end
+      end
+      return assert.is_equal("Notum fecit Dóminus, | allelúja.", psalmodia.solemnVersicle({
+        hora = "Vespera",
+        genre = "versicle",
+        section = "Capitulum Hymnus Versus{ex Proprio de Tempore}",
+        text = "  R.   Notum fecit Dóminus allelúia  "
+      }, {
+        rank = "I. classis",
+        day_name = " In Nativitate Domini "
+      }))
+    end)
+    it("garde le ton ordinaire hors des neuf fêtes ou hors des Vêpres", function()
+      local psalmodia = mods()
+      local cases = {
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          hora = "Laudes",
+          section = "Capitulum Hymnus Versus{ex Proprio de Tempore}",
+          text = "V. Crástina die delébitur iníquitas terræ.",
+          want = "festivus"
+        },
+        {
+          day = "Diei II infra Octavam Nativitatis",
+          rank = "II. classis",
+          hora = "Vespera",
+          section = "Capitulum Hymnus Versus{ex Proprio de Tempore}",
+          text = "V. Notum fecit Dóminus, allelúja.",
+          want = "festivus"
+        },
+        {
+          day = "Domini Nostri Jesu Christi Regis",
+          rank = "I. classis",
+          hora = "Vespera",
+          section = "Capitulum Hymnus Versus{ex Proprio de Tempore}",
+          text = "V. Multiplicábitur ejus impérium.",
+          want = "festivus"
+        },
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          hora = "Vespera",
+          section = "Oratio",
+          text = "V. Crástina die delébitur iníquitas terræ.",
+          want = "simplex"
+        }
+      }
+      for _index_0 = 1, #cases do
+        local c = cases[_index_0]
+        local u = {
+          hora = c.hora,
+          genre = "versicle",
+          section = c.section,
+          text = c.text
+        }
+        local ctx = {
+          day_name = c.day,
+          rank = c.rank
+        }
+        assert.is_nil(psalmodia.solemnVersicle(u, ctx), tostring(c.day) .. " / " .. tostring(c.hora) .. " / " .. tostring(c.section) .. " / " .. tostring(c.text))
+        assert.is_equal(c.want, psalmodia.versicleTone(u, ctx), tostring(c.day) .. " / " .. tostring(c.hora) .. " / " .. tostring(c.section) .. " / " .. tostring(c.text))
+      end
     end)
     it("ne grave que le verset 1 des cantiques évangéliques et limite la solennelle aux I/II classes", function()
       local support = require("breviarium_cantus_support")
@@ -12755,6 +13090,51 @@ Ant. Dóminus dixit * ad me.
       assert.is_true((text:find("V. Dómine, salvum fac regem.", 1, true)) ~= nil)
       assert.is_true((text:find("V. Dómine, exáudi oratiónem meam.\nR. Et clamor meus ad te véniat.", 1, true)) ~= nil)
       return assert.is_nil((text:find("&psalm", 1, true)))
+    end)
+  end)
+  describe("occurrence in communi", function()
+    local latin_dir
+    latin_dir = function()
+      return store.fs(fixtures_path .. "/Latin")
+    end
+    local ctxFor
+    ctxFor = function(in_communi)
+      return {
+        version = "Rubrics 1960 - 1960",
+        day = 25,
+        month = 12,
+        year = 2026,
+        dayofweek = 5,
+        hora = "Laudes",
+        missa = false,
+        dayname = {
+          "Nat1",
+          "",
+          ""
+        },
+        in_communi = in_communi
+      }
+    end
+    it("choisit les lignes de [Dominus] selon in_communi et said", function()
+      local latin = latin_dir()
+      local a = ctxFor(false)
+      local c = ctxFor(true)
+      assert.is_equal("V. Dómine, exáudi oratiónem meam.\nR. Et clamor meus ad te véniat.", occurrence.dominusVobiscum(latin, a, false))
+      assert.is_equal("/:secunda «Domine, exaudi» omittitur:/", occurrence.dominusVobiscum(latin, a, true))
+      assert.is_equal("V. Dóminus vobíscum.\nR. Et cum spíritu tuo.", occurrence.dominusVobiscum(latin, c, false))
+      return assert.is_equal("V. Dóminus vobíscum.\nR. Et cum spíritu tuo.", occurrence.dominusVobiscum(latin, c, true))
+    end)
+    return it("rend prayer Domine exaudi et Jube selon in_communi", function()
+      local latin = latin_dir()
+      local a = ctxFor(false)
+      local c = ctxFor(true)
+      assert.is_equal("V. Dómine, exáudi oratiónem meam.\nR. Et clamor meus ad te véniat.", occurrence.prayer(latin, a, "Domine exaudi"))
+      assert.is_equal("V. Dóminus vobíscum.\nR. Et cum spíritu tuo.", occurrence.prayer(latin, c, "Domine exaudi"))
+      local solo_jube = occurrence.prayer(latin, a, "benedictio Completorium")
+      local communi_jube = occurrence.prayer(latin, c, "benedictio Completorium")
+      assert.is_truthy(solo_jube:find("Jube, Dómine, benedícere.", 1, true))
+      assert.is_truthy(communi_jube:find("Jube, domne, benedícere.", 1, true))
+      return assert.is_nil(communi_jube:find("Jube, Dómine, benedícere.", 1, true))
     end)
   end)
   describe("occurrence.previewInvitatorium", function()

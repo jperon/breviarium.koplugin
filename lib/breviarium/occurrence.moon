@@ -6964,11 +6964,30 @@ occurrence.replaceNdot = (s, name) ->
     s = s\gsub "N%. .-N%.", name0, 1
     s\gsub "N%.", name0
 
+-- Ports Dominus_vobiscum() / Dominus_vobiscum2() (horasscripts.pl ~85-95)
+-- from the single [Dominus] section of Psalterium/Common/Prayers.txt.
+-- ctx.in_communi (rubricæ generales 1960, nn. 178 c et 247) picks lines 1-2
+-- ("V. Dóminus vobíscum. / R. Et cum spíritu tuo."); otherwise `said` picks
+-- line 5 (the "secunda «Domine, exaudi» omittitur" rubric) and false picks
+-- lines 3-4 ("V. Dómine, exáudi oratiónem meam. / R. Et clamor meus...").
+occurrence.dominusVobiscum = (latin, ctx, said) ->
+    dominus = occurrence.readResolvedSection(latin, "Psalterium/Common/Prayers", "Dominus", ctx) or ""
+    dlines = [l for l in dominus\gmatch "[^\n]+"]
+    chosen = if ctx and ctx.in_communi
+        { dlines[1], dlines[2] }
+    elseif said
+        { dlines[5] }
+    else
+        { dlines[3], dlines[4] }
+    picked = [l for l in *chosen when l and l != ""]
+    table.concat picked, "\n"
+
 occurrence.resolveDollarMarkers = (latin, ctx, text, depth) ->
     return text if depth >= MAX_INCLUSION_DEPTH
     changed = false
     out = {}
     for line in (text or "")\gmatch "([^\n]*)\n?"
+        resolved = nil
         -- Real resolve_refs() (horas.pl ~120-121) strips EVERY "."
         -- character from a "#"/"$"/"&"-led line before resolving it
         -- (`$line =~ s/\.//g`) -- e.g. "$Per Dominum." (a trailing
@@ -6978,7 +6997,10 @@ occurrence.resolveDollarMarkers = (latin, ctx, text, depth) ->
         name = line\match "^%s*%$(%S.*%S)%s*$"
         name = (name\gsub "%.", "") if name
         if name
-            resolved = occurrence.readResolvedSection latin, "Psalterium/Common/Prayers", name, ctx
+            if name == "Domine exaudi" and ctx and ctx.in_communi
+                resolved = occurrence.dominusVobiscum latin, ctx, false
+            else
+                resolved = occurrence.readResolvedSection latin, "Psalterium/Common/Prayers", name, ctx
             if resolved and resolved != ""
                 resolved = occurrence.resolveDollarMarkers latin, ctx, resolved, depth + 1
                 for rl in resolved\gmatch "([^\n]*)\n?"
@@ -7076,9 +7098,15 @@ occurrence.ruleOmits = (rule, item, hora) ->
     false
 
 occurrence.prayer = (latin, ctx, name) ->
-    text = occurrence.readResolvedSection latin, "Psalterium/Common/Prayers", name, ctx
+    text = if name == "Domine exaudi" and ctx and ctx.in_communi
+        occurrence.dominusVobiscum latin, ctx, false
+    else
+        occurrence.readResolvedSection latin, "Psalterium/Common/Prayers", name, ctx
     if text and text != ""
         text = occurrence.resolveDollarMarkers latin, ctx, text, 0
+    if text and text != "" and ctx and ctx.in_communi
+        text = text\gsub "Jube, Dómine, benedícere", "Jube, domne, benedícere"
+        text = text\gsub "Iube, Dómine, benedícere", "Iube, domne, benedícere"
     (text and text != "" and rtrim(text)) or nil
 
 -- Ports rubric() (DivinumOfficium/LanguageTextTools.pm ~172-181), the
@@ -7338,12 +7366,11 @@ gettemporaPsalmiMinor = (dayname0, dayofweek, winnerName) ->
 -- Martyrology of its own to offer, e.g. Tertia/Sexta/Nona/Completorium).
 -- Dominus_vobiscum2() ScriptFunc (horasscripts.pl ~91-95, "* officium
 -- defunctorum"): forces $precesferiales, so adjust_refs() (horas.pl
--- ~288-296) resolves the marker to [Dominus]'s own 5th line, the bare
--- rubric "/:secunda «Domine, exaudi» omittitur:/".
+-- ~288-296) resolves the marker through [Dominus] with `said = true`:
+-- the bare rubric "/:secunda «Domine, exaudi» omittitur:/" a solo, and
+-- lines 1-2 ("V. Dóminus vobíscum. / R. Et cum spíritu tuo.") in communi.
 secundaDomineExaudi = (latin, ctx) ->
-    dominus = occurrence.readResolvedSection(latin, "Psalterium/Common/Prayers", "Dominus", ctx) or ""
-    dlines = [l for l in dominus\gmatch "[^\n]+"]
-    dlines[5] or ""
+    occurrence.dominusVobiscum latin, ctx, true
 
 occurrence.previewSpecialHora = (latin, ctx, winnerPath, hora, martyrCtx) ->
     return nil unless winnerPath and winnerPath != ""

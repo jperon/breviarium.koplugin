@@ -33,18 +33,21 @@ office_hours.office = (year, month, day, opts) ->
     sections = {}
     matutinum_ok, matutinum_result = pcall occurrence.today, latin, version, day, month, year, "Matutinum"
     if matutinum_ok and matutinum_result
+        matutinum_result.in_communi = opts.in_communi and true or false
         matutinum_preview = buildMatutinumPreview latin, matutinum_result, weekname, dayofweek, day, month, year
         table.insert sections, "--- Matutinum ---\n#{matutinum_preview}"
     report!
 
     ok, result = pcall occurrence.today, latin, version, day, month, year, "Laudes"
     if ok and result
+        result.in_communi = opts.in_communi and true or false
         preview = buildOfficePreview latin, result, weekname, dayofweek, day, month, year, "Laudes"
         table.insert sections, "--- Laudes ---\n#{preview}"
     report!
 
     prima_ok, prima_result = pcall occurrence.today, latin, version, day, month, year, "Prima"
     if prima_ok and prima_result
+        prima_result.in_communi = opts.in_communi and true or false
         prima_preview = buildPrimaPreview latin, prima_result, weekname, dayofweek, day, month, year
         table.insert sections, "--- Prima ---\n#{prima_preview}"
     report!
@@ -52,12 +55,14 @@ office_hours.office = (year, month, day, opts) ->
     for hora in *{ "Tertia", "Sexta", "Nona" }
         ok, result = pcall occurrence.today, latin, version, day, month, year, hora
         if ok and result
+            result.in_communi = opts.in_communi and true or false
             preview = buildLittleHourPreview latin, result, weekname, dayofweek, day, month, year, hora
             table.insert sections, "--- #{hora} ---\n#{preview}"
         report!
 
     ok, result = pcall occurrence.today, latin, version, day, month, year, "Vespera"
     if ok and result
+        result.in_communi = opts.in_communi and true or false
         preview = buildOfficePreview latin, result, weekname, dayofweek, day, month, year, "Vespera"
         -- Display title is plural ("Vesperæ", like "Laudes") even though
         -- the internal hora identifier stays singular "Vespera" (used
@@ -67,6 +72,7 @@ office_hours.office = (year, month, day, opts) ->
 
     compl_ok, compl_result = pcall occurrence.today, latin, version, day, month, year, "Completorium"
     if compl_ok and compl_result
+        compl_result.in_communi = opts.in_communi and true or false
         compl_preview = buildCompletoriumPreview latin, compl_result, weekname, dayofweek, day, month, year
         table.insert sections, "--- Completorium ---\n#{compl_preview}"
     report!

@@ -1140,10 +1140,11 @@ cantus_support.makePsalmChant = (ctx, files_dir, files_name) ->
 
     chantUnit = (u) ->
         return nil unless ctx.hours[u.hora]
-        -- Aux Complies, les « Dómine, exáudi » de l'oraison et de la
-        -- conclusion sont dits, pas notés (LU pp. 272-273), et les versets de
-        -- l'antienne mariale sont dits sans note (LU pp. 273-275).
-        if u.hora == "Completorium" and u.key == "domine_exaudi"
+        -- Aux Complies, les « Dómine, exáudi » et « Dóminus vobíscum » de
+        -- l'oraison et de la conclusion sont dits, pas notés (LU pp. 272-273),
+        -- et les versets de l'antienne mariale sont dits sans note
+        -- (LU pp. 273-275).
+        if u.hora == "Completorium" and (u.key == "domine_exaudi" or u.key == "dominus_vobiscum")
             return nil
         -- Adjutorium nostrum : forme donnée par l'utilisateur (2026-12-08),
         -- clé c3, récitation h, cadence du dernier mot de chaque partie ;
@@ -1233,9 +1234,18 @@ cantus_support.makePsalmChant = (ctx, files_dir, files_name) ->
                 return labeled u, psalmodia.withoutInitial psalmodia.completeCustodi hit.gabc
         if u.genre == "versicle" or u.genre == "versicle_response" or u.key == "domine_exaudi"
             return nil unless recitativa
-            kind = psalmodia.versicleTone u, { rank: u.rank_name, day_name: u.day_name }
+            versicle_ctx = { rank: u.rank_name, day_name: u.day_name }
+            kind = psalmodia.versicleTone u, versicle_ctx
             if kind and tones.versicle
-                gabc, err = tones.versicle songText(u.text, true), kind
+                gabc, err = nil, nil
+                if kind == "solemnis"
+                    gabc, err = tones.versicle psalmodia.solemnVersicle(u, versicle_ctx), "solemnis"
+                    -- Moteur ancien : « solemnis » inconnu (nil) -> festivus,
+                    -- sur le texte sans césure, sans avertissement.
+                    unless gabc
+                        gabc, err = tones.versicle songText(u.text, true), "festivus"
+                else
+                    gabc, err = tones.versicle songText(u.text, true), kind
                 unless gabc
                     log.warn "breviarium cantus: versicule laissé en texte (#{u.hora} #{u.genre}) : #{tostring err}"
                     return nil

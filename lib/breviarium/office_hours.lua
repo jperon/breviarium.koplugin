@@ -26,18 +26,21 @@ office_hours.office = function(year, month, day, opts)
   local sections = { }
   local matutinum_ok, matutinum_result = pcall(occurrence.today, latin, version, day, month, year, "Matutinum")
   if matutinum_ok and matutinum_result then
+    matutinum_result.in_communi = opts.in_communi and true or false
     local matutinum_preview = buildMatutinumPreview(latin, matutinum_result, weekname, dayofweek, day, month, year)
     table.insert(sections, "--- Matutinum ---\n" .. tostring(matutinum_preview))
   end
   report()
   local ok, result = pcall(occurrence.today, latin, version, day, month, year, "Laudes")
   if ok and result then
+    result.in_communi = opts.in_communi and true or false
     local preview = buildOfficePreview(latin, result, weekname, dayofweek, day, month, year, "Laudes")
     table.insert(sections, "--- Laudes ---\n" .. tostring(preview))
   end
   report()
   local prima_ok, prima_result = pcall(occurrence.today, latin, version, day, month, year, "Prima")
   if prima_ok and prima_result then
+    prima_result.in_communi = opts.in_communi and true or false
     local prima_preview = buildPrimaPreview(latin, prima_result, weekname, dayofweek, day, month, year)
     table.insert(sections, "--- Prima ---\n" .. tostring(prima_preview))
   end
@@ -51,6 +54,7 @@ office_hours.office = function(year, month, day, opts)
     local hora = _list_0[_index_0]
     ok, result = pcall(occurrence.today, latin, version, day, month, year, hora)
     if ok and result then
+      result.in_communi = opts.in_communi and true or false
       local preview = buildLittleHourPreview(latin, result, weekname, dayofweek, day, month, year, hora)
       table.insert(sections, "--- " .. tostring(hora) .. " ---\n" .. tostring(preview))
     end
@@ -58,12 +62,14 @@ office_hours.office = function(year, month, day, opts)
   end
   ok, result = pcall(occurrence.today, latin, version, day, month, year, "Vespera")
   if ok and result then
+    result.in_communi = opts.in_communi and true or false
     local preview = buildOfficePreview(latin, result, weekname, dayofweek, day, month, year, "Vespera")
     table.insert(sections, "--- Vesperæ ---\n" .. tostring(preview))
   end
   report()
   local compl_ok, compl_result = pcall(occurrence.today, latin, version, day, month, year, "Completorium")
   if compl_ok and compl_result then
+    compl_result.in_communi = opts.in_communi and true or false
     local compl_preview = buildCompletoriumPreview(latin, compl_result, weekname, dayofweek, day, month, year)
     table.insert(sections, "--- Completorium ---\n" .. tostring(compl_preview))
   end

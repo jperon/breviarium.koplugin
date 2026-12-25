@@ -5513,6 +5513,49 @@ occurrence.replaceNdot = function(s, name)
   s = s:gsub("N%. .-N%.", name0, 1)
   return s:gsub("N%.", name0)
 end
+occurrence.dominusVobiscum = function(latin, ctx, said)
+  local dominus = occurrence.readResolvedSection(latin, "Psalterium/Common/Prayers", "Dominus", ctx) or ""
+  local dlines
+  do
+    local _accum_0 = { }
+    local _len_0 = 1
+    for l in dominus:gmatch("[^\n]+") do
+      _accum_0[_len_0] = l
+      _len_0 = _len_0 + 1
+    end
+    dlines = _accum_0
+  end
+  local chosen
+  if ctx and ctx.in_communi then
+    chosen = {
+      dlines[1],
+      dlines[2]
+    }
+  elseif said then
+    chosen = {
+      dlines[5]
+    }
+  else
+    chosen = {
+      dlines[3],
+      dlines[4]
+    }
+  end
+  local picked
+  do
+    local _accum_0 = { }
+    local _len_0 = 1
+    for _index_0 = 1, #chosen do
+      local l = chosen[_index_0]
+      if l and l ~= "" then
+        _accum_0[_len_0] = l
+        _len_0 = _len_0 + 1
+      end
+    end
+    picked = _accum_0
+  end
+  return table.concat(picked, "\n")
+end
 occurrence.resolveDollarMarkers = function(latin, ctx, text, depth)
   if depth >= MAX_INCLUSION_DEPTH then
     return text
@@ -5520,12 +5563,17 @@ occurrence.resolveDollarMarkers = function(latin, ctx, text, depth)
   local changed = false
   local out = { }
   for line in (text or ""):gmatch("([^\n]*)\n?") do
+    local resolved = nil
     local name = line:match("^%s*%$(%S.*%S)%s*$")
     if name then
       name = (name:gsub("%.", ""))
     end
     if name then
-      local resolved = occurrence.readResolvedSection(latin, "Psalterium/Common/Prayers", name, ctx)
+      if name == "Domine exaudi" and ctx and ctx.in_communi then
+        resolved = occurrence.dominusVobiscum(latin, ctx, false)
+      else
+        resolved = occurrence.readResolvedSection(latin, "Psalterium/Common/Prayers", name, ctx)
+      end
       if resolved and resolved ~= "" then
         resolved = occurrence.resolveDollarMarkers(latin, ctx, resolved, depth + 1)
         for rl in resolved:gmatch("([^\n]*)\n?") do
@@ -5612,9 +5660,18 @@ occurrence.ruleOmits = function(rule, item, hora)
   return false
 end
 occurrence.prayer = function(latin, ctx, name)
-  local text = occurrence.readResolvedSection(latin, "Psalterium/Common/Prayers", name, ctx)
+  local text
+  if name == "Domine exaudi" and ctx and ctx.in_communi then
+    text = occurrence.dominusVobiscum(latin, ctx, false)
+  else
+    text = occurrence.readResolvedSection(latin, "Psalterium/Common/Prayers", name, ctx)
+  end
   if text and text ~= "" then
     text = occurrence.resolveDollarMarkers(latin, ctx, text, 0)
+  end
+  if text and text ~= "" and ctx and ctx.in_communi then
+    text = text:gsub("Jube, Dómine, benedícere", "Jube, domne, benedícere")
+    text = text:gsub("Iube, Dómine, benedícere", "Iube, domne, benedícere")
   end
   return (text and text ~= "" and rtrim(text)) or nil
 end
@@ -5817,18 +5874,7 @@ gettemporaPsalmiMinor = function(dayname0, dayofweek, winnerName)
 end
 local secundaDomineExaudi
 secundaDomineExaudi = function(latin, ctx)
-  local dominus = occurrence.readResolvedSection(latin, "Psalterium/Common/Prayers", "Dominus", ctx) or ""
-  local dlines
-  do
-    local _accum_0 = { }
-    local _len_0 = 1
-    for l in dominus:gmatch("[^\n]+") do
-      _accum_0[_len_0] = l
-      _len_0 = _len_0 + 1
-    end
-    dlines = _accum_0
-  end
-  return dlines[5] or ""
+  return occurrence.dominusVobiscum(latin, ctx, true)
 end
 occurrence.previewSpecialHora = function(latin, ctx, winnerPath, hora, martyrCtx)
   if not (winnerPath and winnerPath ~= "") then

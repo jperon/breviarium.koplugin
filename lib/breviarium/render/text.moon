@@ -356,7 +356,8 @@ officeName = (rankText, fallbackPath) ->
 
 -- specials/orationes.pl::oratio() ~155: the whole "&Dominus_vobiscum"
 -- (rendered "℣. Dómine, exáudi oratiónem meam. ℟. Et clamor meus ad te
--- véniat." for non-priests) + "v. Orémus." preamble that normally
+-- véniat." a solo, "℣. Dóminus vobíscum. ℟. Et cum spíritu tuo." in
+-- communi) + "v. Orémus." preamble that normally
 -- precedes the collect is emitted only `if ($rule !~ /Limit.*?Oratio/i)`
 -- -- i.e. it is suppressed outright whenever the winner's Rule carries a
 -- "Limit ... Oratio" clause: the Sacred Triduum (Tempora/Quad6-4/5/6:
@@ -444,23 +445,19 @@ expandGloria1 = (latin, ctx, text, winnerPath, rule) ->
     text\gsub "&Gloria1", gloria
 
 -- Ports the "&Dominus_vobiscum" / "&Dominus_vobiscum2" script macros
--- (horasscripts.pl ~85-95, resolved by adjust_refs(), horas.pl ~274-296)
--- for the non-priest case this port always is:
---   &Dominus_vobiscum  -> the "[Dominus]" prayer's 3rd/4th lines, i.e.
---                         "[Domine exaudi]" ("℣. Dómine, exáudi
---                         oratiónem meam. ℟. Et clamor meus...");
---   &Dominus_vobiscum2 -> the "[Dominus]" prayer's 5th line, the rubric
---                         "secunda «Domine, exaudi» omittitur" (Officium
---                         defunctorum's own second Domine exaudi).
+-- (horasscripts.pl ~85-95, resolved by adjust_refs(), horas.pl ~274-296).
+-- Both go through occurrence.dominusVobiscum: a solo gives the "[Dominus]"
+-- 3rd/4th lines for &Dominus_vobiscum ("℣. Dómine, exáudi oratiónem
+-- meam. ℟. Et clamor meus...") and the 5th line for &Dominus_vobiscum2
+-- ("secunda «Domine, exaudi» omittitur"); in communi both give the 1st/2nd
+-- lines ("℣. Dóminus vobíscum. ℟. Et cum spíritu tuo.").
 -- Real data carries these markers inline in Oratio sections (e.g.
 -- Sancti/11-02's own [Oratio Matutinum], Commune/C9's [Oratio 2]); this
 -- port used to leave them as literal "&Dominus_vobiscum..." text.
 expandDominusVobiscum = (latin, ctx, text) ->
     return text unless text and text\find "&Dominus_vobiscum"
-    dominus = occurrence.readResolvedSection(latin, "Psalterium/Common/Prayers", "Dominus", ctx) or ""
-    dlines = [l for l in dominus\gmatch "[^\n]+"]
-    secunda = dlines[5] or ""
-    de = occurrence.prayer(latin, ctx, "Domine exaudi") or ""
+    secunda = occurrence.dominusVobiscum latin, ctx, true
+    de = occurrence.dominusVobiscum latin, ctx, false
     text = text\gsub "&Dominus_vobiscum2", (secunda != "" and (secunda\gsub("%%", "%%%%")) or "")
     text = text\gsub "&Dominus_vobiscum1", (de != "" and (de\gsub("%%", "%%%%")) or "")
     text\gsub "&Dominus_vobiscum", (de != "" and (de\gsub("%%", "%%%%")) or "")
@@ -546,6 +543,14 @@ appendPrelude = (lines, latin, result, hora, ctx) ->
     table.insert lines, prelude_text
     table.insert lines, ""
 
+-- Versicle opening Compline and the Prime blessing: in communi (RG 1960
+-- n. 178 c) "Jube, domne, benedícere", a solo "Jube, Dómine, benedícere".
+jubeVersicle = (ctx) ->
+    if ctx and ctx.in_communi
+        "V. Iube, domne, benedícere."
+    else
+        "V. Iube, Dómine, benedícere."
+
 buildMatutinumPreview = (latin, result, weekname, dayofweek, day, month, year) ->
     -- divinumofficium's psalm "[N]" counter ($psalmnum1/
     -- $psalmnum2, officium.pl:183-184 -- reset once per page = once
@@ -563,7 +568,7 @@ buildMatutinumPreview = (latin, result, weekname, dayofweek, day, month, year) -
     -- previewPsalm already supports ctx.requiemGloria, just never set by
     -- this builder).
     requiem_gloria = ((result.winnerRule or "")\lower!)\find("requiem gloria", 1, true) != nil
-    ctx = { version: VERSION, :day, :month, :year, :dayofweek, dayname0: weekname, hora: "Matutinum", missa: false, requiemGloria: requiem_gloria }
+    ctx = { version: VERSION, :day, :month, :year, :dayofweek, dayname0: weekname, hora: "Matutinum", missa: false, requiemGloria: requiem_gloria, in_communi: result.in_communi }
     winner_name = officeName result.winnerRankText, result.winner
     lines = { hourTitle latin, ctx, result, winner_name }
     tempora_line = temporaLine latin, ctx, result
@@ -795,7 +800,7 @@ buildMatutinumPreview = (latin, result, weekname, dayofweek, day, month, year) -
                     -- the whole trio before the label, shifting every
                     -- "Lectio N" heading one block down -- some 1400
                     -- misplaced headings across the year.
-                    lectio_head = { "V. Iube, Dómine, benedícere.", "Benedictio. #{ben.benedictions[local_n]}", "R. Amen." }
+                    lectio_head = { (jubeVersicle ctx), "Benedictio. #{ben.benedictions[local_n]}", "R. Amen." }
                 lec_ok, lec_text, lec_src = pcall occurrence.previewLectio, latin, n, c, ctx
                 -- Which hash the lesson came out of, handed on to
                 -- occurrence.previewMatinsResponsory: real lectio() reads the
@@ -956,7 +961,7 @@ buildMatutinumPreview = (latin, result, weekname, dayofweek, day, month, year) -
                 -- label opens the block that begins with "V. Iube, Dómine,
                 -- benedícere." (lectiones(), specmatins.pl ~666-700), while
                 -- the once-only Pater/Absolutio stays outside it, ahead.
-                lectio_head3 = { "V. Iube, Dómine, benedícere.", "Benedictio. #{ben.benedictions[n]}", "R. Amen." }
+                lectio_head3 = { (jubeVersicle ctx), "Benedictio. #{ben.benedictions[n]}", "R. Amen." }
             lec_ok, lec_text, lec_src = pcall occurrence.previewLectio, latin, n, c, ctx
             -- Which hash the lesson came out of, handed on to
             -- occurrence.previewMatinsResponsory: real lectio() reads the
@@ -1124,7 +1129,7 @@ buildOfficePreview = (latin, result, weekname, dayofweek, day, month, year, hora
     -- Passiónis témpore" (2026-03-21 Vespera). effective_weekname is
     -- computed just below for exactly this reason; it is hoisted here so
     -- the office ctx carries it too.
-    ctx = { version: VERSION, :day, :month, :year, :dayofweek, dayname0: (result.winnerIsTomorrow and result.tomorrowWeekname or weekname), :hora, missa: false, requiemGloria: requiem_gloria, winnerPath: result.winner, vespera: result.vespera }
+    ctx = { version: VERSION, :day, :month, :year, :dayofweek, dayname0: (result.winnerIsTomorrow and result.tomorrowWeekname or weekname), :hora, missa: false, requiemGloria: requiem_gloria, winnerPath: result.winner, vespera: result.vespera, in_communi: result.in_communi }
     winner_name = officeName result.winnerRankText, result.winner
     lines = { hourTitle latin, ctx, result, winner_name }
     if result.commemoratio and result.commemoratio != "" and not result.commemorationHiddenAtVespers
@@ -1614,11 +1619,7 @@ buildOfficePreview = (latin, result, weekname, dayofweek, day, month, year, hora
             -- 2026-03-11 Laudes (Lenten feria, Preces feriales): its
             -- Oratio opens on that rubric, where this port printed the
             -- versicle pair.
-            de = if said
-                dominus = occurrence.readResolvedSection(latin, "Psalterium/Common/Prayers", "Dominus", ctx) or ""
-                ([l for l in dominus\gmatch "[^\n]+"])[5] or ""
-            else
-                pr "Domine exaudi"
+            de = occurrence.dominusVobiscum latin, ctx, said
             oremus = pr "Oremus"
             orat_pre = {}
             table.insert orat_pre, de if de and de != ""
@@ -2056,7 +2057,7 @@ buildCompletoriumPreview = (latin, result, weekname, dayofweek, day, month, year
     -- and correctly selects "Laus tibi" (the port previously showed
     -- "Allelúia" by using today's "Epi3" instead).
     effective_weekname = result.winnerIsTomorrow and result.tomorrowWeekname or weekname
-    ctx = { version: VERSION, :day, :month, :year, :dayofweek, dayname0: effective_weekname, hora: "Completorium", missa: false, winnerPath: result.winner, vespera: result.vespera }
+    ctx = { version: VERSION, :day, :month, :year, :dayofweek, dayname0: effective_weekname, hora: "Completorium", missa: false, winnerPath: result.winner, vespera: result.vespera, in_communi: result.in_communi }
     winner_name = officeName result.winnerRankText, result.winner
     lines = { hourTitle latin, ctx, result, winner_name }
     tempora_line = temporaLine latin, ctx, result
@@ -2108,7 +2109,10 @@ buildCompletoriumPreview = (latin, result, weekname, dayofweek, day, month, year
     -- readResolvedSection only resolve what the data itself contains.
     jube = pr "benedictio Completorium"
     jube = "#{jube}\nR. Amen." if jube and jube != "" and not jube\find "R%.%s*Amen%.%s*$"
-    table.insert parts, "[#{_("Incipit")}]\n#{jube or "Jube, Dómine, benedícere.\nBenedictio. Noctem quiétam et finem perféctum concédat nobis Dóminus omnípotens.\nR. Amen."}"
+    jube_fallback = "Jube, Dómine, benedícere.\nBenedictio. Noctem quiétam et finem perféctum concédat nobis Dóminus omnípotens.\nR. Amen."
+    if ctx.in_communi
+        jube_fallback = (jube_fallback\gsub "Jube, Dómine, benedícere", "Jube, domne, benedícere")
+    table.insert parts, "[#{_("Incipit")}]\n#{jube or jube_fallback}"
 
     -- 2. Lectio brevis block: the real short reading (1 Pet 5:8-9, "Tu
     -- autem" closing) first, then the Adjutorium/Confiteor sequence --
@@ -2235,17 +2239,11 @@ buildCompletoriumPreview = (latin, result, weekname, dayofweek, day, month, year
     table.insert parts, "[#{_("Canticum: Nunc dimittis")}]\n#{table.concat cant, "\n"}" if #cant > 0
 
     -- 7. Oratio (fixed: Visita) -- 1960 bare flow, no Kyrie/Pater/litany.
-    -- The &Dominus_vobiscum script macro (horasscripts.pl ~110-126:
-    -- "returns the text of the 'Domine exaudi' for non priests") resolves
-    -- to the "[Dominus]" prayer's 3rd/4th lines ("V. Dómine, exáudi
-    -- oratiónem meam. R. Et clamor meus ad te véniat.") whenever `$priest`
-    -- is false -- which this port, generating a page for private/lay
-    -- reading, always is; the 1st/2nd-line "Dóminus vobíscum" form is
-    -- priest-only and never applies here. Confirmed against real
-    -- epubgen2 (2026-09-03 Completorium Oratio/Conclusio both open
-    -- "℣. Dómine, exáudi oratiónem meam.") -- this port's previous claim
-    -- that "Dóminus vobíscum" was the "fixed, verified universal text"
-    -- here was wrong.
+    -- The &Dominus_vobiscum script macro (horasscripts.pl ~110-126)
+    -- resolves through occurrence.dominusVobiscum: a solo gives the
+    -- "[Dominus]" prayer's 3rd/4th lines ("V. Dómine, exáudi oratiónem
+    -- meam. R. Et clamor meus ad te véniat."), the office in communi
+    -- gives lines 1/2 ("V. Dóminus vobíscum. R. Et cum spíritu tuo.").
     oratio = {}
     de = pr "Domine exaudi"
     table.insert oratio, de if de and de != ""
@@ -2321,7 +2319,7 @@ buildLittleHourPreview = (latin, result, weekname, dayofweek, day, month, year, 
     -- per hour here, matching the epubgen2 corpus where Matutinum runs
     -- [1..9], Laudes restarts [1..5], Prima [1..3], etc.).
     occurrence.psalm_counter = 0
-    ctx = { version: VERSION, :day, :month, :year, :dayofweek, dayname0: weekname, :hora, missa: false }
+    ctx = { version: VERSION, :day, :month, :year, :dayofweek, dayname0: weekname, :hora, missa: false, in_communi: result.in_communi }
     winner_name = officeName result.winnerRankText, result.winner
     lines = { hourTitle latin, ctx, result, winner_name }
     tempora_line = temporaLine latin, ctx, result
@@ -2469,11 +2467,9 @@ buildLittleHourPreview = (latin, result, weekname, dayofweek, day, month, year, 
         table.insert parts, "[#{occurrence.setcomment latin, ctx, _("Oratio"), "Source", (winnerSourceIndex result.winner)}]\n#{orat}"
 
     -- 6. Conclusio (Domine exaudi + Benedicámus + Fidelium ánimae) --
-    -- same &Dominus_vobiscum-resolves-to-"Domine exaudi"-for-non-priests
-    -- fix as Completorium's own Oratio/Conclusio above; verified against
-    -- real epubgen2 (2026-09-03 Tertia/Sexta/Nona all open their own
-    -- Conclusio "℣. Dómine, exáudi oratiónem meam.", never "Dóminus
-    -- vobíscum").
+    -- same occurrence.dominusVobiscum rule as Completorium's own
+    -- Oratio/Conclusio above: a solo opens "℣. Dómine, exáudi oratiónem
+    -- meam.", the office in communi "℣. Dóminus vobíscum.".
     -- La Rule du Triduum (Quad6-4/5/6, "Omit ... Conclusion ...",
     -- specials.pl ~85) supprime la Conclusio entière, y compris sa
     -- forme "specialis".
@@ -2519,7 +2515,7 @@ buildPrimaPreview = (latin, result, weekname, dayofweek, day, month, year) ->
     -- [1..9], Laudes restarts [1..5], Prima [1..3], etc.).
     occurrence.psalm_counter = 0
     hora = "Prima"
-    ctx = { version: VERSION, :day, :month, :year, :dayofweek, dayname0: weekname, :hora, missa: false }
+    ctx = { version: VERSION, :day, :month, :year, :dayofweek, dayname0: weekname, :hora, missa: false, in_communi: result.in_communi }
     winner_name = officeName result.winnerRankText, result.winner
     lines = { hourTitle latin, ctx, result, winner_name }
     tempora_line = temporaLine latin, ctx, result
@@ -2757,6 +2753,12 @@ buildPrimaPreview = (latin, result, weekname, dayofweek, day, month, year) ->
     ruleLower = (result.winnerRule or "")\lower!
     hasLimitOratio = ruleLower\find("limit", 1, true) and ruleLower\find("oratio", 1, true)
     oratio = {}
+    dom_vob = occurrence.dominusVobiscum latin, ctx, false
+    if dom_vob == ""
+        dom_vob = if ctx.in_communi
+            "V. Dóminus vobíscum.\nR. Et cum spíritu tuo."
+        else
+            "V. Dómine, exáudi oratiónem meam.\nR. Et clamor meus ad te véniat."
     if hasLimitOratio
         specialC = {
             winnerPath: result.winner
@@ -2778,7 +2780,7 @@ buildPrimaPreview = (latin, result, weekname, dayofweek, day, month, year) ->
             addLines oratio, orat_text
             table.insert parts, "[#{_("Oratio")} {specialis}]\n#{table.concat oratio, "\n"}"
     unless hasLimitOratio and #oratio > 0
-        table.insert oratio, "V. Dómine, exáudi oratiónem meam.\nR. Et clamor meus ad te véniat."
+        table.insert oratio, dom_vob
         oremus = pr "Oremus"
         table.insert oratio, stripV(oremus) if oremus and oremus != ""
         collect = pr "oratio_Domine"
@@ -2789,7 +2791,7 @@ buildPrimaPreview = (latin, result, weekname, dayofweek, day, month, year) ->
             for pl in perdom\gmatch "[^\n]+"
                 table.insert oratio, (firstl and stripV(pl) or pl)
                 firstl = false
-        table.insert oratio, "V. Dómine, exáudi oratiónem meam.\nR. Et clamor meus ad te véniat."
+        table.insert oratio, dom_vob
         bene = pr "Benedicamus Domino"
         table.insert oratio, bene if bene and bene != ""
         table.insert parts, "[#{_("Oratio")}]\n#{table.concat oratio, "\n"}" if #oratio > 0
@@ -2853,7 +2855,7 @@ buildPrimaPreview = (latin, result, weekname, dayofweek, day, month, year) ->
     table.insert parts, "[#{_("Lectio brevis")}{omittitur}]" if occurrence.ruleOmits result.winnerRule, "lectio", "Prima"
     unless occurrence.ruleOmits result.winnerRule, "lectio", "Prima"
         lectio = {}
-        table.insert lectio, "V. Iube, Dómine, benedícere."
+        table.insert lectio, (jubeVersicle ctx)
         ben = pr "benedictio Prima_"
         addLines(lectio, ben) if ben and ben != ""
         -- Seasonal override (Advent/Christmastide/Epiphanytide/Lent/

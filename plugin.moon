@@ -425,7 +425,7 @@ Breviarium.startJob = (req) =>
             tabulae = store.sub data, "web/www/Tabulae"
             progress = (done, total) -> report "text", done, total
             handle = profil.start "worker", "office-text"
-            sections = office.office req.year, req.month, req.day, { :latin, :tabulae, version: VERSION, :progress }
+            sections = office.office req.year, req.month, req.day, { :latin, :tabulae, version: VERSION, in_communi: req.with_cantus and true or false, :progress }
             profil.stop handle, "#{#sections} sections" if handle
 
             -- Rang du jour résolu TANT QUE la base est ouverte :

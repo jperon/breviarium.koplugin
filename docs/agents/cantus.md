@@ -8,6 +8,32 @@ Menu entry "Officium cum cantu…": the same Office, but each sung piece
 database is replaced by the image of that score. Without a score, the DO text
 is left unchanged.
 
+## Recitation in communi
+
+The sung Office ("Officium cum cantu", `with_cantus`) follows the *in communi*
+form of Rubricæ generales 1960, nn. 178 c and 247; the non-sung Office stays
+the *a solo* recitation, byte for byte.
+
+- `plugin.moon` passes `in_communi: req.with_cantus and true or false` to
+  `office_hours.office`, which sets `result.in_communi` on every hour result
+  before its preview builder; the five builders in `render/text.moon` carry it
+  in their `ctx` (derived contexts copy it).
+- `occurrence.dominusVobiscum(latin, ctx, said)` is the single reader of the
+  `[Dominus]` section of `Psalterium/Common/Prayers.txt`. In communi it always
+  gives lines 1-2 (`V. Dóminus vobíscum. / R. Et cum spíritu tuo.`), including
+  where a solo gives line 5 (`secunda «Domine, exaudi» omittitur`) or lines 3-4
+  (`V. Dómine, exáudi oratiónem meam. / R. Et clamor meus ad te véniat.`).
+  `occurrence.prayer("Domine exaudi")`, `$Domine exaudi` markers,
+  `expandDominusVobiscum`, `secundaDomineExaudi` and the `said` Oratio preamble
+  all go through it.
+- In communi, `occurrence.prayer` renders `Jube, Dómine, benedícere` as
+  `Jube, domne, benedícere`; `psalmodia.fixedKey` recognises that spelling as
+  `jube_domne`. `dominus_vobiscum` is engraved at Vespers (fixed GABC with its
+  response, `whole`), and left in text at Compline like `domine_exaudi`.
+- Literal `Dómine, exáudi oratiónem meam` written in the data (dominical and
+  ferial Preces, psalm verses, verses of the day) is unchanged: it is said,
+  then followed by `Dóminus vobíscum`.
+
 ## Cutting measurement (milestone J1)
 
 Probe: `dev-tools/cantus_probe.moon`. For each date it generates the office
@@ -345,7 +371,7 @@ Persisted in `<base>/settings.lua` (the file of `fetch`):
   versionum…" opens KOReader's sorting dialog (SortWidget); "Ordinem
   restituere" clears the saved order.
 - `cantus_recitativa` — chant versicles on their versicle tone
-  (festivus/simplex/funebris), chapter, short lesson and
+  (festivus/simplex/funebris/solemnis), chapter, short lesson and
   Adjutorium: unchecked by default, part of the cache key.
 
 ## Cache key
@@ -1023,7 +1049,7 @@ intonation at each verse of the three evangelical canticles (Benedictus,
 Magnificat, Nunc dimittis), Benedictus/Magnificat of first/second classes with
 `solemn` (LU pp. 113, 213-218), engraved fixed formulas, `Jube
 domne`/`Convérte nos`/`Domine exaudi` and the versicles on their versicle
-tone (`tones.versicle`, three tones: festivus, simplex, funebris; see below).
+tone (`tones.versicle`, four tones: festivus, simplex, funebris, solemnis; see below).
 Without an
 antiphon score, the psalm stays in text. Text mode unchanged.
 
@@ -1114,22 +1140,37 @@ installed gabc/breviarium repositories.
 
 ### Versicle tones (LU 1961 pp. 118-119)
 
-The Liber has three versicle tones: *festivus*, *simplex* and *funebris*
-(`tones.versicle(text, kind)`). `psalmodia.versicleTone(u, ctx)` chooses the
-`kind`; it returns nil, keeping the old `in_dir` call, when the text carries a
-mediant (` * `, e.g. « Réquiem ætérnam * dona eis, Dómine. »). A response,
-`Dómine, exáudi`, and « Et ne nos indúcas in tentatiónem » / « Sed líbera nos
-a malo » are always *simplex* (LU pp. 119, 374). Only at a versicle place is
-the day's tone used: Matins under `Psalmi cum lectionibus` or `Lectio 3` /
-`Lectio 6` (not `Lectio 9`), Lauds and Vespers under `Capitulum Hymnus Versus`
-or `Versus (In loco Capituli)`, Prime, Terce, Sext and None under `Capitulum
-Responsorium Versus`; elsewhere (commemorations under `Oratio`, final antiphon
-B.M.V., Prime after the Martyrologium, preces, Compline) *simplex*. At a
-versicle place, *funebris* for the Dead, Maundy Thursday, Good Friday and
-Holy Saturday (LU pp. 630, 658, 1785, 1804); *festivus* in the Easter octave
-(`Dies Octavæ`), for Sundays and feasts of classes I-III (Matins of Christmas,
-LU pp. 374, 381, 389); *simplex* for Ferias, Vigils and Saturdays. The ornate
-verses of some solemn Vespers (Pentecost, LU p. 886) are not taken up. Without
+The Liber has four versicle tones: *festivus*, *simplex*, *funebris* and
+*solemnis* (`tones.versicle(text, kind)`). `psalmodia.versicleTone(u, ctx)`
+chooses the `kind`; it returns nil, keeping the old `in_dir` call, when the
+text carries a mediant (` * `, e.g. « Réquiem ætérnam * dona eis, Dómine. »).
+A response, `Dómine, exáudi`, and « Et ne nos indúcas in tentatiónem » /
+« Sed líbera nos a malo » are always *simplex* (LU pp. 119, 374). Only at a
+versicle place is the day's tone used: Matins under `Psalmi cum lectionibus`
+or `Lectio 3` / `Lectio 6` (not `Lectio 9`), Lauds and Vespers under
+`Capitulum Hymnus Versus` or `Versus (In loco Capituli)`, Prime, Terce, Sext
+and None under `Capitulum Responsorium Versus`; elsewhere (commemorations
+under `Oratio`, final antiphon B.M.V., Prime after the Martyrologium, preces,
+Compline) *simplex*. At a versicle place, *funebris* for the Dead, Maundy
+Thursday, Good Friday and Holy Saturday (LU pp. 630, 658, 1785, 1804);
+*festivus* in the Easter octave (`Dies Octavæ`), for Sundays and feasts of
+classes I-III (Matins of Christmas, LU pp. 374, 381, 389); *simplex* for
+Ferias, Vigils and Saturdays.
+
+The fourth tone, *solemnis*, is the ornate Vespers versicle of certain feasts
+of greater solemnity (LU p. 119: "On certain feasts of greater solemnity, the
+Versicle at Vespers is sung in a more ornate tone, as noted in the respective
+places"). `psalmodia.solemnVersicle(u, ctx)` matches the Vespers versicle text
+against the closed table `SOLEMN_VERSICLES`, keyed by the exact day name (the
+feast itself only, never its octave): Nativity (pp. 366, 413), Epiphany
+(p. 466), St Joseph (pp. 1437, 1449), Ascension (pp. 844, 853), Pentecost
+(pp. 862, 886), Corpus Christi (p. 959), Sacred Heart (pp. 966, 979),
+Assumption (p. 1607) and All Saints (pp. 1721, 1731). It returns the text
+with its ` | ` caesura, ignoring the initial V./R., punctuation, multiple
+spaces and the allelúia/allelúja spelling; the LU prints all the other Vespers
+versicles without notes. The text is passed to `tones.versicle(text,
+"solemnis")`; when an older gabc returns nil for this kind, the adapter falls
+back to `tones.versicle(text, "festivus")` without warning. Without
 `tones.versicle` (older gabc), the previous `psalm_verse … "in_dir"` call is
 kept. Specs: `--filter="ton des versicules"`,
 `--filter="transmet le ton du versicule"`.

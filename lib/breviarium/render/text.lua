@@ -175,19 +175,8 @@ expandDominusVobiscum = function(latin, ctx, text)
   if not (text and text:find("&Dominus_vobiscum")) then
     return text
   end
-  local dominus = occurrence.readResolvedSection(latin, "Psalterium/Common/Prayers", "Dominus", ctx) or ""
-  local dlines
-  do
-    local _accum_0 = { }
-    local _len_0 = 1
-    for l in dominus:gmatch("[^\n]+") do
-      _accum_0[_len_0] = l
-      _len_0 = _len_0 + 1
-    end
-    dlines = _accum_0
-  end
-  local secunda = dlines[5] or ""
-  local de = occurrence.prayer(latin, ctx, "Domine exaudi") or ""
+  local secunda = occurrence.dominusVobiscum(latin, ctx, true)
+  local de = occurrence.dominusVobiscum(latin, ctx, false)
   text = text:gsub("&Dominus_vobiscum2", (secunda ~= "" and (secunda:gsub("%%", "%%%%")) or ""))
   text = text:gsub("&Dominus_vobiscum1", (de ~= "" and (de:gsub("%%", "%%%%")) or ""))
   return text:gsub("&Dominus_vobiscum", (de ~= "" and (de:gsub("%%", "%%%%")) or ""))
@@ -247,6 +236,14 @@ appendPrelude = function(lines, latin, result, hora, ctx)
   table.insert(lines, prelude_text)
   return table.insert(lines, "")
 end
+local jubeVersicle
+jubeVersicle = function(ctx)
+  if ctx and ctx.in_communi then
+    return "V. Iube, domne, benedícere."
+  else
+    return "V. Iube, Dómine, benedícere."
+  end
+end
 local buildMatutinumPreview
 buildMatutinumPreview = function(latin, result, weekname, dayofweek, day, month, year)
   occurrence.psalm_counter = 0
@@ -260,7 +257,8 @@ buildMatutinumPreview = function(latin, result, weekname, dayofweek, day, month,
     dayname0 = weekname,
     hora = "Matutinum",
     missa = false,
-    requiemGloria = requiem_gloria
+    requiemGloria = requiem_gloria,
+    in_communi = result.in_communi
   }
   local winner_name = officeName(result.winnerRankText, result.winner)
   local lines = {
@@ -422,7 +420,7 @@ buildMatutinumPreview = function(latin, result, weekname, dayofweek, day, month,
             table.insert(parts, table.concat(ben_lines, "\n"))
           end
           lectio_head = {
-            "V. Iube, Dómine, benedícere.",
+            (jubeVersicle(ctx)),
             "Benedictio. " .. tostring(ben.benedictions[local_n]),
             "R. Amen."
           }
@@ -565,7 +563,7 @@ buildMatutinumPreview = function(latin, result, weekname, dayofweek, day, month,
           table.insert(parts, table.concat(bl, "\n"))
         end
         lectio_head3 = {
-          "V. Iube, Dómine, benedícere.",
+          (jubeVersicle(ctx)),
           "Benedictio. " .. tostring(ben.benedictions[n]),
           "R. Amen."
         }
@@ -689,7 +687,8 @@ buildOfficePreview = function(latin, result, weekname, dayofweek, day, month, ye
     missa = false,
     requiemGloria = requiem_gloria,
     winnerPath = result.winner,
-    vespera = result.vespera
+    vespera = result.vespera,
+    in_communi = result.in_communi
   }
   local winner_name = officeName(result.winnerRankText, result.winner)
   local lines = {
@@ -972,21 +971,7 @@ buildOfficePreview = function(latin, result, weekname, dayofweek, day, month, ye
   if orat_ok and orat_text and orat_text ~= "" then
     orat_text = expandDominusVobiscum(latin, ctx, orat_text)
     if not (ruleLimitsOratio(result.winnerRule)) then
-      local de
-      if said then
-        local dominus = occurrence.readResolvedSection(latin, "Psalterium/Common/Prayers", "Dominus", ctx) or ""
-        de = ((function()
-          local _accum_0 = { }
-          local _len_0 = 1
-          for l in dominus:gmatch("[^\n]+") do
-            _accum_0[_len_0] = l
-            _len_0 = _len_0 + 1
-          end
-          return _accum_0
-        end)())[5] or ""
-      else
-        de = pr("Domine exaudi")
-      end
+      local de = occurrence.dominusVobiscum(latin, ctx, said)
       local oremus = pr("Oremus")
       local orat_pre = { }
       if de and de ~= "" then
@@ -1294,7 +1279,8 @@ buildCompletoriumPreview = function(latin, result, weekname, dayofweek, day, mon
     hora = "Completorium",
     missa = false,
     winnerPath = result.winner,
-    vespera = result.vespera
+    vespera = result.vespera,
+    in_communi = result.in_communi
   }
   local winner_name = officeName(result.winnerRankText, result.winner)
   local lines = {
@@ -1336,7 +1322,11 @@ buildCompletoriumPreview = function(latin, result, weekname, dayofweek, day, mon
   if jube and jube ~= "" and not jube:find("R%.%s*Amen%.%s*$") then
     jube = tostring(jube) .. "\nR. Amen."
   end
-  table.insert(parts, "[" .. tostring(_("Incipit")) .. "]\n" .. tostring(jube or "Jube, Dómine, benedícere.\nBenedictio. Noctem quiétam et finem perféctum concédat nobis Dóminus omnípotens.\nR. Amen."))
+  local jube_fallback = "Jube, Dómine, benedícere.\nBenedictio. Noctem quiétam et finem perféctum concédat nobis Dóminus omnípotens.\nR. Amen."
+  if ctx.in_communi then
+    jube_fallback = (jube_fallback:gsub("Jube, Dómine, benedícere", "Jube, domne, benedícere"))
+  end
+  table.insert(parts, "[" .. tostring(_("Incipit")) .. "]\n" .. tostring(jube or jube_fallback))
   local lectio = { }
   local lec_ok, lec = pcall(occurrence.previewCompletoriumLectioBrevis, latin, ctx)
   if lec_ok and lec and lec ~= "" then
@@ -1528,7 +1518,8 @@ buildLittleHourPreview = function(latin, result, weekname, dayofweek, day, month
     dayofweek = dayofweek,
     dayname0 = weekname,
     hora = hora,
-    missa = false
+    missa = false,
+    in_communi = result.in_communi
   }
   local winner_name = officeName(result.winnerRankText, result.winner)
   local lines = {
@@ -1713,7 +1704,8 @@ buildPrimaPreview = function(latin, result, weekname, dayofweek, day, month, yea
     dayofweek = dayofweek,
     dayname0 = weekname,
     hora = hora,
-    missa = false
+    missa = false,
+    in_communi = result.in_communi
   }
   local winner_name = officeName(result.winnerRankText, result.winner)
   local lines = {
@@ -1935,6 +1927,14 @@ buildPrimaPreview = function(latin, result, weekname, dayofweek, day, month, yea
   local ruleLower = (result.winnerRule or ""):lower()
   local hasLimitOratio = ruleLower:find("limit", 1, true) and ruleLower:find("oratio", 1, true)
   local oratio = { }
+  local dom_vob = occurrence.dominusVobiscum(latin, ctx, false)
+  if dom_vob == "" then
+    if ctx.in_communi then
+      dom_vob = "V. Dóminus vobíscum.\nR. Et cum spíritu tuo."
+    else
+      dom_vob = "V. Dómine, exáudi oratiónem meam.\nR. Et clamor meus ad te véniat."
+    end
+  end
   if hasLimitOratio then
     local specialC = {
       winnerPath = result.winner,
@@ -1961,7 +1961,7 @@ buildPrimaPreview = function(latin, result, weekname, dayofweek, day, month, yea
     end
   end
   if not (hasLimitOratio and #oratio > 0) then
-    table.insert(oratio, "V. Dómine, exáudi oratiónem meam.\nR. Et clamor meus ad te véniat.")
+    table.insert(oratio, dom_vob)
     local oremus = pr("Oremus")
     if oremus and oremus ~= "" then
       table.insert(oratio, stripV(oremus))
@@ -1978,7 +1978,7 @@ buildPrimaPreview = function(latin, result, weekname, dayofweek, day, month, yea
         firstl = false
       end
     end
-    table.insert(oratio, "V. Dómine, exáudi oratiónem meam.\nR. Et clamor meus ad te véniat.")
+    table.insert(oratio, dom_vob)
     local bene = pr("Benedicamus Domino")
     if bene and bene ~= "" then
       table.insert(oratio, bene)
@@ -2051,7 +2051,7 @@ buildPrimaPreview = function(latin, result, weekname, dayofweek, day, month, yea
   end
   if not (occurrence.ruleOmits(result.winnerRule, "lectio", "Prima")) then
     local lectio = { }
-    table.insert(lectio, "V. Iube, Dómine, benedícere.")
+    table.insert(lectio, (jubeVersicle(ctx)))
     local ben = pr("benedictio Prima_")
     if ben and ben ~= "" then
       addLines(lectio, ben)
