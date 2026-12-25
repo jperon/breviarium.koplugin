@@ -216,7 +216,8 @@ cantus_support.hoursKey = (hours) ->
 
 -- « Versus et recitativa notare » : noter les pièces récitées dont le GABC est
 -- généré à partir du texte (leçon brève, capitule, Adjutorium nostrum,
--- versicules in directum). Désactivé par défaut : ces pièces restent en texte.
+-- versicules sur les trois tons de versicule, LU p. 118-119). Désactivé par
+-- défaut : ces pièces restent en texte.
 -- Les pièces venues de la base (Custódi nos, bénédiction, Jube domne,
 -- Converte nos, Incipit…) et la psalmodie ne dépendent pas de ce réglage.
 cantus_support.getRecitativa = ->
@@ -1016,8 +1017,10 @@ loadTones = ->
 -- et 2e classe seulement (LU p. 113, 213–218), Nunc dimittis jamais. Les
 -- autres versets et le Gloria sont du texte pointé (<b> accent, <i>
 -- préparation). Les formules fixes sont gravées
--- entières ; Domine exaudi et les versicules du jour se chantent sur le ton de
--- versicule (in directum, LU p. 124). Aux Complies, Jube domne, la
+-- entières ; les versicules du jour prennent festivus, simplex ou funebris
+-- selon psalmodia.versicleTone (LU p. 118-119) ; « Dómine, exáudi » et
+-- « Et ne nos indúcas in tentatiónem » sont toujours sur le ton simple
+-- (LU p. 119, 374). Aux Complies, Jube domne, la
 -- bénédiction, Converte nos et Custodi nos prennent leur mélodie romaine par
 -- identifiant GregoBase (900203-900207, résolue dans la base) ; la leçon
 -- brève est générée par psalmodia.lessonGabc (LU p. 262).
@@ -1107,7 +1110,7 @@ cantus_support.makePsalmChant = (ctx, files_dir, files_name) ->
     -- Comme `noted`, mais garantit d'abord que la pièce porte le signe d'office
     -- de son texte DO (℣. pour une ligne V., ℟. pour R.) : les GABC de la base
     -- ne l'ont pas toujours en tête (Jube domne, Benedicamus, Dóminus
-    -- vobíscum, versicules in directum des Preces). Un GABC qui en porte déjà
+    -- vobíscum, versicules des Preces sur le ton simple). Un GABC qui en porte déjà
     -- un n'est pas retouché (Adjutorium, Custódi nos, Converte nos).
     labeled = (u, gabc) ->
         return nil unless gabc
@@ -1121,7 +1124,8 @@ cantus_support.makePsalmChant = (ctx, files_dir, files_name) ->
         psalmodia.pointedHtml segments, htmlEscape, u.verse_number
 
     -- Pièces récitées dont le GABC est GÉNÉRÉ à partir du texte (leçon brève,
-    -- capitule, Adjutorium nostrum, versicules in directum) : notées seulement
+    -- capitule, Adjutorium nostrum, versicules sur les tons de versicule :
+    -- festivus, simplex, funebris) : notées seulement
     -- si « Versus et recitativa notare » est actif. Les pièces venues de la
     -- base (Custódi nos, bénédiction, Jube domne, Converte nos, Incipit…) et
     -- la psalmodie gardent leur rendu. nil (contexte sans le réglage) =
@@ -1229,6 +1233,14 @@ cantus_support.makePsalmChant = (ctx, files_dir, files_name) ->
                 return labeled u, psalmodia.withoutInitial psalmodia.completeCustodi hit.gabc
         if u.genre == "versicle" or u.genre == "versicle_response" or u.key == "domine_exaudi"
             return nil unless recitativa
+            kind = psalmodia.versicleTone u, { rank: u.rank_name, day_name: u.day_name }
+            if kind and tones.versicle
+                gabc, err = tones.versicle songText(u.text, true), kind
+                unless gabc
+                    log.warn "breviarium cantus: versicule laissé en texte (#{u.hora} #{u.genre}) : #{tostring err}"
+                    return nil
+                -- Versicule : pas de lettrine (initial-style 0).
+                return labeled u, psalmodia.withoutInitial gabc
             gabc = tones.psalm_verse songText(u.text, true), "in_dir", { intone: false }
             -- Versicule : pas de lettrine (initial-style 0).
             return labeled u, psalmodia.withoutInitial gabc

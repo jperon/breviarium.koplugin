@@ -4722,7 +4722,8 @@ Kýrie, eléison. Christe, eléison. Kýrie, eléison.]]
                 canticle: false, text: "V. Glória Patri, et Fílio, * et Spirítui Sancto.",
                 antiphon: "Ecce in núbibus cæli * Dóminus véniet cum potestáte magna, allelúja." }
             assert.is_equal "<p class=\"psalm-verse\"><b>Ac</b><i>cen</i>tus</p>", gloria
-            -- La réponse du versicule est chantée sur le même ton (in_dir).
+            -- La réponse du versicule est chantée sur le ton du versicule
+            -- (ton simple ; repli in_dir sans tones.versicle).
             response = chant { hora: "Vespera", genre: "versicle_response", key: "domine_exaudi",
                 text: "R. Et clamor meus ad te véniat." }
             assert.is_truthy response\find "GABC-in_dir-suite", 1, true
@@ -4734,6 +4735,73 @@ Kýrie, eléison. Christe, eléison. Kýrie, eléison.]]
             benedictus = chant { hora: "Vespera", genre: "fixed", key: "benedicamus_advent",
                 text: "V. Benedicámus Dómino." }
             assert.is_truthy benedictus\find "FIXED-benedicamus_advent", 1, true
+            package.loaded["gabc_lookup"] = saved_lookup
+            package.preload["gabc_lookup"] = saved_preload
+            package.loaded["gabc_tones"] = saved_tones
+            package.preload["gabc_tones"] = saved_tones_preload
+
+        -- Les versicules prennent le ton choisi par psalmodia.versicleTone
+        -- (festivus, simplex, funebris ; LU p. 118-119) ; sans
+        -- tones.versicle (moteur ancien), repli sur l'appel in_dir.
+        it "transmet le ton du versicule à tones.versicle, avec repli in_dir", ->
+            support = require "breviarium_cantus_support"
+            saved_lookup, saved_preload = package.loaded["gabc_lookup"], package.preload["gabc_lookup"]
+            saved_tones, saved_tones_preload = package.loaded["gabc_tones"], package.preload["gabc_tones"]
+            package.loaded["gabc_lookup"] = nil
+            package.preload["gabc_lookup"] = -> {
+                open: (path) -> { lookup: (text, genre, prefs) => nil }
+            }
+            tones = fakeTones!
+            asked = {}
+            tones.versicle = (text, kind) ->
+                asked[#asked + 1] = { :text, :kind }
+                "VERS-#{kind}"
+            package.loaded["gabc_tones"] = tones
+            package.preload["gabc_tones"] = -> tones
+            api = { render_png: (gabc, opts) -> opts.cache_dir .. "/" .. gabc .. ".png" }
+            ctx = { :api, base: "peu-importe",
+                hours: { Matutinum: true, Vespera: true, Prima: true }, prefs: {},
+                width: 772, note: 1, text: 1, nabc: 1, recitativa: true }
+            chant = support.makePsalmChant ctx, "tmp/psalmi-spec", "psalmi-spec.files"
+            noel = chant { hora: "Matutinum", genre: "versicle", key: "versicle",
+                section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                rank_name: "In Nativitate Domini ~ I. classis", day_name: "In Nativitate Domini",
+                text: "V. Tamquam sponsus." }
+            assert.is_truthy noel\find "VERS-festivus", 1, true
+            assert.is_equal "Tamquam sponsus", asked[1].text
+            assert.is_equal "festivus", asked[1].kind
+            prime = chant { hora: "Prima", genre: "versicle", key: "versicle",
+                section: "Martyrologium",
+                rank_name: "Feria IV Cinerum ~ I. classis", day_name: "Feria IV Cinerum",
+                text: "V. Et ne nos indúcas in tentatiónem." }
+            assert.is_truthy prime\find "VERS-simplex", 1, true
+            assert.is_equal "simplex", asked[2].kind
+            response = chant { hora: "Vespera", genre: "versicle_response", key: "domine_exaudi",
+                rank_name: "In Nativitate Domini ~ I. classis", day_name: "In Nativitate Domini",
+                text: "R. Et clamor meus ad te véniat." }
+            assert.is_truthy response\find "VERS-simplex", 1, true
+            assert.is_equal "simplex", asked[3].kind
+            -- Réponse nil du moteur : le versicule reste en texte, averti.
+            logger = require "logger"
+            saved_warn = logger.warn
+            warnings = {}
+            logger.warn = (msg) -> warnings[#warnings + 1] = msg
+            tones.versicle = -> nil, "texte non syllabable"
+            none = chant { hora: "Matutinum", genre: "versicle", key: "versicle",
+                section: "Psalmi cum lectionibus",
+                rank_name: "In Nativitate Domini ~ I. classis", day_name: "In Nativitate Domini",
+                text: "V. Tamquam sponsus." }
+            assert.is_nil none
+            assert.is_equal 1, #warnings
+            assert.is_truthy warnings[1]\find "versicule", 1, true
+            logger.warn = saved_warn
+            -- Moteur ancien : sans tones.versicle, appel in_dir inchangé.
+            tones.versicle = nil
+            old = chant { hora: "Matutinum", genre: "versicle", key: "versicle",
+                section: "Psalmi cum lectionibus",
+                rank_name: "In Nativitate Domini ~ I. classis", day_name: "In Nativitate Domini",
+                text: "V. Tamquam sponsus." }
+            assert.is_truthy old\find "GABC-in_dir-suite", 1, true
             package.loaded["gabc_lookup"] = saved_lookup
             package.preload["gabc_lookup"] = saved_preload
             package.loaded["gabc_tones"] = saved_tones
@@ -5011,7 +5079,8 @@ mode:5;
             got = chant { hora: "Completorium", genre: "versicle", key: "versicle",
                 section: "Psalmi", text: "V. Custódi nos, Dómine, ut pupíllam óculi." }
             assert.is_truthy got\find "by-id-900203", 1, true
-            -- Les autres versicules gardent leur ton in directum.
+            -- Les autres versicules gardent leur ton (ici repli in_dir sans
+            -- tones.versicle, c'est-à-dire le ton simple pour ce versicule).
             other = chant { hora: "Completorium", genre: "versicle", key: "versicle",
                 section: "Psalmi", text: "V. Sit nomen Dómini benedíctum." }
             assert.is_truthy other\find "GABC-in_dir-suite", 1, true
@@ -5366,6 +5435,122 @@ Ant. Hódie * Christus natus est: hódie Salvátor appáruit.
             assert.is_false psalmodia.solemnCanticle "Canticum: Magnificat{T}", "S. Ambrosii Episcopi Confessoris ~ III. classis"
             assert.is_false psalmodia.solemnCanticle "Canticum: Nunc dimittis", "In Nativitate Domini ~ I. classis"
             assert.is_false psalmodia.solemnCanticle "Canticum: Exodi{T}", "In Nativitate Domini ~ I. classis"
+
+        -- Ton des versicules : festivus, simplex ou funebris (LU p. 118-119 ;
+        -- Matines de Noël p. 374, 381, 389 ; triduum p. 630, 658 ; défunts
+        -- p. 1785, 1804).
+        it "choisit le ton des versicules (festivus, simplex, funebris)", ->
+            psalmodia = mods!
+            cases = {
+                { day: "In Nativitate Domini", rank: "I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. Tamquam sponsus.", want: "festivus" }
+                { day: "In Nativitate Domini", rank: "I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. Et ne nos indúcas in tentatiónem:", want: "simplex" }
+                { day: "In Nativitate Domini", rank: "I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "R. Sed líbera nos a malo.", want: "simplex" }
+                { day: "In Nativitate Domini", rank: "I. classis",
+                    hora: "Matutinum", section: "Lectio 3",
+                    text: "V. Tamquam sponsus.", want: "festivus" }
+                { day: "In Nativitate Domini", rank: "I. classis",
+                    hora: "Matutinum", section: "Lectio 6",
+                    text: "V. Tamquam sponsus.", want: "festivus" }
+                { day: "In Nativitate Domini", rank: "I. classis",
+                    hora: "Completorium", section: "Antiphona finalis B.M.V.",
+                    text: "V. Dignáre me laudáre te.", want: "simplex" }
+                { day: "In Nativitate Domini", rank: "I. classis",
+                    hora: "Prima", section: "Martyrologium",
+                    text: "V. Pretiósa in conspéctu Dómini.", want: "simplex" }
+                { day: "In Nativitate Domini", rank: "I. classis",
+                    hora: "Prima", section: "Capitulum Responsorium Versus{In loco Capituli}",
+                    text: "V. Tamquam sponsus.", want: "festivus" }
+                { day: "Feria IV Cinerum", rank: "I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. Tamquam sponsus.", want: "simplex" }
+                { day: "In Vigilia Nativitatis Domini", rank: "I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. Tamquam sponsus.", want: "simplex" }
+                { day: "Sanctæ Mariæ Sabbato", rank: "IV. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. Tamquam sponsus.", want: "simplex" }
+                { day: "Diei V infra Octavam Nativitatis", rank: "II. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. Tamquam sponsus.", want: "festivus" }
+                { day: "S. Margaritæ Reginæ Viduæ", rank: "III. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. Tamquam sponsus.", want: "festivus" }
+                { day: "Dominica Infra Octavam Nativitatis", rank: "II. classis",
+                    hora: "Laudes", section: "Oratio",
+                    text: "V. Tamquam sponsus.", want: "simplex" }
+                { day: "Feria Quinta in Cena Domini", rank: "I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. Tamquam sponsus.", want: "funebris" }
+                { day: "Feria Quinta in Cena Domini", rank: "I. classis",
+                    hora: "Laudes", section: "Versus (In loco Capituli)",
+                    text: "V. Tamquam sponsus.", want: "funebris" }
+                { day: "In Commemoratione Omnium Fidelium Defunctorum", rank: "I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. A porta ínferi.", want: "funebris" }
+                { day: "In Commemoratione Omnium Fidelium Defunctorum", rank: "I. classis",
+                    hora: "Laudes", section: "Oratio",
+                    text: "V. A porta ínferi.", want: "simplex" }
+                { day: "In Commemoratione Omnium Fidelium Defunctorum", rank: "I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. Réquiem ætérnam * dona eis, Dómine.", want: nil }
+                { day: "In Commemoratione Omnium Fidelium Defunctorum", rank: "I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "R. Et lux perpétua * lúceat eis.", genre: "versicle_response", want: nil }
+                { day: "In Commemoratione Omnium Fidelium Defunctorum", rank: "I. classis",
+                    hora: "Matutinum", section: "Lectio 9",
+                    text: "V. Dies illa.", want: "simplex" }
+                { day: "Die II infra octavam Paschæ", rank: "Dies Octavæ I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. Tamquam sponsus.", want: "festivus" }
+                { day: "Sabbato in Albis", rank: "Dies Octavæ I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. Tamquam sponsus.", want: "festivus" }
+                { day: "In Nativitate Domini", rank: "I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "R. Et clamor meus ad te véniat.", genre: "versicle_response",
+                    want: "simplex" }
+                { day: "In Nativitate Domini", rank: "I. classis",
+                    hora: "Matutinum", section: "Psalmi cum lectionibus{ex Proprio de Tempore}",
+                    text: "V. Dómine, exáudi oratiónem meam.", genre: "fixed",
+                    key: "domine_exaudi", want: "simplex" }
+            }
+            for c in *cases
+                got = psalmodia.versicleTone {
+                    hora: c.hora
+                    section: c.section
+                    text: c.text
+                    genre: c.genre or "versicle"
+                    key: c.key
+                }, { day_name: c.day, rank: c.rank }
+                assert.is_equal c.want, got,
+                    "#{c.day} / #{c.hora} / #{c.section} / #{c.text}"
+            -- Sans contexte d'heure (ou sans rang), ton simple.
+            bare = { hora: "Matutinum", section: "Psalmi cum lectionibus",
+                text: "V. Tamquam sponsus.", genre: "versicle" }
+            assert.is_equal "simplex", psalmodia.versicleTone bare
+            assert.is_equal "simplex", psalmodia.versicleTone bare, {}
+            assert.is_equal "simplex", psalmodia.versicleTone bare,
+                { day_name: "In Nativitate Domini" }
+            -- Les unités versicule portent le contexte de leur heure.
+            office = [[--- Matutinum ---
+In Nativitate Domini ~ I. classis
+
+[Psalmi cum lectionibus{ex Proprio de Tempore}]
+V. Tamquam sponsus.
+R. Dóminus procédens de thálamo suo.
+]]
+            units = [u for u in *psalmodia.units(office) when u.genre == "versicle"]
+            assert.is_equal 2, #units
+            assert.is_equal "In Nativitate Domini", units[1].day_name
+            assert.is_equal "I. classis", units[1].rank_name
+            assert.is_equal "festivus", psalmodia.versicleTone units[1],
+                { rank: units[1].rank_name, day_name: units[1].day_name }
 
         -- LU p. 113 : la médiation ornée n'est que pour Benedictus et
         -- Magnificat, aux fêtes de 1re et 2e classe ; la classe est celle du

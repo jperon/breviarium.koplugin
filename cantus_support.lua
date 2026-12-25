@@ -1456,6 +1456,18 @@ cantus_support.makePsalmChant = function(ctx, files_dir, files_name)
       if not (recitativa) then
         return nil
       end
+      local kind = psalmodia.versicleTone(u, {
+        rank = u.rank_name,
+        day_name = u.day_name
+      })
+      if kind and tones.versicle then
+        local gabc, err = tones.versicle(songText(u.text, true), kind)
+        if not (gabc) then
+          log.warn("breviarium cantus: versicule laissé en texte (" .. tostring(u.hora) .. " " .. tostring(u.genre) .. ") : " .. tostring(tostring(err)))
+          return nil
+        end
+        return labeled(u, psalmodia.withoutInitial(gabc))
+      end
       local gabc = tones.psalm_verse(songText(u.text, true), "in_dir", {
         intone = false
       })

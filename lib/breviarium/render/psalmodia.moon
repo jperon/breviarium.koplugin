@@ -191,6 +191,62 @@ classOf = (rank_name) ->
     roman = tostring(rank_name or "")\match "([IVX]+)%.%s*classis"
     roman and CLASS_RANK[roman] or nil
 
+-- Ton d'un versicule (LU p. 118-119 ; trois tons : festivus, simplex,
+-- funebris). Rend le `kind` attendu par gabc_tones.versicle, ou nil pour
+-- garder l'ancien ton in directum :
+--   - un texte à médiane ` * ` (p. ex. « V. Réquiem ætérnam * dona eis,
+--     Dómine. ») n'est pas un versicule ;
+--   - une réponse, « Dómine, exáudi », « Et ne nos indúcas… » / « Sed líbera
+--     nos a malo » (LU p. 119, 374) sont toujours sur le ton simple ;
+--   - hors d'une place de versicule (commémoration sous « Oratio »,
+--     antienne finale B.M.V., Prime après le martyrologe, preces, Complies),
+--     ton simple ;
+--   - à une place de versicule : jours funebres (défunts, Cène, Vendredi
+--     saint, Samedi saint) sur le ton funebre ; octave de Pâques (Dies
+--     Octavæ) festif ; férie, vigile et samedi simple ; dimanches et fêtes
+--     de 1re à 3e classe festif.
+-- `u` porte genre, key, hora, section, text (et rank_name/day_name), `ctx`
+-- le contexte de l'heure (day_name, rank).
+versicleTone = (u, ctx) ->
+    return nil unless u
+    text = tostring u.text or ""
+    return nil if (text\find " * ", 1, true)
+    return nil if (text\find "R. Et lux perpétua * lúceat eis.", 1, true)
+    if u.genre == "versicle_response" or u.key == "domine_exaudi"
+        return "simplex"
+    if (text\find "Et ne nos indúcas in tentatiónem", 1, true) or
+        (text\find "Sed líbera nos a malo", 1, true)
+        return "simplex"
+    hora = u.hora or ""
+    section = tostring u.section or ""
+    place = false
+    if hora == "Matutinum"
+        place = ((section\find "Psalmi cum lectionibus", 1, true) == 1) or
+            section == "Lectio 3" or section == "Lectio 6"
+    elseif hora == "Laudes" or hora == "Vespera"
+        place = ((section\find "Capitulum Hymnus Versus", 1, true) == 1) or
+            ((section\find "Versus (In loco Capituli)", 1, true) == 1)
+    elseif hora == "Prima" or hora == "Tertia" or hora == "Sexta" or hora == "Nona"
+        place = ((section\find "Capitulum Responsorium Versus", 1, true) == 1)
+    unless place
+        return "simplex"
+    ctx or= {}
+    day = tostring ctx.day_name or ""
+    rank = tostring ctx.rank or ""
+    if (day\find "Defunctorum", 1, true) or (day\find "in Cena Domini", 1, true) or
+        (day\find "in Parasceve", 1, true) or (day\find "Sabbato Sancto", 1, true)
+        return "funebris"
+    if (rank\find "Dies Octavæ", 1, true)
+        return "festivus"
+    if (day\find "Feria", 1, true) or (day\find "Vigilia", 1, true) or
+        ((day\find "Sabbato", 1, true) == 1) or (day\sub(-7) == "Sabbato")
+        return "simplex"
+    return "simplex" unless rank != ""
+    n = classOf rank
+    if n and n <= 3
+        return "festivus"
+    "simplex"
+
 -- Médiation solennelle : Benedictus et Magnificat seulement, aux fêtes de
 -- 1re et 2e classe (LU p. 113 ; Nunc dimittis n'est pas nommé par la règle
 -- ornée). La classe vient du titre de l'heure, jamais du texte du cantique.
@@ -204,6 +260,7 @@ psalmodia.GOSPEL_CANTICLES = GOSPEL_CANTICLES
 psalmodia.canticleName = canticleName
 psalmodia.isGospelCanticle = isGospelCanticle
 psalmodia.classOf = classOf
+psalmodia.versicleTone = versicleTone
 psalmodia.solemnCanticle = solemnCanticle
 
 -- Clé du ton de Benedicamus Domino. Sections de l'Antiphonale 1960
@@ -1440,8 +1497,8 @@ units = (text) ->
                     last: i
                 }
                 -- Le GABC de « Dómine, exáudi » ne contient pas sa réponse :
-                -- la ligne R. suivante doit être gravée sur le même ton
-                -- (in directum), sinon elle reste en texte (Vêpres 06-12).
+                -- la ligne R. suivante doit être gravée sur le ton du versicule
+                -- (ton simple, LU p. 119), sinon elle reste en texte (Vêpres 06-12).
                 if key == "domine_exaudi" and lines[i + 1] and lines[i + 1]\match "^R%. "
                     out[#out + 1] = {
                         :hora
@@ -1449,6 +1506,8 @@ units = (text) ->
                         key: "domine_exaudi"
                         text: lines[i + 1]
                         :section
+                        day_name: ctx.day_name
+                        rank_name: ctx.rank
                         block: bi
                         first: i + 1
                         last: i + 1
@@ -1472,6 +1531,8 @@ units = (text) ->
                             key: "versicle"
                             text: line
                             :section
+                            day_name: ctx.day_name
+                            rank_name: ctx.rank
                             block: bi
                             first: i
                             last: i
@@ -1486,6 +1547,8 @@ units = (text) ->
                             key: "versicle"
                             text: lines[j]
                             :section
+                            day_name: ctx.day_name
+                            rank_name: ctx.rank
                             block: bi
                             first: j
                             last: j

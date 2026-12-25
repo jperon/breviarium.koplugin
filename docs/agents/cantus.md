@@ -344,7 +344,8 @@ Persisted in `<base>/settings.lua` (the file of `fetch`):
   by decreasing number of chants (empty versions are ignored). "Ordo
   versionum…" opens KOReader's sorting dialog (SortWidget); "Ordinem
   restituere" clears the saved order.
-- `cantus_recitativa` — chant versicles in directum, chapter, short lesson and
+- `cantus_recitativa` — chant versicles on their versicle tone
+  (festivus/simplex/funebris), chapter, short lesson and
   Adjutorium: unchecked by default, part of the cache key.
 
 ## Cache key
@@ -1021,7 +1022,9 @@ following verses of a psalm and Gloria in text pointed on the same tone,
 intonation at each verse of the three evangelical canticles (Benedictus,
 Magnificat, Nunc dimittis), Benedictus/Magnificat of first/second classes with
 `solemn` (LU pp. 113, 213-218), engraved fixed formulas, `Jube
-domne`/`Convérte nos`/`Domine exaudi`/versicles on `in_dir`. Without an
+domne`/`Convérte nos`/`Domine exaudi` and the versicles on their versicle
+tone (`tones.versicle`, three tones: festivus, simplex, funebris; see below).
+Without an
 antiphon score, the psalm stays in text. Text mode unchanged.
 
 Numbering: when a verse is replaced, its `verse_number` is rendered in the same
@@ -1108,6 +1111,28 @@ emulator of the main checkout has an outdated glibc interpreter: shim
 `KOROOT=/tmp/psalmi-emu` (luajit patchelf'ed to glibc 2.42) and explicit
 `GABC_SRC`; `dev-tools/smoke_ui.sh` touches neither the e-reader nor the
 installed gabc/breviarium repositories.
+
+### Versicle tones (LU 1961 pp. 118-119)
+
+The Liber has three versicle tones: *festivus*, *simplex* and *funebris*
+(`tones.versicle(text, kind)`). `psalmodia.versicleTone(u, ctx)` chooses the
+`kind`; it returns nil, keeping the old `in_dir` call, when the text carries a
+mediant (` * `, e.g. « Réquiem ætérnam * dona eis, Dómine. »). A response,
+`Dómine, exáudi`, and « Et ne nos indúcas in tentatiónem » / « Sed líbera nos
+a malo » are always *simplex* (LU pp. 119, 374). Only at a versicle place is
+the day's tone used: Matins under `Psalmi cum lectionibus` or `Lectio 3` /
+`Lectio 6` (not `Lectio 9`), Lauds and Vespers under `Capitulum Hymnus Versus`
+or `Versus (In loco Capituli)`, Prime, Terce, Sext and None under `Capitulum
+Responsorium Versus`; elsewhere (commemorations under `Oratio`, final antiphon
+B.M.V., Prime after the Martyrologium, preces, Compline) *simplex*. At a
+versicle place, *funebris* for the Dead, Maundy Thursday, Good Friday and
+Holy Saturday (LU pp. 630, 658, 1785, 1804); *festivus* in the Easter octave
+(`Dies Octavæ`), for Sundays and feasts of classes I-III (Matins of Christmas,
+LU pp. 374, 381, 389); *simplex* for Ferias, Vigils and Saturdays. The ornate
+verses of some solemn Vespers (Pentecost, LU p. 886) are not taken up. Without
+`tones.versicle` (older gabc), the previous `psalm_verse … "in_dir"` call is
+kept. Specs: `--filter="ton des versicules"`,
+`--filter="transmet le ton du versicule"`.
 
 ### Chapter tone (capitule): LU 1961 p. 123
 
@@ -1226,7 +1251,9 @@ by `readlink -f`):
   consistent with the gabc module (defect documented above, not fixed in this
   repository).
 - `04-benedicamus-p84.png` (84/94): "Dómine, exáudi" **and** "Et clamor meus
-  ad te véniat." are engraved on the same `in_dir` tone.
+  ad te véniat." are engraved; this verification predates the versicle tones,
+  when the response was on the `in_dir` tone (it is now the simple versicle
+  tone, LU p. 119).
 
 The document goes from 95 to 94 pages: removing the stuck colons reduces the
 line break at the end of the chanted verse. The five psalms of Vespers and the

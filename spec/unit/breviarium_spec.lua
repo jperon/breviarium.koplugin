@@ -6905,6 +6905,127 @@ Kýrie, eléison. Christe, eléison. Kýrie, eléison.]]
       package.loaded["gabc_tones"] = saved_tones
       package.preload["gabc_tones"] = saved_tones_preload
     end)
+    it("transmet le ton du versicule à tones.versicle, avec repli in_dir", function()
+      local support = require("breviarium_cantus_support")
+      local saved_lookup, saved_preload = package.loaded["gabc_lookup"], package.preload["gabc_lookup"]
+      local saved_tones, saved_tones_preload = package.loaded["gabc_tones"], package.preload["gabc_tones"]
+      package.loaded["gabc_lookup"] = nil
+      package.preload["gabc_lookup"] = function()
+        return {
+          open = function(path)
+            return {
+              lookup = function(self, text, genre, prefs)
+                return nil
+              end
+            }
+          end
+        }
+      end
+      local tones = fakeTones()
+      local asked = { }
+      tones.versicle = function(text, kind)
+        asked[#asked + 1] = {
+          text = text,
+          kind = kind
+        }
+        return "VERS-" .. tostring(kind)
+      end
+      package.loaded["gabc_tones"] = tones
+      package.preload["gabc_tones"] = function()
+        return tones
+      end
+      local api = {
+        render_png = function(gabc, opts)
+          return opts.cache_dir .. "/" .. gabc .. ".png"
+        end
+      }
+      local ctx = {
+        api = api,
+        base = "peu-importe",
+        hours = {
+          Matutinum = true,
+          Vespera = true,
+          Prima = true
+        },
+        prefs = { },
+        width = 772,
+        note = 1,
+        text = 1,
+        nabc = 1,
+        recitativa = true
+      }
+      local chant = support.makePsalmChant(ctx, "tmp/psalmi-spec", "psalmi-spec.files")
+      local noel = chant({
+        hora = "Matutinum",
+        genre = "versicle",
+        key = "versicle",
+        section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+        rank_name = "In Nativitate Domini ~ I. classis",
+        day_name = "In Nativitate Domini",
+        text = "V. Tamquam sponsus."
+      })
+      assert.is_truthy(noel:find("VERS-festivus", 1, true))
+      assert.is_equal("Tamquam sponsus", asked[1].text)
+      assert.is_equal("festivus", asked[1].kind)
+      local prime = chant({
+        hora = "Prima",
+        genre = "versicle",
+        key = "versicle",
+        section = "Martyrologium",
+        rank_name = "Feria IV Cinerum ~ I. classis",
+        day_name = "Feria IV Cinerum",
+        text = "V. Et ne nos indúcas in tentatiónem."
+      })
+      assert.is_truthy(prime:find("VERS-simplex", 1, true))
+      assert.is_equal("simplex", asked[2].kind)
+      local response = chant({
+        hora = "Vespera",
+        genre = "versicle_response",
+        key = "domine_exaudi",
+        rank_name = "In Nativitate Domini ~ I. classis",
+        day_name = "In Nativitate Domini",
+        text = "R. Et clamor meus ad te véniat."
+      })
+      assert.is_truthy(response:find("VERS-simplex", 1, true))
+      assert.is_equal("simplex", asked[3].kind)
+      local logger = require("logger")
+      local saved_warn = logger.warn
+      local warnings = { }
+      logger.warn = function(msg)
+        warnings[#warnings + 1] = msg
+      end
+      tones.versicle = function()
+        return nil, "texte non syllabable"
+      end
+      local none = chant({
+        hora = "Matutinum",
+        genre = "versicle",
+        key = "versicle",
+        section = "Psalmi cum lectionibus",
+        rank_name = "In Nativitate Domini ~ I. classis",
+        day_name = "In Nativitate Domini",
+        text = "V. Tamquam sponsus."
+      })
+      assert.is_nil(none)
+      assert.is_equal(1, #warnings)
+      assert.is_truthy(warnings[1]:find("versicule", 1, true))
+      logger.warn = saved_warn
+      tones.versicle = nil
+      local old = chant({
+        hora = "Matutinum",
+        genre = "versicle",
+        key = "versicle",
+        section = "Psalmi cum lectionibus",
+        rank_name = "In Nativitate Domini ~ I. classis",
+        day_name = "In Nativitate Domini",
+        text = "V. Tamquam sponsus."
+      })
+      assert.is_truthy(old:find("GABC-in_dir-suite", 1, true))
+      package.loaded["gabc_lookup"] = saved_lookup
+      package.preload["gabc_lookup"] = saved_preload
+      package.loaded["gabc_tones"] = saved_tones
+      package.preload["gabc_tones"] = saved_tones_preload
+    end)
     it("makePsalmChant rend le ton peregrinus d'une antienne sans mode", function()
       local support = require("breviarium_cantus_support")
       local saved_lookup, saved_preload = package.loaded["gabc_lookup"], package.preload["gabc_lookup"]
@@ -7934,6 +8055,268 @@ Ant. Hódie * Christus natus est: hódie Salvátor appáruit.
       assert.is_false(psalmodia.solemnCanticle("Canticum: Magnificat{T}", "S. Ambrosii Episcopi Confessoris ~ III. classis"))
       assert.is_false(psalmodia.solemnCanticle("Canticum: Nunc dimittis", "In Nativitate Domini ~ I. classis"))
       return assert.is_false(psalmodia.solemnCanticle("Canticum: Exodi{T}", "In Nativitate Domini ~ I. classis"))
+    end)
+    it("choisit le ton des versicules (festivus, simplex, funebris)", function()
+      local psalmodia = mods()
+      local cases = {
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. Tamquam sponsus.",
+          want = "festivus"
+        },
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. Et ne nos indúcas in tentatiónem:",
+          want = "simplex"
+        },
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "R. Sed líbera nos a malo.",
+          want = "simplex"
+        },
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Lectio 3",
+          text = "V. Tamquam sponsus.",
+          want = "festivus"
+        },
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Lectio 6",
+          text = "V. Tamquam sponsus.",
+          want = "festivus"
+        },
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          hora = "Completorium",
+          section = "Antiphona finalis B.M.V.",
+          text = "V. Dignáre me laudáre te.",
+          want = "simplex"
+        },
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          hora = "Prima",
+          section = "Martyrologium",
+          text = "V. Pretiósa in conspéctu Dómini.",
+          want = "simplex"
+        },
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          hora = "Prima",
+          section = "Capitulum Responsorium Versus{In loco Capituli}",
+          text = "V. Tamquam sponsus.",
+          want = "festivus"
+        },
+        {
+          day = "Feria IV Cinerum",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. Tamquam sponsus.",
+          want = "simplex"
+        },
+        {
+          day = "In Vigilia Nativitatis Domini",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. Tamquam sponsus.",
+          want = "simplex"
+        },
+        {
+          day = "Sanctæ Mariæ Sabbato",
+          rank = "IV. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. Tamquam sponsus.",
+          want = "simplex"
+        },
+        {
+          day = "Diei V infra Octavam Nativitatis",
+          rank = "II. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. Tamquam sponsus.",
+          want = "festivus"
+        },
+        {
+          day = "S. Margaritæ Reginæ Viduæ",
+          rank = "III. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. Tamquam sponsus.",
+          want = "festivus"
+        },
+        {
+          day = "Dominica Infra Octavam Nativitatis",
+          rank = "II. classis",
+          hora = "Laudes",
+          section = "Oratio",
+          text = "V. Tamquam sponsus.",
+          want = "simplex"
+        },
+        {
+          day = "Feria Quinta in Cena Domini",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. Tamquam sponsus.",
+          want = "funebris"
+        },
+        {
+          day = "Feria Quinta in Cena Domini",
+          rank = "I. classis",
+          hora = "Laudes",
+          section = "Versus (In loco Capituli)",
+          text = "V. Tamquam sponsus.",
+          want = "funebris"
+        },
+        {
+          day = "In Commemoratione Omnium Fidelium Defunctorum",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. A porta ínferi.",
+          want = "funebris"
+        },
+        {
+          day = "In Commemoratione Omnium Fidelium Defunctorum",
+          rank = "I. classis",
+          hora = "Laudes",
+          section = "Oratio",
+          text = "V. A porta ínferi.",
+          want = "simplex"
+        },
+        {
+          day = "In Commemoratione Omnium Fidelium Defunctorum",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. Réquiem ætérnam * dona eis, Dómine.",
+          want = nil
+        },
+        {
+          day = "In Commemoratione Omnium Fidelium Defunctorum",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "R. Et lux perpétua * lúceat eis.",
+          genre = "versicle_response",
+          want = nil
+        },
+        {
+          day = "In Commemoratione Omnium Fidelium Defunctorum",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Lectio 9",
+          text = "V. Dies illa.",
+          want = "simplex"
+        },
+        {
+          day = "Die II infra octavam Paschæ",
+          rank = "Dies Octavæ I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. Tamquam sponsus.",
+          want = "festivus"
+        },
+        {
+          day = "Sabbato in Albis",
+          rank = "Dies Octavæ I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. Tamquam sponsus.",
+          want = "festivus"
+        },
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "R. Et clamor meus ad te véniat.",
+          genre = "versicle_response",
+          want = "simplex"
+        },
+        {
+          day = "In Nativitate Domini",
+          rank = "I. classis",
+          hora = "Matutinum",
+          section = "Psalmi cum lectionibus{ex Proprio de Tempore}",
+          text = "V. Dómine, exáudi oratiónem meam.",
+          genre = "fixed",
+          key = "domine_exaudi",
+          want = "simplex"
+        }
+      }
+      for _index_0 = 1, #cases do
+        local c = cases[_index_0]
+        local got = psalmodia.versicleTone({
+          hora = c.hora,
+          section = c.section,
+          text = c.text,
+          genre = c.genre or "versicle",
+          key = c.key
+        }, {
+          day_name = c.day,
+          rank = c.rank
+        })
+        assert.is_equal(c.want, got, tostring(c.day) .. " / " .. tostring(c.hora) .. " / " .. tostring(c.section) .. " / " .. tostring(c.text))
+      end
+      local bare = {
+        hora = "Matutinum",
+        section = "Psalmi cum lectionibus",
+        text = "V. Tamquam sponsus.",
+        genre = "versicle"
+      }
+      assert.is_equal("simplex", psalmodia.versicleTone(bare))
+      assert.is_equal("simplex", psalmodia.versicleTone(bare, { }))
+      assert.is_equal("simplex", psalmodia.versicleTone(bare, {
+        day_name = "In Nativitate Domini"
+      }))
+      office = [[--- Matutinum ---
+In Nativitate Domini ~ I. classis
+
+[Psalmi cum lectionibus{ex Proprio de Tempore}]
+V. Tamquam sponsus.
+R. Dóminus procédens de thálamo suo.
+]]
+      local units
+      do
+        local _accum_0 = { }
+        local _len_0 = 1
+        local _list_0 = psalmodia.units(office)
+        for _index_0 = 1, #_list_0 do
+          local u = _list_0[_index_0]
+          if u.genre == "versicle" then
+            _accum_0[_len_0] = u
+            _len_0 = _len_0 + 1
+          end
+        end
+        units = _accum_0
+      end
+      assert.is_equal(2, #units)
+      assert.is_equal("In Nativitate Domini", units[1].day_name)
+      assert.is_equal("I. classis", units[1].rank_name)
+      return assert.is_equal("festivus", psalmodia.versicleTone(units[1], {
+        rank = units[1].rank_name,
+        day_name = units[1].day_name
+      }))
     end)
     it("ne grave que le verset 1 des cantiques évangéliques et limite la solennelle aux I/II classes", function()
       local support = require("breviarium_cantus_support")

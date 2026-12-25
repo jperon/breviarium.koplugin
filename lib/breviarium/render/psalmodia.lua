@@ -193,6 +193,58 @@ classOf = function(rank_name)
   local roman = tostring(rank_name or ""):match("([IVX]+)%.%s*classis")
   return roman and CLASS_RANK[roman] or nil
 end
+local versicleTone
+versicleTone = function(u, ctx)
+  if not (u) then
+    return nil
+  end
+  local text = tostring(u.text or "")
+  if (text:find(" * ", 1, true)) then
+    return nil
+  end
+  if (text:find("R. Et lux perpétua * lúceat eis.", 1, true)) then
+    return nil
+  end
+  if u.genre == "versicle_response" or u.key == "domine_exaudi" then
+    return "simplex"
+  end
+  if (text:find("Et ne nos indúcas in tentatiónem", 1, true)) or (text:find("Sed líbera nos a malo", 1, true)) then
+    return "simplex"
+  end
+  local hora = u.hora or ""
+  local section = tostring(u.section or "")
+  local place = false
+  if hora == "Matutinum" then
+    place = ((section:find("Psalmi cum lectionibus", 1, true)) == 1) or section == "Lectio 3" or section == "Lectio 6"
+  elseif hora == "Laudes" or hora == "Vespera" then
+    place = ((section:find("Capitulum Hymnus Versus", 1, true)) == 1) or ((section:find("Versus (In loco Capituli)", 1, true)) == 1)
+  elseif hora == "Prima" or hora == "Tertia" or hora == "Sexta" or hora == "Nona" then
+    place = ((section:find("Capitulum Responsorium Versus", 1, true)) == 1)
+  end
+  if not (place) then
+    return "simplex"
+  end
+  ctx = ctx or { }
+  local day = tostring(ctx.day_name or "")
+  local rank = tostring(ctx.rank or "")
+  if (day:find("Defunctorum", 1, true)) or (day:find("in Cena Domini", 1, true)) or (day:find("in Parasceve", 1, true)) or (day:find("Sabbato Sancto", 1, true)) then
+    return "funebris"
+  end
+  if (rank:find("Dies Octavæ", 1, true)) then
+    return "festivus"
+  end
+  if (day:find("Feria", 1, true)) or (day:find("Vigilia", 1, true)) or ((day:find("Sabbato", 1, true)) == 1) or (day:sub(-7) == "Sabbato") then
+    return "simplex"
+  end
+  if not (rank ~= "") then
+    return "simplex"
+  end
+  local n = classOf(rank)
+  if n and n <= 3 then
+    return "festivus"
+  end
+  return "simplex"
+end
 local solemnCanticle
 solemnCanticle = function(section, rank_name)
   local name = canticleName(section)
@@ -206,6 +258,7 @@ psalmodia.GOSPEL_CANTICLES = GOSPEL_CANTICLES
 psalmodia.canticleName = canticleName
 psalmodia.isGospelCanticle = isGospelCanticle
 psalmodia.classOf = classOf
+psalmodia.versicleTone = versicleTone
 psalmodia.solemnCanticle = solemnCanticle
 local benedicamusKey
 benedicamusKey = function(ctx)
@@ -1679,6 +1732,8 @@ units = function(text)
                 key = "domine_exaudi",
                 text = lines[i + 1],
                 section = section,
+                day_name = ctx.day_name,
+                rank_name = ctx.rank,
                 block = bi,
                 first = i + 1,
                 last = i + 1
@@ -1698,6 +1753,8 @@ units = function(text)
                   key = "versicle",
                   text = line,
                   section = section,
+                  day_name = ctx.day_name,
+                  rank_name = ctx.rank,
                   block = bi,
                   first = i,
                   last = i,
@@ -1720,6 +1777,8 @@ units = function(text)
                   key = "versicle",
                   text = lines[j],
                   section = section,
+                  day_name = ctx.day_name,
+                  rank_name = ctx.rank,
                   block = bi,
                   first = j,
                   last = j
