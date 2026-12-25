@@ -84,6 +84,37 @@ p.psalm-verse,.cantus.psalm-verse{margin-top:0}
 .cantus img{display:block;width:100%;max-width:100%;height:auto;max-height:none;margin:0;padding:0}
 </style>]]
 
+-- Orthographe du texte déjà mis en HTML : `convert` reçoit chaque mot, avec
+-- ses balises internes <b>/<i> (syllabes pointées des psaumes). Les autres
+-- balises et les blancs séparent les mots et passent intacts, attributs
+-- compris. Chaque mot distinct n'est converti qu'une fois.
+convertWords = (html, convert) ->
+    known = {}
+    out = {}
+    word = {}
+    flush = ->
+        return if #word == 0
+        text = table.concat word
+        known[text] or= convert text
+        out[#out + 1] = known[text]
+        word = {}
+    i = 1
+    while i <= #html
+        piece = html\match "^<[^>]*>", i
+        inline = piece and piece\match "^</?[bi]>$"
+        unless piece
+            piece = html\match "^[^<%s]+", i
+            inline = piece != nil
+        piece or= (html\match "^%s+", i) or html\sub i, i
+        if inline
+            word[#word + 1] = piece
+        else
+            flush!
+            out[#out + 1] = piece
+        i += #piece
+    flush!
+    table.concat out
+
 htmlizeOffice = (text, opts) ->
     -- opts.chant(unit) : découpage « cum cantu » (voir cantus.moon). Sans
     -- opts (ou sans opts.chant), le texte et le rendu sont inchangés au
@@ -244,7 +275,11 @@ htmlizeOffice = (text, opts) ->
                 else
                     table.insert styled, (htmlizeLine line)
             flush_paragraph!
-    table.concat out, "\n"
+    html = table.concat out, "\n"
+    -- opts.convertWord : orthographe de 1962 de l'office chanté, la même que
+    -- celle des chants gravés (cantus_support.orthography).
+    return convertWords html, opts.convertWord if opts and opts.convertWord
+    html
 
 -- Wraps htmlizeOffice's body fragment into a standalone HTML document
 -- crengine can open directly (see the doc comment above

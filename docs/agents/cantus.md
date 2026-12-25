@@ -211,14 +211,33 @@ without error by the real gabc engine. Specs: `--filter="pièce continue"`,
 
 ### Great responsories of Matins
 
-A responsory of Matins starts with `R.` alone (the brief responsories of the
+A responsory of Matines starts with `R.` alone (the brief responsories of the
 little hours use `R.br.`), and its body is divided by the `*` mediant on the
 next line. `is_resp_start` used `^R%.br?%.`, which requires a `b` after the
 dot: no great responsory was ever cut, hence never noted (2026-12-13: 0 of 3).
 An `R.` now opens a responsory only when the mediant is present, so the
 opening versicle (`R. Et os meum… / V. Deus…`) and the Gloria response
-(`R. Sicut erat…`) are not pieces. With the response plan
-(`lookup_responsory`), the database engraves them part by part.
+(`R. Sicut erat…`) are not pieces.
+
+`psalmodia.units` runs before the cantus pass and now excludes every line of
+a great responsory, through its Gloria and the final `R.` of the next block
+included, with the same `cantus.is_resp_start` / `collect_responsory`
+definition as `R.br.`. Those lines therefore produce no `versicle` and no
+psalm `gloria`; opening and nocturnal versicles and psalm Glorias still do,
+including after a responsory in the same block. When the database has no
+responsory, its lines stay in text.
+
+With `lookup_responsory`, a great responsory whose parts all have a GABC is
+engraved as ONE continuous piece: body; ℣. verse; ℟. repeat; then, when
+present, ℣. Gloria; ℟. repeat. `psalmodia.responsoryGabc(parts, false)`
+omits the choir repeat of the body that belongs to the short responsory
+(default `true`, byte-for-byte unchanged). If one part has no GABC, the
+part-by-part rendering remains, the missing part keeps its text line, and
+engraved parts after the first receive their ℣./℟. sign through
+`RESPONSORY_LABELS` / `hasOfficeLabel` (no duplicate). When a verse GABC
+ends, after its first `(::)`, with the incipit of the following repeat
+(chant 16479, `<sp>+</sp> Quóniam.`), that incipit is removed if its
+normalized text is a prefix of the repeat; otherwise the verse is untouched.
 
 Measured with `cantus_probe --audit` (six dates: 12-13, 12-25, 04-05, 02-18,
 07-15, 07-19, all hours): 20 great responsories, **17 noted**, 3 left in text.
@@ -228,7 +247,19 @@ score, the text rightly remains. 2026-12-13 alone: before the fix 0 of 3 cut
 and noted; after, 3 cut, 2 noted (the third responsory fully, #16484
 Sandhofe; the first on its verse only, #16108 having the only matching
 segment), 1 in text. Specs: `--filter="grand répons"` (cutting, Gloria and
-final `R.` in the next block) and `--filter="versicule d'ouverture"`.
+final `R.` in the next block, psalmodia exclusion, continuous engraving,
+missing-part labels, repeat incipit, full office with both passes) and
+`--filter="versicule d'ouverture"`.
+
+### 1962 spelling in the text
+
+Engraved chants go through `gabc_ortho` (setting `gabc_orthography_1962`, on
+by default), but the text only got j → i (`htmlizeLine`), and the pointed
+verses of `psalmodia` nothing at all ("ejus"). `htmlizeOffice` therefore
+applies `opts.convertWord` (`cantus_support.orthography`) to every word of
+the sung office's HTML, pointed `<b>`/`<i>` syllables included, tags and
+attributes untouched. The setting is part of `cacheKey`. The text-only office
+keeps the j → i rule alone.
 
 ### Grands répons restés en texte : classement (2026-12-11)
 

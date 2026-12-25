@@ -520,6 +520,17 @@ cantus_support.purgeStaleFiles = (office_dir, day, month, year, keep_name) ->
     unless ok
         logger.warn "breviarium cantus: purge des images impossible (#{office_dir}) : #{tostring err}"
 
+-- Orthographe de 1962 : le réglage de gabc vaut aussi pour le texte de
+-- l'office chanté, sans quoi un psaume commence par « eius » sous les notes et
+-- continue par « ejus ». Rend la fonction de conversion d'un mot, ou nil
+-- (réglage décoché, ou gabc sans ce module).
+ORTHO_KEY = "gabc_orthography_1962"
+cantus_support.orthography = ->
+    settings_obj = _G.G_reader_settings
+    return nil if settings_obj and settings_obj\readSetting(ORTHO_KEY) == false
+    ok, ortho = pcall require, "gabc_ortho"
+    ok and type(ortho) == "table" and ortho.convert_word or nil
+
 -- Suffixe d'identité ajouté à la clé de cache de l'office : code de gabc,
 -- méta de sa base (build_date, do_label), heures demandées, ordre des
 -- versions, pièces récitées notées ou non, échelles de gravure, largeur et
@@ -546,6 +557,7 @@ cantus_support.cacheKey = (office_key, ctx) ->
         tostring ctx.width
         tostring ctx.font or ""
         tostring(ctx.font_face and ctx.font_face.key or "")
+        cantus_support.orthography! and "ortho1962" or "source"
     }
     "#{office_key}:#{md5 table.concat(parts, "\0")}"
 
@@ -896,11 +908,20 @@ cantus_support.makeChant = (ctx, files_dir, files_name) ->
                 proper = true
                 break
         return nil unless proper
-        -- Répons bref : une seule pièce continue, comme In manus tuas aux
-        -- Complies (LU 1961 pp. 269-270). Les Complies gardent leur rendu
-        -- (le chant entier y est déjà résolu par identifiant ou par lookup).
-        if unit.hora != "Completorium" and ((unit.raw or "")\match "^R%.br%.")
-            whole = psalmodia.responsoryGabc parts
+        -- Répons bref ou grand répons de Matines : une seule pièce continue,
+        -- comme In manus tuas aux Complies (LU 1961 pp. 269-270). Le répons
+        -- bref répète le corps par le chœur ; le grand répons ne le répète
+        -- pas (sa reprise est une partie distincte du plan). Les Complies
+        -- gardent leur rendu (le chant entier y est déjà résolu par
+        -- identifiant ou par lookup).
+        raw = unit.raw or ""
+        short = (unit.hora != "Completorium") and ((raw\match "^R%.br%.") != nil)
+        great = (raw\match "^R%. ") != nil
+        if short or great
+            whole = if short
+                psalmodia.responsoryGabc parts
+            else
+                psalmodia.responsoryGabc parts, false
             if whole
                 html = renderUnit log, ctx, files_dir, files_name,
                     { kind: "responsorium", text: unit.text, gabc: whole }, unit
@@ -914,9 +935,14 @@ cantus_support.makeChant = (ctx, files_dir, files_name) ->
             -- sans lettrine, le LU imprime le mot en minuscules (« Christe,
             -- Fili Dei vivi », LU 1961 pp. 229-230, répons brefs de Prime).
             -- psalmodia.withoutInitial pose le même en-tête et abaisse le
-            -- premier mot ; la première partie garde sa lettrine.
+            -- premier mot ; la première partie garde sa lettrine. Les parties
+            -- gravées après la première reçoivent leur signe ℣./℟. sans
+            -- doublon.
             gabc = part.gabc
-            gabc = psalmodia.withoutInitial gabc if i > 1
+            if i > 1
+                gabc = psalmodia.withoutInitial gabc
+                label = psalmodia.RESPONSORY_LABELS[part.kind]
+                gabc = psalmodia.ensureOfficeLabel gabc, label if label
             out[i] = renderUnit log, ctx, files_dir, files_name, { kind: part.kind, text: part.text, :gabc }, unit
         out
     -- Reprises dans une même heure : l'invitatoire n'est gravé qu'une fois

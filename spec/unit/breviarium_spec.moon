@@ -1503,24 +1503,186 @@ initial-style: 0;
             -- Médiante du corps et de ses deux reprises : intactes.
             assert.is_equal 3, select 2, piece\gsub "%*%(", ""
 
-        -- Un grand répons de Matines (R. seul) garde le rendu partie par
-        -- partie : seule la première partie du GABC entier est changée.
-        it "garde les parties d'un grand répons de Matines", ->
+        -- Un grand répons de Matines dont toutes les parties ont un GABC est
+        -- gravé en UNE pièce continue : corps ; ℣. verset ; ℟. reprise ;
+        -- ℣. Gloria ; ℟. reprise. Le corps n'est pas répété après lui-même
+        -- (contrairement au répons bref).
+        it "grave un grand répons de Matines en une pièce continue", ->
             cantus = modules!
             engraved = {}
             chant, restore = responsoryChant "Matutinum", {
                 { kind: "corpus", text: "corps", gabc: "name:x;\n%%\n(f3) Cor(h)pus.(g.) (::)" }
                 { kind: "versus", text: "versus", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Ver(h)sus.(g.) (::)" }
+                { kind: "repetitio", text: "reprise", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Re(h)pe.(g.) (::)" }
                 { kind: "gloria", text: "gloria", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Gló(h)ri(h)a.(g.) (::)" }
-                { kind: "corpus", text: "corps", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3) Cor(h)pus.(g.) (::)" }
+                { kind: "repetitio", text: "reprise", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Re(h)pe.(g.) (::)" }
             }, engraved
             unit = { hora: "Matutinum", genre: "responsorium", text: "texte",
-                raw: "R. Corps. * Versus.\n&Gloria1\nR. Corps.",
-                groups: { { kind: "corpus" }, { kind: "versus" }, { kind: "gloria" }, { kind: "corpus" } } }
+                raw: "R. Corps. * Versus.\nV. Versus.\nR. Repe.\n&Gloria1\nR. Repe.",
+                groups: { { kind: "corpus" }, { kind: "versus" },
+                    { kind: "repetitio" }, { kind: "gloria" }, { kind: "repetitio" } } }
+            got = chant unit
+            restore!
+            assert.is_string got, "le répons continu est rendu comme une seule image"
+            assert.is_equal 1, #engraved
+            piece = engraved[1]
+            _, clefs = piece\gsub "%([cf]%d%)", ""
+            assert.is_equal 1, clefs, "une seule clef dans la pièce continue"
+            _, corps = piece\gsub "Cor%(h%)pus", ""
+            assert.is_equal 1, corps, "le corps n'est pas répété après lui-même"
+            assert.is_truthy piece\find "<sp>V/</sp>. Ver(h)sus", 1, true
+            assert.is_truthy piece\find "(::) <sp>R/</sp>. Re(h)pe", 1, true
+            assert.is_truthy piece\find "(::) <sp>V/</sp>. Gló(h)ri", 1, true
+            assert.is_equal 2, select 2, piece\gsub "<sp>R/</sp>%. Re%(h%)pe", ""
+            -- Le répons bref garde sa répétition du corps (octet pour octet).
+            short = {
+                { kind: "corpus", gabc: "name:x;\n%%\n(f3) Cor(h)pus.(g.) (::)" }
+                { kind: "versus", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Ver(h)sus.(g.) (::)" }
+                { kind: "repetitio", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Re(h)pe.(g.) (::)" }
+                { kind: "corpus", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3) Cor(h)pus.(g.) (::)" }
+            }
+            bref = require("breviarium.render.psalmodia").responsoryGabc short
+            _, brefs = bref\gsub "Cor%(h%)pus", ""
+            assert.is_equal 3, brefs, "le répons bref répète son corps"
+            assert.is_equal bref, require("breviarium.render.psalmodia").responsoryGabc(short, true)
+
+        -- Partie manquante : rendu partie par partie, les lignes en texte
+        -- gardent leur place et les parties gravées après la première
+        -- reçoivent leur signe ℣./℟. sans doublon.
+        it "garde les parties d'un grand répons de Matines quand une partie manque", ->
+            cantus = modules!
+            engraved = {}
+            chant, restore = responsoryChant "Matutinum", {
+                { kind: "corpus", text: "corps", gabc: "name:x;\n%%\n(f3) Cor(h)pus.(g.) (::)" }
+                { kind: "versus", text: "versus" }
+                { kind: "repetitio", text: "reprise", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3) <sp>R/</sp>. Re(h)pe.(g.) (::)" }
+                { kind: "gloria", text: "gloria", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Gló(h)ri(h)a.(g.) (::)" }
+                { kind: "repetitio", text: "reprise", gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Re(h)pe.(g.) (::)" }
+            }, engraved
+            unit = { hora: "Matutinum", genre: "responsorium", text: "texte",
+                raw: "R. Corps. * Versus.\nV. Versus.\nR. Repe.\n&Gloria1\nR. Repe.",
+                groups: { { kind: "corpus" }, { kind: "versus" },
+                    { kind: "repetitio" }, { kind: "gloria" }, { kind: "repetitio" } } }
             got = chant unit
             restore!
             assert.is_table got
+            assert.is_nil got[2], "le verset sans GABC reste en texte"
             assert.is_equal 4, #engraved
+            -- Partie déjà étiquetée : le signe n'est pas doublé.
+            assert.is_equal 1, select 2, engraved[2]\gsub "<sp>R/</sp>", ""
+            -- Gloria et reprise finale : signes ajoutés après la première.
+            assert.is_truthy engraved[3]\find "<sp>V/</sp>. Gló(h)ri", 1, true
+            assert.is_truthy engraved[4]\find "<sp>R/</sp>. Re(h)pe", 1, true
+            assert.is_truthy engraved[3]\find "initial-style: 0;", 1, true
+
+        -- Le verset d'un grand répons porte parfois en amorce le début de la
+        -- reprise (chant 16479, « Qui ventúrus est ») : l'amorce part quand
+        -- elle est un début de la reprise, sinon le verset reste intact.
+        it "retire l'amorce de la reprise à la fin du verset d'un grand répons", ->
+            psalmodia = require "breviarium.render.psalmodia"
+            parts = (versus) -> {
+                { kind: "corpus", text: "corps", gabc: "name:x;\n%%\n(f3) Cor(h)pus.(g.) (::)" }
+                { kind: "versus", text: "versus", gabc: versus }
+                { kind: "repetitio", text: "quoniam ipse est saluator noster",
+                    gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Quó(fc)ni(f)am.(gi) i(hho1)pse(f) est.(gf) (::)" }
+                { kind: "gloria", text: "gloria",
+                    gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Gló(h)ri(h)a.(g.) (::)" }
+                { kind: "repetitio", text: "quoniam ipse est saluator noster",
+                    gabc: "name:x;\ninitial-style: 0;\n%%\n(f3)Quó(fc)ni(f)am.(gi) i(hho1)pse(f) est.(gf) (::)" }
+            }
+            verse = "name:x;\ninitial-style: 0;\n%%\n(f3)Ver(h)sus.(g.) (::)\n" ..
+                "<sp>+</sp> Quó(fc)ni(f)am.(gi) (::)"
+            piece = psalmodia.responsoryGabc parts(verse), false
+            assert.is_truthy piece
+            assert.is_nil piece\find "<sp>+</sp>", 1, true
+            assert.is_truthy piece\find "Ver(h)sus.(g.) (::) <sp>R/</sp>. Quó(fc)ni(f)am", 1, true
+            assert.is_equal 2, select 2, piece\gsub "Quó%(fc%)ni%(f%)am", ""
+            -- Amorce qui n'est pas un début de la reprise : verset intact.
+            other = "name:x;\ninitial-style: 0;\n%%\n(f3)Ver(h)sus.(g.) (::)\n" ..
+                "<sp>+</sp> Al(f)le(f)lú(i)a.(i) (::)"
+            untouched = psalmodia.responsoryGabc parts(other), false
+            assert.is_truthy untouched\find "<sp>+</sp> Al(f)le(f)lú(i)a.(i)", 1, true
+
+        -- Office complet, deux passes (psalmodie puis cantus) : les lignes
+        -- d'un grand répons ne produisent ni versicule ni Gloria pointé ; si
+        -- la base n'a pas le répons, elles restent en texte.
+        it "htmlizeOffice ne grave pas de versicule pour un grand répons", ->
+            _, html = modules!
+            office = [[--- Matutinum ---
+In Nativitate Domini ~ I. classis
+
+[Psalmi]
+Ant. Dóminus dixit * ad me: Fílius meus es tu.
+!Psalmus 2 [1]
+/:2:1:/ Quare fremuérunt gentes: * et pópuli meditáti sunt inánia.
+V. Glória Patri, et Fílio, * et Spirítui Sancto.
+
+V. Tamquam sponsus.
+R. Dóminus procédens de thálamo suo.
+
+[Responsory1]
+R. Docébit nos Dóminus vias suas, et ambulábimus in sémitis ejus:
+* Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Veníte, ascendámus ad montem Dómini, et ad domum Dei Jacob.
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Glória Patri, et Fílio, * et Spirítui Sancto.
+
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Exsúrge, Christe, ádjuva nos.
+R. Et líbera nos propter nomen tuum.
+]]
+            seen = {}
+            marked = (u) ->
+                return nil unless u.genre == "versicle" or u.genre == "gloria"
+                seen[#seen + 1] = "#{u.genre}:#{u.text}"
+                "<div class=\"cantus\">POINTE #{u.genre}</div>"
+            rendered = html.htmlizeOffice office, {
+                psalmChant: marked
+                chant: (u) ->
+                    return img("repons") if u.genre == "responsorium"
+                    nil
+            }
+            assert.is_truthy rendered\find img("repons"), 1, true
+            checkSeen = (list) ->
+                glorias = 0
+                for entry in *list
+                    glorias += 1 if entry\match "^gloria:"
+                    for forbidden in *{ "Docébit", "Veníte, ascendámus", "Quia de Sion" }
+                        assert.is_nil (entry\find forbidden, 1, true),
+                            "versicule gravé pour le grand répons : #{entry}"
+                assert.is_equal 1, glorias, "seul le Gloria du psaume est pointé"
+            checkSeen seen
+            seen = {}
+            -- Sans le répons dans la base (chant -> nil), ses lignes restent
+            -- en texte, toujours sans versicule gravé.
+            missing = html.htmlizeOffice office, { psalmChant: marked, chant: -> nil }
+            checkSeen seen
+            assert.is_truthy missing\find "Veníte, ascendámus", 1, true
+            assert.is_truthy missing\find "Quia de Sion exíbit lex", 1, true
+            assert.is_truthy missing\find "Glória Patri, et Fílio", 1, true
+            assert.is_truthy missing\find "Spirítui Sancto", 1, true
+
+        -- Orthographe de 1962 du texte de l'office chanté : mots balisés
+        -- compris, attributs intacts ; sans opts.convertWord, rien ne change.
+        it "htmlizeOffice convertit l'orthographe du texte, pas les balises", ->
+            _, html = modules!
+            text = "--- Laudes ---\nTitulus\n\nTamquam in justítia."
+            convert = (w) -> (w\gsub("Tamq", "Tanq")\gsub("j", "i"))
+            chant = "<div class=\"cantus\"><img src=\"ejus j.png\"/></div>\n<p><b>jus</b>tus</p>"
+            plain = html.htmlizeOffice text, {}
+            assert.is_truthy plain\find "Tamquam in iustítia.", 1, true
+            rendered = html.htmlizeOffice text, { convertWord: convert }
+            assert.is_truthy rendered\find "Tanquam in iustítia.", 1, true
+            words = {}
+            rendered = html.htmlizeOffice "--- Laudes ---\nTitulus\n\nAnt. Jam * venit.", {
+                chant: (u) -> chant
+                convertWord: (w) ->
+                    words[w] = true
+                    convert w
+            }
+            assert.is_truthy rendered\find "<img src=\"ejus j.png\"/>", 1, true
+            assert.is_truthy rendered\find "<b>ius</b>tus", 1, true
+            assert.is_true words["<b>jus</b>tus"]
 
         it "htmlizeOffice remplace la pièce et laisse le reste à l'identique", ->
             _, html = modules!
@@ -4250,6 +4412,56 @@ R. Sub umbra alárum tuárum prótege nos.
             assert.is_equal 1, #versicles[1].extra
             glorias = [u for u in *units when u.genre == "gloria"]
             assert.is_equal 1, #glorias, "seul le Gloria du psaume reste pointé"
+
+        -- Grand répons de Matines : toutes ses lignes (verset, reprise,
+        -- Gloria, R. final du bloc suivant compris) appartiennent à la passe
+        -- cantus. Les versicules de l'ouverture et des nocturnes et le
+        -- Gloria du psaume restent pris comme avant, même après le répons.
+        it "ne pointe pas les lignes d'un grand répons comme des versicules", ->
+            psalmodia = mods!
+            office = [[--- Matutinum ---
+In Nativitate Domini ~ I. classis
+
+[Psalmi]
+Ant. Dóminus dixit * ad me: Fílius meus es tu.
+!Psalmus 2 [1]
+/:2:1:/ Quare fremuérunt gentes: * et pópuli meditáti sunt inánia.
+V. Glória Patri, et Fílio, * et Spirítui Sancto.
+
+V. Tamquam sponsus.
+R. Dóminus procédens de thálamo suo.
+
+[Responsory1]
+R. Docébit nos Dóminus vias suas, et ambulábimus in sémitis ejus:
+* Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Veníte, ascendámus ad montem Dómini, et ad domum Dei Jacob.
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Glória Patri, et Fílio, * et Spirítui Sancto.
+
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Exsúrge, Christe, ádjuva nos.
+R. Et líbera nos propter nomen tuum.
+]]
+            units = psalmodia.units office
+            for u in *units
+                for forbidden in *{ "Docébit", "Quia de Sion", "Veníte, ascendámus" }
+                    assert.is_nil (u.text\find forbidden, 1, true),
+                        "ligne du grand répons prise comme unité : #{forbidden}"
+            glorias = [u for u in *units when u.genre == "gloria"]
+            assert.is_equal 1, #glorias, "seul le Gloria du psaume reste pointé"
+            assert.is_truthy glorias[1].text\find "Glória Patri", 1, true
+            versicles = [u for u in *units when u.genre == "versicle"]
+            texts = [u.text for u in *versicles]
+            assert.is_same {
+                "V. Tamquam sponsus."
+                "R. Dóminus procédens de thálamo suo."
+                "V. Exsúrge, Christe, ádjuva nos."
+                "R. Et líbera nos propter nomen tuum."
+            }, texts
+            -- Les lignes sautées comptent toujours : le remplacement se fait par
+            -- indice dans le bloc d'origine.
+            assert.is_same { 2, 3 }, [u.first for u in *versicles[3,]]
+
         -- Vêpres du 2026-12-07 (S. Ambroise) : la rubrique de l'hymne suit un
         -- psaume dont l'antienne est ouverte. Elle commençait par `/:` et était
         -- donc prise pour un verset (`verse_line`), nettoyée en chaîne vide par

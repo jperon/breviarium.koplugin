@@ -226,6 +226,7 @@ cantus.units = function(text)
         break
       end
       bi = bi + 1
+      local start = 1
       if pending then
         local first_line = lines[1]
         if first_line and (first_line:match("^R%. ")) and pending.responses[first_line] then
@@ -255,10 +256,7 @@ cantus.units = function(text)
               }
             }
           }
-          table.remove(lines, 1)
-          if lines[1] == "_" then
-            table.remove(lines, 1)
-          end
+          start = lines[2] == "_" and 3 or 2
         else
           units[#units + 1] = {
             hora = pending.hora,
@@ -274,7 +272,7 @@ cantus.units = function(text)
         end
         pending = nil
       end
-      local i = 1
+      local i = start
       while i <= #lines do
         local _continue_1 = false
         repeat
@@ -582,4 +580,6 @@ end
 cantus.replace = function(text, chant)
   return cantus.replaceUnits(text, cantus.units(text), chant)
 end
+cantus.is_resp_start = is_resp_start
+cantus.collect_responsory = collect_responsory
 return cantus

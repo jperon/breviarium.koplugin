@@ -724,6 +724,15 @@ cantus_support.purgeStaleFiles = function(office_dir, day, month, year, keep_nam
     return logger.warn("breviarium cantus: purge des images impossible (" .. tostring(office_dir) .. ") : " .. tostring(tostring(err)))
   end
 end
+local ORTHO_KEY = "gabc_orthography_1962"
+cantus_support.orthography = function()
+  local settings_obj = _G.G_reader_settings
+  if settings_obj and settings_obj:readSetting(ORTHO_KEY) == false then
+    return nil
+  end
+  local ok, ortho = pcall(require, "gabc_ortho")
+  return ok and type(ortho) == "table" and ortho.convert_word or nil
+end
 cantus_support.cacheKey = function(office_key, ctx)
   local meta = { }
   local ok, lookup = pcall(require, "gabc_lookup")
@@ -746,7 +755,8 @@ cantus_support.cacheKey = function(office_key, ctx)
     tostring(ctx.note) .. ":" .. tostring(ctx.text) .. ":" .. tostring(ctx.nabc),
     tostring(ctx.width),
     tostring(ctx.font or ""),
-    tostring(ctx.font_face and ctx.font_face.key or "")
+    tostring(ctx.font_face and ctx.font_face.key or ""),
+    cantus_support.orthography() and "ortho1962" or "source"
   }
   return tostring(office_key) .. ":" .. tostring(md5(table.concat(parts, "\0")))
 end
@@ -1089,8 +1099,16 @@ cantus_support.makeChant = function(ctx, files_dir, files_name)
     if not (proper) then
       return nil
     end
-    if unit.hora ~= "Completorium" and ((unit.raw or ""):match("^R%.br%.")) then
-      local whole = psalmodia.responsoryGabc(parts)
+    local raw = unit.raw or ""
+    local short = (unit.hora ~= "Completorium") and ((raw:match("^R%.br%.")) ~= nil)
+    local great = (raw:match("^R%. ")) ~= nil
+    if short or great then
+      local whole
+      if short then
+        whole = psalmodia.responsoryGabc(parts)
+      else
+        whole = psalmodia.responsoryGabc(parts, false)
+      end
       if whole then
         local html = renderUnit(log, ctx, files_dir, files_name, {
           kind = "responsorium",
@@ -1113,6 +1131,10 @@ cantus_support.makeChant = function(ctx, files_dir, files_name)
         local gabc = part.gabc
         if i > 1 then
           gabc = psalmodia.withoutInitial(gabc)
+          local label = psalmodia.RESPONSORY_LABELS[part.kind]
+          if label then
+            gabc = psalmodia.ensureOfficeLabel(gabc, label)
+          end
         end
         out[i] = renderUnit(log, ctx, files_dir, files_name, {
           kind = part.kind,

@@ -1059,6 +1059,8 @@ RESPONSORY_LABELS =
     repetitio: LABEL_R
     corpus: LABEL_R
 
+psalmodia.RESPONSORY_LABELS = RESPONSORY_LABELS
+
 -- L'astérisque de médiante n'a de sens qu'à l'intérieur du corps : à la
 -- jonction entre deux parties, celui que la base laisse en tête ou en queue
 -- de segment part (« *(::) » à la fin du verset de Prime du 2026-12-14,
@@ -1087,11 +1089,61 @@ appendResponsoryPart = (out, gabc, label) ->
     out[#out + 1] = body
     true
 
--- Assemble les parties d'un répons bref rendues par lookup_responsory en un
--- seul GABC continu. Renvoie nil si une partie manque : une pièce incomplète
--- ne doit pas faire disparaître les lignes qu'elle ne grave pas (elles
--- restent en texte par le chemin partie par partie).
-responsoryGabc = (parts) ->
+-- Texte lyrique d'un corps GABC : groupes de notes, balises et commentaires
+-- retirés, le contenu des accolades « {ia} » conservé.
+gabcLyricText = (body) ->
+    out = {}
+    i = 1
+    while i <= #body
+        c = body\sub i, i
+        if c == "(" or c == "<" or c == "[" or c == "%"
+            close = c == "%" and "\n" or CLOSING[c]
+            stop = body\find close, i + 1, true
+            i = (stop or #body) + 1
+        elseif c == "{" or c == "}"
+            i += 1
+        else
+            out[#out + 1] = c
+            i += 1
+    table.concat out
+
+-- Normalisation de comparaison (mêmes replis que gabc_norm : accents, æ/œ,
+-- j/i, v/u, xpist) : sert à reconnaître une amorce de reprise.
+normalizeWords = (text) ->
+    s = foldLatin text
+    s = s\gsub "ae", "e"
+    s = s\gsub "oe", "e"
+    s = s\gsub "j", "i"
+    s = s\gsub "v", "u"
+    s = s\gsub "xpist", "christ"
+    s = s\gsub "[^a-z0-9]+", " "
+    s = s\gsub "^%s+", ""
+    (s\gsub("%s+$", ""))\gsub "%s+", " "
+
+-- Certains versets de la base finissent, après leur première « (::) », par
+-- l'amorce de la reprise qui suit (chant 16479 : « <sp>+</sp> Quóniam. »).
+-- Quand cette amorce est, une fois normalisée, un début de la reprise, elle
+-- est retirée ; sinon le GABC n'est pas touché.
+stripRepeatIncipit = (gabc, repeat_text) ->
+    return gabc unless gabc and repeat_text
+    header, body = headerAndBody tostring gabc
+    pos = body\find "(::)", 1, true
+    return gabc unless pos
+    incipit = normalizeWords gabcLyricText body\sub(pos + 4)
+    return gabc if incipit == ""
+    repeat_norm = normalizeWords repeat_text
+    return gabc unless repeat_norm == incipit or
+        repeat_norm\sub(1, #incipit) == incipit
+    header .. body\sub 1, pos + 3
+
+-- Assemble les parties d'un répons rendues par lookup_responsory en un seul
+-- GABC continu. Par défaut (répons bref), le corps est répété après lui-même
+-- par le chœur ; `repeat_corpus = false` ne le répète pas (grand répons de
+-- Matines, dont la reprise est une partie distincte du plan). Renvoie nil si
+-- une partie manque : une pièce incomplète ne doit pas faire disparaître les
+-- lignes qu'elle ne grave pas (elles restent en texte par le chemin partie
+-- par partie).
+responsoryGabc = (parts, repeat_corpus = true) ->
     return nil unless parts and #parts > 0
     for part in *parts
         return nil unless part.gabc and (tostring(part.gabc)\match "%S")
@@ -1102,8 +1154,13 @@ responsoryGabc = (parts) ->
     seen_corpus = false
     for i, part in ipairs parts
         if i > 1
-            return nil unless appendResponsoryPart out, part.gabc, RESPONSORY_LABELS[part.kind]
-        if part.kind == "corpus" and not seen_corpus
+            gabc = part.gabc
+            nxt = parts[i + 1]
+            if part.kind == "versus" and nxt and
+                (nxt.kind == "repetitio" or nxt.kind == "corpus")
+                gabc = stripRepeatIncipit gabc, nxt.text
+            return nil unless appendResponsoryPart out, gabc, RESPONSORY_LABELS[part.kind]
+        if repeat_corpus and part.kind == "corpus" and not seen_corpus
             seen_corpus = true
             return nil unless appendResponsoryPart out, part.gabc, LABEL_R
     table.concat out, " "
@@ -1145,18 +1202,21 @@ units = (text) ->
     psalm_n = 0
     canticle = false
     bi = 0
+    pending_resp = nil
     for block in *blocks
         lines = [line for line in block\gmatch "[^\n]+"]
         continue if #lines == 0
         bi += 1
-        -- Lignes d'un répons bref (R.br. … V. … R. … Gloria …) : elles
-        -- appartiennent au chant du répons, rendu par la passe cantus
-        -- (response_parts/segments) ; le pointage de psaume ne doit pas les
-        -- prendre pour des versicules ni pointer son Gloria sur le ton du
-        -- psaume (Complies du 2026-12-07 : Gloria pointé en 8G au lieu du
-        -- segment de 7667).
-        in_resp = false
-        i = 1
+        -- « R. » final d'un répons dont le Gloria terminait le bloc précédent :
+        -- il appartient encore au répons (comme dans cantus.units).
+        start = 1
+        if pending_resp
+            first_line = lines[1]
+            if first_line and (first_line\match "^R%. ") and pending_resp.responses[first_line]
+                -- Sauter, sans retirer : les unités suivantes gardent leurs indices.
+                start = lines[2] == "_" and 3 or 2
+            pending_resp = nil
+        i = start
         while i <= #lines
             line = lines[i]
             hname = line\match "^%-%-%- (.+) %-%-%-$"
@@ -1229,18 +1289,39 @@ units = (text) ->
                 i = k
                 continue
 
-            if in_resp
-                if (line\match "^[RV]%. ") or (line\match "^%*") or line == "_"
-                    -- Le Gloria clôt le répons : la suite du bloc n'en fait
-                    -- plus partie (le « R. » final, s'il est là, n'est pas un
-                    -- versicule de toute façon).
-                    in_resp = false if line\match "^[RV]%.? Glória Patri"
-                    i += 1
-                    continue
-                in_resp = false
-            if line\match "^R%.br%."
-                in_resp = true
-                i += 1
+            -- Lignes d'un répons (R.br. ou grand répons de Matines) : elles
+            -- appartiennent au chant du répons, rendu par la passe cantus
+            -- (response_parts/segments) ; le pointage de psaume ne doit pas
+            -- les prendre pour des versicules ni pointer son Gloria sur le
+            -- ton du psaume (Complies du 2026-12-07 ; grands répons de
+            -- Matines). La reconnaissance est celle de cantus.moon.
+            if cantus.is_resp_start lines, i
+                got = cantus.collect_responsory lines, i
+                gloria_group, versus_group, repetitio_group = nil, nil, nil
+                for g in *got.groups
+                    gloria_group = g if g.kind == "gloria"
+                    versus_group = g if g.kind == "versus"
+                    repetitio_group = g if g.kind == "repetitio" and not repetitio_group
+                base_last = nil
+                if repetitio_group and versus_group
+                    base_last = repetitio_group.first
+                    while lines[base_last + 1] and
+                        ((lines[base_last + 1]\sub(1, 1) == "*") or lines[base_last + 1] == "_")
+                        base_last += 1
+                elseif versus_group
+                    base_last = versus_group.last
+                skip_last = base_last or (i - 1)
+                if got.gloria and gloria_group and gloria_group.first == (base_last or gloria_group.first - 1) + 1
+                    skip_last = gloria_group.last
+                    nxt = lines[skip_last + 1]
+                    if nxt and (nxt\match "^R%. ")
+                        skip_last += 1
+                    elseif skip_last >= #lines
+                        pending_resp = { responses: got.responses }
+                elseif not base_last
+                    last_group = got.groups[#got.groups]
+                    skip_last = last_group and last_group.last or (i - 1)
+                i = math.max(i, skip_last + 1)
                 continue
 
             verse = verse_line line

@@ -474,6 +474,7 @@ Breviarium.startJob = (req) =>
                     chant: counted.chant
                     psalmChant: counted.psalmChant
                     invitatoriumChant: counted.invitatoriumChant
+                    convertWord: cantus_support.orthography!
                 }
                 profil.stop handle, "#{counted.total} unités" if handle
             handle = profil.start "worker", "htmlize"

@@ -473,7 +473,8 @@ Breviarium.startJob = function(self, req)
         opts = {
           chant = counted.chant,
           psalmChant = counted.psalmChant,
-          invitatoriumChant = counted.invitatoriumChant
+          invitatoriumChant = counted.invitatoriumChant,
+          convertWord = cantus_support.orthography()
         }
         if handle then
           profil.stop(handle, tostring(counted.total) .. " unités")

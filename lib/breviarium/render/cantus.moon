@@ -213,6 +213,7 @@ cantus.units = (text) ->
         -- reprise d'une des réponses déjà vues (le corps du R.br. pour les
         -- répons brefs, la réponse après le premier verset pour les répons
         -- longs).
+        start = 1
         if pending
             first_line = lines[1]
             if first_line and (first_line\match "^R%. ") and pending.responses[first_line]
@@ -236,8 +237,8 @@ cantus.units = (text) ->
                     last: pending.last
                     extra: { { block: bi, first: 1, last: 1 } }
                 }
-                table.remove lines, 1
-                table.remove lines, 1 if lines[1] == "_"
+                -- Sauter, sans retirer : les unités suivantes gardent leurs indices.
+                start = lines[2] == "_" and 3 or 2
             else
                 -- Le port a omis le « R. » final : l'unité reste incomplète et
                 -- ne correspondra à aucune clé ; on la rend quand même telle
@@ -255,7 +256,7 @@ cantus.units = (text) ->
                 }
             pending = nil
 
-        i = 1
+        i = start
         while i <= #lines
             line = lines[i]
 
@@ -486,5 +487,10 @@ cantus.replaceUnits = (text, units, chant, prefix) ->
 -- cantus.units (genre antiphona/hymnus/responsorium/invitatorium).
 cantus.replace = (text, chant) ->
     cantus.replaceUnits text, cantus.units(text), chant
+
+-- Découpage d'un répons partagé avec psalmodia : la psalmodie doit exclure
+-- exactement les lignes que la passe cantus reconnaît comme répons.
+cantus.is_resp_start = is_resp_start
+cantus.collect_responsory = collect_responsory
 
 cantus

@@ -26,6 +26,42 @@ blockquote,stanza,v{text-indent:0;margin-left:0;margin-right:0;padding-left:0;pa
 p.psalm-verse,.cantus.psalm-verse{margin-top:0}
 .cantus img{display:block;width:100%;max-width:100%;height:auto;max-height:none;margin:0;padding:0}
 </style>]]
+local convertWords
+convertWords = function(html, convert)
+  local known = { }
+  local out = { }
+  local word = { }
+  local flush
+  flush = function()
+    if #word == 0 then
+      return 
+    end
+    local text = table.concat(word)
+    local _update_0 = text
+    known[_update_0] = known[_update_0] or convert(text)
+    out[#out + 1] = known[text]
+    word = { }
+  end
+  local i = 1
+  while i <= #html do
+    local piece = html:match("^<[^>]*>", i)
+    local inline = piece and piece:match("^</?[bi]>$")
+    if not (piece) then
+      piece = html:match("^[^<%s]+", i)
+      inline = piece ~= nil
+    end
+    piece = piece or ((html:match("^%s+", i)) or html:sub(i, i))
+    if inline then
+      word[#word + 1] = piece
+    else
+      flush()
+      out[#out + 1] = piece
+    end
+    i = i + #piece
+  end
+  flush()
+  return table.concat(out)
+end
 local htmlizeOffice
 htmlizeOffice = function(text, opts)
   local tokens = nil
@@ -149,7 +185,11 @@ htmlizeOffice = function(text, opts)
       break
     end
   end
-  return table.concat(out, "\n")
+  html = table.concat(out, "\n")
+  if opts and opts.convertWord then
+    return convertWords(html, opts.convertWord)
+  end
+  return html
 end
 local buildOfficeHtmlDocument
 buildOfficeHtmlDocument = function(title, body_html, key)

@@ -1236,6 +1236,7 @@ local RESPONSORY_LABELS = {
   repetitio = LABEL_R,
   corpus = LABEL_R
 }
+psalmodia.RESPONSORY_LABELS = RESPONSORY_LABELS
 local stripJunctionStar
 stripJunctionStar = function(body)
   body = body:gsub("%s*%*%s*$", "")
@@ -1265,8 +1266,62 @@ appendResponsoryPart = function(out, gabc, label)
   out[#out + 1] = body
   return true
 end
+local gabcLyricText
+gabcLyricText = function(body)
+  local out = { }
+  local i = 1
+  while i <= #body do
+    local c = body:sub(i, i)
+    if c == "(" or c == "<" or c == "[" or c == "%" then
+      local close = c == "%" and "\n" or CLOSING[c]
+      local stop = body:find(close, i + 1, true)
+      i = (stop or #body) + 1
+    elseif c == "{" or c == "}" then
+      i = i + 1
+    else
+      out[#out + 1] = c
+      i = i + 1
+    end
+  end
+  return table.concat(out)
+end
+local normalizeWords
+normalizeWords = function(text)
+  local s = foldLatin(text)
+  s = s:gsub("ae", "e")
+  s = s:gsub("oe", "e")
+  s = s:gsub("j", "i")
+  s = s:gsub("v", "u")
+  s = s:gsub("xpist", "christ")
+  s = s:gsub("[^a-z0-9]+", " ")
+  s = s:gsub("^%s+", "")
+  return (s:gsub("%s+$", "")):gsub("%s+", " ")
+end
+local stripRepeatIncipit
+stripRepeatIncipit = function(gabc, repeat_text)
+  if not (gabc and repeat_text) then
+    return gabc
+  end
+  local header, body = headerAndBody(tostring(gabc))
+  local pos = body:find("(::)", 1, true)
+  if not (pos) then
+    return gabc
+  end
+  local incipit = normalizeWords(gabcLyricText(body:sub(pos + 4)))
+  if incipit == "" then
+    return gabc
+  end
+  local repeat_norm = normalizeWords(repeat_text)
+  if not (repeat_norm == incipit or repeat_norm:sub(1, #incipit) == incipit) then
+    return gabc
+  end
+  return header .. body:sub(1, pos + 3)
+end
 local responsoryGabc
-responsoryGabc = function(parts)
+responsoryGabc = function(parts, repeat_corpus)
+  if repeat_corpus == nil then
+    repeat_corpus = true
+  end
   if not (parts and #parts > 0) then
     return nil
   end
@@ -1288,11 +1343,16 @@ responsoryGabc = function(parts)
   local seen_corpus = false
   for i, part in ipairs(parts) do
     if i > 1 then
-      if not (appendResponsoryPart(out, part.gabc, RESPONSORY_LABELS[part.kind])) then
+      local gabc = part.gabc
+      local nxt = parts[i + 1]
+      if part.kind == "versus" and nxt and (nxt.kind == "repetitio" or nxt.kind == "corpus") then
+        gabc = stripRepeatIncipit(gabc, nxt.text)
+      end
+      if not (appendResponsoryPart(out, gabc, RESPONSORY_LABELS[part.kind])) then
         return nil
       end
     end
-    if part.kind == "corpus" and not seen_corpus then
+    if repeat_corpus and part.kind == "corpus" and not seen_corpus then
       seen_corpus = true
       if not (appendResponsoryPart(out, part.gabc, LABEL_R)) then
         return nil
@@ -1353,6 +1413,7 @@ units = function(text)
   local psalm_n = 0
   local canticle = false
   local bi = 0
+  local pending_resp = nil
   for _index_0 = 1, #blocks do
     local _continue_0 = false
     repeat
@@ -1372,8 +1433,15 @@ units = function(text)
         break
       end
       bi = bi + 1
-      local in_resp = false
-      local i = 1
+      local start = 1
+      if pending_resp then
+        local first_line = lines[1]
+        if first_line and (first_line:match("^R%. ")) and pending_resp.responses[first_line] then
+          start = lines[2] == "_" and 3 or 2
+        end
+        pending_resp = nil
+      end
+      local i = start
       while i <= #lines do
         local _continue_1 = false
         repeat
@@ -1458,20 +1526,47 @@ units = function(text)
             _continue_1 = true
             break
           end
-          if in_resp then
-            if (line:match("^[RV]%. ")) or (line:match("^%*")) or line == "_" then
-              if line:match("^[RV]%.? Glória Patri") then
-                in_resp = false
+          if cantus.is_resp_start(lines, i) then
+            local got = cantus.collect_responsory(lines, i)
+            local gloria_group, versus_group, repetitio_group = nil, nil, nil
+            local _list_0 = got.groups
+            for _index_1 = 1, #_list_0 do
+              local g = _list_0[_index_1]
+              if g.kind == "gloria" then
+                gloria_group = g
               end
-              i = i + 1
-              _continue_1 = true
-              break
+              if g.kind == "versus" then
+                versus_group = g
+              end
+              if g.kind == "repetitio" and not repetitio_group then
+                repetitio_group = g
+              end
             end
-            in_resp = false
-          end
-          if line:match("^R%.br%.") then
-            in_resp = true
-            i = i + 1
+            local base_last = nil
+            if repetitio_group and versus_group then
+              base_last = repetitio_group.first
+              while lines[base_last + 1] and ((lines[base_last + 1]:sub(1, 1) == "*") or lines[base_last + 1] == "_") do
+                base_last = base_last + 1
+              end
+            elseif versus_group then
+              base_last = versus_group.last
+            end
+            local skip_last = base_last or (i - 1)
+            if got.gloria and gloria_group and gloria_group.first == (base_last or gloria_group.first - 1) + 1 then
+              skip_last = gloria_group.last
+              local nxt = lines[skip_last + 1]
+              if nxt and (nxt:match("^R%. ")) then
+                skip_last = skip_last + 1
+              elseif skip_last >= #lines then
+                pending_resp = {
+                  responses = got.responses
+                }
+              end
+            elseif not base_last then
+              local last_group = got.groups[#got.groups]
+              skip_last = last_group and last_group.last or (i - 1)
+            end
+            i = math.max(i, skip_last + 1)
             _continue_1 = true
             break
           end

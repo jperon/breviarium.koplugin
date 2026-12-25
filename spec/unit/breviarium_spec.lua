@@ -2077,7 +2077,7 @@ initial-style: 0;
       assert.is_nil(piece:find("dum.(i.) *", 1, true))
       return assert.is_equal(3, select(2, piece:gsub("%*%(", "")))
     end)
-    it("garde les parties d'un grand répons de Matines", function()
+    it("grave un grand répons de Matines en une pièce continue", function()
       local cantus = modules()
       local engraved = { }
       local chant, restore = responsoryChant("Matutinum", {
@@ -2092,21 +2092,26 @@ initial-style: 0;
           gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Ver(h)sus.(g.) (::)"
         },
         {
+          kind = "repetitio",
+          text = "reprise",
+          gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Re(h)pe.(g.) (::)"
+        },
+        {
           kind = "gloria",
           text = "gloria",
           gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Gló(h)ri(h)a.(g.) (::)"
         },
         {
-          kind = "corpus",
-          text = "corps",
-          gabc = "name:x;\ninitial-style: 0;\n%%\n(f3) Cor(h)pus.(g.) (::)"
+          kind = "repetitio",
+          text = "reprise",
+          gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Re(h)pe.(g.) (::)"
         }
       }, engraved)
       local unit = {
         hora = "Matutinum",
         genre = "responsorium",
         text = "texte",
-        raw = "R. Corps. * Versus.\n&Gloria1\nR. Corps.",
+        raw = "R. Corps. * Versus.\nV. Versus.\nR. Repe.\n&Gloria1\nR. Repe.",
         groups = {
           {
             kind = "corpus"
@@ -2115,17 +2120,263 @@ initial-style: 0;
             kind = "versus"
           },
           {
+            kind = "repetitio"
+          },
+          {
             kind = "gloria"
           },
           {
+            kind = "repetitio"
+          }
+        }
+      }
+      local got = chant(unit)
+      restore()
+      assert.is_string(got, "le répons continu est rendu comme une seule image")
+      assert.is_equal(1, #engraved)
+      local piece = engraved[1]
+      local _, clefs = piece:gsub("%([cf]%d%)", "")
+      assert.is_equal(1, clefs, "une seule clef dans la pièce continue")
+      local corps
+      _, corps = piece:gsub("Cor%(h%)pus", "")
+      assert.is_equal(1, corps, "le corps n'est pas répété après lui-même")
+      assert.is_truthy(piece:find("<sp>V/</sp>. Ver(h)sus", 1, true))
+      assert.is_truthy(piece:find("(::) <sp>R/</sp>. Re(h)pe", 1, true))
+      assert.is_truthy(piece:find("(::) <sp>V/</sp>. Gló(h)ri", 1, true))
+      assert.is_equal(2, select(2, piece:gsub("<sp>R/</sp>%. Re%(h%)pe", "")))
+      local short = {
+        {
+          kind = "corpus",
+          gabc = "name:x;\n%%\n(f3) Cor(h)pus.(g.) (::)"
+        },
+        {
+          kind = "versus",
+          gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Ver(h)sus.(g.) (::)"
+        },
+        {
+          kind = "repetitio",
+          gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Re(h)pe.(g.) (::)"
+        },
+        {
+          kind = "corpus",
+          gabc = "name:x;\ninitial-style: 0;\n%%\n(f3) Cor(h)pus.(g.) (::)"
+        }
+      }
+      local bref = require("breviarium.render.psalmodia").responsoryGabc(short)
+      local brefs
+      _, brefs = bref:gsub("Cor%(h%)pus", "")
+      assert.is_equal(3, brefs, "le répons bref répète son corps")
+      return assert.is_equal(bref, require("breviarium.render.psalmodia").responsoryGabc(short, true))
+    end)
+    it("garde les parties d'un grand répons de Matines quand une partie manque", function()
+      local cantus = modules()
+      local engraved = { }
+      local chant, restore = responsoryChant("Matutinum", {
+        {
+          kind = "corpus",
+          text = "corps",
+          gabc = "name:x;\n%%\n(f3) Cor(h)pus.(g.) (::)"
+        },
+        {
+          kind = "versus",
+          text = "versus"
+        },
+        {
+          kind = "repetitio",
+          text = "reprise",
+          gabc = "name:x;\ninitial-style: 0;\n%%\n(f3) <sp>R/</sp>. Re(h)pe.(g.) (::)"
+        },
+        {
+          kind = "gloria",
+          text = "gloria",
+          gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Gló(h)ri(h)a.(g.) (::)"
+        },
+        {
+          kind = "repetitio",
+          text = "reprise",
+          gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Re(h)pe.(g.) (::)"
+        }
+      }, engraved)
+      local unit = {
+        hora = "Matutinum",
+        genre = "responsorium",
+        text = "texte",
+        raw = "R. Corps. * Versus.\nV. Versus.\nR. Repe.\n&Gloria1\nR. Repe.",
+        groups = {
+          {
             kind = "corpus"
+          },
+          {
+            kind = "versus"
+          },
+          {
+            kind = "repetitio"
+          },
+          {
+            kind = "gloria"
+          },
+          {
+            kind = "repetitio"
           }
         }
       }
       local got = chant(unit)
       restore()
       assert.is_table(got)
-      return assert.is_equal(4, #engraved)
+      assert.is_nil(got[2], "le verset sans GABC reste en texte")
+      assert.is_equal(4, #engraved)
+      assert.is_equal(1, select(2, engraved[2]:gsub("<sp>R/</sp>", "")))
+      assert.is_truthy(engraved[3]:find("<sp>V/</sp>. Gló(h)ri", 1, true))
+      assert.is_truthy(engraved[4]:find("<sp>R/</sp>. Re(h)pe", 1, true))
+      return assert.is_truthy(engraved[3]:find("initial-style: 0;", 1, true))
+    end)
+    it("retire l'amorce de la reprise à la fin du verset d'un grand répons", function()
+      local psalmodia = require("breviarium.render.psalmodia")
+      local parts
+      parts = function(versus)
+        return {
+          {
+            kind = "corpus",
+            text = "corps",
+            gabc = "name:x;\n%%\n(f3) Cor(h)pus.(g.) (::)"
+          },
+          {
+            kind = "versus",
+            text = "versus",
+            gabc = versus
+          },
+          {
+            kind = "repetitio",
+            text = "quoniam ipse est saluator noster",
+            gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Quó(fc)ni(f)am.(gi) i(hho1)pse(f) est.(gf) (::)"
+          },
+          {
+            kind = "gloria",
+            text = "gloria",
+            gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Gló(h)ri(h)a.(g.) (::)"
+          },
+          {
+            kind = "repetitio",
+            text = "quoniam ipse est saluator noster",
+            gabc = "name:x;\ninitial-style: 0;\n%%\n(f3)Quó(fc)ni(f)am.(gi) i(hho1)pse(f) est.(gf) (::)"
+          }
+        }
+      end
+      local verse = "name:x;\ninitial-style: 0;\n%%\n(f3)Ver(h)sus.(g.) (::)\n" .. "<sp>+</sp> Quó(fc)ni(f)am.(gi) (::)"
+      local piece = psalmodia.responsoryGabc(parts(verse), false)
+      assert.is_truthy(piece)
+      assert.is_nil(piece:find("<sp>+</sp>", 1, true))
+      assert.is_truthy(piece:find("Ver(h)sus.(g.) (::) <sp>R/</sp>. Quó(fc)ni(f)am", 1, true))
+      assert.is_equal(2, select(2, piece:gsub("Quó%(fc%)ni%(f%)am", "")))
+      local other = "name:x;\ninitial-style: 0;\n%%\n(f3)Ver(h)sus.(g.) (::)\n" .. "<sp>+</sp> Al(f)le(f)lú(i)a.(i) (::)"
+      local untouched = psalmodia.responsoryGabc(parts(other), false)
+      return assert.is_truthy(untouched:find("<sp>+</sp> Al(f)le(f)lú(i)a.(i)", 1, true))
+    end)
+    it("htmlizeOffice ne grave pas de versicule pour un grand répons", function()
+      local _, html = modules()
+      office = [[--- Matutinum ---
+In Nativitate Domini ~ I. classis
+
+[Psalmi]
+Ant. Dóminus dixit * ad me: Fílius meus es tu.
+!Psalmus 2 [1]
+/:2:1:/ Quare fremuérunt gentes: * et pópuli meditáti sunt inánia.
+V. Glória Patri, et Fílio, * et Spirítui Sancto.
+
+V. Tamquam sponsus.
+R. Dóminus procédens de thálamo suo.
+
+[Responsory1]
+R. Docébit nos Dóminus vias suas, et ambulábimus in sémitis ejus:
+* Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Veníte, ascendámus ad montem Dómini, et ad domum Dei Jacob.
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Glória Patri, et Fílio, * et Spirítui Sancto.
+
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Exsúrge, Christe, ádjuva nos.
+R. Et líbera nos propter nomen tuum.
+]]
+      local seen = { }
+      local marked
+      marked = function(u)
+        if not (u.genre == "versicle" or u.genre == "gloria") then
+          return nil
+        end
+        seen[#seen + 1] = tostring(u.genre) .. ":" .. tostring(u.text)
+        return "<div class=\"cantus\">POINTE " .. tostring(u.genre) .. "</div>"
+      end
+      local rendered = html.htmlizeOffice(office, {
+        psalmChant = marked,
+        chant = function(u)
+          if u.genre == "responsorium" then
+            return img("repons")
+          end
+          return nil
+        end
+      })
+      assert.is_truthy(rendered:find(img("repons"), 1, true))
+      local checkSeen
+      checkSeen = function(list)
+        local glorias = 0
+        for _index_0 = 1, #list do
+          local entry = list[_index_0]
+          if entry:match("^gloria:") then
+            glorias = glorias + 1
+          end
+          local _list_0 = {
+            "Docébit",
+            "Veníte, ascendámus",
+            "Quia de Sion"
+          }
+          for _index_1 = 1, #_list_0 do
+            local forbidden = _list_0[_index_1]
+            assert.is_nil((entry:find(forbidden, 1, true)), "versicule gravé pour le grand répons : " .. tostring(entry))
+          end
+        end
+        return assert.is_equal(1, glorias, "seul le Gloria du psaume est pointé")
+      end
+      checkSeen(seen)
+      seen = { }
+      local missing = html.htmlizeOffice(office, {
+        psalmChant = marked,
+        chant = function()
+          return nil
+        end
+      })
+      checkSeen(seen)
+      assert.is_truthy(missing:find("Veníte, ascendámus", 1, true))
+      assert.is_truthy(missing:find("Quia de Sion exíbit lex", 1, true))
+      assert.is_truthy(missing:find("Glória Patri, et Fílio", 1, true))
+      return assert.is_truthy(missing:find("Spirítui Sancto", 1, true))
+    end)
+    it("htmlizeOffice convertit l'orthographe du texte, pas les balises", function()
+      local _, html = modules()
+      local text = "--- Laudes ---\nTitulus\n\nTamquam in justítia."
+      local convert
+      convert = function(w)
+        return (w:gsub("Tamq", "Tanq"):gsub("j", "i"))
+      end
+      local chant = "<div class=\"cantus\"><img src=\"ejus j.png\"/></div>\n<p><b>jus</b>tus</p>"
+      local plain = html.htmlizeOffice(text, { })
+      assert.is_truthy(plain:find("Tamquam in iustítia.", 1, true))
+      local rendered = html.htmlizeOffice(text, {
+        convertWord = convert
+      })
+      assert.is_truthy(rendered:find("Tanquam in iustítia.", 1, true))
+      local words = { }
+      rendered = html.htmlizeOffice("--- Laudes ---\nTitulus\n\nAnt. Jam * venit.", {
+        chant = function(u)
+          return chant
+        end,
+        convertWord = function(w)
+          words[w] = true
+          return convert(w)
+        end
+      })
+      assert.is_truthy(rendered:find("<img src=\"ejus j.png\"/>", 1, true))
+      assert.is_truthy(rendered:find("<b>ius</b>tus", 1, true))
+      return assert.is_true(words["<b>jus</b>tus"])
     end)
     it("htmlizeOffice remplace la pièce et laisse le reste à l'identique", function()
       local _, html = modules()
@@ -6139,6 +6390,103 @@ R. Sub umbra alárum tuárum prótege nos.
         glorias = _accum_0
       end
       return assert.is_equal(1, #glorias, "seul le Gloria du psaume reste pointé")
+    end)
+    it("ne pointe pas les lignes d'un grand répons comme des versicules", function()
+      local psalmodia = mods()
+      office = [[--- Matutinum ---
+In Nativitate Domini ~ I. classis
+
+[Psalmi]
+Ant. Dóminus dixit * ad me: Fílius meus es tu.
+!Psalmus 2 [1]
+/:2:1:/ Quare fremuérunt gentes: * et pópuli meditáti sunt inánia.
+V. Glória Patri, et Fílio, * et Spirítui Sancto.
+
+V. Tamquam sponsus.
+R. Dóminus procédens de thálamo suo.
+
+[Responsory1]
+R. Docébit nos Dóminus vias suas, et ambulábimus in sémitis ejus:
+* Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Veníte, ascendámus ad montem Dómini, et ad domum Dei Jacob.
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Glória Patri, et Fílio, * et Spirítui Sancto.
+
+R. Quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.
+V. Exsúrge, Christe, ádjuva nos.
+R. Et líbera nos propter nomen tuum.
+]]
+      local units = psalmodia.units(office)
+      for _index_0 = 1, #units do
+        local u = units[_index_0]
+        local _list_0 = {
+          "Docébit",
+          "Quia de Sion",
+          "Veníte, ascendámus"
+        }
+        for _index_1 = 1, #_list_0 do
+          local forbidden = _list_0[_index_1]
+          assert.is_nil((u.text:find(forbidden, 1, true)), "ligne du grand répons prise comme unité : " .. tostring(forbidden))
+        end
+      end
+      local glorias
+      do
+        local _accum_0 = { }
+        local _len_0 = 1
+        for _index_0 = 1, #units do
+          local u = units[_index_0]
+          if u.genre == "gloria" then
+            _accum_0[_len_0] = u
+            _len_0 = _len_0 + 1
+          end
+        end
+        glorias = _accum_0
+      end
+      assert.is_equal(1, #glorias, "seul le Gloria du psaume reste pointé")
+      assert.is_truthy(glorias[1].text:find("Glória Patri", 1, true))
+      local versicles
+      do
+        local _accum_0 = { }
+        local _len_0 = 1
+        for _index_0 = 1, #units do
+          local u = units[_index_0]
+          if u.genre == "versicle" then
+            _accum_0[_len_0] = u
+            _len_0 = _len_0 + 1
+          end
+        end
+        versicles = _accum_0
+      end
+      local texts
+      do
+        local _accum_0 = { }
+        local _len_0 = 1
+        for _index_0 = 1, #versicles do
+          local u = versicles[_index_0]
+          _accum_0[_len_0] = u.text
+          _len_0 = _len_0 + 1
+        end
+        texts = _accum_0
+      end
+      assert.is_same({
+        "V. Tamquam sponsus.",
+        "R. Dóminus procédens de thálamo suo.",
+        "V. Exsúrge, Christe, ádjuva nos.",
+        "R. Et líbera nos propter nomen tuum."
+      }, texts)
+      return assert.is_same({
+        2,
+        3
+      }, (function()
+        local _accum_0 = { }
+        local _len_0 = 1
+        for _index_0 = 3, #versicles do
+          local u = versicles[_index_0]
+          _accum_0[_len_0] = u.first
+          _len_0 = _len_0 + 1
+        end
+        return _accum_0
+      end)())
     end)
     it("ne prend pas une rubrique d'hymne pour un verset de psaume", function()
       local psalmodia = mods()
